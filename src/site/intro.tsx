@@ -12,13 +12,16 @@ import { useI18n } from "./i18n"
    fondo inchiostro, bagliore viola dall'angolo, il simbolo che si piega,
    testo cinetico e componenti veri che entrano in scena. Poi si apre verso
    l'alto e lascia il posto alla hero.
-   - Una volta per sessione; "Salta" con clic, tasto o rotellina.
-   - Con "riduci movimento" non parte.
-   - ?intro=1 la forza, ?intro=2600 la ferma su quel millisecondo (per controlli e screenshot).
+   - Parte a ogni apertura del sito sulla home (non quando ci torni navigando dentro il sito).
+   - "Salta" con clic, tasto o rotellina.
+   - Con "riduci movimento" parte in versione calma: solo dissolvenze, niente movimenti.
+   - ?intro=1 la forza, ?intro=0 la disattiva, ?intro=2600 la ferma su quel millisecondo.
 ───────────────────────────────────────────────────────────── */
 
 export const INTRO_DONE = "prompto:intro-done"
-const SEEN_KEY = "prompto-intro-seen"
+// Pagina con cui il sito è stato aperto (letta al caricamento, prima di qualsiasi navigazione interna).
+const BOOT_ON_HOME = location.hash.replace(/^#\/?/, "") === ""
+let played = false
 const END = 7200 // fine dell'uscita
 const EXIT = 6150 // inizio dell'uscita
 
@@ -59,14 +62,16 @@ const outBack = (x: number) => 1 + 2.2 * Math.pow(x - 1, 3) + 1.2 * Math.pow(x -
 
 /** Quale stato iniziale: null = non mostrare l'intro. */
 function initialIntro(): { t: number; paused: boolean } | null {
+  if (played) return null
   const q = new URLSearchParams(location.search).get("intro")
+  if (q === "0") return null
   if (q && /^\d+$/.test(q) && Number(q) > 1) return { t: Number(q), paused: true }
   if (q === "1") return { t: 0, paused: false }
-  if (location.hash.replace(/^#\/?/, "") !== "") return null // solo sulla home
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return null
-  if (sessionStorage.getItem(SEEN_KEY)) return null
+  if (!BOOT_ON_HOME) return null // aperto su un'altra pagina: niente intro
   return { t: 0, paused: false }
 }
+
+const calmMotion = () => matchMedia("(prefers-reduced-motion: reduce)").matches
 
 /** true finché l'intro copre la pagina (la hero aspetta per animarsi). */
 export function useIntroActive() {
@@ -83,6 +88,11 @@ export function Intro() {
   const { lang } = useI18n()
   const x = TXT[lang]
   const [state] = useState(initialIntro)
+  const [calm] = useState(calmMotion)
+  // Vista appena parte: tornando alla home dentro il sito non si ripete.
+  useEffect(() => {
+    if (state && !state.paused) played = true
+  }, [state])
   const [t, setT] = useState(state?.t ?? END)
   const [done, setDone] = useState(state === null)
   const paused = state?.paused ?? false
@@ -91,7 +101,7 @@ export function Intro() {
   const finish = useCallback(() => {
     if (doneRef.current) return
     doneRef.current = true
-    sessionStorage.setItem(SEEN_KEY, "1")
+    played = true
     document.documentElement.style.overflow = ""
     setDone(true)
     dispatchEvent(new Event(INTRO_DONE))
@@ -155,11 +165,13 @@ export function Intro() {
 
   /* ── uscita: il sipario sale con il bordo inferiore arrotondato ── */
   const exit = inOutCubic(prog(t, EXIT, END))
-  const curtain: React.CSSProperties = {
-    transform: `translateY(${-exit * 100}%)`,
-    borderBottomLeftRadius: `${exit * 48}px`,
-    borderBottomRightRadius: `${exit * 48}px`,
-  }
+  const curtain: React.CSSProperties = calm
+    ? { opacity: 1 - exit }
+    : {
+        transform: `translateY(${-exit * 100}%)`,
+        borderBottomLeftRadius: `${exit * 48}px`,
+        borderBottomRightRadius: `${exit * 48}px`,
+      }
 
   return (
     <div
@@ -167,9 +179,12 @@ export function Intro() {
       aria-modal="true"
       aria-label={`${x.welcome} Prompto UI`}
       onClick={skip}
-      className="dark fixed inset-0 z-[100] overflow-hidden bg-[#07070b] text-white will-change-transform"
+      data-calm={calm || undefined}
+      className="prompto-intro dark fixed inset-0 z-[100] overflow-hidden bg-[#07070b] text-white will-change-transform"
       style={curtain}
     >
+      {/* Riduci movimento: stesse scene, ma solo dissolvenze (niente spostamenti, zoom o sfocature). */}
+      {calm && <style>{`.prompto-intro[data-calm] * { transform: none !important; filter: none !important; }`}</style>}
       <Backdrop t={t} />
       <Logo t={t} x={x} />
       <Words t={t} words={x.words} />
@@ -239,7 +254,7 @@ function Logo({ t, x }: { t: number; x: (typeof TXT)["en"] }) {
       <div className="flex items-center" style={{ gap: `${slide * 3}vmin` }}>
         <svg viewBox="12 12 80 76" className="h-[clamp(64px,13vmin,150px)] w-auto overflow-visible" aria-hidden="true">
           <path d="M14 14H34L64 50H44Z" fill="white" style={{ opacity: a, transform: `translateX(${(1 - a) * -40}px)` }} />
-          <path d="M44 50H64L34 86H14Z" fill="white" fillOpacity="0.45" style={{ transformBox: "fill-box", transformOrigin: "top", transform: `scaleY(${b})` }} />
+          <path d="M44 50H64L34 86H14Z" fill="white" fillOpacity="0.45" style={{ opacity: clamp(b * 1.5), transformBox: "fill-box", transformOrigin: "top", transform: `scaleY(${b})` }} />
           <rect x="68" y="70.6" width="22" height="15.4" rx="2.5" fill="#7B61FF" style={{ opacity: blink }} />
         </svg>
         {/* logotipo rivelato da una maschera che si allarga */}
@@ -373,7 +388,8 @@ function Burst({ t, x }: { t: number; x: (typeof TXT)["en"] }) {
               left: `${left}%`,
               top: `${top}%`,
               opacity: clamp(k * 3),
-              transform: `translate(-50%, -50%) rotate(${p.rot * (1.6 - e * 0.6)}deg) scale(${0.7 + clamp(e) * 0.3})`,
+              translate: "-50% -50%", // separato da transform: resta anche in "riduci movimento"
+              transform: `rotate(${p.rot * (1.6 - e * 0.6)}deg) scale(${0.7 + clamp(e) * 0.3})`,
             }}
           >
             {p.node}
