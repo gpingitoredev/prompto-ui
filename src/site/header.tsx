@@ -40,7 +40,7 @@ export function Header({ route, dark, setDark }: { route: string[]; dark: boolea
       <div className="mx-auto flex h-14 max-w-[1400px] items-center gap-2 px-4 md:px-6">
         <MobileNav nav={NAV} path={path} />
         <a href={href()} aria-label={SITE.name} className="mr-4 flex items-center">
-          <Logo showText className="[&>span:last-child]:hidden sm:[&>span:last-child]:inline" />
+          <Logo showText className="whitespace-nowrap [&>span:last-child]:hidden sm:[&>span:last-child]:inline" />
         </a>
         <nav className="hidden items-center gap-0.5 lg:flex">
           {NAV.map((n) => (
