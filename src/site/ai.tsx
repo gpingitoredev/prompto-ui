@@ -80,6 +80,8 @@ const TX = {
     count: (n: number) => `${n} AI components`,
     blocks: (n: number) => `${n} ready-made ${n === 1 ? "screen" : "screens"}`,
     groupsCount: (n: number) => `${n} groups`,
+    oneComponent: "component",
+    manyComponents: "components",
     ctaBrowse: "Browse the components",
     ctaApp: "See the chat app",
     live: "Live demo",
@@ -147,6 +149,8 @@ const TX = {
     count: (n: number) => `${n} componenti AI`,
     blocks: (n: number) => `${n} ${n === 1 ? "schermata pronta" : "schermate pronte"}`,
     groupsCount: (n: number) => `${n} gruppi`,
+    oneComponent: "componente",
+    manyComponents: "componenti",
     ctaBrowse: "Sfoglia i componenti",
     ctaApp: "Vedi l'app chat",
     live: "Demo dal vivo",
@@ -314,15 +318,15 @@ const CARD =
   "rounded-2xl bg-card shadow-[0_0_0_1px_var(--border),0_1px_2px_rgb(0_0_0/0.04),0_12px_32px_-16px_rgb(0_0_0/0.12)] dark:shadow-[0_0_0_1px_var(--border),inset_0_1px_0_rgb(255_255_255/0.04)]"
 
 function Eyebrow({ children }: { children: React.ReactNode }) {
-  return <p className="text-xs font-semibold tracking-[0.2em] text-brand uppercase">{children}</p>
+  return <p className="text-[11px] font-medium tracking-[0.28em] text-brand uppercase">{children}</p>
 }
 
 function SectionTitle({ eyebrow, title, desc, center }: { eyebrow: string; title: string; desc?: string; center?: boolean }) {
   return (
     <div className={cn("flex max-w-2xl flex-col gap-3", center && "mx-auto items-center text-center")}>
       <Eyebrow>{eyebrow}</Eyebrow>
-      <h2 className="font-display text-3xl leading-tight font-semibold tracking-[-0.025em] text-balance md:text-5xl">{title}</h2>
-      {desc && <p className="text-base text-balance text-muted-foreground md:text-lg">{desc}</p>}
+      <h2 className="text-silver font-display text-[34px] leading-[1.05] font-light tracking-[-0.035em] text-balance md:text-[56px]">{title}</h2>
+      {desc && <p className="text-base leading-relaxed text-balance text-muted-foreground md:text-lg">{desc}</p>}
     </div>
   )
 }
@@ -385,48 +389,47 @@ function Hero({ t, lang, groupsCount, blocksCount }: { t: Tx; lang: Lang; groups
   return (
     <section className="prompto-hero relative isolate overflow-hidden border-b">
       <div className="prompto-grid pointer-events-none absolute inset-0 -z-10" />
-      <div className="mx-auto flex max-w-4xl flex-col items-center px-4 pt-16 text-center md:pt-24">
-        <span className="mb-7 inline-flex items-center gap-2 rounded-full bg-background/60 py-1 pr-3 pl-1 text-sm text-foreground/80 shadow-[0_0_0_1px_var(--border)] backdrop-blur dark:bg-white/5">
-          <span className="inline-flex items-center gap-1 rounded-full bg-brand px-2 py-0.5 text-xs font-semibold text-brand-foreground">
+      <div className="mx-auto flex max-w-5xl flex-col items-center px-4 pt-20 text-center md:pt-28">
+        <span className="mb-9 inline-flex items-center gap-2 rounded-full bg-background/60 py-1 pr-3.5 pl-1 text-[13px] tracking-[0.01em] text-foreground/75 shadow-[0_0_0_1px_var(--border)] backdrop-blur dark:bg-white/[0.04]">
+          <span className="inline-flex items-center gap-1 rounded-full bg-brand px-2 py-0.5 text-[11px] font-medium tracking-[0.04em] text-brand-foreground">
             <Sparkles className="size-3" /> AI
           </span>
           {t.eyebrow}
         </span>
-        <h1 className="font-display text-[40px] leading-[1.04] font-semibold tracking-[-0.035em] text-balance md:text-6xl lg:text-7xl">
+        <h1 className="font-display text-[44px] leading-[1] font-light tracking-[-0.045em] text-balance md:text-7xl lg:text-[92px]">
           <span className="text-silver">{t.h1a}</span>
-          <span className="text-brand">{t.h1b}</span>
+          <span className="bg-gradient-to-r from-[#8f7aff] via-brand to-[#b9acff] bg-clip-text pb-1 text-transparent">{t.h1b}</span>
         </h1>
-        <p className="mt-6 max-w-2xl text-base text-balance text-muted-foreground md:text-lg">{t.sub}</p>
+        <p className="mt-8 max-w-2xl text-base leading-relaxed text-balance text-muted-foreground md:text-[19px]">{t.sub}</p>
 
-        <div className="mt-9 flex flex-col items-center gap-3 sm:flex-row">
-          <Button variant="brand" size="lg" className="rounded-full px-6" onClick={() => scrollToId("ai-components")}>
+        <div className="mt-10 flex flex-col items-center gap-3 sm:flex-row">
+          <Button variant="brand" size="lg" className="h-12 rounded-full px-7" onClick={() => scrollToId("ai-components")}>
             {t.ctaBrowse} <ArrowRight />
           </Button>
           {hasApp && (
-            <a href={href("blocchi", "vista", "app-chat-ai")} className={buttonVariants({ variant: "outline", size: "lg", className: "rounded-full px-6" })}>
+            <a href={href("blocchi", "vista", "app-chat-ai")} className={buttonVariants({ variant: "ghost", size: "lg", className: "h-12 rounded-full px-7 shadow-[0_0_0_1px_var(--border)] dark:hover:bg-white/[0.06]" })}>
               <MessagesSquare /> {t.ctaApp}
             </a>
           )}
         </div>
 
-        <p className="mt-6 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-sm text-muted-foreground">
-          {[t.count(aiComponents.length), t.groupsCount(groupsCount), ...(blocksCount ? [t.blocks(blocksCount)] : [])].map((s, i) => {
+        {/* cifre chiave: grandi, sottili, separate da filetti */}
+        <dl className="mt-14 grid w-full max-w-xl grid-cols-3 divide-x divide-border/70">
+          {[t.count(aiComponents.length), t.groupsCount(groupsCount), ...(blocksCount ? [t.blocks(blocksCount)] : [])].map((s) => {
             const [n, ...rest] = s.split(" ")
             return (
-              <span key={s} className="flex items-center gap-3">
-                {i > 0 && <span className="size-1 rounded-full bg-foreground/20" />}
-                <span>
-                  <strong className="font-display font-semibold text-foreground tabular-nums">{n}</strong> {rest.join(" ")}
-                </span>
-              </span>
+              <div key={s} className="flex flex-col items-center gap-1 px-2">
+                <dt className="text-silver font-display text-4xl leading-none font-extralight tracking-[-0.04em] tabular-nums md:text-5xl">{n}</dt>
+                <dd className="text-[11px] tracking-[0.16em] text-muted-foreground uppercase">{rest.join(" ")}</dd>
+              </div>
             )
           })}
-        </p>
+        </dl>
       </div>
 
       <div className="relative mx-auto mt-14 max-w-6xl px-4 pb-16 md:mt-16 md:px-6 md:pb-24">
         {/* alone violet */}
-        <div aria-hidden className="pointer-events-none absolute inset-x-10 top-10 bottom-20 -z-10 rounded-[48px] bg-brand/30 blur-[90px] dark:bg-brand/40" />
+        <div aria-hidden className="pointer-events-none absolute inset-x-[8%] top-6 bottom-24 -z-10 rounded-[64px] bg-brand/25 blur-[110px] dark:bg-brand/35" />
         <LiveDemo key={lang} t={t} lang={lang} />
       </div>
     </section>
@@ -507,13 +510,13 @@ function LiveDemo({ t, lang }: { t: Tx; lang: Lang }) {
     <div ref={ref} role="region" aria-label={t.live} className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_260px]">
       <p className="sr-only">{t.demoSr}</p>
       {/* finestra */}
-      <div className={cn(CARD, "flex flex-col overflow-hidden text-left shadow-[0_0_0_1px_var(--border),0_2px_4px_rgb(0_0_0/0.04),0_40px_80px_-32px_rgb(40_20_120/0.35)] dark:shadow-[0_0_0_1px_var(--border),inset_0_1px_0_rgb(255_255_255/0.06),0_40px_100px_-30px_rgb(0_0_0/0.8)]")}>
+      <div className={cn(CARD, "relative flex flex-col overflow-hidden text-left before:pointer-events-none before:absolute before:inset-x-12 before:top-0 before:z-10 before:h-px before:bg-gradient-to-r before:from-transparent before:via-brand before:to-transparent shadow-[0_0_0_1px_var(--border),0_2px_4px_rgb(0_0_0/0.04),0_40px_80px_-32px_rgb(40_20_120/0.35)] dark:shadow-[0_0_0_1px_var(--border),inset_0_1px_0_rgb(255_255_255/0.06),0_40px_100px_-30px_rgb(0_0_0/0.8)]")}>
         <div className="flex h-14 items-center gap-3 border-b px-4">
           <span className="flex size-8 items-center justify-center rounded-full bg-foreground text-background shadow-[inset_0_1px_0_rgb(255_255_255/0.18),0_0_0_4px_color-mix(in_oklch,var(--brand)_14%,transparent)]">
             <Mark className="h-3.5 w-[15px]" />
           </span>
           <div className="flex min-w-0 flex-col leading-tight">
-            <span className="truncate text-sm font-semibold">{t.assistant}</span>
+            <span className="truncate text-sm font-medium tracking-[-0.01em]">{t.assistant}</span>
             <span className="flex items-center gap-1.5 text-xs text-muted-foreground">
               <span className={cn("size-1.5 rounded-full bg-success", running && "motion-safe:animate-pulse")} /> {t.live}
             </span>
@@ -551,7 +554,7 @@ function LiveDemo({ t, lang }: { t: Tx; lang: Lang }) {
                   <Sparkles className="size-5" />
                 </span>
                 <div>
-                  <p className="font-display text-xl font-semibold tracking-[-0.02em]">{t.welcome}</p>
+                  <p className="font-display text-2xl font-light tracking-[-0.03em]">{t.welcome}</p>
                   <p className="mt-1 text-sm text-muted-foreground">{t.welcomeSub}</p>
                 </div>
                 <Suggestions className="w-full" labels={en ? { group: "Suggested prompts" } : undefined}>
@@ -647,7 +650,7 @@ function LiveDemo({ t, lang }: { t: Tx; lang: Lang }) {
 
       {/* ispettore: quali componenti sono in scena */}
       <aside className={cn(CARD, "hidden flex-col gap-1 self-start p-3 text-left lg:flex")}>
-        <p className="px-2 pt-1 text-xs font-semibold tracking-[0.14em] text-muted-foreground uppercase">{t.onScreen}</p>
+        <p className="px-2 pt-1 text-[11px] font-medium tracking-[0.22em] text-muted-foreground uppercase">{t.onScreen}</p>
         <p className="px-2 pb-2 text-xs text-muted-foreground">{t.onScreenHint}</p>
         <ul className="flex flex-col gap-0.5">
           {inspector.map(({ name, phases, m }) => {
@@ -727,18 +730,18 @@ function GroupSection({ t, group, list, index }: { t: Tx; group: string; list: M
   const txt = t.groups[group] ?? { name: group, desc: "" }
   return (
     <section id={groupId(group)} aria-labelledby={`${groupId(group)}-title`} className="mx-auto max-w-[1400px] scroll-mt-32 px-4 pt-14 md:px-6 md:pt-20">
-      <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-        <div className="flex items-start gap-4">
-          <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-brand/10 text-brand ring-1 ring-brand/20 ring-inset">
-            <Icon className="size-5" />
-          </span>
-          <div className="flex flex-col gap-1">
-            <p className="font-mono text-xs text-muted-foreground tabular-nums">{String(index + 1).padStart(2, "0")}</p>
-            <h3 id={`${groupId(group)}-title`} className="font-display text-2xl font-semibold tracking-[-0.02em] md:text-3xl">
-              {txt.name}
-            </h3>
-            {txt.desc && <p className="max-w-xl text-sm text-balance text-muted-foreground md:text-base">{txt.desc}</p>}
-          </div>
+      <div className="flex items-end gap-5 border-t pt-8 md:gap-8 md:pt-10">
+        <span aria-hidden className="bg-gradient-to-b from-brand to-brand/30 bg-clip-text font-display text-[56px] leading-[0.8] font-extralight tracking-[-0.06em] text-transparent tabular-nums md:text-[88px]">
+          {String(index + 1).padStart(2, "0")}
+        </span>
+        <div className="flex min-w-0 flex-col gap-1.5 pb-1">
+          <p className="flex items-center gap-1.5 text-[11px] font-medium tracking-[0.24em] text-brand uppercase">
+            <Icon className="size-3.5" /> {list.length} {list.length === 1 ? t.oneComponent : t.manyComponents}
+          </p>
+          <h3 id={`${groupId(group)}-title`} className="font-display text-[28px] leading-tight font-light tracking-[-0.035em] md:text-[40px]">
+            {txt.name}
+          </h3>
+          {txt.desc && <p className="max-w-xl text-sm leading-relaxed text-balance text-muted-foreground md:text-base">{txt.desc}</p>}
         </div>
       </div>
       <div className="mt-8 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
@@ -767,13 +770,13 @@ function ComponentCard({ t, m }: { t: Tx; m: Meta }) {
           <Sparkles className="size-5 text-muted-foreground/40" aria-hidden />
         )}
         {m.new && (
-          <span className="absolute top-3 left-3 rounded-full bg-brand/10 px-2 py-0.5 text-[11px] font-semibold text-brand ring-1 ring-brand/20 ring-inset backdrop-blur">
+          <span className="absolute top-3 left-3 rounded-full bg-brand/10 px-2 py-0.5 text-[11px] font-medium tracking-[0.04em] text-brand ring-1 ring-brand/20 ring-inset backdrop-blur">
             {t.isNew}
           </span>
         )}
       </div>
       <div className="flex flex-1 flex-col gap-2 p-5">
-        <a href={href("componenti", m.name)} className="self-start font-display text-lg font-semibold tracking-[-0.015em] underline-offset-4 outline-none hover:underline focus-visible:underline">
+        <a href={href("componenti", m.name)} className="self-start font-display text-[19px] font-normal tracking-[-0.025em] underline-offset-4 outline-none hover:underline focus-visible:underline">
           {x.title}
         </a>
         <p className="line-clamp-2 text-sm text-muted-foreground">{x.description}</p>
@@ -883,7 +886,7 @@ function BlockCard({ t, m, large }: { t: Tx; m: Meta; large?: boolean }) {
       </a>
       <div className={cn("flex flex-col gap-3 p-5", large && "md:flex-row md:items-center md:gap-6")}>
         <div className="flex min-w-0 flex-1 flex-col gap-1">
-          <a href={href("blocchi", "vista", m.name)} className="self-start font-display text-lg font-semibold tracking-[-0.015em] underline-offset-4 hover:underline">
+          <a href={href("blocchi", "vista", m.name)} className="self-start font-display text-[19px] font-normal tracking-[-0.025em] underline-offset-4 hover:underline">
             {x.title}
           </a>
           <p className={cn("text-sm text-muted-foreground", !large && "line-clamp-2")}>{x.description}</p>
@@ -917,7 +920,7 @@ function Why({ t }: { t: Tx }) {
               <span className="flex size-10 items-center justify-center rounded-xl bg-brand/10 text-brand ring-1 ring-brand/20 ring-inset">
                 <Icon className="size-[18px]" />
               </span>
-              <h3 className="font-display text-base font-semibold tracking-[-0.015em]">{w.title}</h3>
+              <h3 className="font-display text-[17px] font-normal tracking-[-0.02em]">{w.title}</h3>
               <p className="text-sm leading-6 text-muted-foreground">{renderTicks(w.desc)}</p>
             </div>
           )
@@ -929,7 +932,7 @@ function Why({ t }: { t: Tx }) {
           <span className="flex size-12 items-center justify-center rounded-2xl bg-white/10 ring-1 ring-white/15 ring-inset">
             <Mark className="h-5 w-[21px] text-white" />
           </span>
-          <h2 className="font-display text-3xl leading-tight font-semibold tracking-[-0.025em] text-balance md:text-5xl">{t.ctaTitle}</h2>
+          <h2 className="text-silver font-display text-[34px] leading-[1.05] font-light tracking-[-0.035em] text-balance md:text-[56px]">{t.ctaTitle}</h2>
           <p className="text-base text-balance text-white/70 md:text-lg">{t.ctaSub}</p>
           <div className="mt-3 flex flex-col items-center gap-3 sm:flex-row">
             <Button variant="brand" size="lg" className="rounded-full px-6" onClick={() => scrollToId("ai-components")}>
