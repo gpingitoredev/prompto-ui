@@ -1,0 +1,34 @@
+{
+  "name": "terminal",
+  "title": "Terminal",
+  "type": "ui",
+  "category": "AI",
+  "group": "Agenti",
+  "description": "Output dei comandi eseguiti dall'agente in una finestra stile terminale: prompt, righe in streaming, stdout/stderr colorati, exit code, durata, copia e compressione.",
+  "spec": [
+    "Finestra scura in entrambi i temi con barra, nome della shell e cartella di lavoro; comando sempre visibile dopo il prompt ❯ violet",
+    "Righe che arrivano in streaming con leggera comparsa e cursore a blocco lampeggiante finché il processo è attivo",
+    "Tre flussi: stdout chiaro, stderr rosso tenue (annunciato come “stderr”), info attenuato per i messaggi dell'agente",
+    "Pillola di stato: “In esecuzione” con punto pulsante, poi exit 0 verde con spunta o exit N rosso",
+    "Durata live da startedAt o fissa con duration; riga finale “Processo terminato con codice N · 3,2 s”",
+    "Scroll che segue l'output finché l'utente non risale; altezza massima configurabile",
+    "Comprimibile con apertura animata e “… N righe nascoste” per riaprire; copia di comando e output insieme",
+    "role=log con aria-live, area scrollabile raggiungibile da tastiera; prop `labels` per tradurre tutti i testi (default in italiano)"
+  ],
+  "dependencies": ["lucide-react"],
+  "registryDependencies": [],
+  "new": true,
+  "en": {
+    "description": "Output of commands run by the agent in a terminal-style window: prompt, streaming lines, colored stdout/stderr, exit code, duration, copy and collapsing.",
+    "spec": [
+      "Dark window in both themes with a title bar, shell name and working directory; the command is always visible after the violet ❯ prompt",
+      "Lines stream in with a subtle appearance and a blinking block cursor while the process is running",
+      "Three streams: light stdout, soft red stderr (announced as “stderr”), dimmed info for agent messages",
+      "Status pill: “Running” with a pulsing dot, then green exit 0 with a checkmark or red exit N",
+      "Live duration from startedAt or fixed via duration; final line “Process exited with code N · 3.2 s”",
+      "Scrolling follows the output until the user scrolls up; configurable max height",
+      "Collapsible with animated opening and “… N hidden lines” to reopen; copies the command and output together",
+      "role=log with aria-live, keyboard-reachable scroll area; `labels` prop to translate all texts (default in Italian)"
+    ]
+  }
+}

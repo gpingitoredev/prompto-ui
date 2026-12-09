@@ -1,0 +1,36 @@
+{
+  "name": "agent-plan",
+  "title": "Agent Plan",
+  "type": "ui",
+  "category": "AI",
+  "group": "Agenti",
+  "description": "Il piano dell'agente come checklist che si aggiorna dal vivo: passi con stato, sotto-passi, tempo per passo e barra di avanzamento, comprimibile.",
+  "spec": [
+    "Cinque stati per passo: in attesa (cerchio tratteggiato), in corso (anello che gira con punto pulsante), fatto (spunta che si disegna), errore (scossa leggera), saltato (barrato con pillola)",
+    "Sotto-passi annidati con icone più piccole e linea di collegamento che diventa verde a passo concluso",
+    "Tempo per passo: durata finale o tempo che scorre dal vivo per i passi in corso (startedAt)",
+    "Intestazione con titolo, “3 di 7 passi completati”, percentuale e barra di avanzamento con riflesso animato durante l'esecuzione",
+    "Colore dello stato complessivo: violet in corso, verde a piano concluso, rosso solo se l'ultimo passo eseguito è fallito",
+    "Comprimibile con apertura animata (grid-rows) e inert da chiuso; da chiuso mostra il passo in corso; collapseOnComplete opzionale",
+    "Messaggio d'errore in un riquadro tenue sotto il passo fallito",
+    "Annunci aria-live per ogni cambio di stato, progressbar con aria-valuetext",
+    "Prop `labels` per tradurre tutti i testi e il formato delle durate (default in italiano)"
+  ],
+  "dependencies": ["lucide-react"],
+  "registryDependencies": [],
+  "new": true,
+  "en": {
+    "description": "The agent's plan as a live-updating checklist: steps with status, substeps, per-step time and a progress bar, collapsible.",
+    "spec": [
+      "Five states per step: pending (dashed circle), running (spinning ring with pulsing dot), done (self-drawing checkmark), error (slight shake), skipped (struck through with a pill)",
+      "Nested substeps with smaller icons and a connector line that turns green once the step is done",
+      "Per-step time: final duration or live elapsed time for running steps (startedAt)",
+      "Header with title, “3 of 7 steps completed”, percentage and a progress bar with an animated sheen while running",
+      "Overall status color: violet while running, green when the plan is complete, red only if the last executed step failed",
+      "Collapsible with animated opening (grid-rows) and inert when closed; when closed it shows the running step; optional collapseOnComplete",
+      "Error message in a soft box below the failed step",
+      "aria-live announcements for every status change, progressbar with aria-valuetext",
+      "`labels` prop to translate all texts and the duration format (default in Italian)"
+    ]
+  }
+}
