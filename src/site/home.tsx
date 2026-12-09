@@ -10,6 +10,7 @@ import { useT } from "./i18n"
 import { HeroStage } from "./hero-showcase"
 import { Intro, useIntroActive } from "./intro"
 import { BrandIcon, STACK_LOGOS } from "./brand-logos"
+import { LogoTicker } from "./logo-ticker"
 
 const INSTALL = `npx shadcn@latest add ${SITE.registryUrl}/button.json`
 
@@ -61,6 +62,10 @@ function Hero() {
         </h1>
 
         <p style={enter(2)} className="mt-6 max-w-2xl text-base text-balance text-muted-foreground md:text-lg">{t.sub}</p>
+
+        <div style={enter(2)} className="mt-5">
+          <LogoTicker label={t.connects} />
+        </div>
 
         <div style={enter(3)} className="mt-9 flex flex-col items-center gap-3 sm:flex-row">
           <a href={href("docs", "esplora")}>
