@@ -1,0 +1,36 @@
+{
+  "name": "prezzi",
+  "title": "Tabella prezzi",
+  "type": "block",
+  "category": "Marketing",
+  "description": "Tre piani (Gratis, Pro, Team) con toggle mensile/annuale, piano consigliato evidenziato e FAQ.",
+  "spec": [
+    "Toggle mensile/annuale come radiogroup con indicatore scorrevole animato, frecce da tastiera, badge −20%",
+    "Prezzi formattati con Intl.NumberFormat it-IT in EUR; con annuale mostra il totale annuo e il risparmio",
+    "Tre card su lg:grid-cols-3; il piano Pro è evidenziato (bordo primary, ring, badge 'Il più scelto', più alto)",
+    "Elenco funzioni con check pieno per le incluse e trattino per le escluse (testo sr-only)",
+    "Link al piano Enterprise sotto le card",
+    "Sezione FAQ a due colonne con Accordion (prima voce aperta)"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "accordion",
+    "badge",
+    "button"
+  ],
+  "new": true,
+  "en": {
+    "title": "Pricing",
+    "description": "Three plans (Gratis, Pro, Team) with a monthly/annual toggle, highlighted recommended plan and FAQ.",
+    "spec": [
+      "Monthly/annual toggle as a radiogroup with an animated sliding indicator, keyboard arrows, −20% badge",
+      "Prices formatted with Intl.NumberFormat it-IT in EUR; with annual billing shows the yearly total and the savings",
+      "Three cards on lg:grid-cols-3; the Pro plan is highlighted (primary border, ring, 'Il più scelto' badge, taller)",
+      "Feature list with a filled check for included ones and a dash for excluded ones (sr-only text)",
+      "Link to the Enterprise plan below the cards",
+      "Two-column FAQ section with Accordion (first item open)"
+    ]
+  }
+}

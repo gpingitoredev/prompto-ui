@@ -1,0 +1,38 @@
+{
+  "name": "landing-hero",
+  "title": "Hero landing page",
+  "type": "block",
+  "category": "Marketing",
+  "description": "Sezione hero di un SaaS con navbar, annuncio, CTA, mockup del prodotto in markup e loghi clienti.",
+  "spec": [
+    "Navbar sticky con sfocatura, link di navigazione e CTA; su mobile menu a scomparsa con aria-expanded e chiusura con Esc",
+    "Sfondo con griglia sottile mascherata da gradiente radiale",
+    "Badge annuncio a pillola cliccabile, titolo text-4xl→lg:text-7xl con text-balance, sottotitolo",
+    "Due CTA (primaria e outline) a tutta larghezza su mobile, riga di rassicurazione sotto",
+    "Mockup dell'app costruito interamente con markup: barra finestra, sidebar, elenco attività, grafico a barre; parti nascoste progressivamente su schermi piccoli",
+    "Mockup con role=img e aria-label descrittivo",
+    "Fila di 6 loghi clienti fittizi in SVG generici, griglia 2/3/6 colonne"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "avatar",
+    "badge",
+    "button"
+  ],
+  "new": true,
+  "en": {
+    "title": "Landing Page Hero",
+    "description": "SaaS hero section with navbar, announcement, CTA, product mockup built in markup and client logos.",
+    "spec": [
+      "Sticky navbar with blur, navigation links and CTA; on mobile a collapsible menu with aria-expanded and Esc to close",
+      "Background with a thin grid masked by a radial gradient",
+      "Clickable pill announcement badge, title text-4xl→lg:text-7xl with text-balance, subtitle",
+      "Two CTAs (primary and outline) full-width on mobile, reassurance line below",
+      "App mockup built entirely in markup: window bar, sidebar, activity list, bar chart; parts progressively hidden on small screens",
+      "Mockup with role=img and a descriptive aria-label",
+      "Row of 6 fictitious client logos as generic SVGs, 2/3/6-column grid"
+    ]
+  }
+}
