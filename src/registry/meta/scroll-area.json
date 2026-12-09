@@ -1,0 +1,27 @@
+{
+  "name": "scroll-area",
+  "title": "Scroll Area",
+  "type": "ui",
+  "category": "Layout",
+  "description": "Area scorrevole con scrollbar sottili personalizzate, trascinabili e accessibili da tastiera.",
+  "spec": [
+    "Props: orientation (vertical | horizontal | both), viewportClassName, viewportRef",
+    "Scrollbar native nascoste e sostituite da thumb sottili (w-2.5) calcolati con ResizeObserver",
+    "Thumb trascinabile con pointer capture, click sulla traccia per saltare, area di tocco minima 24px",
+    "Scrollbar visibili all'hover, al focus e durante lo scroll; viewport focalizzabile con ring di 3px",
+    "Funziona con frecce/PagSu/PagGiù tramite lo scroll nativo del viewport"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "new": true,
+  "en": {
+    "description": "Scrollable area with custom thin scrollbars, draggable and keyboard accessible.",
+    "spec": [
+      "Props: orientation (vertical | horizontal | both), viewportClassName, viewportRef",
+      "Native scrollbars hidden and replaced by thin thumbs (w-2.5) computed with ResizeObserver",
+      "Draggable thumb with pointer capture, click on the track to jump, minimum 24px touch target",
+      "Scrollbars visible on hover, focus and while scrolling; focusable viewport with a 3px ring",
+      "Works with arrows/PageUp/PageDown through the viewport's native scrolling"
+    ]
+  }
+}
