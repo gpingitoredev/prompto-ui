@@ -7,703 +7,1138 @@
       "name": "accordion",
       "type": "registry:ui",
       "title": "Accordion",
-      "description": "Sezioni espandibili, ognuna apribile indipendentemente."
+      "description": "Sezioni espandibili, ognuna apribile indipendentemente.",
+      "categories": [
+        "Navigazione"
+      ]
     },
     {
       "name": "agent-plan",
       "type": "registry:ui",
       "title": "Agent Plan",
-      "description": "Il piano dell'agente come checklist che si aggiorna dal vivo: passi con stato, sotto-passi, tempo per passo e barra di avanzamento, comprimibile."
+      "description": "Il piano dell'agente come checklist che si aggiorna dal vivo: passi con stato, sotto-passi, tempo per passo e barra di avanzamento, comprimibile.",
+      "categories": [
+        "AI"
+      ],
+      "meta": {
+        "group": "Agenti"
+      }
     },
     {
       "name": "agent-workspace",
       "type": "registry:block",
       "title": "Spazio di lavoro agente",
-      "description": "Interfaccia di un agente autonomo: conversazione con piano che avanza da solo e approvazioni inline, pannello Computer con browser, terminale e file, barra di stato con tempo, pausa, ripresa e stop."
+      "description": "Interfaccia di un agente autonomo: conversazione con piano che avanza da solo e approvazioni inline, pannello Computer con browser, terminale e file, barra di stato con tempo, pausa, ripresa e stop.",
+      "categories": [
+        "Applicazione"
+      ]
     },
     {
       "name": "ai-composer",
       "type": "registry:ui",
       "title": "AI Composer",
-      "description": "Barra di input di punta per assistenti AI: comandi con “/”, menzioni con “@” come chip inline, allegati, strumenti attivabili, selettore modello e Invio/Stop. Varianti floating, docked e compact."
+      "description": "Barra di input di punta per assistenti AI: comandi con “/”, menzioni con “@” come chip inline, allegati, strumenti attivabili, selettore modello e Invio/Stop. Varianti floating, docked e compact.",
+      "categories": [
+        "AI"
+      ],
+      "meta": {
+        "group": "Input"
+      }
     },
     {
       "name": "ai-loader",
       "type": "registry:ui",
       "title": "AI Loader",
-      "description": "Indicatori di stato dell'assistente: sfera violet che respira, testo con riflesso che ruota i messaggi, puntini e anelli pulsanti."
+      "description": "Indicatori di stato dell'assistente: sfera violet che respira, testo con riflesso che ruota i messaggi, puntini e anelli pulsanti.",
+      "categories": [
+        "AI"
+      ],
+      "meta": {
+        "group": "Ragionamento"
+      }
     },
     {
       "name": "alert",
       "type": "registry:ui",
       "title": "Alert",
-      "description": "Messaggio in evidenza con titolo e descrizione."
+      "description": "Messaggio in evidenza con titolo e descrizione.",
+      "categories": [
+        "Feedback"
+      ]
     },
     {
       "name": "alert-dialog",
       "type": "registry:ui",
       "title": "Alert Dialog",
-      "description": "Finestra di conferma per azioni distruttive: non si chiude cliccando fuori e richiede una scelta esplicita."
+      "description": "Finestra di conferma per azioni distruttive: non si chiude cliccando fuori e richiede una scelta esplicita.",
+      "categories": [
+        "Overlay"
+      ]
     },
     {
       "name": "animated-beam",
       "type": "registry:ui",
       "title": "Animated Beam",
-      "description": "Linee curve SVG che collegano due elementi, con un bagliore a gradiente che scorre: ideale per diagrammi di integrazioni."
+      "description": "Linee curve SVG che collegano due elementi, con un bagliore a gradiente che scorre: ideale per diagrammi di integrazioni.",
+      "categories": [
+        "Effetti"
+      ]
     },
     {
       "name": "animated-tabs",
       "type": "registry:ui",
       "title": "Animated Tabs",
-      "description": "Tab con un indicatore che scivola fino al tab attivo: sfondo a pillola o sottolineatura violet."
+      "description": "Tab con un indicatore che scivola fino al tab attivo: sfondo a pillola o sottolineatura violet.",
+      "categories": [
+        "Effetti"
+      ]
     },
     {
       "name": "app-chat-ai",
       "type": "registry:block",
       "title": "App chat AI",
-      "description": "App di chat AI completa a tutta pagina: cronologia raggruppata, schermata iniziale con suggerimenti e risposte in streaming con ragionamento, strumenti e fonti."
+      "description": "App di chat AI completa a tutta pagina: cronologia raggruppata, schermata iniziale con suggerimenti e risposte in streaming con ragionamento, strumenti e fonti.",
+      "categories": [
+        "Applicazione"
+      ]
     },
     {
       "name": "approval-card",
       "type": "registry:ui",
       "title": "Approval Card",
-      "description": "Richiesta di permesso per un'azione dell'agente: livello di rischio colorato, dettagli espandibili, Consenti una volta / sempre / Nega con scorciatoie da tastiera."
+      "description": "Richiesta di permesso per un'azione dell'agente: livello di rischio colorato, dettagli espandibili, Consenti una volta / sempre / Nega con scorciatoie da tastiera.",
+      "categories": [
+        "AI"
+      ],
+      "meta": {
+        "group": "Agenti"
+      }
     },
     {
       "name": "artifact",
       "type": "registry:ui",
       "title": "Artifact",
-      "description": "Card per un artefatto generato dall'AI (documento, codice, grafico, pagina web) con versioni navigabili, azioni e pannello laterale ridimensionabile con Anteprima e Codice."
+      "description": "Card per un artefatto generato dall'AI (documento, codice, grafico, pagina web) con versioni navigabili, azioni e pannello laterale ridimensionabile con Anteprima e Codice.",
+      "categories": [
+        "AI"
+      ],
+      "meta": {
+        "group": "Output"
+      }
     },
     {
       "name": "avatar",
       "type": "registry:ui",
       "title": "Avatar",
-      "description": "Immagine profilo circolare con iniziali di fallback."
+      "description": "Immagine profilo circolare con iniziali di fallback.",
+      "categories": [
+        "Visualizzazione"
+      ]
     },
     {
       "name": "badge",
       "type": "registry:ui",
       "title": "Badge",
-      "description": "Etichetta piccola e arrotondata per stati, tag e contatori."
+      "description": "Etichetta piccola e arrotondata per stati, tag e contatori.",
+      "categories": [
+        "Visualizzazione"
+      ]
     },
     {
       "name": "bento-grid",
       "type": "registry:ui",
       "title": "Bento Grid",
-      "description": "Griglia a mattonelle con card che hanno icona, sfondo decorativo e una CTA che compare al passaggio del mouse."
+      "description": "Griglia a mattonelle con card che hanno icona, sfondo decorativo e una CTA che compare al passaggio del mouse.",
+      "categories": [
+        "Effetti"
+      ]
     },
     {
       "name": "border-beam",
       "type": "registry:ui",
       "title": "Border Beam",
-      "description": "Raggio di luce violet che percorre il bordo di un contenitore."
+      "description": "Raggio di luce violet che percorre il bordo di un contenitore.",
+      "categories": [
+        "Effetti"
+      ]
     },
     {
       "name": "breadcrumb",
       "type": "registry:ui",
       "title": "Breadcrumb",
-      "description": "Percorso di navigazione gerarchico con separatori personalizzabili ed ellissi."
+      "description": "Percorso di navigazione gerarchico con separatori personalizzabili ed ellissi.",
+      "categories": [
+        "Navigazione"
+      ]
     },
     {
       "name": "button",
       "type": "registry:ui",
       "title": "Button",
-      "description": "Bottone con 6 varianti (default, secondary, outline, ghost, destructive, link) e 4 dimensioni."
+      "description": "Bottone con 6 varianti (default, secondary, outline, ghost, destructive, link) e 4 dimensioni.",
+      "categories": [
+        "Azioni"
+      ]
     },
     {
       "name": "calendar",
       "type": "registry:ui",
       "title": "Calendar",
-      "description": "Calendario mensile in italiano con selezione singola, intervallo o multipla, festività italiane evidenziate e navigazione completa da tastiera."
+      "description": "Calendario mensile in italiano con selezione singola, intervallo o multipla, festività italiane evidenziate e navigazione completa da tastiera.",
+      "categories": [
+        "Form"
+      ]
     },
     {
       "name": "card",
       "type": "registry:ui",
       "title": "Card",
-      "description": "Contenitore con header, titolo, descrizione, contenuto e footer."
+      "description": "Contenitore con header, titolo, descrizione, contenuto e footer.",
+      "categories": [
+        "Layout"
+      ]
     },
     {
       "name": "chat-message",
       "type": "registry:ui",
       "title": "Chat Message",
-      "description": "Messaggio di chat utente/assistente con avatar, nome, ora, markdown leggero, blocchi di codice copiabili, azioni al passaggio e indicatore di scrittura."
+      "description": "Messaggio di chat utente/assistente con avatar, nome, ora, markdown leggero, blocchi di codice copiabili, azioni al passaggio e indicatore di scrittura.",
+      "categories": [
+        "AI"
+      ],
+      "meta": {
+        "group": "Conversazione"
+      }
     },
     {
       "name": "chat-widget",
       "type": "registry:block",
       "title": "Widget chat assistenza",
-      "description": "Sito di una torrefazione italiana con il widget di assistenza clienti in basso a destra: bolla con non letti, pannello chat animato con assistente AI, risposte rapide, passaggio a operatore umano e valutazione finale."
+      "description": "Sito di una torrefazione italiana con il widget di assistenza clienti in basso a destra: bolla con non letti, pannello chat animato con assistente AI, risposte rapide, passaggio a operatore umano e valutazione finale.",
+      "categories": [
+        "Applicazione"
+      ]
     },
     {
       "name": "checkbox",
       "type": "registry:ui",
       "title": "Checkbox",
-      "description": "Casella di controllo basata sull'input nativo, con spunta SVG."
+      "description": "Casella di controllo basata sull'input nativo, con spunta SVG.",
+      "categories": [
+        "Form"
+      ]
     },
     {
       "name": "checkout-italia",
       "type": "registry:block",
       "title": "Checkout Italia",
-      "description": "Checkout e-commerce italiano a due colonne con indirizzo, fattura elettronica (codice fiscale o partita IVA con SDI/PEC), carta, PayPal o bonifico e riepilogo con IVA 22%."
+      "description": "Checkout e-commerce italiano a due colonne con indirizzo, fattura elettronica (codice fiscale o partita IVA con SDI/PEC), carta, PayPal o bonifico e riepilogo con IVA 22%.",
+      "categories": [
+        "Applicazione"
+      ]
     },
     {
       "name": "code-block",
       "type": "registry:ui",
       "title": "Code Block",
-      "description": "Blocco di codice per le risposte AI: barra con file e linguaggio, numeri di riga, righe evidenziate, evidenziazione sintattica leggera, copia, a capo, compressione e streaming."
+      "description": "Blocco di codice per le risposte AI: barra con file e linguaggio, numeri di riga, righe evidenziate, evidenziazione sintattica leggera, copia, a capo, compressione e streaming.",
+      "categories": [
+        "AI"
+      ],
+      "meta": {
+        "group": "Output"
+      }
     },
     {
       "name": "combobox",
       "type": "registry:ui",
       "title": "Combobox",
-      "description": "Campo con ricerca a selezione singola o multipla, gruppi, creazione di nuove voci e caricamento asincrono."
+      "description": "Campo con ricerca a selezione singola o multipla, gruppi, creazione di nuove voci e caricamento asincrono.",
+      "categories": [
+        "Form"
+      ]
     },
     {
       "name": "command",
       "type": "registry:ui",
       "title": "Command",
-      "description": "Palette comandi componibile con ricerca fuzzy a punteggio, gruppi, scorciatoie e modale ⌘K."
+      "description": "Palette comandi componibile con ricerca fuzzy a punteggio, gruppi, scorciatoie e modale ⌘K.",
+      "categories": [
+        "Navigazione"
+      ]
     },
     {
       "name": "context-meter",
       "type": "registry:ui",
       "title": "Context Meter",
-      "description": "Indicatore della finestra di contesto: anello o barra con percentuale e popover con ripartizione dei token e costo stimato in euro."
+      "description": "Indicatore della finestra di contesto: anello o barra con percentuale e popover con ripartizione dei token e costo stimato in euro.",
+      "categories": [
+        "AI"
+      ],
+      "meta": {
+        "group": "Agenti"
+      }
     },
     {
       "name": "contribution-heatmap",
       "type": "registry:ui",
       "title": "Contribution Heatmap",
-      "description": "Griglia annuale delle attività in stile GitHub con 5 livelli di violet, mesi e giorni in italiano e tooltip con data e conteggio."
+      "description": "Griglia annuale delle attività in stile GitHub con 5 livelli di violet, mesi e giorni in italiano e tooltip con data e conteggio.",
+      "categories": [
+        "Dati"
+      ]
     },
     {
       "name": "conversation-list",
       "type": "registry:ui",
       "title": "Conversation List",
-      "description": "Elenco delle conversazioni per la sidebar: gruppi per data, ricerca, fissate in alto, menu per voce con Rinomina inline, Fissa, Condividi ed Elimina con conferma."
+      "description": "Elenco delle conversazioni per la sidebar: gruppi per data, ricerca, fissate in alto, menu per voce con Rinomina inline, Fissa, Condividi ed Elimina con conferma.",
+      "categories": [
+        "AI"
+      ],
+      "meta": {
+        "group": "Conversazione"
+      }
     },
     {
       "name": "cookie-banner",
       "type": "registry:ui",
       "title": "Cookie Banner",
-      "description": "Banner cookie conforme alle linee guida del Garante Privacy: Rifiuta e Accetta con pari evidenza, preferenze per categoria e scelta memorizzata."
+      "description": "Banner cookie conforme alle linee guida del Garante Privacy: Rifiuta e Accetta con pari evidenza, preferenze per categoria e scelta memorizzata.",
+      "categories": [
+        "Italia"
+      ]
     },
     {
       "name": "copilot-sidebar",
       "type": "registry:block",
       "title": "Copilota laterale",
-      "description": "Gestionale ordini con un pannello Copilota agganciato a destra, ridimensionabile e richiudibile con ⌘J: conosce la riga che stai guardando e risponde con azioni che modificano la pagina, annullabili."
+      "description": "Gestionale ordini con un pannello Copilota agganciato a destra, ridimensionabile e richiudibile con ⌘J: conosce la riga che stai guardando e risponde con azioni che modificano la pagina, annullabili.",
+      "categories": [
+        "Applicazione"
+      ]
     },
     {
       "name": "copy-button",
       "type": "registry:ui",
       "title": "Copy Button",
-      "description": "Pulsante che copia negli appunti con transizione dell'icona da copia a spunta e tooltip 'Copiato!'."
+      "description": "Pulsante che copia negli appunti con transizione dell'icona da copia a spunta e tooltip 'Copiato!'.",
+      "categories": [
+        "Azioni"
+      ]
     },
     {
       "name": "dashboard-analytics",
       "type": "registry:block",
       "title": "Dashboard analytics",
-      "description": "Panoramica analytics con sidebar, 4 KPI con trend e sparkline, grafico ad area interattivo e tabella dei documenti recenti."
+      "description": "Panoramica analytics con sidebar, 4 KPI con trend e sparkline, grafico ad area interattivo e tabella dei documenti recenti.",
+      "categories": [
+        "Dashboard"
+      ]
     },
     {
       "name": "dashboard-finanza",
       "type": "registry:block",
       "title": "Dashboard finanza",
-      "description": "Dashboard di finanza personale e aziendale con saldo, carte, entrate e uscite, budget per categoria, transazioni e obiettivi di risparmio."
+      "description": "Dashboard di finanza personale e aziendale con saldo, carte, entrate e uscite, budget per categoria, transazioni e obiettivi di risparmio.",
+      "categories": [
+        "Dashboard"
+      ]
     },
     {
       "name": "dashboard-progetti",
       "type": "registry:block",
       "title": "Dashboard progetti",
-      "description": "Gestione progetti con bacheca kanban trascinabile, calendario delle scadenze e attività del team."
+      "description": "Gestione progetti con bacheca kanban trascinabile, calendario delle scadenze e attività del team.",
+      "categories": [
+        "Dashboard"
+      ]
     },
     {
       "name": "dashboard-vendite",
       "type": "registry:block",
       "title": "Dashboard vendite",
-      "description": "Dashboard e-commerce con KPI di vendita, ricavi per canale, ordini recenti, prodotti più venduti e vendite per regione italiana."
+      "description": "Dashboard e-commerce con KPI di vendita, ricavi per canale, ordini recenti, prodotti più venduti e vendite per regione italiana.",
+      "categories": [
+        "Dashboard"
+      ]
     },
     {
       "name": "data-table",
       "type": "registry:ui",
       "title": "Data Table",
-      "description": "Tabella dati generica tipizzata con ricerca, ordinamento, selezione righe, paginazione e colonne nascondibili."
+      "description": "Tabella dati generica tipizzata con ricerca, ordinamento, selezione righe, paginazione e colonne nascondibili.",
+      "categories": [
+        "Dati"
+      ]
     },
     {
       "name": "date-picker",
       "type": "registry:ui",
       "title": "Date Picker",
-      "description": "Campo data digitabile con calendario in popover e selettore di periodo con scorciatoie (Oggi, Ultimi 7 giorni, Mese scorso…)."
+      "description": "Campo data digitabile con calendario in popover e selettore di periodo con scorciatoie (Oggi, Ultimi 7 giorni, Mese scorso…).",
+      "categories": [
+        "Form"
+      ]
     },
     {
       "name": "dialog",
       "type": "registry:ui",
       "title": "Dialog",
-      "description": "Finestra modale accessibile con focus trap, chiusura con Escape o click fuori, blocco dello scroll e animazioni di entrata e uscita."
+      "description": "Finestra modale accessibile con focus trap, chiusura con Escape o click fuori, blocco dello scroll e animazioni di entrata e uscita.",
+      "categories": [
+        "Overlay"
+      ]
     },
     {
       "name": "diff-viewer",
       "type": "registry:ui",
       "title": "Diff Viewer",
-      "description": "Confronto prima/dopo di testo o codice proposto dall'AI: vista unificata e affiancata, parole cambiate evidenziate, contatori +N −M e Accetta / Rifiuta."
+      "description": "Confronto prima/dopo di testo o codice proposto dall'AI: vista unificata e affiancata, parole cambiate evidenziate, contatori +N −M e Accetta / Rifiuta.",
+      "categories": [
+        "AI"
+      ],
+      "meta": {
+        "group": "Output"
+      }
     },
     {
       "name": "dock",
       "type": "registry:ui",
       "title": "Dock",
-      "description": "Barra di icone in stile macOS con ingrandimento magnetico al passaggio del mouse e tooltip."
+      "description": "Barra di icone in stile macOS con ingrandimento magnetico al passaggio del mouse e tooltip.",
+      "categories": [
+        "Effetti"
+      ]
     },
     {
       "name": "dot-pattern",
       "type": "registry:ui",
       "title": "Dot Pattern",
-      "description": "Sfondo decorativo a punti in SVG, con sfumatura radiale e punti violet che pulsano."
+      "description": "Sfondo decorativo a punti in SVG, con sfumatura radiale e punti violet che pulsano.",
+      "categories": [
+        "Effetti"
+      ]
     },
     {
       "name": "dropdown-menu",
       "type": "registry:ui",
       "title": "Dropdown Menu",
-      "description": "Menu di azioni con icone, scorciatoie, voci a scelta multipla o singola, navigazione da tastiera e ricerca digitando."
+      "description": "Menu di azioni con icone, scorciatoie, voci a scelta multipla o singola, navigazione da tastiera e ricerca digitando.",
+      "categories": [
+        "Navigazione"
+      ]
     },
     {
       "name": "empty",
       "type": "registry:ui",
       "title": "Empty",
-      "description": "Stato vuoto con icona, titolo, descrizione e azioni."
+      "description": "Stato vuoto con icona, titolo, descrizione e azioni.",
+      "categories": [
+        "Feedback"
+      ]
     },
     {
       "name": "field",
       "type": "registry:ui",
       "title": "Field",
-      "description": "Primitive per comporre form accessibili: etichetta, controllo, descrizione ed errore."
+      "description": "Primitive per comporre form accessibili: etichetta, controllo, descrizione ed errore.",
+      "categories": [
+        "Form"
+      ]
     },
     {
       "name": "file-dropzone",
       "type": "registry:ui",
       "title": "File Dropzone",
-      "description": "Area di caricamento con trascina e rilascia, validazione di tipo, dimensione e numero, elenco file con anteprime e avanzamento."
+      "description": "Area di caricamento con trascina e rilascia, validazione di tipo, dimensione e numero, elenco file con anteprime e avanzamento.",
+      "categories": [
+        "Form"
+      ]
     },
     {
       "name": "follow-ups",
       "type": "registry:ui",
       "title": "Follow-ups",
-      "description": "Domande di approfondimento suggerite dopo una risposta: elenco verticale con freccia e animazione in entrata scaglionata."
+      "description": "Domande di approfondimento suggerite dopo una risposta: elenco verticale con freccia e animazione in entrata scaglionata.",
+      "categories": [
+        "AI"
+      ],
+      "meta": {
+        "group": "Conversazione"
+      }
     },
     {
       "name": "funzionalita",
       "type": "registry:block",
       "title": "Griglia funzionalità bento",
-      "description": "Griglia bento di funzionalità con card di dimensioni diverse e mini-illustrazioni costruite in markup."
+      "description": "Griglia bento di funzionalità con card di dimensioni diverse e mini-illustrazioni costruite in markup.",
+      "categories": [
+        "Marketing"
+      ]
     },
     {
       "name": "grid-pattern",
       "type": "registry:ui",
       "title": "Grid Pattern",
-      "description": "Sfondo decorativo a griglia in SVG, con celle evidenziate, linee tratteggiate e sfumatura radiale."
+      "description": "Sfondo decorativo a griglia in SVG, con celle evidenziate, linee tratteggiate e sfumatura radiale.",
+      "categories": [
+        "Effetti"
+      ]
     },
     {
       "name": "image-generation",
       "type": "registry:ui",
       "title": "Image Generation",
-      "description": "Generazione di immagini: griglia da 1, 2 o 4 con caricamento progressivo (sfocatura che si risolve e percentuale), prompt sotto, azioni per immagine e ingrandimento in dialog."
+      "description": "Generazione di immagini: griglia da 1, 2 o 4 con caricamento progressivo (sfocatura che si risolve e percentuale), prompt sotto, azioni per immagine e ingrandimento in dialog.",
+      "categories": [
+        "AI"
+      ],
+      "meta": {
+        "group": "Output"
+      }
     },
     {
       "name": "impostazioni",
       "type": "registry:block",
       "title": "Impostazioni account",
-      "description": "Pagina impostazioni con navigazione laterale, profilo con avatar, preferenze con switch e zona pericolo."
+      "description": "Pagina impostazioni con navigazione laterale, profilo con avatar, preferenze con switch e zona pericolo.",
+      "categories": [
+        "Applicazione"
+      ]
     },
     {
       "name": "inline-ai-edit",
       "type": "registry:ui",
       "title": "Inline AI Edit",
-      "description": "Toolbar fluttuante sopra il testo selezionato: Migliora, Accorcia, Allunga, Correggi, Traduci e Tono, con anteprima in streaming e Accetta / Rifiuta / Riprova."
+      "description": "Toolbar fluttuante sopra il testo selezionato: Migliora, Accorcia, Allunga, Correggi, Traduci e Tono, con anteprima in streaming e Accetta / Rifiuta / Riprova.",
+      "categories": [
+        "AI"
+      ],
+      "meta": {
+        "group": "Input"
+      }
     },
     {
       "name": "input",
       "type": "registry:ui",
       "title": "Input",
-      "description": "Campo di testo con stile coerente, focus ring e stato disabilitato."
+      "description": "Campo di testo con stile coerente, focus ring e stato disabilitato.",
+      "categories": [
+        "Form"
+      ]
     },
     {
       "name": "input-codice-fiscale",
       "type": "registry:ui",
       "title": "Input Codice Fiscale",
-      "description": "Campo per il codice fiscale con maiuscolo automatico, verifica del carattere di controllo, omocodia ed estrazione di sesso e data di nascita."
+      "description": "Campo per il codice fiscale con maiuscolo automatico, verifica del carattere di controllo, omocodia ed estrazione di sesso e data di nascita.",
+      "categories": [
+        "Italia"
+      ]
     },
     {
       "name": "input-iban",
       "type": "registry:ui",
       "title": "Input IBAN",
-      "description": "Campo IBAN con raggruppamento a 4 caratteri, validazione mod-97 per tutta l'area SEPA, bandiera del paese, pulsante Incolla e dettagli CIN/ABI/CAB."
+      "description": "Campo IBAN con raggruppamento a 4 caratteri, validazione mod-97 per tutta l'area SEPA, bandiera del paese, pulsante Incolla e dettagli CIN/ABI/CAB.",
+      "categories": [
+        "Italia"
+      ]
     },
     {
       "name": "input-indirizzo",
       "type": "registry:ui",
       "title": "Input Indirizzo",
-      "description": "Indirizzo italiano completo: via, civico, CAP, comune con autocompletamento e provincia tra tutte le 107 sigle."
+      "description": "Indirizzo italiano completo: via, civico, CAP, comune con autocompletamento e provincia tra tutte le 107 sigle.",
+      "categories": [
+        "Italia"
+      ]
     },
     {
       "name": "input-otp",
       "type": "registry:ui",
       "title": "Input OTP",
-      "description": "Campo per codici monouso a più caselle con incolla, cancellazione e navigazione da tastiera."
+      "description": "Campo per codici monouso a più caselle con incolla, cancellazione e navigazione da tastiera.",
+      "categories": [
+        "Form"
+      ]
     },
     {
       "name": "input-partita-iva",
       "type": "registry:ui",
       "title": "Input Partita IVA",
-      "description": "Campo per la partita IVA italiana a 11 cifre con algoritmo di controllo ufficiale e prefisso IT opzionale."
+      "description": "Campo per la partita IVA italiana a 11 cifre con algoritmo di controllo ufficiale e prefisso IT opzionale.",
+      "categories": [
+        "Italia"
+      ]
     },
     {
       "name": "input-telefono",
       "type": "registry:ui",
       "title": "Input Telefono",
-      "description": "Numero di telefono con selettore del prefisso internazionale e bandiere, formattazione italiana e uscita in formato E.164."
+      "description": "Numero di telefono con selettore del prefisso internazionale e bandiere, formattazione italiana e uscita in formato E.164.",
+      "categories": [
+        "Italia"
+      ]
     },
     {
       "name": "input-valuta",
       "type": "registry:ui",
       "title": "Input Valuta",
-      "description": "Importi in euro formattati all'italiana (1.234,56 €) durante la digitazione, con valore numerico in uscita e limiti min/max."
+      "description": "Importi in euro formattati all'italiana (1.234,56 €) durante la digitazione, con valore numerico in uscita e limiti min/max.",
+      "categories": [
+        "Italia"
+      ]
     },
     {
       "name": "kanban",
       "type": "registry:ui",
       "title": "Kanban",
-      "description": "Bacheca a colonne con card trascinabili con il mouse o da tastiera, contatori, limiti WIP e aggiunta rapida di card."
+      "description": "Bacheca a colonne con card trascinabili con il mouse o da tastiera, contatori, limiti WIP e aggiunta rapida di card.",
+      "categories": [
+        "Dati"
+      ]
     },
     {
       "name": "kbd",
       "type": "registry:ui",
       "title": "Kbd",
-      "description": "Rappresentazione di tasti e scorciatoie da tastiera."
+      "description": "Rappresentazione di tasti e scorciatoie da tastiera.",
+      "categories": [
+        "Visualizzazione"
+      ]
     },
     {
       "name": "label",
       "type": "registry:ui",
       "title": "Label",
-      "description": "Etichetta accessibile per i campi dei form."
+      "description": "Etichetta accessibile per i campi dei form.",
+      "categories": [
+        "Form"
+      ]
     },
     {
       "name": "landing-hero",
       "type": "registry:block",
       "title": "Hero landing page",
-      "description": "Sezione hero di un SaaS con navbar, annuncio, CTA, mockup del prodotto in markup e loghi clienti."
+      "description": "Sezione hero di un SaaS con navbar, annuncio, CTA, mockup del prodotto in markup e loghi clienti.",
+      "categories": [
+        "Marketing"
+      ]
     },
     {
       "name": "login-semplice",
       "type": "registry:block",
       "title": "Login semplice",
-      "description": "Card di accesso centrata con email, password, accesso con Google e Apple e note legali."
+      "description": "Card di accesso centrata con email, password, accesso con Google e Apple e note legali.",
+      "categories": [
+        "Autenticazione"
+      ]
     },
     {
       "name": "login-split",
       "type": "registry:block",
       "title": "Login a schermo diviso",
-      "description": "Accesso a due colonne: form a sinistra, pannello visivo con gradienti SVG e testimonianza a destra."
+      "description": "Accesso a due colonne: form a sinistra, pannello visivo con gradienti SVG e testimonianza a destra.",
+      "categories": [
+        "Autenticazione"
+      ]
     },
     {
       "name": "marquee",
       "type": "registry:ui",
       "title": "Marquee",
-      "description": "Scorrimento infinito orizzontale o verticale, con pausa al passaggio del mouse e bordi sfumati."
+      "description": "Scorrimento infinito orizzontale o verticale, con pausa al passaggio del mouse e bordi sfumati.",
+      "categories": [
+        "Effetti"
+      ]
     },
     {
       "name": "message-branch",
       "type": "registry:ui",
       "title": "Message Branch",
-      "description": "Navigatore fra versioni alternative di una risposta “‹ 2/3 ›” con transizione, e modifica inline del messaggio utente (Annulla / Invia) che crea un nuovo ramo."
+      "description": "Navigatore fra versioni alternative di una risposta “‹ 2/3 ›” con transizione, e modifica inline del messaggio utente (Annulla / Invia) che crea un nuovo ramo.",
+      "categories": [
+        "AI"
+      ],
+      "meta": {
+        "group": "Conversazione"
+      }
     },
     {
       "name": "message-feedback",
       "type": "registry:ui",
       "title": "Message Feedback",
-      "description": "Pollice su/giù per le risposte: dopo 👎 si apre un piccolo modulo con motivi rapidi e commento, e l'invio mostra un ringraziamento animato."
+      "description": "Pollice su/giù per le risposte: dopo 👎 si apre un piccolo modulo con motivi rapidi e commento, e l'invio mostra un ringraziamento animato.",
+      "categories": [
+        "AI"
+      ],
+      "meta": {
+        "group": "Conversazione"
+      }
     },
     {
       "name": "model-selector",
       "type": "registry:ui",
       "title": "Model Selector",
-      "description": "Selettore del modello AI con descrizione, badge (Veloce, Più capace, Economico) e indicatori di velocità e costo."
+      "description": "Selettore del modello AI con descrizione, badge (Veloce, Più capace, Economico) e indicatori di velocità e costo.",
+      "categories": [
+        "AI"
+      ],
+      "meta": {
+        "group": "Input"
+      }
     },
     {
       "name": "notification-center",
       "type": "registry:ui",
       "title": "Notification Center",
-      "description": "Campanella con contatore che apre un pannello di notifiche con filtri Tutte/Non lette, tempi relativi in italiano e segna come letto."
+      "description": "Campanella con contatore che apre un pannello di notifiche con filtri Tutte/Non lette, tempi relativi in italiano e segna come letto.",
+      "categories": [
+        "Overlay"
+      ]
     },
     {
       "name": "number-ticker",
       "type": "registry:ui",
       "title": "Number Ticker",
-      "description": "Numero che scorre fino al valore finale quando entra in vista, formattato in it-IT (anche valuta e percentuale)."
+      "description": "Numero che scorre fino al valore finale quando entra in vista, formattato in it-IT (anche valuta e percentuale).",
+      "categories": [
+        "Effetti"
+      ]
     },
     {
       "name": "pagination",
       "type": "registry:ui",
       "title": "Pagination",
-      "description": "Navigazione tra pagine con Precedente/Successiva, numeri di pagina ed ellissi."
+      "description": "Navigazione tra pagine con Precedente/Successiva, numeri di pagina ed ellissi.",
+      "categories": [
+        "Navigazione"
+      ]
     },
     {
       "name": "password-strength",
       "type": "registry:ui",
       "title": "Password Strength",
-      "description": "Campo password con mostra/nascondi, indicatore di sicurezza a 4 segmenti e requisiti che si spuntano mentre scrivi."
+      "description": "Campo password con mostra/nascondi, indicatore di sicurezza a 4 segmenti e requisiti che si spuntano mentre scrivi.",
+      "categories": [
+        "Form"
+      ]
     },
     {
       "name": "popover",
       "type": "registry:ui",
       "title": "Popover",
-      "description": "Contenuto flottante ancorato al trigger, con posizionamento intelligente che evita i bordi dello schermo."
+      "description": "Contenuto flottante ancorato al trigger, con posizionamento intelligente che evita i bordi dello schermo.",
+      "categories": [
+        "Overlay"
+      ]
     },
     {
       "name": "prezzi",
       "type": "registry:block",
       "title": "Tabella prezzi",
-      "description": "Tre piani (Gratis, Pro, Team) con toggle mensile/annuale, piano consigliato evidenziato e FAQ."
+      "description": "Tre piani (Gratis, Pro, Team) con toggle mensile/annuale, piano consigliato evidenziato e FAQ.",
+      "categories": [
+        "Marketing"
+      ]
     },
     {
       "name": "progress",
       "type": "registry:ui",
       "title": "Progress",
-      "description": "Barra di avanzamento determinata o indeterminata animata, accessibile come progressbar."
+      "description": "Barra di avanzamento determinata o indeterminata animata, accessibile come progressbar.",
+      "categories": [
+        "Feedback"
+      ]
     },
     {
       "name": "prompt-input",
       "type": "registry:ui",
       "title": "Prompt Input",
-      "description": "Campo di prompt per chat AI: textarea che cresce, allegati con anteprima, selettore modello, microfono, contatore e pulsante Invia/Stop."
+      "description": "Campo di prompt per chat AI: textarea che cresce, allegati con anteprima, selettore modello, microfono, contatore e pulsante Invia/Stop.",
+      "categories": [
+        "AI"
+      ],
+      "meta": {
+        "group": "Input"
+      }
     },
     {
       "name": "prompt-library",
       "type": "registry:ui",
       "title": "Prompt Library",
-      "description": "Galleria di template di prompt con categorie, ricerca, variabili {{nome}} evidenziate e un piccolo form con anteprima dal vivo prima dell'invio."
+      "description": "Galleria di template di prompt con categorie, ricerca, variabili {{nome}} evidenziate e un piccolo form con anteprima dal vivo prima dell'invio.",
+      "categories": [
+        "AI"
+      ],
+      "meta": {
+        "group": "Input"
+      }
     },
     {
       "name": "radio-group",
       "type": "registry:ui",
       "title": "Radio Group",
-      "description": "Gruppo di opzioni a scelta singola accessibile, con navigazione da tastiera e varianti a scheda."
+      "description": "Gruppo di opzioni a scelta singola accessibile, con navigazione da tastiera e varianti a scheda.",
+      "categories": [
+        "Form"
+      ]
     },
     {
       "name": "rating",
       "type": "registry:ui",
       "title": "Rating",
-      "description": "Valutazione a stelle con mezze stelle, anteprima al passaggio del mouse, controllo da tastiera e modalità sola lettura."
+      "description": "Valutazione a stelle con mezze stelle, anteprima al passaggio del mouse, controllo da tastiera e modalità sola lettura.",
+      "categories": [
+        "Form"
+      ]
     },
     {
       "name": "reasoning",
       "type": "registry:ui",
       "title": "Reasoning",
-      "description": "Pannello richiudibile del ragionamento del modello: “Sto pensando…” con shimmer, poi “Ha ragionato per N secondi” e i passi."
+      "description": "Pannello richiudibile del ragionamento del modello: “Sto pensando…” con shimmer, poi “Ha ragionato per N secondi” e i passi.",
+      "categories": [
+        "AI"
+      ],
+      "meta": {
+        "group": "Ragionamento"
+      }
     },
     {
       "name": "registrazione",
       "type": "registry:block",
       "title": "Registrazione",
-      "description": "Creazione account in due colonne con requisiti della password che si spuntano in tempo reale."
+      "description": "Creazione account in due colonne con requisiti della password che si spuntano in tempo reale.",
+      "categories": [
+        "Autenticazione"
+      ]
     },
     {
       "name": "scroll-area",
       "type": "registry:ui",
       "title": "Scroll Area",
-      "description": "Area scorrevole con scrollbar sottili personalizzate, trascinabili e accessibili da tastiera."
+      "description": "Area scorrevole con scrollbar sottili personalizzate, trascinabili e accessibili da tastiera.",
+      "categories": [
+        "Layout"
+      ]
     },
     {
       "name": "select",
       "type": "registry:ui",
       "title": "Select",
-      "description": "Menu a tendina personalizzato con gruppi, ricerca da tastiera e stato controllato o non controllato."
+      "description": "Menu a tendina personalizzato con gruppi, ricerca da tastiera e stato controllato o non controllato.",
+      "categories": [
+        "Form"
+      ]
     },
     {
       "name": "separator",
       "type": "registry:ui",
       "title": "Separator",
-      "description": "Linea di separazione orizzontale o verticale tra contenuti."
+      "description": "Linea di separazione orizzontale o verticale tra contenuti.",
+      "categories": [
+        "Layout"
+      ]
     },
     {
       "name": "sheet",
       "type": "registry:ui",
       "title": "Sheet",
-      "description": "Pannello che scorre da un lato dello schermo (sopra, destra, sotto, sinistra) per form, filtri e navigazione."
+      "description": "Pannello che scorre da un lato dello schermo (sopra, destra, sotto, sinistra) per form, filtri e navigazione.",
+      "categories": [
+        "Overlay"
+      ]
     },
     {
       "name": "shimmer-button",
       "type": "registry:ui",
       "title": "Shimmer Button",
-      "description": "Pulsante CTA con un riflesso che lo attraversa e un bordo di luce violet che gira intorno."
+      "description": "Pulsante CTA con un riflesso che lo attraversa e un bordo di luce violet che gira intorno.",
+      "categories": [
+        "Effetti"
+      ]
     },
     {
       "name": "skeleton",
       "type": "registry:ui",
       "title": "Skeleton",
-      "description": "Segnaposto animato da mostrare durante il caricamento dei contenuti."
+      "description": "Segnaposto animato da mostrare durante il caricamento dei contenuti.",
+      "categories": [
+        "Feedback"
+      ]
     },
     {
       "name": "slash-command-menu",
       "type": "registry:ui",
       "title": "Slash Command Menu",
-      "description": "Menu “/” riutilizzabile: popover ancorato al cursore o a un elemento, filtro, gruppi, icone, descrizioni e scorciatoie da tastiera."
+      "description": "Menu “/” riutilizzabile: popover ancorato al cursore o a un elemento, filtro, gruppi, icone, descrizioni e scorciatoie da tastiera.",
+      "categories": [
+        "AI"
+      ],
+      "meta": {
+        "group": "Input"
+      }
     },
     {
       "name": "slider",
       "type": "registry:ui",
       "title": "Slider",
-      "description": "Cursore per scegliere un valore o un intervallo, con trascinamento e controllo da tastiera."
+      "description": "Cursore per scegliere un valore o un intervallo, con trascinamento e controllo da tastiera.",
+      "categories": [
+        "Form"
+      ]
     },
     {
       "name": "sources",
       "type": "registry:ui",
       "title": "Sources",
-      "description": "Fonti e citazioni: chip numerati inline con anteprima al passaggio ed elenco delle fonti in fondo alla risposta."
+      "description": "Fonti e citazioni: chip numerati inline con anteprima al passaggio ed elenco delle fonti in fondo alla risposta.",
+      "categories": [
+        "AI"
+      ],
+      "meta": {
+        "group": "Output"
+      }
     },
     {
       "name": "spinner",
       "type": "registry:ui",
       "title": "Spinner",
-      "description": "Indicatore di caricamento rotante e accessibile."
+      "description": "Indicatore di caricamento rotante e accessibile.",
+      "categories": [
+        "Feedback"
+      ]
     },
     {
       "name": "spotlight-card",
       "type": "registry:ui",
       "title": "Spotlight Card",
-      "description": "Card con un alone violet che segue il puntatore, sullo sfondo e lungo il bordo."
+      "description": "Card con un alone violet che segue il puntatore, sullo sfondo e lungo il bordo.",
+      "categories": [
+        "Effetti"
+      ]
     },
     {
       "name": "stat-card",
       "type": "registry:ui",
       "title": "Stat Card",
-      "description": "Scheda KPI con valore in evidenza, variazione percentuale colorata, confronto con il periodo precedente e sparkline SVG animata."
+      "description": "Scheda KPI con valore in evidenza, variazione percentuale colorata, confronto con il periodo precedente e sparkline SVG animata.",
+      "categories": [
+        "Dati"
+      ]
     },
     {
       "name": "stepper",
       "type": "registry:ui",
       "title": "Stepper",
-      "description": "Procedura a passi orizzontale o verticale con stati completato, attivo, futuro ed errore e linee di collegamento animate."
+      "description": "Procedura a passi orizzontale o verticale con stati completato, attivo, futuro ed errore e linee di collegamento animate.",
+      "categories": [
+        "Navigazione"
+      ]
     },
     {
       "name": "streaming-text",
       "type": "registry:ui",
       "title": "Streaming Text",
-      "description": "Testo che compare progressivamente come una risposta AI in streaming, con cursore lampeggiante."
+      "description": "Testo che compare progressivamente come una risposta AI in streaming, con cursore lampeggiante.",
+      "categories": [
+        "AI"
+      ],
+      "meta": {
+        "group": "Output"
+      }
     },
     {
       "name": "suggestions",
       "type": "registry:ui",
       "title": "Suggestions",
-      "description": "Chip di prompt suggeriti in una riga scorrevole orizzontalmente con sfumature ai bordi."
+      "description": "Chip di prompt suggeriti in una riga scorrevole orizzontalmente con sfumature ai bordi.",
+      "categories": [
+        "AI"
+      ],
+      "meta": {
+        "group": "Conversazione"
+      }
     },
     {
       "name": "switch",
       "type": "registry:ui",
       "title": "Switch",
-      "description": "Interruttore on/off accessibile, controllato o non controllato."
+      "description": "Interruttore on/off accessibile, controllato o non controllato.",
+      "categories": [
+        "Form"
+      ]
     },
     {
       "name": "table",
       "type": "registry:ui",
       "title": "Table",
-      "description": "Tabella semantica e responsive con intestazione, corpo, footer e didascalia, pronta per dati tabellari."
+      "description": "Tabella semantica e responsive con intestazione, corpo, footer e didascalia, pronta per dati tabellari.",
+      "categories": [
+        "Dati"
+      ]
     },
     {
       "name": "tabs",
       "type": "registry:ui",
       "title": "Tabs",
-      "description": "Schede accessibili con navigazione da tastiera."
+      "description": "Schede accessibili con navigazione da tastiera.",
+      "categories": [
+        "Navigazione"
+      ]
     },
     {
       "name": "tag-input",
       "type": "registry:ui",
       "title": "Tag Input",
-      "description": "Campo per inserire più tag con Invio o virgola, suggerimenti, validazione e limite massimo."
+      "description": "Campo per inserire più tag con Invio o virgola, suggerimenti, validazione e limite massimo.",
+      "categories": [
+        "Form"
+      ]
     },
     {
       "name": "terminal",
       "type": "registry:ui",
       "title": "Terminal",
-      "description": "Output dei comandi eseguiti dall'agente in una finestra stile terminale: prompt, righe in streaming, stdout/stderr colorati, exit code, durata, copia e compressione."
+      "description": "Output dei comandi eseguiti dall'agente in una finestra stile terminale: prompt, righe in streaming, stdout/stderr colorati, exit code, durata, copia e compressione.",
+      "categories": [
+        "AI"
+      ],
+      "meta": {
+        "group": "Agenti"
+      }
     },
     {
       "name": "text-reveal",
       "type": "registry:ui",
       "title": "Text Reveal",
-      "description": "Testo che compare parola per parola, con sfocatura, dissolvenza e leggera salita, quando entra in vista."
+      "description": "Testo che compare parola per parola, con sfocatura, dissolvenza e leggera salita, quando entra in vista.",
+      "categories": [
+        "Effetti"
+      ]
     },
     {
       "name": "textarea",
       "type": "registry:ui",
       "title": "Textarea",
-      "description": "Area di testo multilinea, stessa estetica dell'Input."
+      "description": "Area di testo multilinea, stessa estetica dell'Input.",
+      "categories": [
+        "Form"
+      ]
     },
     {
       "name": "time-picker",
       "type": "registry:ui",
       "title": "Time Picker",
-      "description": "Selezione dell'ora in formato 24h con colonne scorrevoli o digitazione libera."
+      "description": "Selezione dell'ora in formato 24h con colonne scorrevoli o digitazione libera.",
+      "categories": [
+        "Form"
+      ]
     },
     {
       "name": "timeline",
       "type": "registry:ui",
       "title": "Timeline",
-      "description": "Cronologia verticale con marcatori a icona o a punto, data, titolo, descrizione e contenuto ricco per ogni evento."
+      "description": "Cronologia verticale con marcatori a icona o a punto, data, titolo, descrizione e contenuto ricco per ogni evento.",
+      "categories": [
+        "Dati"
+      ]
     },
     {
       "name": "toast",
       "type": "registry:ui",
       "title": "Toast",
-      "description": "Notifiche temporanee impilate in basso a destra, con varianti, azione opzionale e pausa al passaggio del mouse."
+      "description": "Notifiche temporanee impilate in basso a destra, con varianti, azione opzionale e pausa al passaggio del mouse.",
+      "categories": [
+        "Feedback"
+      ]
     },
     {
       "name": "toggle",
       "type": "registry:ui",
       "title": "Toggle",
-      "description": "Bottone a due stati (attivo/non attivo), ad esempio per la formattazione del testo."
+      "description": "Bottone a due stati (attivo/non attivo), ad esempio per la formattazione del testo.",
+      "categories": [
+        "Azioni"
+      ]
     },
     {
       "name": "toggle-group",
       "type": "registry:ui",
       "title": "Toggle Group",
-      "description": "Gruppo di toggle a scelta singola o multipla, uniti in un'unica barra o separati."
+      "description": "Gruppo di toggle a scelta singola o multipla, uniti in un'unica barra o separati.",
+      "categories": [
+        "Azioni"
+      ]
     },
     {
       "name": "tool-call",
       "type": "registry:ui",
       "title": "Tool Call",
-      "description": "Card di chiamata a uno strumento dell'agente con stato, durata, parametri e risultato JSON espandibili."
+      "description": "Card di chiamata a uno strumento dell'agente con stato, durata, parametri e risultato JSON espandibili.",
+      "categories": [
+        "AI"
+      ],
+      "meta": {
+        "group": "Agenti"
+      }
     },
     {
       "name": "tooltip",
       "type": "registry:ui",
       "title": "Tooltip",
-      "description": "Etichetta breve che appare su hover o focus da tastiera, con ritardo, freccia e posizionamento automatico."
+      "description": "Etichetta breve che appare su hover o focus da tastiera, con ritardo, freccia e posizionamento automatico.",
+      "categories": [
+        "Overlay"
+      ]
     },
     {
       "name": "tree-view",
       "type": "registry:ui",
       "title": "Tree View",
-      "description": "Albero di cartelle e file espandibile con icone, selezione, linee guida e navigazione completa da tastiera."
+      "description": "Albero di cartelle e file espandibile con icone, selezione, linee guida e navigazione completa da tastiera.",
+      "categories": [
+        "Navigazione"
+      ]
     },
     {
       "name": "voice-input",
       "type": "registry:ui",
       "title": "Voice Input",
-      "description": "Pulsante microfono che si espande in una pillola di registrazione con forma d'onda animata e timer."
+      "description": "Pulsante microfono che si espande in una pillola di registrazione con forma d'onda animata e timer.",
+      "categories": [
+        "AI"
+      ],
+      "meta": {
+        "group": "Voce"
+      }
     },
     {
       "name": "voice-orb",
       "type": "registry:ui",
       "title": "Voice Orb",
-      "description": "Modalità vocale a pannello o a tutto schermo: grande sfera animata su Canvas che reagisce ad ascolto, pensiero e risposta, sottotitoli live e pulsanti muto, termina e tastiera."
+      "description": "Modalità vocale a pannello o a tutto schermo: grande sfera animata su Canvas che reagisce ad ascolto, pensiero e risposta, sottotitoli live e pulsanti muto, termina e tastiera.",
+      "categories": [
+        "AI"
+      ],
+      "meta": {
+        "group": "Voce"
+      }
     },
     {
       "name": "web-results",
       "type": "registry:ui",
       "title": "Web Results",
-      "description": "Risultati della ricerca web dell'assistente in elenco o carosello: favicon, titolo, dominio, estratto e data, con stato “Ricerca in corso”, query in chip e skeleton."
+      "description": "Risultati della ricerca web dell'assistente in elenco o carosello: favicon, titolo, dominio, estratto e data, con stato “Ricerca in corso”, query in chip e skeleton.",
+      "categories": [
+        "AI"
+      ],
+      "meta": {
+        "group": "Output"
+      }
     }
   ]
 }

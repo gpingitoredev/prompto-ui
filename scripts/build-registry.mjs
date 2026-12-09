@@ -54,7 +54,7 @@ writeFileSync(
       $schema: "https://ui.shadcn.com/schema/registry.json",
       name: "prompto-ui",
       homepage: "https://github.com/gpingitoredev/prompto-ui",
-      items: meta.map((m) => ({ name: m.name, type: m.type === "block" ? "registry:block" : "registry:ui", title: m.title, description: m.description })),
+      items: meta.map((m) => ({ name: m.name, type: m.type === "block" ? "registry:block" : "registry:ui", title: m.title, description: m.description, categories: [m.category], ...(m.group ? { meta: { group: m.group } } : {}) })),
     },
     null,
     2
