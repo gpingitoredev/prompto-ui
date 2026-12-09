@@ -1,0 +1,34 @@
+{
+  "name": "agent-orb",
+  "title": "Agent Orb",
+  "type": "ui",
+  "category": "AI",
+  "group": "Voce",
+  "description": "Card “Assistente vocale” in stile chiamata: orb liquido al centro, nome dell'agente, stato animato, timer, controlli muto e pulsante per avviare o terminare, con una conversazione simulata e voce sintetica.",
+  "spec": [
+    "Liquid Orb al centro: tocca l'orb o il pulsante verde per avviare la chiamata; l'orb segue gli stati connessione, ascolto, pensiero e parlato",
+    "Stato testuale animato (“Tocca per parlare”, “In ascolto…”, “Sto pensando…”, “Sta parlando”) con dissolvenza e shimmer sul pensiero, annunciato con aria-live",
+    "Pulsante chiamata rotondo: verde success per avviare, rosso destructive per terminare; timer m:ss con role=\"timer\" e durata leggibile dagli screen reader",
+    "Controlli muto microfono e audio in uscita con aria-pressed: col microfono spento l'ascolto si mette in pausa e l'orb resta fermo",
+    "Simulazione completa con copione (`script`): note di connessione, voce sintetica Web Audio (dente di sega, tre formanti BiquadFilter, vibrato, soffi di consonante) collegata all'orb via AnalyserNode e sottotitoli parola per parola",
+    "Modalità controllata con `status`, `analyser`/`getAmplitude`, `onCallStart`, `onCallEnd(secondi)`, `muted`/`onMutedChange` per collegarla a un vero agente",
+    "synthesizeVoice esportata per riusare la voce sintetica; nessun file audio e nessun microfono richiesti",
+    "Prop `labels` per tradurre tutti i testi (default in italiano)"
+  ],
+  "dependencies": ["lucide-react"],
+  "registryDependencies": ["liquid-orb"],
+  "new": true,
+  "en": {
+    "description": "Call-style “Voice assistant” card: liquid orb in the centre, agent name, animated status, timer, mute controls and a start/end button, with a simulated conversation and synthetic voice.",
+    "spec": [
+      "Liquid Orb in the centre: tap the orb or the green button to start the call; the orb follows the connecting, listening, thinking and speaking states",
+      "Animated status text (“Tap to talk”, “Listening…”, “Thinking…”, “Speaking”) with a fade and a shimmer while thinking, announced via aria-live",
+      "Round call button: success green to start, destructive red to end; m:ss timer with role=\"timer\" and a duration readable by screen readers",
+      "Microphone and output audio mute controls with aria-pressed: with the microphone off, listening pauses and the orb stays still",
+      "Full simulation from a `script`: connection tones, Web Audio synthetic voice (sawtooth, three BiquadFilter formants, vibrato, consonant hiss) wired to the orb via an AnalyserNode and word-by-word captions",
+      "Controlled mode with `status`, `analyser`/`getAmplitude`, `onCallStart`, `onCallEnd(seconds)`, `muted`/`onMutedChange` to connect a real agent",
+      "synthesizeVoice exported to reuse the synthetic voice; no audio files and no microphone required",
+      "`labels` prop to translate all texts (default in Italian)"
+    ]
+  }
+}

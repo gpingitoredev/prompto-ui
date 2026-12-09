@@ -4,30 +4,34 @@
   "type": "ui",
   "category": "AI",
   "group": "Voce",
-  "description": "Modalità vocale a pannello o a tutto schermo: grande sfera animata su Canvas che reagisce ad ascolto, pensiero e risposta, sottotitoli live e pulsanti muto, termina e tastiera.",
+  "description": "Modalità vocale a pannello o a tutto schermo: grande Liquid Orb (fluido violet in WebGL) che reagisce ad ascolto, pensiero e risposta, sottotitoli live e pulsanti muto, termina e tastiera.",
   "spec": [
-    "VoiceOrb: sfera disegnata su Canvas con requestAnimationFrame, bordo che ondeggia con l'ampiezza, luce speculare e alone violet letto dal token --brand (segue il tema)",
-    "Quattro stati: pronto (respiro lento), in ascolto (anelli che si espandono), pensiero (riflesso che ruota più veloce), risposta (pulsazione sillabica)",
+    "VoiceOrb: basata su Liquid Orb, sfera di vetro liquido disegnata da un fragment shader WebGL (ripiego Canvas 2D), colori dal token --brand che seguono il tema",
+    "Quattro stati: pronto (respiro lento), in ascolto (increspature dal basso), pensiero (vortice e luce orbitante), risposta (pulsazione del contorno sul parlato), con transizioni interpolate",
     "Ampiezza 0–1 passata via prop, letta per fotogramma con getAmplitude (senza re-render) o simulata automaticamente",
-    "Muto: la sfera si spegne in grigio; risoluzione HiDPI e ridimensionamento con ResizeObserver",
+    "Muto: la sfera si desatura e si ferma; nitida su retina, ResizeObserver, animazione in pausa fuori vista o con la scheda nascosta",
     "VoiceMode: intestazione con il marchio Prompto, stato testuale (“Sto pensando…” con shimmer) e sottotitoli live con sfocatura che si risolve",
     "Pulsanti rotondi: muto con aria-pressed, termina rosso in evidenza, tastiera; variant \"panel\" o \"fullscreen\" (portal, Escape termina, focus gestito)",
-    "Con prefers-reduced-motion la sfera resta quasi ferma e reagisce solo con piccole variazioni di scala",
+    "Con prefers-reduced-motion il fluido quasi si ferma ma lo stato resta leggibile da luce, alone e colore",
     "Stato e sottotitoli annunciati con aria-live; prop `labels` per tradurre tutti i testi (default in italiano)"
   ],
-  "dependencies": ["lucide-react"],
-  "registryDependencies": [],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "liquid-orb"
+  ],
   "new": true,
   "en": {
-    "description": "Voice mode as a panel or fullscreen: a large animated Canvas orb that reacts to listening, thinking and speaking, live captions and mute, end and keyboard buttons.",
+    "description": "Voice mode as a panel or fullscreen: a large Liquid Orb (violet WebGL fluid) that reacts to listening, thinking and speaking, live captions and mute, end and keyboard buttons.",
     "spec": [
-      "VoiceOrb: orb drawn on Canvas with requestAnimationFrame, an edge that wobbles with amplitude, specular light and a violet halo read from the --brand token (follows the theme)",
-      "Four states: idle (slow breathing), listening (expanding rings), thinking (faster rotating highlight), speaking (syllabic pulsing)",
+      "VoiceOrb: built on Liquid Orb, a liquid glass sphere drawn by a WebGL fragment shader (Canvas 2D fallback), colours from the --brand token following the theme",
+      "Four states: idle (slow breathing), listening (ripples from below), thinking (vortex and orbiting light), speaking (contour pulsing with speech), with interpolated transitions",
       "Amplitude 0–1 passed as a prop, read per frame via getAmplitude (no re-renders) or simulated automatically",
-      "Muted: the orb fades to grey; HiDPI resolution and resizing via ResizeObserver",
+      "Muted: the orb desaturates and stops; sharp on retina, ResizeObserver, animation paused when off screen or with the tab hidden",
       "VoiceMode: header with the Prompto mark, state text (“Thinking…” with shimmer) and live captions with a blur that resolves",
       "Round buttons: mute with aria-pressed, prominent red end, keyboard; variant \"panel\" or \"fullscreen\" (portal, Escape ends, managed focus)",
-      "With prefers-reduced-motion the orb stays almost still and reacts only with small scale changes",
+      "With prefers-reduced-motion the fluid almost stops but the state stays readable through light, halo and colour",
       "State and captions announced via aria-live; `labels` prop to translate all texts (default in Italian)"
     ]
   }

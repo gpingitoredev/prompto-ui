@@ -2,6 +2,7 @@ import * as React from "react"
 import { createPortal } from "react-dom"
 import { Keyboard, Mic, MicOff, PhoneOff } from "lucide-react"
 import { cn } from "@/lib/utils"
+import { LiquidOrb } from "@/components/ui/liquid-orb"
 
 /* ───────────────── Tipi e testi ───────────────── */
 
@@ -42,7 +43,7 @@ function PromptoMark({ className }: { className?: string }) {
   )
 }
 
-/* ───────────────── Sfera (Canvas) ───────────────── */
+/* ───────────────── Sfera (Liquid Orb) ───────────────── */
 
 export interface VoiceOrbProps extends Omit<React.ComponentProps<"div">, "children"> {
   state?: VoiceState
@@ -56,153 +57,25 @@ export interface VoiceOrbProps extends Omit<React.ComponentProps<"div">, "childr
   muted?: boolean
 }
 
-function readBrand(el: HTMLElement) {
-  const v = getComputedStyle(el).getPropertyValue("--brand").trim()
-  return v || "oklch(0.6 0.22 287)"
-}
-
-/** Aggiunge trasparenza a un colore oklch(); ripiego sul violet Prompto per altri formati. */
-const alpha = (c: string, a: number) => {
-  const m = /^oklch\(([^/)]+)\)$/.exec(c)
-  const v = Math.max(0, Math.min(1, a)).toFixed(3)
-  return m ? `oklch(${m[1].trim()} / ${v})` : `rgb(123 97 255 / ${v})`
-}
-
+/**
+ * Sfera della modalità vocale: usa il Liquid Orb (shader WebGL a fluido, ripiego Canvas 2D).
+ * Il muto spegne la sfera (stato "disconnected": desaturata e ferma). Lo stato è annunciato da VoiceMode,
+ * quindi qui l'orb è decorativo.
+ */
 export function VoiceOrb({ state = "idle", amplitude, getAmplitude, size = 240, muted = false, className, style, ...props }: VoiceOrbProps) {
-  const canvasRef = React.useRef<HTMLCanvasElement>(null)
-  const wrapRef = React.useRef<HTMLDivElement>(null)
-  const live = React.useRef({ state, amplitude, getAmplitude, muted })
-  live.current = { state, amplitude, getAmplitude, muted }
-
-  React.useEffect(() => {
-    const canvas = canvasRef.current
-    const wrap = wrapRef.current
-    if (!canvas || !wrap) return
-    const ctx = canvas.getContext("2d")
-    if (!ctx) return
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)")
-    let raf = 0
-    let frame = 0
-    let brand = readBrand(wrap)
-    let level = 0 // ampiezza smussata
-    let energy = 0 // intensità dello stato smussata
-    let spin = 0
-    const start = performance.now()
-
-    const resize = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2)
-      const w = wrap.clientWidth
-      canvas.width = Math.round(w * dpr)
-      canvas.height = Math.round(w * dpr)
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
-    }
-    resize()
-    const ro = typeof ResizeObserver !== "undefined" ? new ResizeObserver(resize) : null
-    ro?.observe(wrap)
-
-    const simulated = (t: number, s: VoiceState) => {
-      if (s === "listening") return 0.25 + 0.25 * Math.max(0, Math.sin(t * 2.1) * Math.sin(t * 5.3 + 1)) + 0.1 * Math.sin(t * 11)
-      if (s === "speaking") return 0.35 + 0.4 * Math.abs(Math.sin(t * 7.5) * Math.sin(t * 2.3 + 0.7))
-      if (s === "thinking") return 0.12
-      return 0.05
-    }
-
-    const draw = (now: number) => {
-      const t = (now - start) / 1000
-      const { state: s, amplitude: amp, getAmplitude: get, muted: m } = live.current
-      const still = reduce.matches
-      if (++frame % 60 === 0) brand = readBrand(wrap)
-
-      const target = m ? 0 : Math.min(1, Math.max(0, get ? get() : (amp ?? simulated(t, s))))
-      level += (target - level) * (target > level ? 0.35 : 0.12)
-      const targetEnergy = s === "speaking" ? 1 : s === "listening" ? 0.75 : s === "thinking" ? 0.55 : 0.3
-      energy += (targetEnergy - energy) * 0.05
-      spin += (s === "thinking" ? 0.035 : 0.006) * (still ? 0.2 : 1)
-
-      const w = wrap.clientWidth
-      const c = w / 2
-      const base = w * 0.3 * (1 + (still ? level * 0.06 : level * 0.12) + (s === "idle" && !still ? Math.sin(t * 1.4) * 0.015 : 0))
-      ctx.clearRect(0, 0, w, w)
-
-      // Alone esterno
-      const halo = ctx.createRadialGradient(c, c, base * 0.6, c, c, w * 0.5)
-      halo.addColorStop(0, alpha(brand, (m ? 0.12 : 0.28) * (0.6 + energy * 0.5 + level * 0.4)))
-      halo.addColorStop(1, alpha(brand, 0))
-      ctx.fillStyle = halo
-      ctx.fillRect(0, 0, w, w)
-
-      // Anelli di ascolto
-      if (s === "listening" && !m && !still) {
-        for (let k = 0; k < 2; k++) {
-          const p = ((t * 0.6 + k * 0.5) % 1)
-          ctx.beginPath()
-          ctx.arc(c, c, base * (1.05 + p * 0.55), 0, Math.PI * 2)
-          ctx.strokeStyle = alpha(brand, (1 - p) * 0.35)
-          ctx.lineWidth = 1.5
-          ctx.stroke()
-        }
-      }
-
-      // Corpo deformato
-      const wobble = still ? 0 : (0.02 + level * 0.09) * (0.5 + energy)
-      const N = 96
-      ctx.beginPath()
-      for (let i = 0; i <= N; i++) {
-        const a = (i / N) * Math.PI * 2
-        const r =
-          base *
-          (1 +
-            wobble * Math.sin(a * 3 + t * 1.7 + spin * 4) +
-            wobble * 0.6 * Math.sin(a * 5 - t * 2.3) +
-            wobble * 0.35 * Math.sin(a * 7 + t * 3.1 + 1.3))
-        const x = c + Math.cos(a) * r
-        const y = c + Math.sin(a) * r
-        if (i === 0) ctx.moveTo(x, y)
-        else ctx.lineTo(x, y)
-      }
-      ctx.closePath()
-      const body = ctx.createRadialGradient(c - base * 0.35, c - base * 0.45, base * 0.05, c, c, base * 1.15)
-      if (m) {
-        body.addColorStop(0, "oklch(0.85 0.01 285)")
-        body.addColorStop(1, "oklch(0.5 0.02 285)")
-      } else {
-        body.addColorStop(0, "oklch(0.95 0.05 300)")
-        body.addColorStop(0.35, brand)
-        body.addColorStop(1, "oklch(0.32 0.14 285)")
-      }
-      ctx.fillStyle = body
-      ctx.fill()
-
-      // Riflesso rotante (pensiero) e luce interna
-      ctx.save()
-      ctx.clip()
-      const sx = c + Math.cos(spin * 2) * base * 0.5
-      const sy = c + Math.sin(spin * 2) * base * 0.5
-      const swirl = ctx.createRadialGradient(sx, sy, 0, sx, sy, base * (s === "thinking" ? 0.9 : 0.6))
-      swirl.addColorStop(0, `oklch(0.85 0.12 ${s === "thinking" ? 220 : 320} / ${m ? 0 : 0.35 + energy * 0.25})`)
-      swirl.addColorStop(1, "oklch(0.85 0.12 300 / 0)")
-      ctx.fillStyle = swirl
-      ctx.fillRect(0, 0, w, w)
-      const spec = ctx.createRadialGradient(c - base * 0.4, c - base * 0.5, 0, c - base * 0.4, c - base * 0.5, base * 0.55)
-      spec.addColorStop(0, "rgb(255 255 255 / 0.55)")
-      spec.addColorStop(1, "rgb(255 255 255 / 0)")
-      ctx.fillStyle = spec
-      ctx.fillRect(0, 0, w, w)
-      ctx.restore()
-
-      raf = requestAnimationFrame(draw)
-    }
-    raf = requestAnimationFrame(draw)
-    return () => {
-      cancelAnimationFrame(raf)
-      ro?.disconnect()
-    }
-  }, [])
-
   return (
-    <div ref={wrapRef} data-slot="voice-orb" data-state={state} aria-hidden="true" className={cn("relative aspect-square shrink-0", className)} style={{ width: size, maxWidth: "100%", ...style }} {...props}>
-      <canvas ref={canvasRef} className="absolute inset-0 size-full" />
-    </div>
+    <LiquidOrb
+      decorative
+      data-slot="voice-orb"
+      data-state={state}
+      state={muted ? "disconnected" : state}
+      amplitude={muted ? 0 : amplitude}
+      getAmplitude={muted ? undefined : getAmplitude}
+      size={size}
+      className={className}
+      style={style}
+      {...props}
+    />
   )
 }
 
@@ -228,6 +101,9 @@ export interface VoiceModeProps extends Omit<React.ComponentProps<"div">, "child
 
 const roundBtn =
   "inline-flex size-14 cursor-pointer items-center justify-center rounded-full outline-none transition-[background-color,color,transform,box-shadow] duration-150 ease-out focus-visible:ring-4 focus-visible:ring-brand/30 motion-safe:active:scale-[0.94] [&_svg]:size-[22px]"
+
+const softBtn =
+  "bg-card text-foreground shadow-[0_0_0_1px_var(--border),inset_0_-1px_0_rgb(0_0_0/0.04),0_1px_2px_rgb(0_0_0/0.05),0_6px_16px_-8px_rgb(0_0_0/0.18)] hover:bg-accent dark:bg-input/25 dark:shadow-[0_0_0_1px_var(--input),inset_0_1px_0_rgb(255_255_255/0.06)] dark:hover:bg-input/40"
 
 export function VoiceMode({
   state,
@@ -263,6 +139,15 @@ export function VoiceMode({
 
   const stateText = muted ? l.muted : l.states[state]
 
+  // Durata della chiamata
+  const [elapsed, setElapsed] = React.useState(0)
+  React.useEffect(() => {
+    const start = Date.now()
+    const t = window.setInterval(() => setElapsed(Math.floor((Date.now() - start) / 1000)), 1000)
+    return () => window.clearInterval(t)
+  }, [])
+  const clock = `${Math.floor(elapsed / 60)}:${String(elapsed % 60).padStart(2, "0")}`
+
   const content = (
     <div
       ref={rootRef}
@@ -288,11 +173,17 @@ export function VoiceMode({
     >
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(60%_45%_at_50%_42%,color-mix(in_oklch,var(--brand)_12%,transparent),transparent)]" />
 
-      <header className="flex w-full items-center justify-center gap-2 text-sm font-semibold">
-        <span className="flex size-6 items-center justify-center rounded-md bg-card shadow-[0_0_0_1px_var(--border)] dark:bg-white/5">
-          <PromptoMark className="size-3.5" />
+      <header className="flex w-full items-center justify-between gap-2 text-sm font-semibold">
+        <span className="flex items-center gap-2">
+          <span className="flex size-7 items-center justify-center rounded-[8px] bg-card shadow-[0_0_0_1px_var(--border),0_1px_2px_rgb(0_0_0/0.06)] dark:bg-white/5 dark:shadow-[0_0_0_1px_var(--border),inset_0_1px_0_rgb(255_255_255/0.06)]">
+            <PromptoMark className="size-3.5" />
+          </span>
+          <span className="font-display tracking-[-0.02em]">{l.assistant}</span>
         </span>
-        <span className="font-display tracking-[-0.02em]">{l.assistant}</span>
+        <span aria-hidden="true" className="inline-flex h-6 items-center gap-1.5 rounded-full bg-muted/70 px-2.5 font-mono text-[11px] font-medium text-muted-foreground tabular-nums shadow-[inset_0_0_0_1px_var(--border)] dark:bg-input/25">
+          <span className={cn("size-1.5 rounded-full", muted ? "bg-muted-foreground/60" : "bg-destructive motion-safe:animate-pulse")} />
+          {clock}
+        </span>
       </header>
 
       <div className="flex flex-col items-center gap-5">
@@ -300,8 +191,16 @@ export function VoiceMode({
         <p
           role="status"
           aria-live="polite"
-          className={cn("h-5 text-sm font-semibold", muted ? "text-muted-foreground" : state === "thinking" ? "text-brand" : "text-foreground/80")}
+          className={cn(
+            "inline-flex h-7 items-center gap-2 rounded-full px-3 text-[13px] font-semibold ring-1 ring-inset transition-[background-color,color,box-shadow] duration-300",
+            muted
+              ? "bg-muted/70 text-muted-foreground ring-border dark:bg-input/25"
+              : state === "idle"
+                ? "bg-card/70 text-foreground/80 ring-border backdrop-blur-sm dark:bg-input/20"
+                : "bg-brand/10 text-brand ring-brand/25 backdrop-blur-sm dark:bg-brand/15"
+          )}
         >
+          <span aria-hidden="true" className={cn("size-1.5 rounded-full bg-current", (state === "listening" || state === "speaking") && !muted && "motion-safe:animate-pulse")} />
           {state === "thinking" && !muted ? (
             <span className="bg-[linear-gradient(90deg,var(--brand)_0%,var(--brand)_35%,var(--foreground)_50%,var(--brand)_65%,var(--brand)_100%)] bg-[length:250%_100%] bg-clip-text text-transparent motion-safe:animate-[prompto-voice-shimmer_2s_linear_infinite] motion-reduce:bg-none motion-reduce:text-brand">
               {stateText}
@@ -330,8 +229,8 @@ export function VoiceMode({
             className={cn(
               roundBtn,
               muted
-                ? "bg-foreground text-background"
-                : "bg-muted text-foreground shadow-[inset_0_0_0_1px_var(--border),inset_0_1px_0_rgb(255_255_255/0.5)] hover:bg-accent dark:shadow-[inset_0_0_0_1px_var(--border),inset_0_1px_0_rgb(255_255_255/0.05)]"
+                ? "bg-foreground text-background shadow-[inset_0_1px_0_rgb(255_255_255/0.16),0_1px_2px_rgb(0_0_0/0.18),0_6px_16px_-6px_rgb(0_0_0/0.3)] dark:shadow-[inset_0_1px_0_rgb(255_255_255/0.5)]"
+                : softBtn
             )}
           >
             {muted ? <MicOff aria-hidden="true" /> : <Mic aria-hidden="true" />}
@@ -354,7 +253,7 @@ export function VoiceMode({
             aria-label={l.keyboard}
             title={l.keyboard}
             onClick={onKeyboard}
-            className={cn(roundBtn, "bg-muted text-foreground shadow-[inset_0_0_0_1px_var(--border),inset_0_1px_0_rgb(255_255_255/0.5)] hover:bg-accent dark:shadow-[inset_0_0_0_1px_var(--border),inset_0_1px_0_rgb(255_255_255/0.05)]")}
+            className={cn(roundBtn, softBtn)}
           >
             <Keyboard aria-hidden="true" />
           </button>
