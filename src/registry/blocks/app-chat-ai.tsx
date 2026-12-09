@@ -13,7 +13,6 @@ import {
   Search,
   Settings,
   Share,
-  Sparkles,
   SquarePen,
   Trash2,
   X,
@@ -72,7 +71,7 @@ type Group = "Oggi" | "Ieri" | "Ultimi 7 giorni"
 type Conversation = { id: string; title: string; group: Group; messages: Msg[] }
 
 const models: Model[] = [
-  { id: "pro", name: "Prompto Pro", description: "Il più capace: ragionamento profondo, codice e analisi.", badge: "capable", speed: 2, cost: 5, icon: <Sparkles /> },
+  { id: "pro", name: "Prompto Pro", description: "Il più capace: ragionamento profondo, codice e analisi.", badge: "capable", speed: 2, cost: 5, icon: <PromptoMark /> },
   { id: "flash", name: "Prompto Flash", description: "Risposte quasi istantanee per ogni giorno.", badge: "fast", speed: 5, cost: 2, icon: <Zap /> },
   { id: "mini", name: "Prompto Mini", description: "Leggero ed economico per grandi volumi.", badge: "cheap", speed: 4, cost: 1, icon: <Feather /> },
 ]
@@ -280,7 +279,7 @@ function Logo() {
   return (
     <span className="flex items-center gap-2.5">
       <span className="relative flex size-7 items-center justify-center rounded-lg bg-foreground text-background shadow-sm">
-        <Sparkles className="size-3.5" />
+        <PromptoMark className="size-4" />
         <span className="absolute -top-0.5 -right-0.5 size-2 rounded-full bg-brand ring-2 ring-sidebar" />
       </span>
       <span className="font-display text-[17px] font-medium tracking-[-0.03em]">Prompto</span>
@@ -444,7 +443,7 @@ function AssistantMessage({
   }
 
   return (
-    <ChatMessage from="assistant" name="Prompto" time={m.time} avatar={<Sparkles />}>
+    <ChatMessage from="assistant" name="Prompto" time={m.time} avatar={<PromptoMark />}>
       {phase === "waiting" && <ChatTypingIndicator />}
 
       {showReasoning && (
@@ -865,5 +864,15 @@ export default function AppChatAi() {
         )}
       </main>
     </div>
+  )
+}
+
+function PromptoMark({ className }: { className?: string }) {
+  return (
+    <svg viewBox="12 12 80 76" className={className} aria-hidden="true">
+      <path d="M14 14H34L64 50H44Z" fill="currentColor" />
+      <path d="M44 50H64L34 86H14Z" fill="currentColor" fillOpacity="0.45" />
+      <rect x="68" y="70.6" width="22" height="15.4" rx="2.5" className="fill-brand" />
+    </svg>
   )
 }

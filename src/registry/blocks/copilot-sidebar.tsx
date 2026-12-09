@@ -72,7 +72,7 @@ const statusBadge: Record<Status, React.ComponentProps<typeof Badge>["variant"]>
 }
 
 const models: Model[] = [
-  { id: "pro", name: "Prompto Pro", description: "Ragionamento accurato sui dati della pagina.", badge: "capable", speed: 2, cost: 5, icon: <Sparkles /> },
+  { id: "pro", name: "Prompto Pro", description: "Ragionamento accurato sui dati della pagina.", badge: "capable", speed: 2, cost: 5, icon: <PromptoMark /> },
   { id: "flash", name: "Prompto Flash", description: "Risposte immediate per le azioni rapide.", badge: "fast", speed: 5, cost: 2, icon: <Zap /> },
   { id: "mini", name: "Prompto Mini", description: "Leggero, per domande semplici.", badge: "cheap", speed: 4, cost: 1, icon: <Feather /> },
 ]
@@ -294,7 +294,7 @@ function BotMessage({
     onComplete: () => showText && onStreamDone(msg.id),
   })
   return (
-    <ChatMessage from="assistant" avatar={<Sparkles />} className="motion-safe:animate-[prompto-cp-in_220ms_ease-out]">
+    <ChatMessage from="assistant" avatar={<PromptoMark />} className="motion-safe:animate-[prompto-cp-in_220ms_ease-out]">
       <ToolCall
         name={msg.script.tool.name}
         title={msg.script.tool.title}
@@ -773,7 +773,7 @@ export default function CopilotSidebar() {
         <div className="flex h-full flex-col" style={desktop ? { width } : undefined}>
           <div className="flex h-14 shrink-0 items-center gap-1.5 border-b px-3">
             <span className="flex size-7 items-center justify-center rounded-lg bg-foreground text-background bg-[linear-gradient(to_bottom,rgb(255_255_255/0.14),transparent_60%)] shadow-[inset_0_1px_0_rgb(255_255_255/0.18),0_0_0_3px_color-mix(in_oklch,var(--brand)_16%,transparent)]">
-              <Sparkles className="size-3.5" />
+              <PromptoMark className="size-4" />
             </span>
             <h2 className="ml-1 font-display text-[15px] font-semibold tracking-[-0.02em]">Copilota</h2>
             <ModelSelector models={models} value={model} onValueChange={setModel} variant="ghost" className="ml-1 h-7 px-2 text-xs" />
@@ -916,5 +916,15 @@ export default function CopilotSidebar() {
 @keyframes prompto-cp-toast{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 `}</style>
     </div>
+  )
+}
+
+function PromptoMark({ className }: { className?: string }) {
+  return (
+    <svg viewBox="12 12 80 76" className={className} aria-hidden="true">
+      <path d="M14 14H34L64 50H44Z" fill="currentColor" />
+      <path d="M44 50H64L34 86H14Z" fill="currentColor" fillOpacity="0.45" />
+      <rect x="68" y="70.6" width="22" height="15.4" rx="2.5" className="fill-brand" />
+    </svg>
   )
 }

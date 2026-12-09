@@ -14,7 +14,6 @@ import {
   Minus,
   Package,
   ShoppingBag,
-  Sparkles,
   Truck,
   X,
 } from "lucide-react"
@@ -379,7 +378,7 @@ function HoursCard() {
 /* ───────────────── Messaggi ───────────────── */
 
 function BotAvatar({ agent }: { agent?: boolean }) {
-  return agent ? <span className="font-display text-[11px]">MB</span> : <Sparkles />
+  return agent ? <span className="font-display text-[11px]">MB</span> : <PromptoMark />
 }
 
 function BotBubble({ msg, onDone, onAddToCart }: { msg: Msg; onDone: (id: string) => void; onAddToCart: () => void }) {
@@ -573,7 +572,7 @@ export default function ChatWidget() {
             <button type="button" onClick={openPanel} className="block w-full cursor-pointer text-left outline-none focus-visible:ring-4 focus-visible:ring-brand/20 rounded-lg">
               <span className="flex items-center gap-2 text-xs font-semibold">
                 <span className="flex size-5 items-center justify-center rounded-full bg-foreground text-background">
-                  <Sparkles className="size-3" />
+                  <PromptoMark className="size-3" />
                 </span>
                 Aurora · Caffè Ventura
               </span>
@@ -626,7 +625,7 @@ export default function ChatWidget() {
                   : "bg-foreground text-background bg-[linear-gradient(to_bottom,rgb(255_255_255/0.14),transparent_60%)] shadow-[inset_0_1px_0_rgb(255_255_255/0.18)]"
               )}
             >
-              {agentHeader ? <span className="font-display text-sm">MB</span> : mode === "queue" ? <Headset /> : <Sparkles />}
+              {agentHeader ? <span className="font-display text-sm">MB</span> : mode === "queue" ? <Headset /> : <PromptoMark />}
             </span>
             <span
               aria-hidden
@@ -888,5 +887,15 @@ export default function ChatWidget() {
 @keyframes prompto-cw-ring{0%{transform:scale(1);opacity:.7}80%,100%{transform:scale(1.45);opacity:0}}
 `}</style>
     </div>
+  )
+}
+
+function PromptoMark({ className }: { className?: string }) {
+  return (
+    <svg viewBox="12 12 80 76" className={className} aria-hidden="true">
+      <path d="M14 14H34L64 50H44Z" fill="currentColor" />
+      <path d="M44 50H64L34 86H14Z" fill="currentColor" fillOpacity="0.45" />
+      <rect x="68" y="70.6" width="22" height="15.4" rx="2.5" className="fill-brand" />
+    </svg>
   )
 }

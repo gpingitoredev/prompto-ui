@@ -1,4 +1,3 @@
-import { Sparkles } from "lucide-react"
 import { ChatMessage, ChatMessageActions, ChatMessageContent, ChatTypingIndicator } from "@/components/ui/chat-message"
 
 const answer = `Ecco una funzione per **formattare un importo in euro** secondo le convenzioni italiane:
@@ -24,14 +23,24 @@ export default function ChatMessageDemo() {
         <ChatMessageContent>Come formatto un importo in euro in TypeScript?</ChatMessageContent>
       </ChatMessage>
 
-      <ChatMessage from="assistant" name="Prompto" time="14:32" avatar={<Sparkles />}>
+      <ChatMessage from="assistant" name="Prompto" time="14:32" avatar={<PromptoMark />}>
         <ChatMessageContent markdown={answer} />
         <ChatMessageActions content={answer} onRegenerate={() => {}} />
       </ChatMessage>
 
-      <ChatMessage from="assistant" name="Prompto" avatar={<Sparkles />}>
+      <ChatMessage from="assistant" name="Prompto" avatar={<PromptoMark />}>
         <ChatTypingIndicator />
       </ChatMessage>
     </div>
+  )
+}
+
+function PromptoMark({ className }: { className?: string }) {
+  return (
+    <svg viewBox="12 12 80 76" className={className} aria-hidden="true">
+      <path d="M14 14H34L64 50H44Z" fill="currentColor" />
+      <path d="M44 50H64L34 86H14Z" fill="currentColor" fillOpacity="0.45" />
+      <rect x="68" y="70.6" width="22" height="15.4" rx="2.5" className="fill-brand" />
+    </svg>
   )
 }
