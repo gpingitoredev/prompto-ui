@@ -1,0 +1,32 @@
+{
+  "name": "message-feedback",
+  "title": "Message Feedback",
+  "type": "ui",
+  "category": "AI",
+  "group": "Conversazione",
+  "description": "Pollice su/giù per le risposte: dopo 👎 si apre un piccolo modulo con motivi rapidi e commento, e l'invio mostra un ringraziamento animato.",
+  "spec": [
+    "MessageFeedback: value/defaultValue/onValueChange (up | down | null), onSubmit({ rating, reasons, comment }), reasons personalizzabili",
+    "Pollici con aria-pressed e piccolo “colpo” animato alla scelta; 👍 invia subito e mostra un grazie in linea",
+    "👎 apre con altezza animata un modulo con chip dei motivi (Impreciso, Non utile, Troppo lungo, Offensivo…), commento facoltativo, Annulla / Invia",
+    "Invio disabilitato finché non c'è un motivo o un commento; ⌘/Ctrl+Invio invia dal commento, Esc chiude e riporta il focus su 👎",
+    "Ringraziamento animato: cerchio violet che compare a molla, spunta disegnata e scintille, annunciato con role=status",
+    "Animazioni disattivate con prefers-reduced-motion; prop `labels` per tradurre tutti i testi (default in italiano)"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "new": true,
+  "en": {
+    "description": "Thumbs up/down for answers: after 👎 a small form opens with quick reasons and a comment, and sending shows an animated thank-you.",
+    "spec": [
+      "MessageFeedback: value/defaultValue/onValueChange (up | down | null), onSubmit({ rating, reasons, comment }), customizable reasons",
+      "Thumbs with aria-pressed and a small animated “tap” when chosen; 👍 submits right away and shows an inline thank-you",
+      "👎 opens, with animated height, a form with reason chips (Inaccurate, Not helpful, Too long, Offensive…), optional comment, Cancel / Send",
+      "Send is disabled until there is a reason or a comment; ⌘/Ctrl+Enter sends from the comment, Esc closes and returns focus to 👎",
+      "Animated thank-you: violet circle that springs in, a drawn check mark and sparks, announced with role=status",
+      "Animations disabled with prefers-reduced-motion; `labels` prop to translate every text (Italian by default)"
+    ]
+  }
+}
