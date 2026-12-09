@@ -1,0 +1,41 @@
+{
+  "name": "prompto-ui-mcp",
+  "version": "0.1.0",
+  "description": "MCP server for Prompto UI: lets Claude Code, Codex, Cursor and any MCP client search, read and install Prompto UI components and get their AI prompts.",
+  "type": "module",
+  "bin": {
+    "prompto-ui-mcp": "server.mjs"
+  },
+  "files": [
+    "server.mjs",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node test.mjs"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "prompto-ui",
+    "react",
+    "tailwind",
+    "shadcn",
+    "components"
+  ],
+  "author": "Giuseppe Pingitore (https://github.com/gpingitoredev)",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/gpingitoredev/prompto-ui.git",
+    "directory": "mcp"
+  },
+  "homepage": "https://gpingitoredev.github.io/prompto-ui/",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^4.6.7"
+  }
+}
