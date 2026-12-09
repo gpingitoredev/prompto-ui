@@ -1,4 +1,4 @@
-import { useLayoutEffect, useMemo, useRef, useState } from "react"
+import { useMemo, useState } from "react"
 import { ArrowUpRight, Check, Code2, Search } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
@@ -8,6 +8,7 @@ import { href } from "./router"
 import { useCopy } from "./shared"
 import { useI18n } from "./i18n"
 import { AiToolIcon } from "./ai-tool-icon"
+import { PreviewFrame } from "./preview-frame"
 
 /** Galleria con l'anteprima dal vivo di ogni componente, filtrabile per categoria e testo. */
 export function Explore() {
@@ -91,16 +92,16 @@ function ExploreCard({ m }: { m: Meta }) {
 
   return (
     <article className="group flex flex-col overflow-hidden rounded-2xl border bg-card transition-shadow hover:shadow-[0_24px_60px_-30px] hover:shadow-brand/50">
-      <div className="prompto-dots relative flex h-72 items-center justify-center overflow-hidden border-b bg-background p-6">
+      <div className="prompto-dots relative flex h-80 items-center justify-center overflow-hidden border-b bg-background">
         {Example ? (
-          <FitPreview>
+          <PreviewFrame>
             <Example />
-          </FitPreview>
+          </PreviewFrame>
         ) : (
           <p className="text-sm text-muted-foreground">{t.soon}</p>
         )}
         {m.new && (
-          <span className="absolute top-3 left-3 rounded-full bg-brand px-2 py-0.5 text-[11px] font-medium text-brand-foreground">{t.isNew}</span>
+          <span className="absolute top-3 left-3 z-10 rounded-full bg-brand px-2 py-0.5 text-[11px] font-medium text-brand-foreground">{t.isNew}</span>
         )}
       </div>
       <div className="flex flex-1 flex-col gap-3 p-5">
@@ -129,30 +130,3 @@ function ExploreCard({ m }: { m: Meta }) {
   )
 }
 
-/** Rimpicciolisce l'anteprima (mai ingrandisce) finché non sta tutta nel riquadro. */
-function FitPreview({ children }: { children: React.ReactNode }) {
-  const box = useRef<HTMLDivElement>(null)
-  const inner = useRef<HTMLDivElement>(null)
-  const [scale, setScale] = useState(1)
-  useLayoutEffect(() => {
-    const b = box.current
-    const i = inner.current
-    if (!b || !i) return
-    const fit = () => {
-      const s = Math.min(1, b.clientWidth / i.scrollWidth, b.clientHeight / i.scrollHeight)
-      setScale(Number.isFinite(s) && s > 0 ? Math.max(s, 0.45) : 1)
-    }
-    fit()
-    const ro = new ResizeObserver(fit)
-    ro.observe(b)
-    ro.observe(i)
-    return () => ro.disconnect()
-  }, [])
-  return (
-    <div ref={box} className="flex size-full items-center justify-center">
-      <div ref={inner} className="w-full max-w-md shrink-0 origin-center" style={{ transform: `scale(${scale})` }}>
-        <div className="flex items-center justify-center">{children}</div>
-      </div>
-    </div>
-  )
-}

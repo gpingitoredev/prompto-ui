@@ -50,6 +50,7 @@ import { href } from "./router"
 import { Mark, useCopy } from "./shared"
 import { useI18n, type Lang } from "./i18n"
 import { AiToolIcon } from "./ai-tool-icon"
+import { PreviewFrame } from "./preview-frame"
 
 /* ─────────────────────────────────────────────────────────────
    Prompto AI Kit — la sezione dedicata ai componenti per assistenti AI.
@@ -762,16 +763,16 @@ function ComponentCard({ t, m }: { t: Tx; m: Meta }) {
   const [ref, seen] = useInView<HTMLDivElement>(true, "200px")
   return (
     <article className={cn(CARD, "group/card flex flex-col overflow-hidden transition-shadow duration-200 hover:shadow-[0_0_0_1px_color-mix(in_oklch,var(--brand)_35%,var(--border)),0_24px_60px_-30px_var(--brand)]")}>
-      <div ref={ref} className="prompto-dots relative flex h-72 items-center justify-center overflow-hidden border-b bg-background p-6">
+      <div ref={ref} className="prompto-dots relative flex h-80 items-center justify-center overflow-hidden border-b bg-background">
         {Example && seen ? (
-          <FitPreview>
+          <PreviewFrame>
             <Example />
-          </FitPreview>
+          </PreviewFrame>
         ) : (
           <Sparkles className="size-5 text-muted-foreground/40" aria-hidden />
         )}
         {m.new && (
-          <span className="absolute top-3 left-3 rounded-full bg-brand/10 px-2 py-0.5 text-[11px] font-medium tracking-[0.04em] text-brand ring-1 ring-brand/20 ring-inset backdrop-blur">
+          <span className="absolute top-3 left-3 z-10 rounded-full bg-brand/10 px-2 py-0.5 text-[11px] font-medium tracking-[0.04em] text-brand ring-1 ring-brand/20 ring-inset backdrop-blur">
             {t.isNew}
           </span>
         )}
@@ -797,33 +798,6 @@ function ComponentCard({ t, m }: { t: Tx; m: Meta }) {
   )
 }
 
-/** Rimpicciolisce l'anteprima (mai ingrandisce) finché non sta tutta nel riquadro. */
-function FitPreview({ children }: { children: React.ReactNode }) {
-  const box = useRef<HTMLDivElement>(null)
-  const inner = useRef<HTMLDivElement>(null)
-  const [scale, setScale] = useState(1)
-  useLayoutEffect(() => {
-    const b = box.current
-    const i = inner.current
-    if (!b || !i) return
-    const fit = () => {
-      const s = Math.min(1, b.clientWidth / i.scrollWidth, b.clientHeight / i.scrollHeight)
-      setScale(Number.isFinite(s) && s > 0 ? Math.max(s, 0.45) : 1)
-    }
-    fit()
-    const ro = new ResizeObserver(fit)
-    ro.observe(b)
-    ro.observe(i)
-    return () => ro.disconnect()
-  }, [])
-  return (
-    <div ref={box} className="flex size-full items-center justify-center">
-      <div ref={inner} className="w-full max-w-md shrink-0 origin-center" style={{ transform: `scale(${scale})` }}>
-        <div className="flex items-center justify-center">{children}</div>
-      </div>
-    </div>
-  )
-}
 
 /* ───────────────── Blocchi AI ───────────────── */
 
