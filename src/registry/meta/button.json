@@ -1,0 +1,16 @@
+{
+  "name": "button",
+  "title": "Button",
+  "category": "Azioni",
+  "description": "Bottone con 6 varianti (default, secondary, outline, ghost, destructive, link) e 4 dimensioni.",
+  "spec": [
+    "Estende tutti gli attributi nativi di <button> (type=\"button\" di default)",
+    "Prop `variant`: default | secondary | outline | ghost | destructive | link",
+    "Prop `size`: sm | default | lg | icon | icon-sm",
+    "Funzione `buttonVariants()` esportata per stilizzare link come bottoni",
+    "Icone SVG dimensionate in automatico (size-4) con gap-2",
+    "Focus con ring di 3px, stato aria-invalid, disabled al 50%"
+  ],
+  "type": "ui",
+  "dependencies": []
+}

@@ -1,0 +1,13 @@
+{
+  "name": "avatar",
+  "title": "Avatar",
+  "category": "Visualizzazione",
+  "description": "Immagine profilo circolare con iniziali di fallback.",
+  "spec": [
+    "Props: src, alt, fallback (testo o nodo)",
+    "Cerchio 32px; se l'immagine non c'è o fallisce mostra il fallback su sfondo muted",
+    "AvatarGroup: avatar sovrapposti con anello del colore di sfondo"
+  ],
+  "type": "ui",
+  "dependencies": []
+}

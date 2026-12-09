@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000"><defs>
+    <linearGradient id="b-g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#6D28FF"/>
+      <stop offset="0.55" stop-color="#D026C8"/>
+      <stop offset="1" stop-color="#FF5F45"/>
+    </linearGradient>
+    <radialGradient id="b-hl" cx="0.22" cy="0.12" r="0.75">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.38"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="bg-a" cx="0.18" cy="0.2" r="0.6">
+      <stop offset="0" stop-color="#6D28FF" stop-opacity="0.95"/><stop offset="1" stop-color="#6D28FF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="bg-b" cx="0.85" cy="0.25" r="0.55">
+      <stop offset="0" stop-color="#D026C8" stop-opacity="0.8"/><stop offset="1" stop-color="#D026C8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="bg-c" cx="0.62" cy="1.05" r="0.6">
+      <stop offset="0" stop-color="#FF5F45" stop-opacity="0.85"/><stop offset="1" stop-color="#FF5F45" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="bg-d" cx="0.05" cy="0.95" r="0.35">
+      <stop offset="0" stop-color="#FFB23E" stop-opacity="0.45"/><stop offset="1" stop-color="#FFB23E" stop-opacity="0"/>
+    </radialGradient>
+</defs>
+  <g id="sfondo-sfumato">
+    <rect width="1600" height="1000" fill="#0E0B1A"/>
+    <rect width="1600" height="1000" fill="url(#bg-a)"/>
+    <rect width="1600" height="1000" fill="url(#bg-b)"/>
+    <rect width="1600" height="1000" fill="url(#bg-c)"/>
+  </g>
+  <g id="b-icona" transform="translate(120 150) scale(0.585938)">
+    <rect width="512" height="512" rx="116" fill="url(#b-g)"/>
+    <rect width="512" height="512" rx="116" fill="url(#b-hl)"/>
+    <path d="M150 176 L232 256 L150 336" fill="none" stroke="#FFFFFF" stroke-width="46" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="276" y="314" width="108" height="44" rx="22" fill="#FFFFFF"/>
+  </g>
+  <g id="b-logotipo" transform="translate(490 205) scale(3.4)">
+    <path d="M3 25 V60 M3 36 a11 11 0 1 0 22 0 a11 11 0 1 0 -22 0 M37 25 V47 M37 36 a11 11 0 0 1 11 -11 M58 36 a11 11 0 1 0 22 0 a11 11 0 1 0 -22 0 M92 25 V47 M92 33 a8 8 0 0 1 16 0 V47 M108 33 a8 8 0 0 1 16 0 V47 M136 25 V60 M136 36 a11 11 0 1 0 22 0 a11 11 0 1 0 -22 0 M173 15 V40 a10 10 0 0 0 10 10 M167 25 H182 M192 36 a11 11 0 1 0 22 0 a11 11 0 1 0 -22 0" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="228" y="16" width="54" height="40" rx="13" fill="#FFFFFF" fill-opacity="0.22"/>
+    <path d="M240 25 V39 a8 8 0 0 0 16 0 M256 25 V47 M268 31 V47" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="268" cy="23" r="3.4" fill="#FFFFFF"/>
+  </g><text x="494" y="478" font-family="Avenir Next, Helvetica Neue, sans-serif" font-size="30" font-weight="500" fill="#FFFFFF" fill-opacity="0.85">Componenti pronti. Copia il codice o copia il prompt.</text><text x="120" y="538" font-family="Avenir Next, Helvetica Neue, sans-serif" font-size="15" font-weight="600" letter-spacing="3" fill="#FFFFFF" fill-opacity="0.7">PALETTE</text><g id="colore-violet"><rect x="120" y="560" width="100" height="100" rx="22" fill="#6D28FF"/><text x="120" y="688" font-family="Avenir Next, Helvetica Neue, sans-serif" font-size="16" font-weight="600" fill="#FFFFFF">Violet</text><text x="120" y="710" font-family="Avenir Next, Helvetica Neue, sans-serif" font-size="14" fill="#FFFFFF" fill-opacity="0.65">#6D28FF</text></g><g id="colore-magenta"><rect x="238" y="560" width="100" height="100" rx="22" fill="#D026C8"/><text x="238" y="688" font-family="Avenir Next, Helvetica Neue, sans-serif" font-size="16" font-weight="600" fill="#FFFFFF">Magenta</text><text x="238" y="710" font-family="Avenir Next, Helvetica Neue, sans-serif" font-size="14" fill="#FFFFFF" fill-opacity="0.65">#D026C8</text></g><g id="colore-coral"><rect x="356" y="560" width="100" height="100" rx="22" fill="#FF5F45"/><text x="356" y="688" font-family="Avenir Next, Helvetica Neue, sans-serif" font-size="16" font-weight="600" fill="#FFFFFF">Coral</text><text x="356" y="710" font-family="Avenir Next, Helvetica Neue, sans-serif" font-size="14" fill="#FFFFFF" fill-opacity="0.65">#FF5F45</text></g><g id="colore-amber"><rect x="474" y="560" width="100" height="100" rx="22" fill="#FFB23E"/><text x="474" y="688" font-family="Avenir Next, Helvetica Neue, sans-serif" font-size="16" font-weight="600" fill="#FFFFFF">Amber</text><text x="474" y="710" font-family="Avenir Next, Helvetica Neue, sans-serif" font-size="14" fill="#FFFFFF" fill-opacity="0.65">#FFB23E</text></g><g id="colore-ink"><rect x="592" y="560" width="100" height="100" rx="22" fill="#0E0B1A" stroke="#FFFFFF" stroke-opacity="0.25" stroke-width="1.5"/><text x="592" y="688" font-family="Avenir Next, Helvetica Neue, sans-serif" font-size="16" font-weight="600" fill="#FFFFFF">Ink</text><text x="592" y="710" font-family="Avenir Next, Helvetica Neue, sans-serif" font-size="14" fill="#FFFFFF" fill-opacity="0.65">#0E0B1A</text></g><g id="colore-paper"><rect x="710" y="560" width="100" height="100" rx="22" fill="#FAF8FF"/><text x="710" y="688" font-family="Avenir Next, Helvetica Neue, sans-serif" font-size="16" font-weight="600" fill="#FFFFFF">Paper</text><text x="710" y="710" font-family="Avenir Next, Helvetica Neue, sans-serif" font-size="14" fill="#FFFFFF" fill-opacity="0.65">#FAF8FF</text></g><text x="880" y="538" font-family="Avenir Next, Helvetica Neue, sans-serif" font-size="15" font-weight="600" letter-spacing="3" fill="#FFFFFF" fill-opacity="0.7">ICONA</text>
+  <g id="b-icona" transform="translate(880 560) scale(0.25)">
+    <rect width="512" height="512" rx="116" fill="url(#b-g)"/>
+    <rect width="512" height="512" rx="116" fill="url(#b-hl)"/>
+    <path d="M150 176 L232 256 L150 336" fill="none" stroke="#FFFFFF" stroke-width="46" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="276" y="314" width="108" height="44" rx="22" fill="#FFFFFF"/>
+  </g>
+  <g id="b-icona" transform="translate(1036 624) scale(0.125)">
+    <rect width="512" height="512" rx="116" fill="url(#b-g)"/>
+    <rect width="512" height="512" rx="116" fill="url(#b-hl)"/>
+    <path d="M150 176 L232 256 L150 336" fill="none" stroke="#FFFFFF" stroke-width="46" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="276" y="314" width="108" height="44" rx="22" fill="#FFFFFF"/>
+  </g>
+  <g id="b-icona" transform="translate(1128 656) scale(0.0625)">
+    <rect width="512" height="512" rx="116" fill="url(#b-g)"/>
+    <rect width="512" height="512" rx="116" fill="url(#b-hl)"/>
+    <path d="M150 176 L232 256 L150 336" fill="none" stroke="#FFFFFF" stroke-width="46" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="276" y="314" width="108" height="44" rx="22" fill="#FFFFFF"/>
+  </g>
+  <g id="b-icona" transform="translate(1188 672) scale(0.03125)">
+    <rect width="512" height="512" rx="116" fill="url(#b-g)"/>
+    <rect width="512" height="512" rx="116" fill="url(#b-hl)"/>
+    <path d="M150 176 L232 256 L150 336" fill="none" stroke="#FFFFFF" stroke-width="46" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="276" y="314" width="108" height="44" rx="22" fill="#FFFFFF"/>
+  </g><g id="card-chiara"><rect x="880" y="770" width="600" height="140" rx="28" fill="#FAF8FF"/>
+  <g id="b-logotipo-chiaro" transform="translate(920 812) scale(1)">
+    <path d="M3 25 V60 M3 36 a11 11 0 1 0 22 0 a11 11 0 1 0 -22 0 M37 25 V47 M37 36 a11 11 0 0 1 11 -11 M58 36 a11 11 0 1 0 22 0 a11 11 0 1 0 -22 0 M92 25 V47 M92 33 a8 8 0 0 1 16 0 V47 M108 33 a8 8 0 0 1 16 0 V47 M136 25 V60 M136 36 a11 11 0 1 0 22 0 a11 11 0 1 0 -22 0 M173 15 V40 a10 10 0 0 0 10 10 M167 25 H182 M192 36 a11 11 0 1 0 22 0 a11 11 0 1 0 -22 0" fill="none" stroke="#0E0B1A" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="228" y="16" width="54" height="40" rx="13" fill="url(#b-g)" fill-opacity="1"/>
+    <path d="M240 25 V39 a8 8 0 0 0 16 0 M256 25 V47 M268 31 V47" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="268" cy="23" r="3.4" fill="#FFFFFF"/>
+  </g>
+  <g id="b-icona-chiara" transform="translate(1366 806) scale(0.125)">
+    <rect width="512" height="512" rx="116" fill="url(#b-g)"/>
+    <rect width="512" height="512" rx="116" fill="url(#b-hl)"/>
+    <path d="M150 176 L232 256 L150 336" fill="none" stroke="#FFFFFF" stroke-width="46" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="276" y="314" width="108" height="44" rx="22" fill="#FFFFFF"/>
+  </g></g><text x="120" y="880" font-family="Avenir Next, Helvetica Neue, sans-serif" font-size="15" font-weight="600" letter-spacing="3" fill="#FFFFFF" fill-opacity="0.7">PROMPTO UI · BRAND KIT v1</text>
+</svg>

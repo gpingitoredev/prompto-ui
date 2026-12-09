@@ -1,0 +1,12 @@
+{
+  "name": "label",
+  "title": "Label",
+  "category": "Form",
+  "description": "Etichetta accessibile per i campi dei form.",
+  "spec": [
+    "Elemento <label> nativo, testo sm medium",
+    "Si attenua se il campo associato (peer) è disabilitato"
+  ],
+  "type": "ui",
+  "dependencies": []
+}

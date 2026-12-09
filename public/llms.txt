@@ -1,0 +1,20 @@
+# Kopia UI
+
+> Componenti React + Tailwind CSS v4 gratuiti e open source (MIT), da copiare nel proprio progetto.
+
+## Componenti
+- [Accordion](https://gpingitoredev.github.io/kopia-ui/r/accordion.json): Sezioni espandibili, ognuna apribile indipendentemente.
+- [Alert](https://gpingitoredev.github.io/kopia-ui/r/alert.json): Messaggio in evidenza con titolo e descrizione.
+- [Avatar](https://gpingitoredev.github.io/kopia-ui/r/avatar.json): Immagine profilo circolare con iniziali di fallback.
+- [Badge](https://gpingitoredev.github.io/kopia-ui/r/badge.json): Etichetta piccola e arrotondata per stati, tag e contatori.
+- [Button](https://gpingitoredev.github.io/kopia-ui/r/button.json): Bottone con 6 varianti (default, secondary, outline, ghost, destructive, link) e 4 dimensioni.
+- [Card](https://gpingitoredev.github.io/kopia-ui/r/card.json): Contenitore con header, titolo, descrizione, contenuto e footer.
+- [Checkbox](https://gpingitoredev.github.io/kopia-ui/r/checkbox.json): Casella di controllo basata sull'input nativo, con spunta SVG.
+- [Input](https://gpingitoredev.github.io/kopia-ui/r/input.json): Campo di testo con stile coerente, focus ring e stato disabilitato.
+- [Label](https://gpingitoredev.github.io/kopia-ui/r/label.json): Etichetta accessibile per i campi dei form.
+- [Switch](https://gpingitoredev.github.io/kopia-ui/r/switch.json): Interruttore on/off accessibile, controllato o non controllato.
+- [Tabs](https://gpingitoredev.github.io/kopia-ui/r/tabs.json): Schede accessibili con navigazione da tastiera.
+- [Textarea](https://gpingitoredev.github.io/kopia-ui/r/textarea.json): Area di testo multilinea, stessa estetica dell'Input.
+
+## Blocchi
+

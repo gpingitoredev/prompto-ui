@@ -1,0 +1,13 @@
+{
+  "name": "checkbox",
+  "title": "Checkbox",
+  "category": "Form",
+  "description": "Casella di controllo basata sull'input nativo, con spunta SVG.",
+  "spec": [
+    "Basata su <input type=\"checkbox\"> nativo (accessibile di default)",
+    "16px, bordo primario, sfondo primario quando selezionata",
+    "Icona di spunta SVG visibile solo quando checked"
+  ],
+  "type": "ui",
+  "dependencies": []
+}

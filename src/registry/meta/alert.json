@@ -1,0 +1,13 @@
+{
+  "name": "alert",
+  "title": "Alert",
+  "category": "Feedback",
+  "description": "Messaggio in evidenza con titolo e descrizione.",
+  "spec": [
+    "Sottocomponenti: Alert, AlertTitle, AlertDescription",
+    "role=\"alert\"",
+    "Prop `variant`: default | destructive | success"
+  ],
+  "type": "ui",
+  "dependencies": []
+}

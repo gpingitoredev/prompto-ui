@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "avatar",
+  "type": "registry:ui",
+  "title": "Avatar",
+  "description": "Immagine profilo circolare con iniziali di fallback.",
+  "categories": [
+    "Visualizzazione"
+  ],
+  "dependencies": [
+    "clsx",
+    "tailwind-merge"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/ui/avatar.tsx",
+      "type": "registry:ui",
+      "content": "import * as React from \"react\"\nimport { cn } from \"@/lib/utils\"\n\nexport interface AvatarProps extends React.ComponentProps<\"span\"> {\n  src?: string\n  alt?: string\n  fallback: React.ReactNode\n}\n\nexport function Avatar({ src, alt = \"\", fallback, className, ...props }: AvatarProps) {\n  const [failed, setFailed] = React.useState(false)\n  React.useEffect(() => setFailed(false), [src])\n  return (\n    <span data-slot=\"avatar\" className={cn(\"relative flex size-8 shrink-0 overflow-hidden rounded-full\", className)} {...props}>\n      {src && !failed ? (\n        <img src={src} alt={alt} onError={() => setFailed(true)} className=\"aspect-square size-full object-cover\" />\n      ) : (\n        <span className=\"flex size-full items-center justify-center rounded-full bg-muted text-xs font-medium\">{fallback}</span>\n      )}\n    </span>\n  )\n}\n\nexport function AvatarGroup({ className, ...props }: React.ComponentProps<\"div\">) {\n  return (\n    <div\n      data-slot=\"avatar-group\"\n      className={cn(\"flex -space-x-2 *:data-[slot=avatar]:ring-2 *:data-[slot=avatar]:ring-background\", className)}\n      {...props}\n    />\n  )\n}\n"
+    },
+    {
+      "path": "lib/utils.ts",
+      "type": "registry:lib",
+      "content": "import { clsx, type ClassValue } from \"clsx\"\nimport { twMerge } from \"tailwind-merge\"\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs))\n}\n"
+    }
+  ]
+}

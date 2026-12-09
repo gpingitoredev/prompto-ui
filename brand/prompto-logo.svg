@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 370 64" width="370" height="64"><defs>
+    <linearGradient id="p-g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#6D28FF"/>
+      <stop offset="0.55" stop-color="#D026C8"/>
+      <stop offset="1" stop-color="#FF5F45"/>
+    </linearGradient>
+    <radialGradient id="p-hl" cx="0.22" cy="0.12" r="0.75">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.38"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+</defs>
+  <g id="p-icona" transform="translate(0 0) scale(0.125)">
+    <rect width="512" height="512" rx="116" fill="url(#p-g)"/>
+    <rect width="512" height="512" rx="116" fill="url(#p-hl)"/>
+    <path d="M150 176 L232 256 L150 336" fill="none" stroke="#FFFFFF" stroke-width="46" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="276" y="314" width="108" height="44" rx="22" fill="#FFFFFF"/>
+  </g>
+  <g id="p-logotipo" transform="translate(84 0) scale(1)">
+    <path d="M3 25 V60 M3 36 a11 11 0 1 0 22 0 a11 11 0 1 0 -22 0 M37 25 V47 M37 36 a11 11 0 0 1 11 -11 M58 36 a11 11 0 1 0 22 0 a11 11 0 1 0 -22 0 M92 25 V47 M92 33 a8 8 0 0 1 16 0 V47 M108 33 a8 8 0 0 1 16 0 V47 M136 25 V60 M136 36 a11 11 0 1 0 22 0 a11 11 0 1 0 -22 0 M173 15 V40 a10 10 0 0 0 10 10 M167 25 H182 M192 36 a11 11 0 1 0 22 0 a11 11 0 1 0 -22 0" fill="none" stroke="#0E0B1A" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="228" y="16" width="54" height="40" rx="13" fill="url(#p-g)" fill-opacity="1"/>
+    <path d="M240 25 V39 a8 8 0 0 0 16 0 M256 25 V47 M268 31 V47" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="268" cy="23" r="3.4" fill="#FFFFFF"/>
+  </g>
+</svg>

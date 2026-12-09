@@ -1,0 +1,14 @@
+{
+  "name": "accordion",
+  "title": "Accordion",
+  "category": "Navigazione",
+  "description": "Sezioni espandibili, ognuna apribile indipendentemente.",
+  "spec": [
+    "Sottocomponenti: Accordion, AccordionItem (props: title, defaultOpen)",
+    "Bottone con aria-expanded e aria-controls, regione con hidden",
+    "Freccia (chevron) che ruota di 180° quando aperto",
+    "Separatori tra le voci"
+  ],
+  "type": "ui",
+  "dependencies": []
+}

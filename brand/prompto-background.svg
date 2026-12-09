@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080"><defs>
+    <radialGradient id="bg-a" cx="0.18" cy="0.2" r="0.6">
+      <stop offset="0" stop-color="#6D28FF" stop-opacity="0.95"/><stop offset="1" stop-color="#6D28FF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="bg-b" cx="0.85" cy="0.25" r="0.55">
+      <stop offset="0" stop-color="#D026C8" stop-opacity="0.8"/><stop offset="1" stop-color="#D026C8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="bg-c" cx="0.62" cy="1.05" r="0.6">
+      <stop offset="0" stop-color="#FF5F45" stop-opacity="0.85"/><stop offset="1" stop-color="#FF5F45" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="bg-d" cx="0.05" cy="0.95" r="0.35">
+      <stop offset="0" stop-color="#FFB23E" stop-opacity="0.45"/><stop offset="1" stop-color="#FFB23E" stop-opacity="0"/>
+    </radialGradient>
+</defs>
+  <g id="sfondo-sfumato">
+    <rect width="1920" height="1080" fill="#0E0B1A"/>
+    <rect width="1920" height="1080" fill="url(#bg-a)"/>
+    <rect width="1920" height="1080" fill="url(#bg-b)"/>
+    <rect width="1920" height="1080" fill="url(#bg-c)"/>
+  </g>
+</svg>

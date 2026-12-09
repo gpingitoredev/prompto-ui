@@ -1,0 +1,13 @@
+{
+  "name": "badge",
+  "title": "Badge",
+  "category": "Visualizzazione",
+  "description": "Etichetta piccola e arrotondata per stati, tag e contatori.",
+  "spec": [
+    "<span> con bordo, rounded-md, testo xs medium",
+    "Prop `variant`: default | secondary | outline | destructive | success",
+    "Supporta un'icona SVG (size-3) prima del testo"
+  ],
+  "type": "ui",
+  "dependencies": []
+}

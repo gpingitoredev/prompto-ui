@@ -1,0 +1,13 @@
+{
+  "name": "input",
+  "title": "Input",
+  "category": "Form",
+  "description": "Campo di testo con stile coerente, focus ring e stato disabilitato.",
+  "spec": [
+    "Estende tutti gli attributi nativi di <input>",
+    "Altezza 36px, bordo, angoli rounded-md, testo sm",
+    "Placeholder attenuato, focus-visible con ring, supporto type=file"
+  ],
+  "type": "ui",
+  "dependencies": []
+}

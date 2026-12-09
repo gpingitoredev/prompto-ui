@@ -1,0 +1,12 @@
+{
+  "name": "textarea",
+  "title": "Textarea",
+  "category": "Form",
+  "description": "Area di testo multilinea, stessa estetica dell'Input.",
+  "spec": [
+    "Estende gli attributi nativi di <textarea>",
+    "Altezza minima 80px, stessi bordi/focus dell'Input"
+  ],
+  "type": "ui",
+  "dependencies": []
+}

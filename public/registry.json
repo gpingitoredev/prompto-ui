@@ -1,0 +1,79 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "kopia-ui",
+  "homepage": "https://github.com/gpingitoredev/kopia-ui",
+  "items": [
+    {
+      "name": "accordion",
+      "type": "registry:ui",
+      "title": "Accordion",
+      "description": "Sezioni espandibili, ognuna apribile indipendentemente."
+    },
+    {
+      "name": "alert",
+      "type": "registry:ui",
+      "title": "Alert",
+      "description": "Messaggio in evidenza con titolo e descrizione."
+    },
+    {
+      "name": "avatar",
+      "type": "registry:ui",
+      "title": "Avatar",
+      "description": "Immagine profilo circolare con iniziali di fallback."
+    },
+    {
+      "name": "badge",
+      "type": "registry:ui",
+      "title": "Badge",
+      "description": "Etichetta piccola e arrotondata per stati, tag e contatori."
+    },
+    {
+      "name": "button",
+      "type": "registry:ui",
+      "title": "Button",
+      "description": "Bottone con 6 varianti (default, secondary, outline, ghost, destructive, link) e 4 dimensioni."
+    },
+    {
+      "name": "card",
+      "type": "registry:ui",
+      "title": "Card",
+      "description": "Contenitore con header, titolo, descrizione, contenuto e footer."
+    },
+    {
+      "name": "checkbox",
+      "type": "registry:ui",
+      "title": "Checkbox",
+      "description": "Casella di controllo basata sull'input nativo, con spunta SVG."
+    },
+    {
+      "name": "input",
+      "type": "registry:ui",
+      "title": "Input",
+      "description": "Campo di testo con stile coerente, focus ring e stato disabilitato."
+    },
+    {
+      "name": "label",
+      "type": "registry:ui",
+      "title": "Label",
+      "description": "Etichetta accessibile per i campi dei form."
+    },
+    {
+      "name": "switch",
+      "type": "registry:ui",
+      "title": "Switch",
+      "description": "Interruttore on/off accessibile, controllato o non controllato."
+    },
+    {
+      "name": "tabs",
+      "type": "registry:ui",
+      "title": "Tabs",
+      "description": "Schede accessibili con navigazione da tastiera."
+    },
+    {
+      "name": "textarea",
+      "type": "registry:ui",
+      "title": "Textarea",
+      "description": "Area di testo multilinea, stessa estetica dell'Input."
+    }
+  ]
+}

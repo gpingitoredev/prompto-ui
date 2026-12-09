@@ -1,0 +1,15 @@
+{
+  "name": "tabs",
+  "title": "Tabs",
+  "category": "Navigazione",
+  "description": "Schede accessibili con navigazione da tastiera.",
+  "spec": [
+    "Sottocomponenti: Tabs, TabsList, TabsTrigger, TabsContent",
+    "Tabs: defaultValue, value, onValueChange (controllato o no)",
+    "Ruoli ARIA tablist/tab/tabpanel con aria-selected e aria-controls",
+    "Frecce sinistra/destra spostano la scheda attiva",
+    "Scheda attiva con sfondo chiaro e ombra dentro una lista grigia"
+  ],
+  "type": "ui",
+  "dependencies": []
+}
