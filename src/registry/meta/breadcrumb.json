@@ -1,0 +1,29 @@
+{
+  "name": "breadcrumb",
+  "title": "Breadcrumb",
+  "type": "ui",
+  "category": "Navigazione",
+  "description": "Percorso di navigazione gerarchico con separatori personalizzabili ed ellissi.",
+  "spec": [
+    "Sottocomponenti: Breadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbLink, BreadcrumbPage, BreadcrumbSeparator, BreadcrumbEllipsis",
+    "nav con aria-label \"Percorso di navigazione\", lista ordinata <ol>",
+    "BreadcrumbPage con aria-current=\"page\"; separatori aria-hidden con icona ChevronRight sostituibile",
+    "Link text-muted-foreground con hover:text-foreground e focus ring",
+    "BreadcrumbEllipsis per comprimere i livelli intermedi"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "new": true,
+  "en": {
+    "description": "Hierarchical navigation path with customizable separators and ellipsis.",
+    "spec": [
+      "Subcomponents: Breadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbLink, BreadcrumbPage, BreadcrumbSeparator, BreadcrumbEllipsis",
+      "nav with aria-label \"Percorso di navigazione\", ordered list <ol>",
+      "BreadcrumbPage with aria-current=\"page\"; aria-hidden separators with a replaceable ChevronRight icon",
+      "Link text-muted-foreground with hover:text-foreground and focus ring",
+      "BreadcrumbEllipsis to collapse intermediate levels"
+    ]
+  }
+}
