@@ -28,6 +28,7 @@
 - [Command](https://gpingitoredev.github.io/prompto-ui/r/command.json): Palette comandi componibile con ricerca fuzzy a punteggio, gruppi, scorciatoie e modale ⌘K.
 - [Context Meter](https://gpingitoredev.github.io/prompto-ui/r/context-meter.json): Indicatore della finestra di contesto: anello o barra con percentuale e popover con ripartizione dei token e costo stimato in euro.
 - [Contribution Heatmap](https://gpingitoredev.github.io/prompto-ui/r/contribution-heatmap.json): Griglia annuale delle attività in stile GitHub con 5 livelli di violet, mesi e giorni in italiano e tooltip con data e conteggio.
+- [Conversation List](https://gpingitoredev.github.io/prompto-ui/r/conversation-list.json): Elenco delle conversazioni per la sidebar: gruppi per data, ricerca, fissate in alto, menu per voce con Rinomina inline, Fissa, Condividi ed Elimina con conferma.
 - [Cookie Banner](https://gpingitoredev.github.io/prompto-ui/r/cookie-banner.json): Banner cookie conforme alle linee guida del Garante Privacy: Rifiuta e Accetta con pari evidenza, preferenze per categoria e scelta memorizzata.
 - [Copy Button](https://gpingitoredev.github.io/prompto-ui/r/copy-button.json): Pulsante che copia negli appunti con transizione dell'icona da copia a spunta e tooltip 'Copiato!'.
 - [Data Table](https://gpingitoredev.github.io/prompto-ui/r/data-table.json): Tabella dati generica tipizzata con ricerca, ordinamento, selezione righe, paginazione e colonne nascondibili.

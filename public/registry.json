@@ -178,6 +178,12 @@
       "description": "Griglia annuale delle attività in stile GitHub con 5 livelli di violet, mesi e giorni in italiano e tooltip con data e conteggio."
     },
     {
+      "name": "conversation-list",
+      "type": "registry:ui",
+      "title": "Conversation List",
+      "description": "Elenco delle conversazioni per la sidebar: gruppi per data, ricerca, fissate in alto, menu per voce con Rinomina inline, Fissa, Condividi ed Elimina con conferma."
+    },
+    {
       "name": "cookie-banner",
       "type": "registry:ui",
       "title": "Cookie Banner",
