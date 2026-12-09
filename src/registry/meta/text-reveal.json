@@ -1,0 +1,29 @@
+{
+  "name": "text-reveal",
+  "title": "Text Reveal",
+  "type": "ui",
+  "category": "Effetti",
+  "description": "Testo che compare parola per parola, con sfocatura, dissolvenza e leggera salita, quando entra in vista.",
+  "spec": [
+    "Componente <TextReveal text> che divide il testo in parole (inline-block) e le rivela in sequenza quando entra in vista (IntersectionObserver, soglia 0.3)",
+    "Ogni parola passa da opacity 0, blur(8px), translateY(0.35em) allo stato finale con transizioni CSS; ritardo `delay + indice × stagger`",
+    "Props: `as` (p | h1 | h2 | h3 | h4 | span | div | blockquote, default p), `delay` (ms), `stagger` (ms, default 55), `duration` (ms, default 700), `once` (default true)",
+    "Prop `highlight`: elenco di parole da colorare con text-brand (confronto senza punteggiatura e maiuscole)",
+    "Accessibilità: testo completo in sr-only, parole animate aria-hidden; attributo data-state visible | hidden",
+    "prefers-reduced-motion: testo visibile subito, nessuna transizione"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "new": true,
+  "en": {
+    "description": "Text that appears word by word, with blur, fade and a slight rise, when it enters the viewport.",
+    "spec": [
+      "<TextReveal text> component that splits the text into words (inline-block) and reveals them in sequence when it enters the viewport (IntersectionObserver, threshold 0.3)",
+      "Each word goes from opacity 0, blur(8px), translateY(0.35em) to the final state with CSS transitions; delay `delay + index × stagger`",
+      "Props: `as` (p | h1 | h2 | h3 | h4 | span | div | blockquote, default p), `delay` (ms), `stagger` (ms, default 55), `duration` (ms, default 700), `once` (default true)",
+      "Prop `highlight`: list of words to color with text-brand (comparison ignores punctuation and case)",
+      "Accessibility: full text in sr-only, animated words aria-hidden; data-state attribute visible | hidden",
+      "prefers-reduced-motion: text visible immediately, no transitions"
+    ]
+  }
+}

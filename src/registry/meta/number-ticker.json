@@ -1,0 +1,33 @@
+{
+  "name": "number-ticker",
+  "title": "Number Ticker",
+  "type": "ui",
+  "category": "Effetti",
+  "description": "Numero che scorre fino al valore finale quando entra in vista, formattato in it-IT (anche valuta e percentuale).",
+  "spec": [
+    "Componente <NumberTicker value> che anima da `from` (default 0) a `value` quando l'elemento entra in vista (IntersectionObserver, soglia 0.4)",
+    "Animazione con requestAnimationFrame ed easing easeOutExpo; prop `duration` (ms, default 1800) e `delay` (ms)",
+    "Formattazione con Intl.NumberFormat, locale it-IT di default: `format` number | currency (valuta `currency`, default EUR) | percent (valore in punti: 42 → 42%)",
+    "Prop `decimals`, `formatOptions`, `prefix`, `suffix`; `once` (default true) per animare una sola volta",
+    "Cifre tabular-nums per evitare salti di larghezza; il DOM viene aggiornato via ref senza re-render",
+    "Se il valore cambia, riparte dal valore attualmente mostrato",
+    "Accessibilità: testo animato aria-hidden + valore finale in sr-only",
+    "prefers-reduced-motion: mostra subito il valore finale"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "new": true,
+  "en": {
+    "description": "Number that counts up to the final value when it enters the viewport, formatted in it-IT (including currency and percent).",
+    "spec": [
+      "<NumberTicker value> component that animates from `from` (default 0) to `value` when the element enters the viewport (IntersectionObserver, threshold 0.4)",
+      "Animation with requestAnimationFrame and easeOutExpo easing; `duration` prop (ms, default 1800) and `delay` (ms)",
+      "Formatting with Intl.NumberFormat, it-IT locale by default: `format` number | currency (`currency` currency, default EUR) | percent (value in points: 42 → 42%)",
+      "Props `decimals`, `formatOptions`, `prefix`, `suffix`; `once` (default true) to animate only once",
+      "tabular-nums digits to avoid width jumps; the DOM is updated via ref without re-renders",
+      "If the value changes, it restarts from the currently displayed value",
+      "Accessibility: animated text aria-hidden + final value in sr-only",
+      "prefers-reduced-motion: shows the final value immediately"
+    ]
+  }
+}
