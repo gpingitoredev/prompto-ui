@@ -58,9 +58,17 @@ Most component libraries hand you a black box. Prompto UI hands you the **source
 | ✨ **A prompt for every component** | One click copies a precise prompt — structure, variants, states, accessibility, theme tokens and reference code. Paste it into Claude, ChatGPT, Cursor, v0 or Lovable and get the same component in **Vue, Svelte, Flutter** or anything else. |
 | 🤖 **Your agent can install it** | The registry is shadcn-compatible and ships with an **MCP server**: Claude Code, Codex and Cursor search, read and add components straight from the chat. |
 | 💬 **A production-grade AI Kit** | 28 components for AI products: prompt inputs, streaming answers, reasoning, tool calls, sources, voice, agent plans, approvals, artifacts and diffs. |
-| 🎨 **Crafted, not generated** | Soft fields, raised buttons, one violet accent, light and dark themes, keyboard navigation and WAI-ARIA roles everywhere. |
+| 🎨 **Refined one by one** | Every component is polished individually for UI and UX and ships as ready-to-use code: soft fields, raised buttons, one violet accent, light and dark themes, keyboard navigation and WAI-ARIA roles everywhere. |
 | 🌍 **Bilingual** | The site speaks English and Italian. Italian-specific inputs included: codice fiscale, partita IVA, IBAN, phone, address. |
 | 💜 **Free forever** | MIT license. Personal and commercial use, no sign-up, no paywall. |
+
+<br />
+
+## ✎ How we build it
+
+- **Design first.** One visual language, written down in [`STYLE.md`](STYLE.md): ink and light, soft fields, physical depth, generous curves, tactile motion.
+- **One component at a time.** Each one gets its own attention for states, spacing, motion, keyboard use, light and dark.
+- **Ready to use.** Copy the file, drop it into your project and it works — no wrappers, no hidden package.
 
 <br />
 
@@ -333,7 +341,7 @@ Prompto UI is free and will stay free. If it saves you time:
 ## 🇮🇹 In italiano
 
 **Prompto UI** è una libreria di oltre 100 componenti **React + Tailwind CSS v4 gratuiti e open source** (licenza MIT).
-Puoi **copiare il codice** nel progetto, **copiare il prompt AI** per farlo ricreare a Claude, Cursor o v0 nel tuo stack, oppure lasciare che il tuo **agente AI li installi via MCP**.
+Ogni componente è rifinito singolarmente su UI e UX, con codice pronto all'uso. Puoi **copiare il codice** nel progetto, **copiare il prompt AI** per farlo ricreare a Claude, Cursor o v0 nel tuo stack, oppure lasciare che il tuo **agente AI li installi via MCP**.
 
 1. **Installa un componente** — `npx shadcn@latest add https://gpingitoredev.github.io/prompto-ui/r/button.json`
 2. **Nomi brevi** — aggiungi `"@prompto"` in `components.json` (vedi [passo 2](#2--use-short-names-with-the-prompto-namespace)) e usa `npx shadcn add @prompto/button`

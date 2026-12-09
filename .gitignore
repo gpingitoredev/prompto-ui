@@ -1,3 +1,7 @@
 node_modules
 dist
 .DS_Store
+
+# documenti interni, non pubblicati
+STRATEGIA.md
+ROADMAP-COMPONENTI.md

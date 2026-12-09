@@ -1,7 +1,7 @@
 # Lo stile Prompto
 
-Prompto UI non vuole sembrare shadcn con un altro nome. Questo documento descrive i tratti che rendono
-un componente riconoscibile come "Prompto". Ogni nuovo componente deve rispettarli.
+Prompto UI ha un'identità visiva propria. Questo documento descrive i tratti che rendono
+un componente riconoscibile come "Prompto". Ogni nuovo componente li rispetta.
 
 ## I cinque tratti
 

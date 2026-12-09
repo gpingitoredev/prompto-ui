@@ -16,8 +16,6 @@ in ombra al 45%) con il cursore nell'unico colore del brand.
 | `prompto-story-1080x1920.png` | Sfondo sfumato verticale con logo (social) |
 | `prompto-brand-board.png` | Tavola riassuntiva |
 | `src/prompto-brand-v3b.svg`, `build_brand.py` | Sorgente generata (riaprire in Illustrator) |
-| `v2/` | Versione con simbolo a tratto semplice |
-| `v1/` | Prima versione scartata (sfumatura multicolore) |
 
 ## Colori
 | Nome | Hex | Ruolo |
