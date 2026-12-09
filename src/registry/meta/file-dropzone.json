@@ -1,0 +1,41 @@
+{
+  "name": "file-dropzone",
+  "title": "File Dropzone",
+  "type": "ui",
+  "category": "Form",
+  "description": "Area di caricamento con trascina e rilascia, validazione di tipo, dimensione e numero, elenco file con anteprime e avanzamento.",
+  "spec": [
+    "Esporta FileDropzone, FileList, FileItem e le utilità formatBytes() e getFileKind()",
+    "FileDropzone: props accept (sintassi dell'attributo HTML, es. \"image/*,.pdf\"), maxSize in byte, maxFiles, currentCount, multiple, disabled, title, description",
+    "Callback onFilesAccepted(files: File[]) e onFilesRejected(rejections: { file, errors: string[] }[])",
+    "Area role=\"button\" attivabile con clic, Invio o Spazio che apre un input file nascosto; trascinamento con contatore dragenter/dragleave per evitare sfarfallii",
+    "Stato di trascinamento (data-dragging): bordo e sfondo brand, ring brand/10, icona che si solleva; testo 'Rilascia per caricare'",
+    "Riepilogo automatico dei vincoli (formati · dimensione · numero) sotto al titolo, collegato con aria-describedby",
+    "Errori chiari in italiano per formato, dimensione e limite di file, in un avviso aria-live chiudibile",
+    "FileItem: icona per tipo (immagine, video, audio, PDF, archivio, codice, foglio di calcolo), miniatura per le immagini con URL.createObjectURL e revoca alla rimozione",
+    "FileItem: props file, status (idle | uploading | done | error), progress 0–100, error, preview, onRemove, onRetry; barra role=\"progressbar\" brand durante l'upload, percentuale in font mono",
+    "Pulsanti icona 28px per riprova e rimuovi con aria-label descrittive; bordo destructive in stato errore",
+    "Bordo tratteggiato rounded-xl, dark mode con dark:bg-input/10, animazioni ridotte con motion-safe"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "new": true,
+  "en": {
+    "description": "Upload area with drag and drop, type, size and count validation, and a file list with previews and progress.",
+    "spec": [
+      "Exports FileDropzone, FileList, FileItem and the utilities formatBytes() and getFileKind()",
+      "FileDropzone: props accept (HTML attribute syntax, e.g. \"image/*,.pdf\"), maxSize in bytes, maxFiles, currentCount, multiple, disabled, title, description",
+      "Callbacks onFilesAccepted(files: File[]) and onFilesRejected(rejections: { file, errors: string[] }[])",
+      "role=\"button\" area activated by click, Enter or Space that opens a hidden file input; dragging uses a dragenter/dragleave counter to avoid flicker",
+      "Dragging state (data-dragging): brand border and background, brand/10 ring, icon that lifts; text 'Rilascia per caricare'",
+      "Automatic summary of constraints (formats · size · count) under the title, linked with aria-describedby",
+      "Clear errors in Italian for format, size and file limit, in a dismissible aria-live alert",
+      "FileItem: icon by type (image, video, audio, PDF, archive, code, spreadsheet), thumbnail for images with URL.createObjectURL and revocation on removal",
+      "FileItem: props file, status (idle | uploading | done | error), progress 0–100, error, preview, onRemove, onRetry; brand role=\"progressbar\" bar during upload, percentage in mono font",
+      "28px icon buttons for retry and remove with descriptive aria-labels; destructive border in error state",
+      "Dashed rounded-xl border, dark mode with dark:bg-input/10, reduced animations with motion-safe"
+    ]
+  }
+}

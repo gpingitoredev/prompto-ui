@@ -1,0 +1,33 @@
+{
+  "name": "rating",
+  "title": "Rating",
+  "type": "ui",
+  "category": "Form",
+  "description": "Valutazione a stelle con mezze stelle, anteprima al passaggio del mouse, controllo da tastiera e modalità sola lettura.",
+  "spec": [
+    "Componente Rating con props value/defaultValue/onValueChange, max (default 5), allowHalf, readOnly, disabled, size (sm 16px | default 20px | lg 28px), icon (componente icona, default Star), labels (testi per i valori interi)",
+    "Interattivo: role=\"slider\" con aria-valuemin/max/now e aria-valuetext in italiano ('3,5 su 5 stelle, Molto buono'); sola lettura: role=\"img\" con aria-label descrittiva",
+    "Tastiera: frecce destra/su e sinistra/giù di un passo (0,5 con allowHalf), Home azzera, End al massimo, tasti numerici per un valore diretto; focus ring 3px",
+    "Anteprima al passaggio: le stelle si riempiono fino al puntatore, mezza stella se il puntatore è nella metà sinistra; la stella sotto il puntatore si ingrandisce (scale 1.15, solo motion-safe)",
+    "Un clic sul valore già selezionato azzera la valutazione",
+    "Stella piena in fill-brand; vuota con fill-muted e contorno tenue (dark:fill-input/60); riempimento parziale ottenuto ritagliando una seconda icona in larghezza con transizione 150ms",
+    "Disabilitato al 50% di opacità senza eventi puntatore"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "new": true,
+  "en": {
+    "description": "Star rating with half stars, hover preview, keyboard control and read-only mode.",
+    "spec": [
+      "Rating component with props value/defaultValue/onValueChange, max (default 5), allowHalf, readOnly, disabled, size (sm 16px | default 20px | lg 28px), icon (icon component, default Star), labels (texts for whole values)",
+      "Interactive: role=\"slider\" with aria-valuemin/max/now and aria-valuetext in Italian ('3,5 su 5 stelle, Molto buono'); read-only: role=\"img\" with a descriptive aria-label",
+      "Keyboard: right/up and left/down arrows by one step (0.5 with allowHalf), Home resets, End goes to the max, number keys for a direct value; 3px focus ring",
+      "Hover preview: stars fill up to the pointer, half star if the pointer is in the left half; the star under the pointer scales up (scale 1.15, motion-safe only)",
+      "Clicking the already selected value resets the rating",
+      "Full star in fill-brand; empty with fill-muted and a subtle outline (dark:fill-input/60); partial fill obtained by clipping a second icon by width with a 150ms transition",
+      "Disabled at 50% opacity without pointer events"
+    ]
+  }
+}
