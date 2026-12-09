@@ -12,6 +12,7 @@ import { CodeBlock, useCopy } from "./shared"
 import { Explore } from "./explore"
 import { useI18n, useT } from "./i18n"
 import { AiToolIcon } from "./ai-tool-icon"
+import { Intro } from "./docs-intro"
 
 const GUIDES = [
   { slug: "", key: "intro" },
@@ -199,36 +200,6 @@ function ComponentsIndex() {
           </div>
         </div>
       ))}
-    </div>
-  )
-}
-
-function Intro() {
-  const t = useT().docs
-  const i = t.intro
-  return (
-    <div className="max-w-3xl">
-      <PageHeader title={t.guides.intro} desc={i.desc} />
-      <div className="mt-8">
-        <P>{i.p1a}<strong>{i.p1b}</strong>{i.p1c}</P>
-        <H2>{i.principles}</H2>
-        <ul className="ml-6 list-disc space-y-2 text-foreground/85">
-          {i.list.map(([a, b]) => <li key={a}><strong>{a}</strong> — {b}</li>)}
-        </ul>
-        <H2>{i.threeWays}</H2>
-        <div className="grid gap-4 sm:grid-cols-3">
-          {i.ways.map(([a, b]) => (
-            <div key={a} className="rounded-xl border p-4">
-              <p className="font-medium">{a}</p>
-              <p className="mt-1 text-sm text-muted-foreground">{b}</p>
-            </div>
-          ))}
-        </div>
-        <div className="mt-10 flex gap-2">
-          <a href={href("docs", "installazione")}><Button>{i.ctaInstall} <ArrowRight /></Button></a>
-          <a href={href("docs", "esplora")}><Button variant="outline">{i.ctaBrowse}</Button></a>
-        </div>
-      </div>
     </div>
   )
 }
