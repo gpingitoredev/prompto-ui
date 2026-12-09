@@ -22,5 +22,20 @@
     "button",
     "switch"
   ],
-  "new": true
+  "new": true,
+  "en": {
+    "title": "GDPR Cookie Banner",
+    "description": "Cookie banner compliant with the Italian Data Protection Authority (Garante Privacy) guidelines: Reject and Accept with equal prominence, per-category preferences, and a stored choice.",
+    "spec": [
+      "Props: open/onOpenChange (optional), onConsent(consent), storageKey (default 'prompto-consenso-cookie', null = do not persist), maxAgeDays (default 180), privacyHref, position ('bottom' | 'bottom-left' | 'bottom-right'), contained, title, description",
+      "'Rifiuta' and 'Accetta tutti' buttons with the exact same style and size (equal prominence)",
+      "The X at the top right closes the banner keeping only necessary cookies (as required by the Garante)",
+      "'Personalizza' opens the preferences: Necessary (disabled switch, 'Sempre attivi' badge), Statistics and Marketing with Switch",
+      "In the preferences: 'Salva le mie scelte', 'Rifiuta tutti' and 'Accetta tutti'; Escape returns to the main view",
+      "Consent saved in localStorage with date and action type; asked again after maxAgeDays; getCookieConsent and resetCookieConsent helpers",
+      "Link to the cookie policy always visible",
+      "Non-modal role='dialog' with aria-labelledby/aria-describedby; focus on the title when the preferences open",
+      "300ms fade and slide enter/exit, disabled with prefers-reduced-motion"
+    ]
+  }
 }

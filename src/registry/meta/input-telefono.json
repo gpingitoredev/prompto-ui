@@ -18,5 +18,19 @@
     "lucide-react"
   ],
   "registryDependencies": [],
-  "new": true
+  "new": true,
+  "en": {
+    "title": "Phone Input",
+    "description": "Phone number with an international dial-code selector and flags, Italian formatting, and E.164 output.",
+    "spec": [
+      "Props: value/defaultValue (E.164, e.g. '+393331234567'), defaultCountry (default 'IT'), onValueChange(e164, info), onCountryChange, hideMessage, invalid",
+      "Dial-code selector with emoji flag: Italy +39 as default, San Marino, Switzerland, United Kingdom, and all EU countries",
+      "Popup with search by name or dial code, navigation with arrows/Home/End/Enter, Escape and outside click close it, combobox/listbox roles",
+      "Italian formatting: mobile '333 123 4567', landlines with area code '02 1234 5678' / '011 123 4567', toll-free numbers '800 123 456'",
+      "Italian validation: mobiles 9-10 digits starting with 3, landlines 6-11 digits starting with 0, 8xx numbers; per-country lengths for the others",
+      "Typing or pasting '+33…' or '0049…' switches the country automatically",
+      "'Numero cellulare valido' / 'Numero fisso valido' message, confirmation icon and clear errors; stable caret while formatting",
+      "Exports PAESI, parseTelefono, formatTelefono"
+    ]
+  }
 }

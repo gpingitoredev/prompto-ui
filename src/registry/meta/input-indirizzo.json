@@ -23,5 +23,20 @@
     "label",
     "select"
   ],
-  "new": true
+  "new": true,
+  "en": {
+    "title": "Italian Address Input",
+    "description": "Complete Italian address: street, house number, postal code (CAP), municipality with autocomplete, and province among all 107 codes.",
+    "spec": [
+      "Props: value/defaultValue ({ via, civico, cap, comune, provincia }), onValueChange(value, { valid, errors }), legend, showAllErrors, showSummary (default true), name (prefix for native names), disabled",
+      "Responsive grid: street + house number, then CAP + municipality + province; on mobile the fields wrap",
+      "CAP: digits only, 5 characters, stable caret; house number validated (12, 12/A, 7 bis, SNC)",
+      "Municipality with autocomplete (ARIA combobox, arrows, Enter, Escape) over ~50 main cities with highlighting of the searched text",
+      "Choosing a city fills in the province (and the CAP if the city has only one)",
+      "Province: Select with all 107 codes and the full name",
+      "Non-blocking warning if the CAP or province does not match the chosen city",
+      "Per-field errors after blur (or all with showAllErrors), confirmation/error icons, summary 'Via Roma 12, 20121 Milano (MI)' when complete",
+      "Exports validateIndirizzo, formatIndirizzo, PROVINCE, CITTA"
+    ]
+  }
 }

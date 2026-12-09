@@ -32,5 +32,21 @@
     "input-telefono",
     "input-iban"
   ],
-  "new": true
+  "new": true,
+  "en": {
+    "title": "Italian Checkout",
+    "description": "Two-column Italian e-commerce checkout with address, electronic invoicing (tax code or VAT number with SDI/PEC), card, PayPal or bank transfer, and a summary with 22% VAT.",
+    "spec": [
+      "Layout: sticky header with logo, steps (Cart ✓ › Details and payment › Confirmation) and 'Secure checkout'; lg:grid-cols-[1fr_400px] grid with a sticky summary on the right",
+      "Mobile/tablet: collapsed summary at the top ('Show summary · 3 items · total') that expands with a grid-rows animation",
+      "Numbered sections in cards: 1 Contacts (email, InputTelefono, newsletter), 2 Shipping (first name, last name, tabbed delivery method, InputIndirizzo), 3 Electronic invoice, 4 Payment",
+      "Delivery methods: Standard €4.90 (free above €49), Express €9.90, Store pickup (hides the address)",
+      "'Request invoice' switch: Private (InputCodiceFiscale) / Company (company name, InputPartitaIva, segmented check for 7-character SDI recipient code or PEC) tabs",
+      "Tabbed payment: card (number formatted in groups of 4 with Luhn and network detection, non-expired MM/YY expiry, CVC, cardholder), PayPal, bank transfer with copyable beneficiary, IBAN, reference and amount",
+      "Summary: products with thumbnail, quantity badge and stepper, discount code (BENVENUTO10, CAFFE5) with error and removal, progress bar towards free shipping",
+      "Totals in cents: subtotal, discount, shipping, 'of which 22% VAT' (VAT-inclusive prices as required for B2C), total in display font",
+      "Submit: validation of all fields, notice with the number of errors, scroll and focus to the first invalid field, button with spinner, 'Thank you' screen with order number",
+      "Violet only for selected state, active step, discount and progress; polished dark mode and prefers-reduced-motion"
+    ]
+  }
 }

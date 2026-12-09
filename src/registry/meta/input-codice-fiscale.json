@@ -20,5 +20,21 @@
     "lucide-react"
   ],
   "registryDependencies": [],
-  "new": true
+  "new": true,
+  "en": {
+    "title": "Italian Tax Code Input",
+    "description": "Italian tax code (Codice Fiscale) field with automatic uppercasing, check character verification, omocodia handling, and extraction of sex and date of birth.",
+    "spec": [
+      "Props: value/defaultValue (string), onValueChange(value, info), showDetails, showStructure (default true), hideMessage, invalid + native <input> attributes",
+      "Cleanup while typing: uppercase, only A-Z and 0-9, maximum 16 characters; the caret stays in the correct position (no jumping)",
+      "Immediate positional validation (letters/digits, month letter ABCDEHLMPRST) with a message pointing to the wrong character",
+      "Check character computed with the official odd/even character tables (DM 23/12/1976), modulo 26",
+      "Omocodia: in numeric positions it accepts the letters LMNPQRSTUV and decodes them",
+      "Checks that the birth date exists; day > 40 = female; century inferred from the current year",
+      "7-segment bar (surname, first name, year, month, day, municipality, check) that fills up; active segment in violet",
+      "States: idle / valid (success border and icon) / error (destructive border and ring, aria-invalid); aria-live message linked via aria-describedby",
+      "showDetails: chips with sex, date of birth and age, municipality (cadastral code, 'abroad' if Z) and an Omocodia badge",
+      "Exports parseCodiceFiscale, isValidCodiceFiscale, controlCharCodiceFiscale, cleanCodiceFiscale"
+    ]
+  }
 }

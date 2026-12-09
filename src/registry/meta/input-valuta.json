@@ -18,5 +18,19 @@
     "lucide-react"
   ],
   "registryDependencies": [],
-  "new": true
+  "new": true,
+  "en": {
+    "title": "Currency Input (€)",
+    "description": "Euro amounts formatted the Italian way (1.234,56 €) while typing, with a numeric output value and min/max limits.",
+    "spec": [
+      "Props: value/defaultValue (number | null), onValueChange(number | null), min, max, cents (default true), symbol (default '€'), description, hideMessage, invalid",
+      "Thousands separator '.' and decimal separator ',' applied while typing, caret preserved by counting digits and comma",
+      "The '.' key (including on the numeric keypad) inserts the decimal comma; maximum 2 decimals and 12 integer digits",
+      "Smart paste: accepts '1.234,56 €', '1234.56', '€ 1 234,56', '1,234.56'",
+      "On blur it completes the cents (1.234 → 1.234,00); with cents=false it accepts whole euros only",
+      "Immediate error above the maximum, on blur below the minimum: 'L'importo minimo è 10,00 €'",
+      "Right-aligned text with tabular digits, fixed € symbol on the right, confirmation/error icon on the left",
+      "Exports formatEuro and parseEuro"
+    ]
+  }
 }

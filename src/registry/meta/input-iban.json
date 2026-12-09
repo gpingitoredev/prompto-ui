@@ -19,5 +19,20 @@
     "lucide-react"
   ],
   "registryDependencies": [],
-  "new": true
+  "new": true,
+  "en": {
+    "title": "IBAN Input",
+    "description": "IBAN field with 4-character grouping, mod-97 validation for the whole SEPA area, country flag, Paste button, and CIN/ABI/CAB details.",
+    "spec": [
+      "Props: value/defaultValue (IBAN without spaces), onValueChange(value, info), showPaste (default true), showDetails (default true), hideMessage, invalid",
+      "Real-time formatting in groups of 4 with no caret jumps; Backspace on a space deletes the previous character",
+      "Expected length for each SEPA country (IT 27, DE 22, FR 27, ...); input truncated to the country length",
+      "ISO 13616 validation: country code, check digits, mod-97 computed in blocks (no BigInt)",
+      "Country emoji flag on the left (bank icon until the country is known)",
+      "For Italian and Sammarinese IBANs: structure check (CIN letter, ABI/CAB digits) and a CIN / ABI / CAB / Account grid; bank name for the main ABI codes",
+      "'Paste' button using navigator.clipboard.readText and an error message if the clipboard is not accessible",
+      "Clear messages: missing characters, non-SEPA country, wrong check code",
+      "Exports parseIban, isValidIban, formatIban, cleanIban, ibanMod97, SEPA_COUNTRIES"
+    ]
+  }
 }

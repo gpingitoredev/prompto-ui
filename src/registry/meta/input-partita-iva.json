@@ -19,5 +19,20 @@
     "lucide-react"
   ],
   "registryDependencies": [],
-  "new": true
+  "new": true,
+  "en": {
+    "title": "Italian VAT Number Input",
+    "description": "Italian VAT number (Partita IVA) field with 11 digits, the official check algorithm, and an optional IT prefix.",
+    "spec": [
+      "Props: value/defaultValue (the 11 digits only), onValueChange(value, info), showPrefix (default true), hideMessage, invalid",
+      "Automatically accepts and strips a pasted or typed 'IT' prefix; digits only, maximum 11, stable caret",
+      "'IT' prefix shown as a fixed label on the left of the field",
+      "Check digit using the Luhn formula (digits in even positions doubled, -9 if > 9)",
+      "Rejects registration numbers made up of only zeros",
+      "info.vat returns the full number 'IT01234567897' for VIES and invoices",
+      "'8/11 digits' counter while typing; error shown on blur or when the field is complete",
+      "Animated confirmation/error icon, aria-invalid and aria-live message",
+      "Exports parsePartitaIva, isValidPartitaIva, checkDigitPartitaIva, cleanPartitaIva"
+    ]
+  }
 }
