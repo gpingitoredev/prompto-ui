@@ -10,6 +10,30 @@
       "description": "Sezioni espandibili, ognuna apribile indipendentemente."
     },
     {
+      "name": "agent-plan",
+      "type": "registry:ui",
+      "title": "Agent Plan",
+      "description": "Il piano dell'agente come checklist che si aggiorna dal vivo: passi con stato, sotto-passi, tempo per passo e barra di avanzamento, comprimibile."
+    },
+    {
+      "name": "agent-workspace",
+      "type": "registry:block",
+      "title": "Spazio di lavoro agente",
+      "description": "Interfaccia di un agente autonomo: conversazione con piano che avanza da solo e approvazioni inline, pannello Computer con browser, terminale e file, barra di stato con tempo, pausa, ripresa e stop."
+    },
+    {
+      "name": "ai-composer",
+      "type": "registry:ui",
+      "title": "AI Composer",
+      "description": "Barra di input di punta per assistenti AI: comandi con “/”, menzioni con “@” come chip inline, allegati, strumenti attivabili, selettore modello e Invio/Stop. Varianti floating, docked e compact."
+    },
+    {
+      "name": "ai-loader",
+      "type": "registry:ui",
+      "title": "AI Loader",
+      "description": "Indicatori di stato dell'assistente: sfera violet che respira, testo con riflesso che ruota i messaggi, puntini e anelli pulsanti."
+    },
+    {
       "name": "alert",
       "type": "registry:ui",
       "title": "Alert",
@@ -38,6 +62,18 @@
       "type": "registry:block",
       "title": "App chat AI",
       "description": "App di chat AI completa a tutta pagina: cronologia raggruppata, schermata iniziale con suggerimenti e risposte in streaming con ragionamento, strumenti e fonti."
+    },
+    {
+      "name": "approval-card",
+      "type": "registry:ui",
+      "title": "Approval Card",
+      "description": "Richiesta di permesso per un'azione dell'agente: livello di rischio colorato, dettagli espandibili, Consenti una volta / sempre / Nega con scorciatoie da tastiera."
+    },
+    {
+      "name": "artifact",
+      "type": "registry:ui",
+      "title": "Artifact",
+      "description": "Card per un artefatto generato dall'AI (documento, codice, grafico, pagina web) con versioni navigabili, azioni e pannello laterale ridimensionabile con Anteprima e Codice."
     },
     {
       "name": "avatar",
@@ -94,6 +130,12 @@
       "description": "Messaggio di chat utente/assistente con avatar, nome, ora, markdown leggero, blocchi di codice copiabili, azioni al passaggio e indicatore di scrittura."
     },
     {
+      "name": "chat-widget",
+      "type": "registry:block",
+      "title": "Widget chat assistenza",
+      "description": "Sito di una torrefazione italiana con il widget di assistenza clienti in basso a destra: bolla con non letti, pannello chat animato con assistente AI, risposte rapide, passaggio a operatore umano e valutazione finale."
+    },
+    {
       "name": "checkbox",
       "type": "registry:ui",
       "title": "Checkbox",
@@ -104,6 +146,12 @@
       "type": "registry:block",
       "title": "Checkout Italia",
       "description": "Checkout e-commerce italiano a due colonne con indirizzo, fattura elettronica (codice fiscale o partita IVA con SDI/PEC), carta, PayPal o bonifico e riepilogo con IVA 22%."
+    },
+    {
+      "name": "code-block",
+      "type": "registry:ui",
+      "title": "Code Block",
+      "description": "Blocco di codice per le risposte AI: barra con file e linguaggio, numeri di riga, righe evidenziate, evidenziazione sintattica leggera, copia, a capo, compressione e streaming."
     },
     {
       "name": "combobox",
@@ -118,6 +166,12 @@
       "description": "Palette comandi componibile con ricerca fuzzy a punteggio, gruppi, scorciatoie e modale ⌘K."
     },
     {
+      "name": "context-meter",
+      "type": "registry:ui",
+      "title": "Context Meter",
+      "description": "Indicatore della finestra di contesto: anello o barra con percentuale e popover con ripartizione dei token e costo stimato in euro."
+    },
+    {
       "name": "contribution-heatmap",
       "type": "registry:ui",
       "title": "Contribution Heatmap",
@@ -128,6 +182,12 @@
       "type": "registry:ui",
       "title": "Cookie Banner",
       "description": "Banner cookie conforme alle linee guida del Garante Privacy: Rifiuta e Accetta con pari evidenza, preferenze per categoria e scelta memorizzata."
+    },
+    {
+      "name": "copilot-sidebar",
+      "type": "registry:block",
+      "title": "Copilota laterale",
+      "description": "Gestionale ordini con un pannello Copilota agganciato a destra, ridimensionabile e richiudibile con ⌘J: conosce la riga che stai guardando e risponde con azioni che modificano la pagina, annullabili."
     },
     {
       "name": "copy-button",
@@ -178,6 +238,12 @@
       "description": "Finestra modale accessibile con focus trap, chiusura con Escape o click fuori, blocco dello scroll e animazioni di entrata e uscita."
     },
     {
+      "name": "diff-viewer",
+      "type": "registry:ui",
+      "title": "Diff Viewer",
+      "description": "Confronto prima/dopo di testo o codice proposto dall'AI: vista unificata e affiancata, parole cambiate evidenziate, contatori +N −M e Accetta / Rifiuta."
+    },
+    {
       "name": "dock",
       "type": "registry:ui",
       "title": "Dock",
@@ -214,6 +280,12 @@
       "description": "Area di caricamento con trascina e rilascia, validazione di tipo, dimensione e numero, elenco file con anteprime e avanzamento."
     },
     {
+      "name": "follow-ups",
+      "type": "registry:ui",
+      "title": "Follow-ups",
+      "description": "Domande di approfondimento suggerite dopo una risposta: elenco verticale con freccia e animazione in entrata scaglionata."
+    },
+    {
       "name": "funzionalita",
       "type": "registry:block",
       "title": "Griglia funzionalità bento",
@@ -226,10 +298,22 @@
       "description": "Sfondo decorativo a griglia in SVG, con celle evidenziate, linee tratteggiate e sfumatura radiale."
     },
     {
+      "name": "image-generation",
+      "type": "registry:ui",
+      "title": "Image Generation",
+      "description": "Generazione di immagini: griglia da 1, 2 o 4 con caricamento progressivo (sfocatura che si risolve e percentuale), prompt sotto, azioni per immagine e ingrandimento in dialog."
+    },
+    {
       "name": "impostazioni",
       "type": "registry:block",
       "title": "Impostazioni account",
       "description": "Pagina impostazioni con navigazione laterale, profilo con avatar, preferenze con switch e zona pericolo."
+    },
+    {
+      "name": "inline-ai-edit",
+      "type": "registry:ui",
+      "title": "Inline AI Edit",
+      "description": "Toolbar fluttuante sopra il testo selezionato: Migliora, Accorcia, Allunga, Correggi, Traduci e Tono, con anteprima in streaming e Accetta / Rifiuta / Riprova."
     },
     {
       "name": "input",
@@ -322,6 +406,18 @@
       "description": "Scorrimento infinito orizzontale o verticale, con pausa al passaggio del mouse e bordi sfumati."
     },
     {
+      "name": "message-branch",
+      "type": "registry:ui",
+      "title": "Message Branch",
+      "description": "Navigatore fra versioni alternative di una risposta “‹ 2/3 ›” con transizione, e modifica inline del messaggio utente (Annulla / Invia) che crea un nuovo ramo."
+    },
+    {
+      "name": "message-feedback",
+      "type": "registry:ui",
+      "title": "Message Feedback",
+      "description": "Pollice su/giù per le risposte: dopo 👎 si apre un piccolo modulo con motivi rapidi e commento, e l'invio mostra un ringraziamento animato."
+    },
+    {
       "name": "model-selector",
       "type": "registry:ui",
       "title": "Model Selector",
@@ -374,6 +470,12 @@
       "type": "registry:ui",
       "title": "Prompt Input",
       "description": "Campo di prompt per chat AI: textarea che cresce, allegati con anteprima, selettore modello, microfono, contatore e pulsante Invia/Stop."
+    },
+    {
+      "name": "prompt-library",
+      "type": "registry:ui",
+      "title": "Prompt Library",
+      "description": "Galleria di template di prompt con categorie, ricerca, variabili {{nome}} evidenziate e un piccolo form con anteprima dal vivo prima dell'invio."
     },
     {
       "name": "radio-group",
@@ -434,6 +536,12 @@
       "type": "registry:ui",
       "title": "Skeleton",
       "description": "Segnaposto animato da mostrare durante il caricamento dei contenuti."
+    },
+    {
+      "name": "slash-command-menu",
+      "type": "registry:ui",
+      "title": "Slash Command Menu",
+      "description": "Menu “/” riutilizzabile: popover ancorato al cursore o a un elemento, filtro, gruppi, icone, descrizioni e scorciatoie da tastiera."
     },
     {
       "name": "slider",
@@ -508,6 +616,12 @@
       "description": "Campo per inserire più tag con Invio o virgola, suggerimenti, validazione e limite massimo."
     },
     {
+      "name": "terminal",
+      "type": "registry:ui",
+      "title": "Terminal",
+      "description": "Output dei comandi eseguiti dall'agente in una finestra stile terminale: prompt, righe in streaming, stdout/stderr colorati, exit code, durata, copia e compressione."
+    },
+    {
       "name": "text-reveal",
       "type": "registry:ui",
       "title": "Text Reveal",
@@ -572,6 +686,18 @@
       "type": "registry:ui",
       "title": "Voice Input",
       "description": "Pulsante microfono che si espande in una pillola di registrazione con forma d'onda animata e timer."
+    },
+    {
+      "name": "voice-orb",
+      "type": "registry:ui",
+      "title": "Voice Orb",
+      "description": "Modalità vocale a pannello o a tutto schermo: grande sfera animata su Canvas che reagisce ad ascolto, pensiero e risposta, sottotitoli live e pulsanti muto, termina e tastiera."
+    },
+    {
+      "name": "web-results",
+      "type": "registry:ui",
+      "title": "Web Results",
+      "description": "Risultati della ricerca web dell'assistente in elenco o carosello: favicon, titolo, dominio, estratto e data, con stato “Ricerca in corso”, query in chip e skeleton."
     }
   ]
 }

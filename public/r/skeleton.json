@@ -16,7 +16,7 @@
     {
       "path": "registry/ui/skeleton.tsx",
       "type": "registry:ui",
-      "content": "import * as React from \"react\"\nimport { cn } from \"@/lib/utils\"\n\nexport function Skeleton({ className, ...props }: React.ComponentProps<\"div\">) {\n  return (\n    <div\n      data-slot=\"skeleton\"\n      aria-hidden=\"true\"\n      className={cn(\"animate-pulse rounded-md bg-accent motion-reduce:animate-none dark:bg-accent/70\", className)}\n      {...props}\n    />\n  )\n}\n"
+      "content": "import * as React from \"react\"\nimport { cn } from \"@/lib/utils\"\n\nexport function Skeleton({ className, ...props }: React.ComponentProps<\"div\">) {\n  return (\n    <div\n      data-slot=\"skeleton\"\n      aria-hidden=\"true\"\n      className={cn(\"animate-pulse rounded-lg bg-muted motion-reduce:animate-none dark:bg-input/40\", className)}\n      {...props}\n    />\n  )\n}\n"
     },
     {
       "path": "lib/utils.ts",
