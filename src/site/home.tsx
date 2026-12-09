@@ -18,7 +18,6 @@ export function Home() {
     <div className="flex flex-col">
       <Intro />
       <Hero />
-      <Stack />
       <ThreeWays />
       <Showcase />
       <PromptSection />
@@ -91,7 +90,20 @@ function Hero() {
           ))}
         </p>
       </div>
-      <div style={enter(5)}>
+      <div style={enter(5)} className="mx-auto mt-12 flex max-w-6xl flex-col items-center gap-4 px-4">
+        <p className="text-[11px] font-medium tracking-[0.24em] text-muted-foreground uppercase">{t.worksWith}</p>
+        <ul className="flex flex-wrap items-center justify-center gap-2">
+          {STACK_LOGOS.map((logo) => (
+            <li key={logo.id}>
+              <span className="flex h-9 items-center gap-1.5 rounded-full bg-background/70 py-1 pr-3.5 pl-2 text-[13px] font-medium text-foreground/85 shadow-[0_0_0_1px_var(--border),0_1px_2px_rgb(0_0_0/0.04)] backdrop-blur transition-transform duration-200 hover:-translate-y-0.5 dark:bg-white/[0.05]">
+                <BrandIcon logo={logo} colored className="size-5" />
+                {logo.name}
+              </span>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div style={enter(6)}>
         <HeroStage />
       </div>
     </section>
@@ -113,31 +125,6 @@ function InstallPill({ label }: { label: string }) {
   )
 }
 
-/* ─────────────── Funziona con ─────────────── */
-function Stack() {
-  const t = useT().home
-  return (
-    <section className="border-b">
-      <div className="mx-auto flex max-w-7xl flex-col items-center gap-6 px-4 py-10">
-        <p className="text-xs font-medium tracking-[0.2em] text-muted-foreground uppercase">{t.worksWith}</p>
-        <ul className="flex flex-wrap items-center justify-center gap-x-9 gap-y-5">
-          {STACK_LOGOS.map((logo) => (
-            <li key={logo.id}>
-              <span
-                className="group flex items-center gap-2 text-foreground/55 transition-colors duration-300 hover:text-foreground"
-                style={{ "--logo": logo.color ?? "currentColor" } as React.CSSProperties}
-                title={logo.name}
-              >
-                <BrandIcon logo={logo} className="size-[22px] transition-colors duration-300 group-hover:text-[var(--logo)]" />
-                <span className="font-display text-[15px] font-medium tracking-tight">{logo.name}</span>
-              </span>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </section>
-  )
-}
 
 /* ─────────────── Tre modi ─────────────── */
 function SectionTitle({ eyebrow, title, desc, center }: { eyebrow: string; title: React.ReactNode; desc?: string; center?: boolean }) {
