@@ -2,6 +2,7 @@ import { Header } from "@/site/header"
 import { Home } from "@/site/home"
 import { DocsLayout } from "@/site/docs"
 import { BlockFullView, BlocksPage } from "@/site/blocks"
+import { AiPage } from "@/site/ai"
 import { useRoute } from "@/site/router"
 import { GithubIcon, Logo, useTheme } from "@/site/shared"
 import { href } from "@/site/router"
@@ -28,6 +29,7 @@ function Site() {
   if (!section) page = <Home />
   else if (section === "docs" || section === "componenti") page = <DocsLayout route={route} />
   else if (section === "blocchi") page = <BlocksPage category={a} />
+  else if (section === "ai") page = <AiPage />
   else page = <Home />
 
   return (
