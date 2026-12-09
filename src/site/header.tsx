@@ -6,6 +6,7 @@ import { SITE } from "./config"
 import { GithubIcon, Logo } from "./shared"
 import { href } from "./router"
 import { CommandMenu } from "./command-menu"
+import { MobileNav } from "./mobile-nav"
 import { LANGS, useI18n } from "./i18n"
 
 const NAV = [
@@ -37,6 +38,7 @@ export function Header({ route, dark, setDark }: { route: string[]; dark: boolea
   return (
     <header className="sticky top-0 z-40 w-full bg-background/90 backdrop-blur supports-[backdrop-filter]:bg-background/70">
       <div className="mx-auto flex h-14 max-w-[1400px] items-center gap-2 px-4 md:px-6">
+        <MobileNav nav={NAV} path={path} />
         <a href={href()} aria-label={SITE.name} className="mr-4 flex items-center">
           <Logo showText className="[&>span:last-child]:hidden sm:[&>span:last-child]:inline" />
         </a>
