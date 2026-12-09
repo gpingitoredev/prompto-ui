@@ -1,167 +1,167 @@
-"""Genera gli asset del brand Prompto UI (SVG puliti, senza font esterni per il logo).
+"""Prompto UI — brand kit v2 (stile elegante: fondo scuro, un solo colore, icona piatta).
 
 Uso:  python3 brand/build_brand.py
-Il logotipo è disegnato con tratti geometrici (nessun font richiesto),
-così funziona identico ovunque e si apre modificabile in Illustrator.
+Genera brand/src/prompto-master.svg: un'unica tela con tutte le tavole,
+da aprire in Illustrator (font Montserrat). Gli SVG finali si esportano
+da Illustrator con il testo convertito in tracciati.
 """
 from pathlib import Path
 
-OUT = Path(__file__).parent
+OUT = Path(__file__).parent / "src"
+OUT.mkdir(exist_ok=True)
 
-# ── Palette ─────────────────────────────────────────────
-VIOLET = "#6D28FF"
-MAGENTA = "#D026C8"
-CORAL = "#FF5F45"
-AMBER = "#FFB23E"
-INK = "#0E0B1A"
-PAPER = "#FAF8FF"
-PALETTE = [
-    ("Violet", VIOLET), ("Magenta", MAGENTA), ("Coral", CORAL),
-    ("Amber", AMBER), ("Ink", INK), ("Paper", PAPER),
-]
+# ── Palette: neutri + UN solo colore secondario ─────────
+INK = "#07070B"
+GRAPHITE = "#14141B"
+SILVER = "#C9C9D2"
+WHITE = "#FFFFFF"
+ACCENT = "#7B61FF"   # Violet — unico colore del brand
+PALETTE = [("Ink", INK), ("Graphite", GRAPHITE), ("Silver", SILVER), ("White", WHITE), ("Violet", ACCENT)]
+
+FONT = "font-family=\"Montserrat-Regular, Montserrat\" font-weight=\"400\""
+FONT_MED = "font-family=\"Montserrat-Medium, Montserrat\" font-weight=\"500\""
 
 
-def grad_defs(prefix: str) -> str:
-    """Gradiente del brand (135°) + luce morbida in alto a sinistra."""
+def defs() -> str:
     return f"""
-    <linearGradient id="{prefix}-g" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="{VIOLET}"/>
-      <stop offset="0.55" stop-color="{MAGENTA}"/>
-      <stop offset="1" stop-color="{CORAL}"/>
-    </linearGradient>
-    <radialGradient id="{prefix}-hl" cx="0.22" cy="0.12" r="0.75">
-      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.38"/>
-      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    <radialGradient id="glow-tr" cx="1" cy="0" r="1.05">
+      <stop offset="0" stop-color="{ACCENT}" stop-opacity="0.85"/>
+      <stop offset="0.45" stop-color="{ACCENT}" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="{ACCENT}" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow-bl" cx="0" cy="1" r="0.6">
+      <stop offset="0" stop-color="{ACCENT}" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="{ACCENT}" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="silver" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="{WHITE}"/>
+      <stop offset="1" stop-color="{SILVER}"/>
+    </linearGradient>"""
+
+
+def glow(gid, x, y, w, h):
+    """Bagliore viola dall'angolo in alto a destra + riflesso tenue in basso a sinistra."""
+    r1 = max(w, h) * 0.72
+    r2 = max(w, h) * 0.55
+    return f"""
+    <radialGradient id="{gid}-tr" gradientUnits="userSpaceOnUse" cx="{x:g}" cy="{y:g}" r="{r1:g}">
+      <stop offset="0" stop-color="{ACCENT}" stop-opacity="0.62"/>
+      <stop offset="1" stop-color="{ACCENT}" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="{gid}-bl" gradientUnits="userSpaceOnUse" cx="{x:g}" cy="{y + h:g}" r="{r2:g}">
+      <stop offset="0" stop-color="{ACCENT}" stop-opacity="0.3"/>
+      <stop offset="1" stop-color="{ACCENT}" stop-opacity="0"/>
     </radialGradient>"""
 
 
-def icon(prefix: str, x=0, y=0, size=512) -> str:
-    """Icona: squircle sfumato con prompt '›_' bianco. Disegnata su 512."""
+GLOWS = []
+
+
+def background(x, y, w, h, name):
+    GLOWS.append(glow(name, x, y, w, h))
+    return f"""
+  <g id="{name}">
+    <rect x="{x}" y="{y}" width="{w}" height="{h}" fill="{INK}"/>
+    <rect x="{x}" y="{y}" width="{w}" height="{h}" fill="url(#{name}-tr)" transform="translate({2 * x + w:g} 0) scale(-1 1)"/>
+    <rect x="{x}" y="{y}" width="{w}" height="{h}" fill="url(#{name}-bl)"/>
+  </g>"""
+
+
+def mark(x, y, size, color, name="simbolo", accent=ACCENT):
+    """Simbolo '›_' costruito come un nastro piegato (2D a due facce) + cursore.
+
+    Box 100x100. Il braccio superiore è pieno, quello inferiore è la faccia in
+    ombra (stesso colore, 45%): la piega dà profondità senza sfumature.
+    Il cursore è l'unico tocco di colore. Lo spessore perpendicolare dei bracci
+    (~15.4) è uguale all'altezza del cursore, così tutto ha lo stesso peso.
+    """
+    s = size / 100
+    return f"""
+  <g id="{name}" transform="translate({x:g} {y:g}) scale({s:g})">
+    <path d="M14 14 H34 L64 50 H44 Z" fill="{color}"/>
+    <path d="M44 50 H64 L34 86 H14 Z" fill="{color}" fill-opacity="0.45"/>
+    <rect x="68" y="70.6" width="22" height="15.4" rx="2.5" fill="{accent}"/>
+  </g>"""
+
+
+def lockup(x, cy, fs, text_fill, mark_color, ui_color, name):
+    """Simbolo + 'Prompto UI'. x = sinistra, cy = centro verticale, fs = corpo del testo."""
+    cap = fs * 0.70                     # altezza maiuscole Montserrat
+    msize = cap * 1.62                  # simbolo un po' più alto delle maiuscole
+    gap = fs * 0.22
+    base = cy + cap / 2
+    return (f'<g id="{name}">'
+            + mark(x, cy - msize / 2, msize, mark_color, name + "-simbolo")
+            + f'<text x="{x + msize + gap:g}" y="{base:g}" {FONT} font-size="{fs:g}" letter-spacing="{fs * -0.01:g}" fill="{text_fill}">Prompto'
+              f'<tspan fill="{ui_color}"> UI</tspan></text></g>')
+
+
+def label(x, y, txt, size=13, op=0.55, anchor="start"):
+    return (f'<text x="{x}" y="{y}" {FONT_MED} font-size="{size}" letter-spacing="{size * 0.25:g}" '
+            f'fill="{WHITE}" fill-opacity="{op}" text-anchor="{anchor}">{txt}</text>')
+
+
+def app_icon(x, y, size, name):
+    GLOWS.append(glow(name, 0, 0, 512, 512))
     s = size / 512
     return f"""
-  <g id="{prefix}-icona" transform="translate({x} {y}) scale({s:g})">
-    <rect width="512" height="512" rx="116" fill="url(#{prefix}-g)"/>
-    <rect width="512" height="512" rx="116" fill="url(#{prefix}-hl)"/>
-    <path d="M150 176 L232 256 L150 336" fill="none" stroke="#FFFFFF" stroke-width="46" stroke-linecap="round" stroke-linejoin="round"/>
-    <rect x="276" y="314" width="108" height="44" rx="22" fill="#FFFFFF"/>
-  </g>"""
+  <g id="{name}" transform="translate({x:g} {y:g}) scale({s:g})">
+    <rect width="512" height="512" rx="116" fill="{GRAPHITE}"/>
+    <rect width="512" height="512" rx="116" fill="url(#{name}-tr)" transform="translate(512 0) scale(-1 1)"/>
+    <rect x="1" y="1" width="510" height="510" rx="115" fill="none" stroke="{WHITE}" stroke-opacity="0.10" stroke-width="2"/>""" \
+        + mark(106, 106, 300, WHITE, name + "-simbolo") + "\n  </g>"
 
 
-def wordmark(prefix: str, color: str, pill: str, x=0, y=0, scale=1.0, pill_opacity=1.0) -> str:
-    """Logotipo 'prompto' a tratti geometrici + pillola 'ui'. Box ~282x51, baseline y=50."""
-    sw = 6
-    letters = (
-        # p
-        "M3 25 V60 M3 36 a11 11 0 1 0 22 0 a11 11 0 1 0 -22 0 "
-        # r
-        "M37 25 V47 M37 36 a11 11 0 0 1 11 -11 "
-        # o
-        "M58 36 a11 11 0 1 0 22 0 a11 11 0 1 0 -22 0 "
-        # m
-        "M92 25 V47 M92 33 a8 8 0 0 1 16 0 V47 M108 33 a8 8 0 0 1 16 0 V47 "
-        # p
-        "M136 25 V60 M136 36 a11 11 0 1 0 22 0 a11 11 0 1 0 -22 0 "
-        # t
-        "M173 15 V40 a10 10 0 0 0 10 10 M167 25 H182 "
-        # o
-        "M192 36 a11 11 0 1 0 22 0 a11 11 0 1 0 -22 0"
-    )
-    ui = "M240 25 V39 a8 8 0 0 0 16 0 M256 25 V47 M268 31 V47"
-    return f"""
-  <g id="{prefix}-logotipo" transform="translate({x} {y}) scale({scale:g})">
-    <path d="{letters}" fill="none" stroke="{color}" stroke-width="{sw}" stroke-linecap="round" stroke-linejoin="round"/>
-    <rect x="228" y="16" width="54" height="40" rx="13" fill="{pill}" fill-opacity="{pill_opacity:g}"/>
-    <path d="{ui}" fill="none" stroke="#FFFFFF" stroke-width="{sw}" stroke-linecap="round" stroke-linejoin="round"/>
-    <circle cx="268" cy="23" r="3.4" fill="#FFFFFF"/>
-  </g>"""
-
-
-def svg(w, h, body, defs="") -> str:
-    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}">'
-            f"<defs>{defs}\n</defs>{body}\n</svg>\n")
-
-
-def lockup(prefix, ink, w=420):
-    """Icona + logotipo affiancati (altezza 64)."""
-    return icon(prefix, 0, 0, 64) + wordmark(prefix, ink, f"url(#{prefix}-g)", 84, 0, 1.0)
-
-
-def main():
-    # 1. Icona (app icon / favicon)
-    (OUT / "prompto-icon.svg").write_text(svg(512, 512, icon("p"), grad_defs("p")))
-    # 2. Logo orizzontale chiaro e scuro
-    (OUT / "prompto-logo.svg").write_text(svg(370, 64, lockup("p", INK), grad_defs("p")))
-    (OUT / "prompto-logo-dark.svg").write_text(svg(370, 64, lockup("p", "#FFFFFF"), grad_defs("p")))
-    # 3. Sfondo sfumato (hero / social / slide)
-    (OUT / "prompto-background.svg").write_text(svg(1920, 1080, background(1920, 1080), bg_defs()))
-    # 4. Tavola del brand (si apre in Illustrator)
-    (OUT / "prompto-brand-board.svg").write_text(board())
-
-
-def bg_defs():
-    return f"""
-    <radialGradient id="bg-a" cx="0.18" cy="0.2" r="0.6">
-      <stop offset="0" stop-color="{VIOLET}" stop-opacity="0.95"/><stop offset="1" stop-color="{VIOLET}" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="bg-b" cx="0.85" cy="0.25" r="0.55">
-      <stop offset="0" stop-color="{MAGENTA}" stop-opacity="0.8"/><stop offset="1" stop-color="{MAGENTA}" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="bg-c" cx="0.62" cy="1.05" r="0.6">
-      <stop offset="0" stop-color="{CORAL}" stop-opacity="0.85"/><stop offset="1" stop-color="{CORAL}" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="bg-d" cx="0.05" cy="0.95" r="0.35">
-      <stop offset="0" stop-color="{AMBER}" stop-opacity="0.45"/><stop offset="1" stop-color="{AMBER}" stop-opacity="0"/>
-    </radialGradient>"""
-
-
-def background(w, h):
-    return f"""
-  <g id="sfondo-sfumato">
-    <rect width="{w}" height="{h}" fill="{INK}"/>
-    <rect width="{w}" height="{h}" fill="url(#bg-a)"/>
-    <rect width="{w}" height="{h}" fill="url(#bg-b)"/>
-    <rect width="{w}" height="{h}" fill="url(#bg-c)"/>
-  </g>"""
-
-
-def board():
+def board(ox=0, oy=0):
     W, H = 1600, 1000
-    font = "font-family=\"Avenir Next, Helvetica Neue, sans-serif\""
-    parts = [background(W, H)]
-    # hero: icona + logotipo grande
-    parts.append(icon("b", 120, 150, 300))
-    parts.append(wordmark("b", "#FFFFFF", "#FFFFFF", 490, 205, 3.4, 0.22))
-    parts.append(f'<text x="494" y="478" {font} font-size="30" font-weight="500" fill="#FFFFFF" fill-opacity="0.85">'
-                 "Componenti pronti. Copia il codice o copia il prompt.</text>")
+    p = [background(ox, oy, W, H, "tavola-sfondo")]
+    p.append(lockup(ox + 330, oy + 430, 130, "#F4F4F7", WHITE, ACCENT, "tavola-logo"))
+    p.append(f'<text x="{ox + 800}" y="{oy + 575}" {FONT} font-size="24" fill="{SILVER}" fill-opacity="0.75" text-anchor="middle">'
+             "Componenti pronti. Copia il codice o copia il prompt.</text>")
+    # piè di pagina: palette + icona
+    p.append(label(ox + 120, oy + 820, "PALETTE"))
+    for i, (n, c) in enumerate(PALETTE):
+        cx = ox + 140 + i * 74
+        ring = f' stroke="{WHITE}" stroke-opacity="0.22" stroke-width="1.2"' if c in (INK, GRAPHITE) else ""
+        p.append(f'<g id="colore-{n.lower()}"><circle cx="{cx}" cy="{oy + 868}" r="20" fill="{c}"{ring}/>'
+                 + label(cx, oy + 912, c.upper(), 10, 0.5, "middle") + "</g>")
+    p.append(label(ox + 1480, oy + 820, "PROMPTO UI · BRAND KIT v3", anchor="end"))
+    p.append(app_icon(ox + 1416, oy + 840, 64, "tavola-icona"))
+    return "".join(p)
 
-    # palette
-    y = 560
-    parts.append(f'<text x="120" y="{y - 22}" {font} font-size="15" font-weight="600" letter-spacing="3" fill="#FFFFFF" fill-opacity="0.7">PALETTE</text>')
-    for i, (name, hexv) in enumerate(PALETTE):
-        x = 120 + i * 118
-        stroke = ' stroke="#FFFFFF" stroke-opacity="0.25" stroke-width="1.5"' if hexv == INK else ""
-        parts.append(f'<g id="colore-{name.lower()}"><rect x="{x}" y="{y}" width="100" height="100" rx="22" fill="{hexv}"{stroke}/>'
-                     f'<text x="{x}" y="{y + 128}" {font} font-size="16" font-weight="600" fill="#FFFFFF">{name}</text>'
-                     f'<text x="{x}" y="{y + 150}" {font} font-size="14" fill="#FFFFFF" fill-opacity="0.65">{hexv}</text></g>')
 
-    # icona a varie dimensioni
-    parts.append(f'<text x="880" y="{y - 22}" {font} font-size="15" font-weight="600" letter-spacing="3" fill="#FFFFFF" fill-opacity="0.7">ICONA</text>')
-    x = 880
-    for s in (128, 64, 32, 16):
-        parts.append(icon(f"b", x, y + (128 - s), s))
-        x += s + 28
+# ── Layout della tela master (coordinate in pt) ─────────
+LAYOUT = {
+    "board": (0, 0, 1600, 1000),          # Tavola 1  Brand board
+    "story": (0, 1100, 1080, 1920),       # Tavola 2  Story 9:16
+    "logo-dark": (1200, 1100, 900, 300),  # Tavola 3  Logo su scuro
+    "logo-light": (1200, 1500, 900, 300), # Tavola 4  Logo su chiaro
+    "app-icon": (1200, 1900, 512, 512),   # Tavola 5  Icona app
+    "mark": (1800, 1900, 200, 200),       # Tavola 6  Simbolo (trasparente)
+}
 
-    # card chiara con logo su bianco
-    parts.append(f'<g id="card-chiara"><rect x="880" y="770" width="600" height="140" rx="28" fill="{PAPER}"/>'
-                 + wordmark("b", INK, "url(#b-g)", 920, 812, 1.0).replace('id="b-logotipo"', 'id="b-logotipo-chiaro"')
-                 + icon("b", 1366, 806, 64).replace('id="b-icona"', 'id="b-icona-chiara"')
-                 + "</g>")
-    parts.append(f'<text x="120" y="880" {font} font-size="15" font-weight="600" letter-spacing="3" fill="#FFFFFF" fill-opacity="0.7">PROMPTO UI · BRAND KIT v1</text>')
 
-    defs = grad_defs("b") + bg_defs()
-    return svg(W, H, "".join(parts), defs)
+def master():
+    p = [board(0, 0)]
+    x, y, w, h = LAYOUT["story"]
+    p.append(background(x, y, w, h, "story-sfondo"))
+    p.append(lockup(x + 150, y + h / 2, 118, "#F4F4F7", WHITE, ACCENT, "story-logo"))
+    x, y, w, h = LAYOUT["logo-dark"]
+    p.append(f'<rect id="logo-scuro-fondo" x="{x}" y="{y}" width="{w}" height="{h}" fill="{INK}"/>')
+    p.append(lockup(x + 150, y + h / 2, 84, WHITE, WHITE, ACCENT, "logo-scuro"))
+    x, y, w, h = LAYOUT["logo-light"]
+    p.append(f'<rect id="logo-chiaro-fondo" x="{x}" y="{y}" width="{w}" height="{h}" fill="{WHITE}"/>')
+    p.append(lockup(x + 150, y + h / 2, 84, INK, INK, ACCENT, "logo-chiaro"))
+    x, y, w, h = LAYOUT["app-icon"]
+    p.append(app_icon(x, y, w, "icona-app"))
+    x, y, w, h = LAYOUT["mark"]
+    p.append(mark(x, y, w, WHITE, "simbolo-solo"))
+    W, H = 2100, 3020
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}">'
+            f"<defs>{''.join(GLOWS)}\n</defs>{''.join(p)}\n</svg>\n")
 
 
 if __name__ == "__main__":
-    main()
-    print("ok")
+    body = master()
+    (OUT / "prompto-brand-v3b.svg").write_text(body)
+    print(OUT / "prompto-brand-v3b.svg")

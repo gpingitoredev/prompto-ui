@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Livello_1" data-name="Livello 1" xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200">
+  <g id="simbolo-solo">
+    <path d="M36,40l68,60-68,60" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="26"/>
+    <path d="M137,147h34c7.18,0,13,5.82,13,13h0c0,7.18-5.82,13-13,13h-34c-7.18,0-13-5.82-13-13h0C124,152.82,129.82,147,137,147Z" fill="#fff"/>
+  </g>
+</svg>

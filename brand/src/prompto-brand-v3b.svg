@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2100 3020" width="2100" height="3020"><defs>
+    <radialGradient id="tavola-sfondo-tr" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1152">
+      <stop offset="0" stop-color="#7B61FF" stop-opacity="0.62"/>
+      <stop offset="1" stop-color="#7B61FF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="tavola-sfondo-bl" gradientUnits="userSpaceOnUse" cx="0" cy="1000" r="880">
+      <stop offset="0" stop-color="#7B61FF" stop-opacity="0.3"/>
+      <stop offset="1" stop-color="#7B61FF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="tavola-icona-tr" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="368.64">
+      <stop offset="0" stop-color="#7B61FF" stop-opacity="0.62"/>
+      <stop offset="1" stop-color="#7B61FF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="tavola-icona-bl" gradientUnits="userSpaceOnUse" cx="0" cy="512" r="281.6">
+      <stop offset="0" stop-color="#7B61FF" stop-opacity="0.3"/>
+      <stop offset="1" stop-color="#7B61FF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="story-sfondo-tr" gradientUnits="userSpaceOnUse" cx="0" cy="1100" r="1382.4">
+      <stop offset="0" stop-color="#7B61FF" stop-opacity="0.62"/>
+      <stop offset="1" stop-color="#7B61FF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="story-sfondo-bl" gradientUnits="userSpaceOnUse" cx="0" cy="3020" r="1056">
+      <stop offset="0" stop-color="#7B61FF" stop-opacity="0.3"/>
+      <stop offset="1" stop-color="#7B61FF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="icona-app-tr" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="368.64">
+      <stop offset="0" stop-color="#7B61FF" stop-opacity="0.62"/>
+      <stop offset="1" stop-color="#7B61FF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="icona-app-bl" gradientUnits="userSpaceOnUse" cx="0" cy="512" r="281.6">
+      <stop offset="0" stop-color="#7B61FF" stop-opacity="0.3"/>
+      <stop offset="1" stop-color="#7B61FF" stop-opacity="0"/>
+    </radialGradient>
+</defs>
+  <g id="tavola-sfondo">
+    <rect x="0" y="0" width="1600" height="1000" fill="#07070B"/>
+    <rect x="0" y="0" width="1600" height="1000" fill="url(#tavola-sfondo-tr)" transform="translate(1600 0) scale(-1 1)"/>
+    <rect x="0" y="0" width="1600" height="1000" fill="url(#tavola-sfondo-bl)"/>
+  </g><g id="tavola-logo">
+  <g id="tavola-logo-simbolo" transform="translate(330 356.29) scale(1.4742)">
+    <path d="M14 14 H34 L64 50 H44 Z" fill="#FFFFFF"/>
+    <path d="M44 50 H64 L34 86 H14 Z" fill="#FFFFFF" fill-opacity="0.45"/>
+    <rect x="68" y="70.6" width="22" height="15.4" rx="2.5" fill="#7B61FF"/>
+  </g><text x="506.02" y="475.5" font-family="Montserrat-Regular, Montserrat" font-weight="400" font-size="130" letter-spacing="-1.3" fill="#F4F4F7">Prompto<tspan fill="#7B61FF"> UI</tspan></text></g><text x="800" y="575" font-family="Montserrat-Regular, Montserrat" font-weight="400" font-size="24" fill="#C9C9D2" fill-opacity="0.75" text-anchor="middle">Componenti pronti. Copia il codice o copia il prompt.</text><text x="120" y="820" font-family="Montserrat-Medium, Montserrat" font-weight="500" font-size="13" letter-spacing="3.25" fill="#FFFFFF" fill-opacity="0.55" text-anchor="start">PALETTE</text><g id="colore-ink"><circle cx="140" cy="868" r="20" fill="#07070B" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="1.2"/><text x="140" y="912" font-family="Montserrat-Medium, Montserrat" font-weight="500" font-size="10" letter-spacing="2.5" fill="#FFFFFF" fill-opacity="0.5" text-anchor="middle">#07070B</text></g><g id="colore-graphite"><circle cx="214" cy="868" r="20" fill="#14141B" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="1.2"/><text x="214" y="912" font-family="Montserrat-Medium, Montserrat" font-weight="500" font-size="10" letter-spacing="2.5" fill="#FFFFFF" fill-opacity="0.5" text-anchor="middle">#14141B</text></g><g id="colore-silver"><circle cx="288" cy="868" r="20" fill="#C9C9D2"/><text x="288" y="912" font-family="Montserrat-Medium, Montserrat" font-weight="500" font-size="10" letter-spacing="2.5" fill="#FFFFFF" fill-opacity="0.5" text-anchor="middle">#C9C9D2</text></g><g id="colore-white"><circle cx="362" cy="868" r="20" fill="#FFFFFF"/><text x="362" y="912" font-family="Montserrat-Medium, Montserrat" font-weight="500" font-size="10" letter-spacing="2.5" fill="#FFFFFF" fill-opacity="0.5" text-anchor="middle">#FFFFFF</text></g><g id="colore-violet"><circle cx="436" cy="868" r="20" fill="#7B61FF"/><text x="436" y="912" font-family="Montserrat-Medium, Montserrat" font-weight="500" font-size="10" letter-spacing="2.5" fill="#FFFFFF" fill-opacity="0.5" text-anchor="middle">#7B61FF</text></g><text x="1480" y="820" font-family="Montserrat-Medium, Montserrat" font-weight="500" font-size="13" letter-spacing="3.25" fill="#FFFFFF" fill-opacity="0.55" text-anchor="end">PROMPTO UI · BRAND KIT v3</text>
+  <g id="tavola-icona" transform="translate(1416 840) scale(0.125)">
+    <rect width="512" height="512" rx="116" fill="#14141B"/>
+    <rect width="512" height="512" rx="116" fill="url(#tavola-icona-tr)" transform="translate(512 0) scale(-1 1)"/>
+    <rect x="1" y="1" width="510" height="510" rx="115" fill="none" stroke="#FFFFFF" stroke-opacity="0.10" stroke-width="2"/>
+  <g id="tavola-icona-simbolo" transform="translate(106 106) scale(3)">
+    <path d="M14 14 H34 L64 50 H44 Z" fill="#FFFFFF"/>
+    <path d="M44 50 H64 L34 86 H14 Z" fill="#FFFFFF" fill-opacity="0.45"/>
+    <rect x="68" y="70.6" width="22" height="15.4" rx="2.5" fill="#7B61FF"/>
+  </g>
+  </g>
+  <g id="story-sfondo">
+    <rect x="0" y="1100" width="1080" height="1920" fill="#07070B"/>
+    <rect x="0" y="1100" width="1080" height="1920" fill="url(#story-sfondo-tr)" transform="translate(1080 0) scale(-1 1)"/>
+    <rect x="0" y="1100" width="1080" height="1920" fill="url(#story-sfondo-bl)"/>
+  </g><g id="story-logo">
+  <g id="story-logo-simbolo" transform="translate(150 1993.09) scale(1.33812)">
+    <path d="M14 14 H34 L64 50 H44 Z" fill="#FFFFFF"/>
+    <path d="M44 50 H64 L34 86 H14 Z" fill="#FFFFFF" fill-opacity="0.45"/>
+    <rect x="68" y="70.6" width="22" height="15.4" rx="2.5" fill="#7B61FF"/>
+  </g><text x="309.772" y="2101.3" font-family="Montserrat-Regular, Montserrat" font-weight="400" font-size="118" letter-spacing="-1.18" fill="#F4F4F7">Prompto<tspan fill="#7B61FF"> UI</tspan></text></g><rect id="logo-scuro-fondo" x="1200" y="1100" width="900" height="300" fill="#07070B"/><g id="logo-scuro">
+  <g id="logo-scuro-simbolo" transform="translate(1350 1202.37) scale(0.95256)">
+    <path d="M14 14 H34 L64 50 H44 Z" fill="#FFFFFF"/>
+    <path d="M44 50 H64 L34 86 H14 Z" fill="#FFFFFF" fill-opacity="0.45"/>
+    <rect x="68" y="70.6" width="22" height="15.4" rx="2.5" fill="#7B61FF"/>
+  </g><text x="1463.74" y="1279.4" font-family="Montserrat-Regular, Montserrat" font-weight="400" font-size="84" letter-spacing="-0.84" fill="#FFFFFF">Prompto<tspan fill="#7B61FF"> UI</tspan></text></g><rect id="logo-chiaro-fondo" x="1200" y="1500" width="900" height="300" fill="#FFFFFF"/><g id="logo-chiaro">
+  <g id="logo-chiaro-simbolo" transform="translate(1350 1602.37) scale(0.95256)">
+    <path d="M14 14 H34 L64 50 H44 Z" fill="#07070B"/>
+    <path d="M44 50 H64 L34 86 H14 Z" fill="#07070B" fill-opacity="0.45"/>
+    <rect x="68" y="70.6" width="22" height="15.4" rx="2.5" fill="#7B61FF"/>
+  </g><text x="1463.74" y="1679.4" font-family="Montserrat-Regular, Montserrat" font-weight="400" font-size="84" letter-spacing="-0.84" fill="#07070B">Prompto<tspan fill="#7B61FF"> UI</tspan></text></g>
+  <g id="icona-app" transform="translate(1200 1900) scale(1)">
+    <rect width="512" height="512" rx="116" fill="#14141B"/>
+    <rect width="512" height="512" rx="116" fill="url(#icona-app-tr)" transform="translate(512 0) scale(-1 1)"/>
+    <rect x="1" y="1" width="510" height="510" rx="115" fill="none" stroke="#FFFFFF" stroke-opacity="0.10" stroke-width="2"/>
+  <g id="icona-app-simbolo" transform="translate(106 106) scale(3)">
+    <path d="M14 14 H34 L64 50 H44 Z" fill="#FFFFFF"/>
+    <path d="M44 50 H64 L34 86 H14 Z" fill="#FFFFFF" fill-opacity="0.45"/>
+    <rect x="68" y="70.6" width="22" height="15.4" rx="2.5" fill="#7B61FF"/>
+  </g>
+  </g>
+  <g id="simbolo-solo" transform="translate(1800 1900) scale(2)">
+    <path d="M14 14 H34 L64 50 H44 Z" fill="#FFFFFF"/>
+    <path d="M44 50 H64 L34 86 H14 Z" fill="#FFFFFF" fill-opacity="0.45"/>
+    <rect x="68" y="70.6" width="22" height="15.4" rx="2.5" fill="#7B61FF"/>
+  </g>
+</svg>

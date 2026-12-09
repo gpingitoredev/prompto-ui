@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Livello_1" data-name="Livello 1" xmlns="http://www.w3.org/2000/svg" width="512" height="512" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512">
+  <defs>
+    <radialGradient id="Sfumatura_senza_nome_6" data-name="Sfumatura senza nome 6" cx="-1020" cy="1120" fx="-1020" fy="1120" r="368.64" gradientTransform="translate(-508 1120) rotate(-180)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#7b61ff" stop-opacity=".62"/>
+      <stop offset="1" stop-color="#7b61ff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <g id="icona-app">
+    <rect width="512" height="512" rx="116" ry="116" fill="#14141b"/>
+    <rect width="512" height="512" rx="116" ry="116" fill="url(#Sfumatura_senza_nome_6)"/>
+    <rect x="1" y="1" width="510" height="510" rx="115" ry="115" fill="none" stroke="rgba(255, 255, 255, .1)" stroke-width="2"/>
+    <g id="icona-app-simbolo">
+      <path d="M160,166l102,90-102,90" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="39"/>
+      <path d="M311.5,326.5h51c10.77,0,19.5,8.73,19.5,19.5h0c0,10.77-8.73,19.5-19.5,19.5h-51c-10.77,0-19.5-8.73-19.5-19.5h0C292,335.23,300.73,326.5,311.5,326.5Z" fill="#fff"/>
+    </g>
+  </g>
+</svg>
