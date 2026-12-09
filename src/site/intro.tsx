@@ -23,11 +23,11 @@ export const INTRO_DONE = "prompto:intro-done"
 // Pagina con cui il sito è stato aperto (letta al caricamento, prima di qualsiasi navigazione interna).
 const BOOT_ON_HOME = location.hash.replace(/^#\/?/, "") === ""
 let played = false
-// Linea del tempo (ms): logo 0–2800 · parole 2650–5250 · integrazioni 5100–7100 · open source 7000 → uscita
+// Linea del tempo (ms): logo 0–2800 · parole 2650–5250 · integrazioni 5100–8900 · open source 8800 → uscita
 const INTEGRATE = 5100 // "si integra con il tuo agente" + loghi a raffica
-const BURST = 7000 // componenti veri + "open source, gratis"
-const EXIT = 8150 // inizio dell'uscita
-const END = 9200 // fine dell'uscita
+const BURST = 8800 // componenti veri + "open source, gratis"
+const EXIT = 9950 // inizio dell'uscita
+const END = 11000 // fine dell'uscita
 
 const TXT = {
   en: {
@@ -433,10 +433,10 @@ function Burst({ t, x }: { t: number; x: (typeof TXT)["en"] }) {
 function Integrate({ t, label }: { t: number; label: string }) {
   const start = INTEGRATE
   const flashAt = start + 350 // inizio raffica
-  const step = 105 // ms per logo
+  const step = 220 // ms per logo: abbastanza per riconoscerlo
   const n = STACK_LOGOS.length
   const flashEnd = flashAt + n * step
-  const gather = flashEnd + 80 // tutti insieme
+  const gather = flashEnd + 60 // tutti insieme
   const out = inOutCubic(prog(t, BURST - 150, BURST + 250))
   if (t < start || out >= 1) return null
 
@@ -459,8 +459,14 @@ function Integrate({ t, label }: { t: number; label: string }) {
           STACK_LOGOS.map((logo, i) => {
             if (i !== current) return null
             const k = prog(t, flashAt + i * step, flashAt + i * step + step)
+            const inK = outExpo(clamp(k / 0.35)) // entra nel primo terzo
+            const outK = clamp((k - 0.8) / 0.2) // esce nell'ultimo quinto
             return (
-              <div key={logo.id} className="absolute flex flex-col items-center gap-[1.6vmin]" style={{ transform: `scale(${0.82 + outExpo(k) * 0.18})` }}>
+              <div
+                key={logo.id}
+                className="absolute flex flex-col items-center gap-[1.6vmin]"
+                style={{ opacity: inK * (1 - outK), transform: `translateY(${(1 - inK) * 2 - outK * 2}vmin) scale(${0.86 + inK * 0.14})`, filter: `blur(${(1 - inK) * 6 + outK * 6}px)` }}
+              >
                 <BrandIcon logo={logo} colored className={cn("size-[15vmin]", !logo.color && "text-white")} />
                 <span className="font-display text-[clamp(14px,2.4vmin,26px)] font-medium tracking-[-0.02em] text-white/80">{logo.name}</span>
               </div>
