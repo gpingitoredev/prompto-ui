@@ -1,0 +1,34 @@
+{
+  "name": "playlist",
+  "title": "Playlist",
+  "type": "ui",
+  "category": "AI",
+  "group": "Voce",
+  "description": "Elenco di tracce numerate con la traccia attiva evidenziata da un equalizzatore animato, composto con il lettore audio in una card a due colonne.",
+  "spec": [
+    "Playlist: elenco ordinato con numero, titolo, artista e durata; clic per riprodurre, traccia attiva con aria-current e tinta violet",
+    "Equalizzatore a tre barre al posto del numero della traccia attiva: si muove in riproduzione e si ferma in pausa (PlaylistEqualizer esportato)",
+    "PlaylistPlayer: card a due colonne (lettore a sinistra, elenco a destra) che diventa una colonna sotto 768 px",
+    "Stato vuoto “Nessuna traccia selezionata” con suggerimento finché non si sceglie un brano",
+    "Precedente / successivo ciclici e passaggio automatico alla traccia seguente a fine brano (autoAdvance)",
+    "Ogni voce ha un nome accessibile completo (titolo, artista, durata, stato); focus con alone violet",
+    "Equalizzatore statico con prefers-reduced-motion; tracce con src, buffer o peaks come in AudioPlayer",
+    "Prop `labels` e `playerLabels` per tradurre tutti i testi (default in italiano, playlistLabelsIt)"
+  ],
+  "dependencies": ["lucide-react"],
+  "registryDependencies": ["audio-player"],
+  "new": true,
+  "en": {
+    "description": "Numbered track list with the active track highlighted by an animated equalizer, composed with the audio player in a two-column card.",
+    "spec": [
+      "Playlist: ordered list with number, title, artist and duration; click to play, active track with aria-current and a violet tint",
+      "Three-bar equalizer instead of the active track number: moves while playing and stops when paused (PlaylistEqualizer exported)",
+      "PlaylistPlayer: two-column card (player left, list right) that becomes a single column below 768 px",
+      "“No track selected” empty state with a hint until a track is chosen",
+      "Wrapping previous / next and automatic advance to the next track at the end (autoAdvance)",
+      "Each item has a full accessible name (title, artist, duration, state); focus with a violet glow",
+      "Static equalizer with prefers-reduced-motion; tracks with src, buffer or peaks as in AudioPlayer",
+      "`labels` and `playerLabels` props to translate all texts (default in Italian, playlistLabelsIt)"
+    ]
+  }
+}

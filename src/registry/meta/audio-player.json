@@ -1,0 +1,39 @@
+{
+  "name": "audio-player",
+  "title": "Audio Player",
+  "type": "ui",
+  "category": "AI",
+  "group": "Voce",
+  "description": "Lettore audio curato con titolo e artista, precedente / play-pausa / successivo, scrubber a forma d'onda con tempo corrente e durata, volume con muto, velocità da 0,5× a 2× e scorciatoie da tastiera.",
+  "spec": [
+    "Sorgente `src` (URL) oppure `buffer` AudioBuffer, codificato in WAV in memoria per avere ricerca, velocità e volume nativi dell'elemento <audio>",
+    "Scrubber a forma d'onda basato su Waveform (Canvas, barre min/max, parte ascoltata in violet): il tempo è aggiornato con requestAnimationFrame solo durante la riproduzione e solo nello scrubber",
+    "Scrubber con role=slider e aria-valuetext “1:23 di 3:45”; frecce ±5 s (Maiusc ±15 s), Pagina su/giù ±30 s, Home e Fine",
+    "Forma d'onda dal buffer o decodificando l'URL con decodeAudioData; prop `peaks` (WaveformPeaks di computePeaks) per passarli già pronti",
+    "Grande pulsante play rotondo con stato (anello violet in riproduzione, spinner in buffering), precedente e successivo disattivati se non forniti",
+    "Volume con Slider e muto (icona a tre livelli), velocità a ciclo 0,5–0,75–1–1,25–1,5–2× evidenziata quando diversa da 1×",
+    "Scorciatoie sul lettore: Spazio / K play-pausa, frecce ±5 s, M muto; demo con tracce sintetiche di renderSyntheticTrack (nessun URL esterno)",
+    "rAF fermo in pausa e con la scheda nascosta, colori della forma d'onda che seguono il tema; prop `labels` (default italiano, audioPlayerLabelsIt)"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "slider",
+    "waveform"
+  ],
+  "new": true,
+  "en": {
+    "description": "Polished audio player with title and artist, previous / play-pause / next, a waveform scrubber with current time and duration, volume with mute, 0.5× to 2× speed and keyboard shortcuts.",
+    "spec": [
+      "`src` (URL) or `buffer` AudioBuffer source, encoded to WAV in memory to get native seeking, speed and volume from the <audio> element",
+      "Waveform-based scrubber (Canvas, min/max bars, played part in violet): time is updated with requestAnimationFrame only while playing and only inside the scrubber",
+      "Scrubber with role=slider and aria-valuetext “1:23 of 3:45”; arrows ±5 s (Shift ±15 s), Page Up/Down ±30 s, Home and End",
+      "Waveform from the buffer or by decoding the URL with decodeAudioData; `peaks` prop (WaveformPeaks from computePeaks) to pass them precomputed",
+      "Large round play button with state (violet ring while playing, spinner while buffering), previous and next disabled when not provided",
+      "Volume with Slider and mute (three-level icon), cycling speed 0.5–0.75–1–1.25–1.5–2× highlighted when not 1×",
+      "Player shortcuts: Space / K play-pause, arrows ±5 s, M mute; demo with synthetic tracks from renderSyntheticTrack (no external URLs)",
+      "rAF stopped while paused and when the tab is hidden, waveform colours follow the theme; `labels` prop (default Italian, audioPlayerLabelsIt)"
+    ]
+  }
+}
