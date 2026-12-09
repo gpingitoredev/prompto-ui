@@ -1,0 +1,26 @@
+{
+  "name": "cookie-banner",
+  "title": "Cookie Banner",
+  "type": "ui",
+  "category": "Italia",
+  "description": "Banner cookie conforme alle linee guida del Garante Privacy: Rifiuta e Accetta con pari evidenza, preferenze per categoria e scelta memorizzata.",
+  "spec": [
+    "Props: open/onOpenChange (opzionali), onConsent(consent), storageKey (default 'prompto-consenso-cookie', null = non salvare), maxAgeDays (default 180), privacyHref, position ('bottom' | 'bottom-left' | 'bottom-right'), contained, title, description",
+    "Pulsanti 'Rifiuta' e 'Accetta tutti' con lo stesso identico stile e dimensione (pari evidenza)",
+    "La X in alto a destra chiude mantenendo solo i cookie necessari (come previsto dal Garante)",
+    "'Personalizza' apre le preferenze: Necessari (switch disabilitato, badge 'Sempre attivi'), Statistiche e Marketing con Switch",
+    "Nelle preferenze: 'Salva le mie scelte', 'Rifiuta tutti' e 'Accetta tutti'; Escape torna alla vista principale",
+    "Consenso salvato in localStorage con data e tipo di azione; richiesto di nuovo dopo maxAgeDays; helper getCookieConsent e resetCookieConsent",
+    "Link all'informativa sui cookie sempre visibile",
+    "role='dialog' non modale con aria-labelledby/aria-describedby; focus sul titolo all'apertura delle preferenze",
+    "Entrata/uscita con fade e slide di 300ms, disattivate con prefers-reduced-motion"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "button",
+    "switch"
+  ],
+  "new": true
+}

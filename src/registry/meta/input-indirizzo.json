@@ -1,0 +1,27 @@
+{
+  "name": "input-indirizzo",
+  "title": "Input Indirizzo",
+  "type": "ui",
+  "category": "Italia",
+  "description": "Indirizzo italiano completo: via, civico, CAP, comune con autocompletamento e provincia tra tutte le 107 sigle.",
+  "spec": [
+    "Props: value/defaultValue ({ via, civico, cap, comune, provincia }), onValueChange(value, { valid, errors }), legend, showAllErrors, showSummary (default true), name (prefisso per i name nativi), disabled",
+    "Griglia responsive: via + civico, poi CAP + comune + provincia; su mobile i campi vanno a capo",
+    "CAP: solo cifre, 5 caratteri, cursore stabile; civico validato (12, 12/A, 7 bis, SNC)",
+    "Comune con autocompletamento (combobox ARIA, frecce, Invio, Escape) su ~50 città principali con evidenziazione del testo cercato",
+    "Scegliendo una città si compila la provincia (e il CAP se la città ne ha uno solo)",
+    "Provincia: Select con tutte le 107 sigle e il nome per esteso",
+    "Avviso non bloccante se il CAP o la provincia non corrispondono alla città scelta",
+    "Errori per campo dopo il blur (o tutti con showAllErrors), icone di conferma/errore, riepilogo 'Via Roma 12, 20121 Milano (MI)' quando completo",
+    "Esporta validateIndirizzo, formatIndirizzo, PROVINCE, CITTA"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "input",
+    "label",
+    "select"
+  ],
+  "new": true
+}

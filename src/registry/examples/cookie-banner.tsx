@@ -1,0 +1,56 @@
+import { useState } from "react"
+import { RotateCcw } from "lucide-react"
+import { Button } from "@/components/ui/button"
+import { CookieBanner, type CookieConsent } from "@/components/ui/cookie-banner"
+
+export default function CookieBannerDemo() {
+  const [open, setOpen] = useState(true)
+  const [position, setPosition] = useState<"bottom" | "bottom-left">("bottom")
+  const [consent, setConsent] = useState<CookieConsent | null>(null)
+
+  return (
+    <div className="grid w-full max-w-3xl gap-3">
+      <div className="relative h-[26rem] overflow-hidden rounded-xl border bg-muted/30">
+        {/* Finta pagina */}
+        <div className="flex items-center gap-1.5 border-b bg-background/60 px-4 py-2.5">
+          <span className="size-2.5 rounded-full bg-foreground/15" />
+          <span className="size-2.5 rounded-full bg-foreground/15" />
+          <span className="size-2.5 rounded-full bg-foreground/15" />
+          <span className="ml-3 h-5 flex-1 rounded-md bg-muted" />
+        </div>
+        <div className="grid gap-3 p-6">
+          <div className="h-6 w-1/2 rounded-md bg-foreground/10" />
+          <div className="h-3 w-3/4 rounded bg-foreground/5" />
+          <div className="h-3 w-2/3 rounded bg-foreground/5" />
+          {consent && !open && (
+            <div className="mt-4 grid w-fit gap-1 rounded-lg border bg-background p-3 text-xs motion-safe:animate-in">
+              <p className="font-medium">Scelta salvata · {consent.azione.replace("-", " ")}</p>
+              <p className="text-muted-foreground">
+                Statistiche: {consent.statistiche ? "sì" : "no"} · Marketing: {consent.marketing ? "sì" : "no"}
+              </p>
+            </div>
+          )}
+        </div>
+
+        <CookieBanner
+          contained
+          storageKey={null}
+          position={position}
+          open={open}
+          onOpenChange={setOpen}
+          onConsent={setConsent}
+          privacyHref="#informativa"
+        />
+      </div>
+
+      <div className="flex flex-wrap items-center gap-2">
+        <Button size="sm" variant="outline" onClick={() => setOpen(true)} disabled={open}>
+          <RotateCcw /> Mostra di nuovo
+        </Button>
+        <Button size="sm" variant="ghost" onClick={() => setPosition((p) => (p === "bottom" ? "bottom-left" : "bottom"))}>
+          Posizione: {position === "bottom" ? "in basso" : "in basso a sinistra"}
+        </Button>
+      </div>
+    </div>
+  )
+}
