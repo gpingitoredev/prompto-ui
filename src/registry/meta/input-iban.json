@@ -1,0 +1,23 @@
+{
+  "name": "input-iban",
+  "title": "Input IBAN",
+  "type": "ui",
+  "category": "Italia",
+  "description": "Campo IBAN con raggruppamento a 4 caratteri, validazione mod-97 per tutta l'area SEPA, bandiera del paese, pulsante Incolla e dettagli CIN/ABI/CAB.",
+  "spec": [
+    "Props: value/defaultValue (IBAN senza spazi), onValueChange(value, info), showPaste (default true), showDetails (default true), hideMessage, invalid",
+    "Formattazione a gruppi di 4 in tempo reale senza salti del cursore; Backspace su uno spazio cancella il carattere precedente",
+    "Lunghezza attesa per ciascuno dei paesi SEPA (IT 27, DE 22, FR 27, ...); input troncato alla lunghezza del paese",
+    "Validazione ISO 13616: sigla paese, cifre di controllo, mod-97 calcolato a blocchi (nessun BigInt)",
+    "Bandiera emoji del paese a sinistra (icona banca finché il paese non è noto)",
+    "Per IBAN italiani e sammarinesi: controllo struttura (CIN lettera, ABI/CAB cifre) e griglia CIN / ABI / CAB / Conto; nome della banca per i principali ABI",
+    "Pulsante 'Incolla' con navigator.clipboard.readText e messaggio d'errore se gli appunti non sono accessibili",
+    "Messaggi chiari: caratteri mancanti, paese non SEPA, codice di controllo errato",
+    "Esporta parseIban, isValidIban, formatIban, cleanIban, ibanMod97, SEPA_COUNTRIES"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "new": true
+}

@@ -1,0 +1,22 @@
+{
+  "name": "input-telefono",
+  "title": "Input Telefono",
+  "type": "ui",
+  "category": "Italia",
+  "description": "Numero di telefono con selettore del prefisso internazionale e bandiere, formattazione italiana e uscita in formato E.164.",
+  "spec": [
+    "Props: value/defaultValue (E.164, es. '+393331234567'), defaultCountry (default 'IT'), onValueChange(e164, info), onCountryChange, hideMessage, invalid",
+    "Selettore del prefisso con bandiera emoji: Italia +39 predefinita, San Marino, Svizzera, Regno Unito e tutti i paesi UE",
+    "Popup con ricerca per nome o prefisso, navigazione con frecce/Home/End/Invio, Escape e click esterno chiudono, ruoli combobox/listbox",
+    "Formattazione italiana: cellulari '333 123 4567', fissi con prefisso '02 1234 5678' / '011 123 4567', numeri verdi '800 123 456'",
+    "Validazione italiana: cellulari 9-10 cifre che iniziano per 3, fissi 6-11 cifre che iniziano per 0, numeri 8xx; lunghezze per paese per gli altri",
+    "Digitando o incollando '+33…' o '0049…' il paese cambia in automatico",
+    "Messaggio 'Numero cellulare valido' / 'Numero fisso valido', icona di conferma ed errori chiari; cursore stabile durante la formattazione",
+    "Esporta PAESI, parseTelefono, formatTelefono"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "new": true
+}

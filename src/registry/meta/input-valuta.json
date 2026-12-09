@@ -1,0 +1,22 @@
+{
+  "name": "input-valuta",
+  "title": "Input Valuta",
+  "type": "ui",
+  "category": "Italia",
+  "description": "Importi in euro formattati all'italiana (1.234,56 €) durante la digitazione, con valore numerico in uscita e limiti min/max.",
+  "spec": [
+    "Props: value/defaultValue (number | null), onValueChange(number | null), min, max, cents (default true), symbol (default '€'), description, hideMessage, invalid",
+    "Separatore delle migliaia '.' e decimali ',' applicati mentre si scrive, cursore preservato contando cifre e virgola",
+    "Il tasto '.' (anche del tastierino numerico) inserisce la virgola decimale; massimo 2 decimali e 12 cifre intere",
+    "Incolla intelligente: accetta '1.234,56 €', '1234.56', '€ 1 234,56', '1,234.56'",
+    "Al blur completa i centesimi (1.234 → 1.234,00); con cents=false accetta solo euro interi",
+    "Errore immediato sopra il massimo, al blur sotto il minimo: 'L'importo minimo è 10,00 €'",
+    "Testo allineato a destra con cifre tabulari, simbolo € fisso a destra, icona di conferma/errore a sinistra",
+    "Esporta formatEuro e parseEuro"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "new": true
+}
