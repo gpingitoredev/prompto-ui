@@ -49,7 +49,7 @@ export function TabsList({ className, onKeyDown, ...props }: React.ComponentProp
         next?.focus()
         next?.click()
       }}
-      className={cn("inline-flex h-9 w-fit items-center justify-center rounded-lg bg-muted p-[3px] text-muted-foreground", className)}
+      className={cn("inline-flex h-10 w-fit items-center justify-center gap-0.5 rounded-xl bg-muted/80 p-1 text-muted-foreground shadow-[inset_0_0_0_1px_var(--border)] dark:bg-input/25", className)}
       {...props}
     />
   )
@@ -70,9 +70,9 @@ export function TabsTrigger({ value, className, ...props }: React.ComponentProps
       tabIndex={active ? 0 : -1}
       onClick={() => t.setValue(value)}
       className={cn(
-        "inline-flex h-[calc(100%-1px)] flex-1 cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-md border border-transparent px-2 py-1 text-sm font-medium text-foreground transition-[color,box-shadow] outline-none",
-        "focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 dark:text-muted-foreground",
-        "data-[state=active]:bg-background data-[state=active]:shadow-sm dark:data-[state=active]:border-input dark:data-[state=active]:bg-input/30 dark:data-[state=active]:text-foreground",
+        "inline-flex h-full flex-1 cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-[9px] px-3 text-sm font-semibold text-muted-foreground outline-none transition-[color,background-color,box-shadow] duration-150 hover:text-foreground",
+        "focus-visible:ring-4 focus-visible:ring-brand/25 disabled:pointer-events-none disabled:opacity-50",
+        "data-[state=active]:bg-card data-[state=active]:text-foreground data-[state=active]:shadow-[0_0_0_1px_var(--border),0_1px_3px_rgb(0_0_0/0.08)] dark:data-[state=active]:bg-input/50 dark:data-[state=active]:shadow-[inset_0_1px_0_rgb(255_255_255/0.06)]",
         "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
         className
       )}

@@ -22,7 +22,7 @@ export function AccordionItem({ title, defaultOpen = false, className, children,
           aria-expanded={open}
           aria-controls={`${id}-content`}
           onClick={() => setOpen((o) => !o)}
-          className="flex flex-1 cursor-pointer items-start justify-between gap-4 rounded-md py-4 text-left text-sm font-medium transition-all outline-none hover:underline focus-visible:ring-[3px] focus-visible:ring-ring/50"
+          className="group/trigger flex flex-1 cursor-pointer items-start justify-between gap-4 rounded-lg py-4 text-left text-[15px] font-semibold tracking-[-0.01em] outline-none transition-colors hover:text-brand focus-visible:ring-4 focus-visible:ring-brand/25"
         >
           {title}
           <svg
@@ -32,7 +32,7 @@ export function AccordionItem({ title, defaultOpen = false, className, children,
             strokeWidth={2}
             strokeLinecap="round"
             strokeLinejoin="round"
-            className={cn("pointer-events-none size-4 shrink-0 translate-y-0.5 text-muted-foreground transition-transform duration-200", open && "rotate-180")}
+            className={cn("pointer-events-none size-5 shrink-0 rounded-full bg-muted p-0.5 text-muted-foreground transition-[transform,background-color,color] duration-200 group-hover/trigger:bg-brand/10 group-hover/trigger:text-brand", open && "rotate-180 bg-brand/10 text-brand")}
             aria-hidden="true"
           >
             <path d="m6 9 6 6 6-6" />
@@ -47,7 +47,7 @@ export function AccordionItem({ title, defaultOpen = false, className, children,
         inert={!open}
       >
         <div className="overflow-hidden">
-          <div className="pb-4">{children}</div>
+          <div className="pb-4 text-muted-foreground leading-relaxed">{children}</div>
         </div>
       </div>
     </div>
