@@ -315,7 +315,7 @@ export function SelectContent({ className, children, sideOffset = 4, align = "st
   // Mantiene visibile la voce evidenziata
   React.useEffect(() => {
     if (!s.open || s.highlighted === null) return
-    document.getElementById(optionId(s.baseId, s.highlighted))?.scrollIntoView({ block: "nearest" })
+    scrollIntoContainer(document.getElementById(optionId(s.baseId, s.highlighted)))
   }, [s.open, s.highlighted, s.baseId])
 
   if (!s.open) {
@@ -508,4 +508,20 @@ export function SelectItem({ value, disabled = false, textValue, className, chil
       <span>{children}</span>
     </div>
   )
+}
+
+/** Porta in vista un elemento scorrendo SOLO il suo contenitore scorrevole (mai la pagina). */
+function scrollIntoContainer(el: HTMLElement | null) {
+  if (!el) return
+  let box = el.parentElement
+  while (box && box !== document.body) {
+    const { overflowY } = getComputedStyle(box)
+    if ((overflowY === "auto" || overflowY === "scroll") && box.scrollHeight > box.clientHeight) break
+    box = box.parentElement
+  }
+  if (!box || box === document.body) return
+  const r = el.getBoundingClientRect()
+  const b = box.getBoundingClientRect()
+  if (r.top < b.top) box.scrollTop -= b.top - r.top
+  else if (r.bottom > b.bottom) box.scrollTop += r.bottom - b.bottom
 }

@@ -343,7 +343,7 @@ function CountryPicker({
 
   React.useEffect(() => {
     if (!open) return
-    listRef.current?.querySelector(`[data-index="${active}"]`)?.scrollIntoView({ block: "nearest" })
+    scrollIntoContainer(listRef.current?.querySelector<HTMLElement>(`[data-index="${active}"]`) ?? null)
   }, [active, open])
 
   const close = () => {
@@ -454,4 +454,20 @@ function CountryPicker({
       )}
     </div>
   )
+}
+
+/** Porta in vista un elemento scorrendo SOLO il suo contenitore scorrevole (mai la pagina). */
+function scrollIntoContainer(el: HTMLElement | null) {
+  if (!el) return
+  let box = el.parentElement
+  while (box && box !== document.body) {
+    const { overflowY } = getComputedStyle(box)
+    if ((overflowY === "auto" || overflowY === "scroll") && box.scrollHeight > box.clientHeight) break
+    box = box.parentElement
+  }
+  if (!box || box === document.body) return
+  const r = el.getBoundingClientRect()
+  const b = box.getBoundingClientRect()
+  if (r.top < b.top) box.scrollTop -= b.top - r.top
+  else if (r.bottom > b.bottom) box.scrollTop += r.bottom - b.bottom
 }

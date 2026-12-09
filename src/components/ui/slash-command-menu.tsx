@@ -196,7 +196,7 @@ export function SlashCommandMenu({
   // Mantieni visibile la voce attiva
   React.useEffect(() => {
     if (!activeId) return
-    document.getElementById(activeId)?.scrollIntoView({ block: "nearest" })
+    scrollIntoContainer(document.getElementById(activeId))
   }, [activeId])
 
   React.useImperativeHandle(
@@ -408,4 +408,20 @@ function MiniKbd({ children }: { children: React.ReactNode }) {
       {children}
     </kbd>
   )
+}
+
+/** Porta in vista un elemento scorrendo SOLO il suo contenitore scorrevole (mai la pagina). */
+function scrollIntoContainer(el: HTMLElement | null) {
+  if (!el) return
+  let box = el.parentElement
+  while (box && box !== document.body) {
+    const { overflowY } = getComputedStyle(box)
+    if ((overflowY === "auto" || overflowY === "scroll") && box.scrollHeight > box.clientHeight) break
+    box = box.parentElement
+  }
+  if (!box || box === document.body) return
+  const r = el.getBoundingClientRect()
+  const b = box.getBoundingClientRect()
+  if (r.top < b.top) box.scrollTop -= b.top - r.top
+  else if (r.bottom > b.bottom) box.scrollTop += r.bottom - b.bottom
 }

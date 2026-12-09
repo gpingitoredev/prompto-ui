@@ -187,7 +187,7 @@ export function Command({
 
   React.useEffect(() => {
     if (!active) return
-    document.getElementById(active)?.scrollIntoView({ block: "nearest" })
+    scrollIntoContainer(document.getElementById(active))
   }, [active])
 
   const move = (delta: number | "first" | "last") => {
@@ -612,4 +612,20 @@ export function useCommandShortcut(callback: () => void, key = "k") {
     document.addEventListener("keydown", onKey)
     return () => document.removeEventListener("keydown", onKey)
   }, [key])
+}
+
+/** Porta in vista un elemento scorrendo SOLO il suo contenitore scorrevole (mai la pagina). */
+function scrollIntoContainer(el: HTMLElement | null) {
+  if (!el) return
+  let box = el.parentElement
+  while (box && box !== document.body) {
+    const { overflowY } = getComputedStyle(box)
+    if ((overflowY === "auto" || overflowY === "scroll") && box.scrollHeight > box.clientHeight) break
+    box = box.parentElement
+  }
+  if (!box || box === document.body) return
+  const r = el.getBoundingClientRect()
+  const b = box.getBoundingClientRect()
+  if (r.top < b.top) box.scrollTop -= b.top - r.top
+  else if (r.bottom > b.bottom) box.scrollTop += r.bottom - b.bottom
 }
