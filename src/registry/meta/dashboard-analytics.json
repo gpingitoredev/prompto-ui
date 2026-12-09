@@ -1,0 +1,45 @@
+{
+  "name": "dashboard-analytics",
+  "title": "Dashboard analytics",
+  "type": "block",
+  "category": "Dashboard",
+  "description": "Panoramica analytics con sidebar, 4 KPI con trend e sparkline, grafico ad area interattivo e tabella dei documenti recenti.",
+  "spec": [
+    "Layout a tutta pagina (min-h-svh): sidebar sticky w-64 da lg in su, sotto lg diventa un drawer con overlay, chiusura con Escape o click fuori",
+    "Sidebar: logo e nome spazio di lavoro, sezioni di navigazione con icone, contatori e badge «Nuovo», box spazio di archiviazione con barra di avanzamento, utente in basso con menu (Profilo, Fatturazione, Notifiche, Esci) che si apre verso l'alto",
+    "Topbar sticky con backdrop-blur: hamburger su mobile, breadcrumb, ricerca con scorciatoia ⌘K (su mobile diventa un campo a scomparsa), selettore periodo a tendina, campanella con pallino notifiche",
+    "4 KPI card in griglia 1/2/4 colonne: valore grande tabular-nums, badge di trend +/− colorato (success/destructive), nota e sparkline recharts",
+    "Grafico ad area impilato (recharts) Desktop/Mobile su 90 giorni con tabs 7 giorni / 30 giorni / 3 mesi sincronizzati con il selettore della topbar, gradiente var(--chart-1/2), tooltip custom (bg-popover, border, shadow-lg) con data estesa in italiano e totale",
+    "Tabella «Documenti recenti»: selezione con checkbox, filtro per stato con tabs e contatori, badge di stato con icona, avatar del responsabile, scorrimento orizzontale su mobile",
+    "La ricerca filtra la tabella; stato vuoto con icona, messaggio e pulsante «Azzera filtri»",
+    "Numeri, valute e date con Intl it-IT; solo token del tema, dark mode completa"
+  ],
+  "dependencies": [
+    "lucide-react",
+    "recharts"
+  ],
+  "registryDependencies": [
+    "avatar",
+    "badge",
+    "button",
+    "card",
+    "checkbox",
+    "input",
+    "tabs"
+  ],
+  "new": true,
+  "en": {
+    "title": "Analytics Dashboard",
+    "description": "Analytics overview with sidebar, 4 KPIs with trends and sparklines, an interactive area chart and a table of recent documents.",
+    "spec": [
+      "Full-page layout (min-h-svh): sticky w-64 sidebar from lg up, below lg it becomes a drawer with overlay, closed with Escape or outside click",
+      "Sidebar: logo and workspace name, navigation sections with icons, counters and «Nuovo» badges, storage box with progress bar, user at the bottom with a menu (Profilo, Fatturazione, Notifiche, Esci) that opens upward",
+      "Sticky topbar with backdrop-blur: hamburger on mobile, breadcrumb, search with ⌘K shortcut (on mobile a collapsible field), period dropdown selector, bell with notification dot",
+      "4 KPI cards in a 1/2/4-column grid: large tabular-nums value, colored +/− trend badge (success/destructive), note and recharts sparkline",
+      "Stacked area chart (recharts) Desktop/Mobile over 90 days with 7 days / 30 days / 3 months tabs synced with the topbar selector, var(--chart-1/2) gradient, custom tooltip (bg-popover, border, shadow-lg) with long Italian date and total",
+      "«Documenti recenti» table: checkbox selection, status filter with tabs and counters, status badges with icon, owner avatar, horizontal scrolling on mobile",
+      "Search filters the table; empty state with icon, message and «Azzera filtri» button",
+      "Numbers, currencies and dates via Intl it-IT; theme tokens only, full dark mode"
+    ]
+  }
+}
