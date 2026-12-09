@@ -1,0 +1,45 @@
+{
+  "name": "dashboard-progetti",
+  "title": "Dashboard progetti",
+  "type": "block",
+  "category": "Dashboard",
+  "description": "Gestione progetti con bacheca kanban trascinabile, calendario delle scadenze e attività del team.",
+  "spec": [
+    "Sidebar con spazio di lavoro, navigazione con contatori, elenco progetti con pallini colorati e utente online; sotto lg diventa un drawer",
+    "Intestazione progetto con stato, data di consegna, barra di completamento calcolata, gruppo di avatar, Condividi e Nuova attività",
+    "Kanban a 4 colonne (Da fare, In corso, Revisione, Fatto): griglia da xl, scorrimento orizzontale con snap su tablet e mobile",
+    "Schede trascinabili con drag and drop HTML5 (colonna evidenziata al passaggio) e alternativa da tastiera tramite menu «Sposta in…» posizionato in fixed",
+    "Scheda: etichette colorate, priorità alta, codice, sotto-attività con barra, scadenza (rossa se in ritardo, ambra se oggi/domani), commenti, allegati e assegnatari",
+    "Aggiunta rapida in colonna con campo inline (Invio conferma, Escape annulla) e stato vuoto tratteggiato",
+    "Filtri a tabs: Tutte, Le mie, In scadenza",
+    "Calendario mensile (lunedì primo giorno) con navigazione, giorni con eventi segnati e lista delle prossime scadenze dalla data scelta",
+    "Feed «Attività del team» a timeline con avatar e icona del tipo di evento; date con Intl it-IT, dark mode completa"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "avatar",
+    "badge",
+    "button",
+    "card",
+    "input",
+    "tabs"
+  ],
+  "new": true,
+  "en": {
+    "title": "Projects Dashboard",
+    "description": "Project management with a draggable kanban board, deadline calendar and team activity.",
+    "spec": [
+      "Sidebar with workspace, navigation with counters, project list with colored dots and online user; below lg it becomes a drawer",
+      "Project header with status, due date, computed completion bar, avatar group, Condividi and Nuova attività",
+      "4-column kanban (Da fare, In corso, Revisione, Fatto): grid from xl, horizontal scrolling with snap on tablet and mobile",
+      "Cards draggable with HTML5 drag and drop (column highlighted on hover) and a keyboard alternative via a fixed-positioned «Sposta in…» menu",
+      "Card: colored labels, high priority, code, subtasks with bar, due date (red if overdue, amber if today/tomorrow), comments, attachments and assignees",
+      "Quick add in a column with an inline field (Enter confirms, Escape cancels) and dashed empty state",
+      "Tab filters: Tutte, Le mie, In scadenza",
+      "Monthly calendar (Monday first) with navigation, days with events marked and a list of upcoming deadlines from the chosen date",
+      "«Attività del team» timeline feed with avatar and event-type icon; dates via Intl it-IT, full dark mode"
+    ]
+  }
+}
