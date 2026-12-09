@@ -1,15 +1,15 @@
-# Kopia UI
+# Prompto UI
 
 Componenti React + Tailwind CSS v4 **gratis e open source** (licenza MIT).
 Copia il codice, copia il prompt AI o installa con la CLI.
 
-**Sito:** https://gpingitoredev.github.io/kopia-ui/
+**Sito:** https://gpingitoredev.github.io/prompto-ui/
 
 ```bash
-npx shadcn@latest add https://gpingitoredev.github.io/kopia-ui/r/button.json
+npx shadcn@latest add https://gpingitoredev.github.io/prompto-ui/r/button.json
 ```
 
-## Perché Kopia UI
+## Perché Prompto UI
 
 - **Il codice è tuo**: nessun pacchetto da installare, copi il componente e lo modifichi.
 - **Prompt AI per ogni componente**: incollalo in Claude, Cursor o v0 per ricrearlo in qualsiasi framework.

@@ -1,11 +1,11 @@
 // Genera public/r/<nome>.json nel formato registry compatibile con la CLI di shadcn:
-//   npx shadcn@latest add https://gpingitoredev.github.io/kopia-ui/r/button.json
+//   npx shadcn@latest add https://gpingitoredev.github.io/prompto-ui/r/button.json
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, rmSync } from "node:fs"
 import { join } from "node:path"
 import { fileURLToPath } from "node:url"
 
 const root = fileURLToPath(new URL("..", import.meta.url))
-const REGISTRY_URL = process.env.REGISTRY_URL ?? "https://gpingitoredev.github.io/kopia-ui/r"
+const REGISTRY_URL = process.env.REGISTRY_URL ?? "https://gpingitoredev.github.io/prompto-ui/r"
 const read = (p) => readFileSync(join(root, p), "utf8")
 
 const metaDir = join(root, "src/registry/meta")
@@ -44,8 +44,8 @@ writeFileSync(
   JSON.stringify(
     {
       $schema: "https://ui.shadcn.com/schema/registry.json",
-      name: "kopia-ui",
-      homepage: "https://github.com/gpingitoredev/kopia-ui",
+      name: "prompto-ui",
+      homepage: "https://github.com/gpingitoredev/prompto-ui",
       items: meta.map((m) => ({ name: m.name, type: m.type === "block" ? "registry:block" : "registry:ui", title: m.title, description: m.description })),
     },
     null,
@@ -56,7 +56,7 @@ writeFileSync(
 // llms.txt: indice leggibile dagli assistenti AI
 writeFileSync(
   join(root, "public/llms.txt"),
-  `# Kopia UI\n\n> Componenti React + Tailwind CSS v4 gratuiti e open source (MIT), da copiare nel proprio progetto.\n\n## Componenti\n${meta
+  `# Prompto UI\n\n> Componenti React + Tailwind CSS v4 gratuiti e open source (MIT), da copiare nel proprio progetto.\n\n## Componenti\n${meta
     .filter((m) => m.type !== "block")
     .map((m) => `- [${m.title}](${REGISTRY_URL}/${m.name}.json): ${m.description}`)
     .join("\n")}\n\n## Blocchi\n${meta
