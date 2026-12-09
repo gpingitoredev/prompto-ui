@@ -240,10 +240,10 @@ export function InputTelefono({
       <div
         data-status={status}
         className={cn(
-          "relative flex h-9 w-full items-center rounded-md border border-input bg-transparent shadow-xs transition-[color,box-shadow,border-color] dark:bg-input/30",
-          "focus-within:border-ring focus-within:ring-[3px] focus-within:ring-ring/50",
-          "data-[status=valid]:border-success/60 data-[status=valid]:focus-within:border-success data-[status=valid]:focus-within:ring-success/20",
-          "data-[status=error]:border-destructive data-[status=error]:ring-[3px] data-[status=error]:ring-destructive/20 dark:data-[status=error]:ring-destructive/40",
+          "relative flex h-10 w-full items-center rounded-[10px] bg-muted/55 shadow-[inset_0_0_0_1px_var(--border)] transition-[background-color,box-shadow] duration-150 hover:bg-muted/80 dark:bg-input/25 dark:shadow-[inset_0_0_0_1px_var(--input)] dark:hover:bg-input/35",
+          "focus-within:bg-background focus-within:shadow-[inset_0_0_0_1px_var(--brand),0_0_0_4px_color-mix(in_oklch,var(--brand)_18%,transparent)] dark:focus-within:bg-input/15 dark:focus-within:shadow-[inset_0_0_0_1px_var(--brand),0_0_0_4px_color-mix(in_oklch,var(--brand)_18%,transparent)]",
+          "data-[status=valid]:shadow-[inset_0_0_0_1px_color-mix(in_oklch,var(--success)_65%,transparent)] dark:data-[status=valid]:shadow-[inset_0_0_0_1px_color-mix(in_oklch,var(--success)_65%,transparent)] data-[status=valid]:focus-within:shadow-[inset_0_0_0_1px_var(--success),0_0_0_4px_color-mix(in_oklch,var(--success)_16%,transparent)] dark:data-[status=valid]:focus-within:shadow-[inset_0_0_0_1px_var(--success),0_0_0_4px_color-mix(in_oklch,var(--success)_16%,transparent)]",
+          "data-[status=error]:shadow-[inset_0_0_0_1px_var(--destructive),0_0_0_4px_color-mix(in_oklch,var(--destructive)_15%,transparent)] dark:data-[status=error]:shadow-[inset_0_0_0_1px_var(--destructive),0_0_0_4px_color-mix(in_oklch,var(--destructive)_15%,transparent)]",
           disabled && "pointer-events-none opacity-50"
         )}
       >
@@ -259,7 +259,7 @@ export function InputTelefono({
             requestAnimationFrame(() => inputRef.current?.focus())
           }}
         />
-        <span aria-hidden="true" className="h-5 w-px shrink-0 bg-border" />
+        <span aria-hidden="true" className="h-5 w-px shrink-0 bg-foreground/10" />
         <input
           ref={inputRef}
           id={inputId}
@@ -276,21 +276,21 @@ export function InputTelefono({
             if (state.national) setTouched(true)
             onBlur?.(e)
           }}
-          className="h-full w-full min-w-0 bg-transparent pr-9 pl-2.5 text-base tabular-nums outline-none placeholder:text-muted-foreground/60 md:text-sm"
+          className="h-full w-full min-w-0 bg-transparent pr-9 pl-3 text-base tabular-nums outline-none placeholder:text-muted-foreground/60 md:text-sm"
           {...props}
         />
         {status !== "idle" &&
           (status === "valid" ? (
-            <CircleCheck aria-hidden="true" className="pointer-events-none absolute right-2.5 size-4 text-success motion-safe:animate-in" />
+            <CircleCheck aria-hidden="true" className="pointer-events-none absolute right-3 size-4 text-success motion-safe:animate-in" />
           ) : (
-            <CircleAlert aria-hidden="true" className="pointer-events-none absolute right-2.5 size-4 text-destructive motion-safe:animate-in" />
+            <CircleAlert aria-hidden="true" className="pointer-events-none absolute right-3 size-4 text-destructive motion-safe:animate-in" />
           ))}
       </div>
       {!hideMessage && (
         <p
           id={msgId}
           aria-live="polite"
-          className={cn("min-h-4 text-xs leading-4", status === "error" ? "text-destructive" : status === "valid" ? "text-success" : "text-muted-foreground")}
+          className={cn("min-h-4 text-xs leading-4", status === "error" ? "font-medium text-destructive" : status === "valid" ? "font-medium text-success" : "text-muted-foreground")}
         >
           {message}
         </p>
@@ -368,8 +368,8 @@ function CountryPicker({
           }
         }}
         className={cn(
-          "flex h-full cursor-pointer items-center gap-1.5 rounded-l-[calc(var(--radius)-3px)] pr-2 pl-2.5 text-sm outline-none transition-colors",
-          "hover:bg-accent/60 focus-visible:bg-accent aria-expanded:bg-accent/60"
+          "flex h-full cursor-pointer items-center gap-1.5 rounded-l-[10px] pr-2 pl-3 text-sm font-semibold outline-none transition-colors duration-150",
+          "hover:bg-foreground/[0.04] focus-visible:bg-brand/10 aria-expanded:bg-foreground/[0.04]"
         )}
       >
         <span aria-hidden="true" className="text-base leading-none">{flagOf(value.code)}</span>
@@ -379,7 +379,7 @@ function CountryPicker({
 
       {open && (
         <div
-          className="absolute top-[calc(100%+6px)] -left-px z-50 w-64 overflow-hidden rounded-lg border bg-popover text-popover-foreground shadow-lg shadow-black/5 motion-safe:animate-in dark:shadow-black/40"
+          className="absolute top-[calc(100%+8px)] left-0 z-50 w-64 overflow-hidden rounded-xl bg-popover text-popover-foreground shadow-[0_0_0_1px_var(--border),0_2px_4px_rgb(0_0_0/0.04),0_16px_40px_-12px_rgb(0_0_0/0.2)] dark:shadow-[0_0_0_1px_var(--border),inset_0_1px_0_rgb(255_255_255/0.05),0_16px_40px_-12px_rgb(0_0_0/0.6)] motion-safe:animate-in"
           onKeyDown={(e) => {
             if (e.key === "Escape") {
               e.preventDefault()
@@ -390,8 +390,8 @@ function CountryPicker({
             }
           }}
         >
-          <div className="flex items-center gap-2 border-b px-3">
-            <Search aria-hidden="true" className="size-4 shrink-0 text-muted-foreground" />
+          <div className="flex items-center gap-2 border-b border-border/70 px-3.5">
+            <Search aria-hidden="true" className="size-4 shrink-0 text-brand/70" />
             <input
               ref={searchRef}
               role="combobox"
@@ -426,7 +426,7 @@ function CountryPicker({
               className="h-10 w-full min-w-0 bg-transparent text-sm outline-none placeholder:text-muted-foreground"
             />
           </div>
-          <div ref={listRef} id={`${baseId}-list`} role="listbox" aria-label="Paesi" className="max-h-64 overflow-y-auto overscroll-contain p-1">
+          <div ref={listRef} id={`${baseId}-list`} role="listbox" aria-label="Paesi" className="max-h-64 overflow-y-auto overscroll-contain p-1.5">
             {items.length === 0 && <p className="px-2 py-6 text-center text-sm text-muted-foreground">Nessun paese trovato</p>}
             {items.map((p, i) => {
               const selected = p.code === value.code
@@ -440,7 +440,7 @@ function CountryPicker({
                   data-active={i === active || undefined}
                   onPointerMove={() => setActive(i)}
                   onClick={() => onSelect(p)}
-                  className="flex cursor-default items-center gap-2.5 rounded-md px-2 py-1.5 text-sm select-none data-[active]:bg-accent data-[active]:text-accent-foreground"
+                  className="flex cursor-pointer items-center gap-2.5 rounded-lg px-2.5 py-1.5 text-sm select-none transition-colors duration-150 data-[active]:bg-accent data-[active]:text-accent-foreground aria-selected:font-semibold"
                 >
                   <span aria-hidden="true" className="text-base leading-none">{flagOf(p.code)}</span>
                   <span className="flex-1 truncate">{p.name}</span>

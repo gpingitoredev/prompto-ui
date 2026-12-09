@@ -145,10 +145,10 @@ export function InputValuta({
       <div
         data-status={status}
         className={cn(
-          "relative flex h-9 w-full items-center rounded-md border border-input bg-transparent shadow-xs transition-[color,box-shadow,border-color] dark:bg-input/30",
-          "focus-within:border-ring focus-within:ring-[3px] focus-within:ring-ring/50",
-          "data-[status=valid]:border-success/60 data-[status=valid]:focus-within:border-success data-[status=valid]:focus-within:ring-success/20",
-          "data-[status=error]:border-destructive data-[status=error]:ring-[3px] data-[status=error]:ring-destructive/20 dark:data-[status=error]:ring-destructive/40",
+          "relative flex h-10 w-full items-center rounded-[10px] bg-muted/55 shadow-[inset_0_0_0_1px_var(--border)] transition-[background-color,box-shadow] duration-150 hover:bg-muted/80 dark:bg-input/25 dark:shadow-[inset_0_0_0_1px_var(--input)] dark:hover:bg-input/35",
+          "focus-within:bg-background focus-within:shadow-[inset_0_0_0_1px_var(--brand),0_0_0_4px_color-mix(in_oklch,var(--brand)_18%,transparent)] dark:focus-within:bg-input/15 dark:focus-within:shadow-[inset_0_0_0_1px_var(--brand),0_0_0_4px_color-mix(in_oklch,var(--brand)_18%,transparent)]",
+          "data-[status=valid]:shadow-[inset_0_0_0_1px_color-mix(in_oklch,var(--success)_65%,transparent)] dark:data-[status=valid]:shadow-[inset_0_0_0_1px_color-mix(in_oklch,var(--success)_65%,transparent)] data-[status=valid]:focus-within:shadow-[inset_0_0_0_1px_var(--success),0_0_0_4px_color-mix(in_oklch,var(--success)_16%,transparent)] dark:data-[status=valid]:focus-within:shadow-[inset_0_0_0_1px_var(--success),0_0_0_4px_color-mix(in_oklch,var(--success)_16%,transparent)]",
+          "data-[status=error]:shadow-[inset_0_0_0_1px_var(--destructive),0_0_0_4px_color-mix(in_oklch,var(--destructive)_15%,transparent)] dark:data-[status=error]:shadow-[inset_0_0_0_1px_var(--destructive),0_0_0_4px_color-mix(in_oklch,var(--destructive)_15%,transparent)]",
           disabled && "pointer-events-none opacity-50"
         )}
       >
@@ -184,10 +184,10 @@ export function InputValuta({
             setText(n === null ? "" : formatEuro(n, cents))
             onBlur?.(e)
           }}
-          className="h-full w-full min-w-0 bg-transparent text-right text-base font-medium tabular-nums outline-none placeholder:font-normal placeholder:text-muted-foreground/60 md:text-sm"
+          className="h-full w-full min-w-0 bg-transparent text-right text-base font-semibold tracking-[-0.01em] tabular-nums outline-none placeholder:font-normal placeholder:text-muted-foreground/60 md:text-sm"
           {...props}
         />
-        <span aria-hidden="true" className="select-none pr-3 pl-1.5 text-sm text-muted-foreground">
+        <span aria-hidden="true" className="mr-1.5 ml-1.5 flex h-6 select-none items-center rounded-full bg-background px-2 text-xs font-semibold text-muted-foreground shadow-[0_0_0_1px_var(--border)] dark:bg-input/40">
           {symbol}
         </span>
       </div>
@@ -195,7 +195,7 @@ export function InputValuta({
         <p
           id={msgId}
           aria-live="polite"
-          className={cn("min-h-4 text-xs leading-4", status === "error" ? "text-destructive" : "text-muted-foreground")}
+          className={cn("min-h-4 text-xs leading-4", status === "error" ? "font-medium text-destructive" : "text-muted-foreground")}
         >
           {message}
         </p>

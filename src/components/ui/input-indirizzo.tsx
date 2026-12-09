@@ -128,7 +128,7 @@ export function InputIndirizzo({
 
   return (
     <fieldset data-slot="input-indirizzo" disabled={disabled} className={cn("grid min-w-0 gap-4", className)} {...props}>
-      <legend className={legend ? "mb-1 text-sm font-semibold" : "sr-only"}>{legend ?? "Indirizzo"}</legend>
+      <legend className={legend ? "mb-1 font-display text-[15px] font-semibold tracking-[-0.02em]" : "sr-only"}>{legend ?? "Indirizzo"}</legend>
       <div className="grid grid-cols-12 gap-x-3 gap-y-4">
         <Part className="col-span-12 sm:col-span-9" label="Indirizzo" htmlFor={ids.via} error={errorOf("via")}>
           <Input
@@ -230,7 +230,7 @@ export function InputIndirizzo({
             <SelectContent className="min-w-56">
               {PROVINCE.map(([sigla, nome]) => (
                 <SelectItem key={sigla} value={sigla} textValue={nome}>
-                  <span className="w-7 font-mono text-xs font-medium text-muted-foreground">{sigla}</span>
+                  <span className="w-7 font-mono text-xs font-semibold text-brand/80">{sigla}</span>
                   {nome}
                 </SelectItem>
               ))}
@@ -240,14 +240,14 @@ export function InputIndirizzo({
       </div>
 
       {result.warning && (touched.cap || touched.comune || showAllErrors) && (
-        <p role="status" className="flex items-start gap-2 rounded-md border border-warning/30 bg-warning/10 px-3 py-2 text-xs text-foreground motion-safe:animate-in">
+        <p role="status" className="flex items-start gap-2 rounded-xl bg-warning/10 px-3.5 py-2.5 text-xs text-foreground ring-1 ring-inset ring-warning/30 motion-safe:animate-in">
           <TriangleAlert aria-hidden="true" className="mt-px size-3.5 shrink-0 text-warning" />
           {result.warning}
         </p>
       )}
       {showSummary && result.valid && !result.warning && (
-        <p role="status" className="flex items-center gap-2 rounded-md border bg-muted/40 px-3 py-2 text-sm motion-safe:animate-in">
-          <MapPin aria-hidden="true" className="size-4 shrink-0 text-muted-foreground" />
+        <p role="status" className="flex items-center gap-2.5 rounded-xl bg-card px-3.5 py-2.5 text-sm shadow-[0_0_0_1px_var(--border),0_1px_2px_rgb(0_0_0/0.04),0_8px_24px_-16px_rgb(0_0_0/0.12)] motion-safe:animate-in dark:shadow-[0_0_0_1px_var(--border),inset_0_1px_0_rgb(255_255_255/0.04)]">
+          <MapPin aria-hidden="true" className="size-4 shrink-0 text-brand" />
           <span className="min-w-0 flex-1 truncate">{formatIndirizzo(current)}</span>
           <CircleCheck aria-label="Indirizzo completo" className="size-4 shrink-0 text-success" />
         </p>
@@ -277,7 +277,7 @@ function Part({
       <div className="relative">
         {children}
         {(error || ok) && (
-          <span aria-hidden="true" className="pointer-events-none absolute top-1/2 right-2.5 -translate-y-1/2">
+          <span aria-hidden="true" className="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2">
             {error ? (
               <CircleAlert className="size-4 text-destructive motion-safe:animate-in" />
             ) : (
@@ -287,7 +287,7 @@ function Part({
         )}
       </div>
       {error && (
-        <p id={`${htmlFor}-err`} className="-mt-0.5 text-xs text-destructive motion-safe:animate-fade">
+        <p id={`${htmlFor}-err`} className="-mt-0.5 text-xs font-medium text-destructive motion-safe:animate-fade">
           {error}
         </p>
       )}
@@ -385,7 +385,7 @@ function ComuneCombobox({
           id={listId}
           role="listbox"
           aria-label="Comuni suggeriti"
-          className="absolute top-[calc(100%+6px)] z-50 w-full overflow-hidden rounded-lg border bg-popover p-1 text-popover-foreground shadow-lg shadow-black/5 motion-safe:animate-in dark:shadow-black/40"
+          className="absolute top-[calc(100%+8px)] z-50 w-full overflow-hidden rounded-xl bg-popover p-1.5 text-popover-foreground shadow-[0_0_0_1px_var(--border),0_2px_4px_rgb(0_0_0/0.04),0_16px_40px_-12px_rgb(0_0_0/0.2)] dark:shadow-[0_0_0_1px_var(--border),inset_0_1px_0_rgb(255_255_255/0.05),0_16px_40px_-12px_rgb(0_0_0/0.6)] motion-safe:animate-in"
         >
           {items.map((c, i) => (
             <div
@@ -400,13 +400,13 @@ function ComuneCombobox({
                 e.preventDefault()
                 pick(c)
               }}
-              className="flex cursor-default items-center gap-2 rounded-md px-2 py-1.5 text-sm select-none data-[active]:bg-accent data-[active]:text-accent-foreground"
+              className="flex cursor-pointer items-center gap-2 rounded-lg px-2.5 py-1.5 text-sm select-none transition-colors duration-150 data-[active]:bg-accent data-[active]:text-accent-foreground"
             >
-              <MapPin aria-hidden="true" className="size-3.5 text-muted-foreground" />
+              <MapPin aria-hidden="true" className="size-3.5 text-brand/70" />
               <span className="flex-1 truncate">
                 <Highlight text={c[0]} query={value} />
               </span>
-              <span className="rounded bg-muted px-1.5 py-0.5 font-mono text-[11px] font-medium text-muted-foreground">{c[1]}</span>
+              <span className="rounded-full bg-muted px-2 py-0.5 font-mono text-[11px] font-semibold text-muted-foreground ring-1 ring-inset ring-border">{c[1]}</span>
             </div>
           ))}
         </div>
@@ -422,7 +422,7 @@ function Highlight({ text, query }: { text: string; query: string }) {
   return (
     <>
       {text.slice(0, i)}
-      <mark className="bg-transparent font-semibold text-foreground">{text.slice(i, i + len)}</mark>
+      <mark className="bg-transparent font-semibold text-brand">{text.slice(i, i + len)}</mark>
       {text.slice(i + len)}
     </>
   )

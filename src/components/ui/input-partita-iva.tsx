@@ -116,17 +116,17 @@ export function InputPartitaIva({
       <div
         data-status={status}
         className={cn(
-          "relative flex h-9 w-full items-center rounded-md border border-input bg-transparent shadow-xs transition-[color,box-shadow,border-color] dark:bg-input/30",
-          "focus-within:border-ring focus-within:ring-[3px] focus-within:ring-ring/50",
-          "data-[status=valid]:border-success/60 data-[status=valid]:focus-within:border-success data-[status=valid]:focus-within:ring-success/20",
-          "data-[status=error]:border-destructive data-[status=error]:ring-[3px] data-[status=error]:ring-destructive/20 dark:data-[status=error]:ring-destructive/40",
+          "relative flex h-10 w-full items-center rounded-[10px] bg-muted/55 shadow-[inset_0_0_0_1px_var(--border)] transition-[background-color,box-shadow] duration-150 hover:bg-muted/80 dark:bg-input/25 dark:shadow-[inset_0_0_0_1px_var(--input)] dark:hover:bg-input/35",
+          "focus-within:bg-background focus-within:shadow-[inset_0_0_0_1px_var(--brand),0_0_0_4px_color-mix(in_oklch,var(--brand)_18%,transparent)] dark:focus-within:bg-input/15 dark:focus-within:shadow-[inset_0_0_0_1px_var(--brand),0_0_0_4px_color-mix(in_oklch,var(--brand)_18%,transparent)]",
+          "data-[status=valid]:shadow-[inset_0_0_0_1px_color-mix(in_oklch,var(--success)_65%,transparent)] dark:data-[status=valid]:shadow-[inset_0_0_0_1px_color-mix(in_oklch,var(--success)_65%,transparent)] data-[status=valid]:focus-within:shadow-[inset_0_0_0_1px_var(--success),0_0_0_4px_color-mix(in_oklch,var(--success)_16%,transparent)] dark:data-[status=valid]:focus-within:shadow-[inset_0_0_0_1px_var(--success),0_0_0_4px_color-mix(in_oklch,var(--success)_16%,transparent)]",
+          "data-[status=error]:shadow-[inset_0_0_0_1px_var(--destructive),0_0_0_4px_color-mix(in_oklch,var(--destructive)_15%,transparent)] dark:data-[status=error]:shadow-[inset_0_0_0_1px_var(--destructive),0_0_0_4px_color-mix(in_oklch,var(--destructive)_15%,transparent)]",
           disabled && "pointer-events-none opacity-50"
         )}
       >
         {showPrefix && (
           <span
             aria-hidden="true"
-            className="ml-1 flex h-7 shrink-0 select-none items-center rounded-[calc(var(--radius)-5px)] bg-muted px-2 font-mono text-xs font-medium text-muted-foreground"
+            className="ml-1.5 flex h-6 shrink-0 select-none items-center rounded-full bg-brand/10 px-2 font-mono text-[11px] font-semibold tracking-wider text-brand ring-1 ring-inset ring-brand/20 dark:bg-brand/15"
           >
             IT
           </span>
@@ -150,7 +150,7 @@ export function InputPartitaIva({
           }}
           className={cn(
             "h-full w-full min-w-0 bg-transparent pr-9 font-mono text-base tracking-[0.08em] tabular-nums outline-none placeholder:text-muted-foreground/60 md:text-sm",
-            showPrefix ? "pl-2" : "pl-3"
+            showPrefix ? "pl-2" : "pl-3.5"
           )}
           {...props}
         />
@@ -167,7 +167,7 @@ export function InputPartitaIva({
           aria-live="polite"
           className={cn(
             "min-h-4 text-xs leading-4",
-            status === "error" ? "text-destructive" : status === "valid" ? "text-success" : "text-muted-foreground tabular-nums"
+            status === "error" ? "font-medium text-destructive" : status === "valid" ? "font-medium text-success" : "text-muted-foreground tabular-nums"
           )}
         >
           {message}

@@ -202,10 +202,10 @@ export function InputIban({
       <div
         data-status={status}
         className={cn(
-          "relative flex h-9 w-full items-center rounded-md border border-input bg-transparent shadow-xs transition-[color,box-shadow,border-color] dark:bg-input/30",
-          "focus-within:border-ring focus-within:ring-[3px] focus-within:ring-ring/50",
-          "data-[status=valid]:border-success/60 data-[status=valid]:focus-within:border-success data-[status=valid]:focus-within:ring-success/20",
-          "data-[status=error]:border-destructive data-[status=error]:ring-[3px] data-[status=error]:ring-destructive/20 dark:data-[status=error]:ring-destructive/40",
+          "relative flex h-10 w-full items-center rounded-[10px] bg-muted/55 shadow-[inset_0_0_0_1px_var(--border)] transition-[background-color,box-shadow] duration-150 hover:bg-muted/80 dark:bg-input/25 dark:shadow-[inset_0_0_0_1px_var(--input)] dark:hover:bg-input/35",
+          "focus-within:bg-background focus-within:shadow-[inset_0_0_0_1px_var(--brand),0_0_0_4px_color-mix(in_oklch,var(--brand)_18%,transparent)] dark:focus-within:bg-input/15 dark:focus-within:shadow-[inset_0_0_0_1px_var(--brand),0_0_0_4px_color-mix(in_oklch,var(--brand)_18%,transparent)]",
+          "data-[status=valid]:shadow-[inset_0_0_0_1px_color-mix(in_oklch,var(--success)_65%,transparent)] dark:data-[status=valid]:shadow-[inset_0_0_0_1px_color-mix(in_oklch,var(--success)_65%,transparent)] data-[status=valid]:focus-within:shadow-[inset_0_0_0_1px_var(--success),0_0_0_4px_color-mix(in_oklch,var(--success)_16%,transparent)] dark:data-[status=valid]:focus-within:shadow-[inset_0_0_0_1px_var(--success),0_0_0_4px_color-mix(in_oklch,var(--success)_16%,transparent)]",
+          "data-[status=error]:shadow-[inset_0_0_0_1px_var(--destructive),0_0_0_4px_color-mix(in_oklch,var(--destructive)_15%,transparent)] dark:data-[status=error]:shadow-[inset_0_0_0_1px_var(--destructive),0_0_0_4px_color-mix(in_oklch,var(--destructive)_15%,transparent)]",
           disabled && "pointer-events-none opacity-50"
         )}
       >
@@ -251,8 +251,8 @@ export function InputIban({
             onClick={paste}
             disabled={disabled}
             className={cn(
-              "mr-1 inline-flex h-7 shrink-0 cursor-pointer items-center gap-1.5 rounded-[calc(var(--radius)-5px)] px-2 text-xs font-medium text-muted-foreground transition-colors outline-none",
-              "hover:bg-accent hover:text-accent-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50"
+              "mr-1.5 inline-flex h-7 shrink-0 cursor-pointer items-center gap-1.5 rounded-lg bg-background px-2.5 text-xs font-semibold text-muted-foreground outline-none shadow-[0_0_0_1px_var(--border),0_1px_2px_rgb(0_0_0/0.05)] dark:bg-input/40",
+              "transition-[color,background-color,box-shadow,transform] duration-150 motion-safe:active:scale-[0.97] hover:text-foreground focus-visible:ring-4 focus-visible:ring-brand/25"
             )}
           >
             <ClipboardPaste className="size-3.5" aria-hidden="true" />
@@ -266,22 +266,22 @@ export function InputIban({
           aria-live="polite"
           className={cn(
             "min-h-4 text-xs leading-4",
-            tone === "error" ? "text-destructive" : tone === "valid" ? "text-success" : "text-muted-foreground tabular-nums"
+            tone === "error" ? "font-medium text-destructive" : tone === "valid" ? "font-medium text-success" : "text-muted-foreground tabular-nums"
           )}
         >
           {message}
         </p>
       )}
       {showDetails && info.valid && info.abi && (
-        <dl className="grid grid-cols-[auto_auto_auto_minmax(0,1fr)] overflow-hidden rounded-md border text-xs motion-safe:animate-in" aria-label="Coordinate bancarie">
+        <dl className="grid grid-cols-[auto_auto_auto_minmax(0,1fr)] overflow-hidden rounded-xl bg-card text-xs shadow-[0_0_0_1px_var(--border),0_1px_2px_rgb(0_0_0/0.04)] motion-safe:animate-in dark:shadow-[0_0_0_1px_var(--border),inset_0_1px_0_rgb(255_255_255/0.04)]" aria-label="Coordinate bancarie">
           {[
             ["CIN", info.cin],
             ["ABI", info.abi],
             ["CAB", info.cab],
             ["Conto", info.conto],
           ].map(([k, v], i) => (
-            <div key={k} className={cn("grid gap-0.5 bg-muted/30 px-2.5 py-2", i > 0 && "border-l", k === "Conto" && "min-w-0")}>
-              <dt className="text-[10px] font-medium tracking-wider text-muted-foreground uppercase">{k}</dt>
+            <div key={k} className={cn("grid gap-0.5 px-3 py-2", i > 0 && "border-l border-border/70", k === "Conto" && "min-w-0")}>
+              <dt className="text-[10px] font-semibold tracking-wider text-muted-foreground uppercase">{k}</dt>
               <dd className="truncate font-mono tabular-nums" title={v}>{v}</dd>
             </div>
           ))}

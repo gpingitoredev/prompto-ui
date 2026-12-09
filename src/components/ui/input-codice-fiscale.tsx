@@ -192,10 +192,10 @@ export function InputCodiceFiscale({
       <div
         data-status={status}
         className={cn(
-          "relative flex h-9 w-full items-center rounded-md border border-input bg-transparent shadow-xs transition-[color,box-shadow,border-color] dark:bg-input/30",
-          "focus-within:border-ring focus-within:ring-[3px] focus-within:ring-ring/50",
-          "data-[status=valid]:border-success/60 data-[status=valid]:focus-within:border-success data-[status=valid]:focus-within:ring-success/20",
-          "data-[status=error]:border-destructive data-[status=error]:ring-[3px] data-[status=error]:ring-destructive/20 dark:data-[status=error]:ring-destructive/40",
+          "relative flex h-10 w-full items-center rounded-[10px] bg-muted/55 shadow-[inset_0_0_0_1px_var(--border)] transition-[background-color,box-shadow] duration-150 hover:bg-muted/80 dark:bg-input/25 dark:shadow-[inset_0_0_0_1px_var(--input)] dark:hover:bg-input/35",
+          "focus-within:bg-background focus-within:shadow-[inset_0_0_0_1px_var(--brand),0_0_0_4px_color-mix(in_oklch,var(--brand)_18%,transparent)] dark:focus-within:bg-input/15 dark:focus-within:shadow-[inset_0_0_0_1px_var(--brand),0_0_0_4px_color-mix(in_oklch,var(--brand)_18%,transparent)]",
+          "data-[status=valid]:shadow-[inset_0_0_0_1px_color-mix(in_oklch,var(--success)_65%,transparent)] dark:data-[status=valid]:shadow-[inset_0_0_0_1px_color-mix(in_oklch,var(--success)_65%,transparent)] data-[status=valid]:focus-within:shadow-[inset_0_0_0_1px_var(--success),0_0_0_4px_color-mix(in_oklch,var(--success)_16%,transparent)] dark:data-[status=valid]:focus-within:shadow-[inset_0_0_0_1px_var(--success),0_0_0_4px_color-mix(in_oklch,var(--success)_16%,transparent)]",
+          "data-[status=error]:shadow-[inset_0_0_0_1px_var(--destructive),0_0_0_4px_color-mix(in_oklch,var(--destructive)_15%,transparent)] dark:data-[status=error]:shadow-[inset_0_0_0_1px_var(--destructive),0_0_0_4px_color-mix(in_oklch,var(--destructive)_15%,transparent)]",
           disabled && "pointer-events-none opacity-50"
         )}
       >
@@ -223,7 +223,7 @@ export function InputCodiceFiscale({
             if (current) setTouched(true)
             onBlur?.(e)
           }}
-          className="h-full w-full min-w-0 bg-transparent pr-9 pl-3 font-mono text-base tracking-[0.08em] uppercase outline-none placeholder:tracking-[0.08em] placeholder:text-muted-foreground/60 placeholder:normal-case md:text-sm"
+          className="h-full w-full min-w-0 bg-transparent pr-9 pl-3.5 font-mono text-base tracking-[0.08em] uppercase outline-none placeholder:tracking-[0.08em] placeholder:text-muted-foreground/60 placeholder:normal-case md:text-sm"
           {...props}
         />
         <StatusIcon status={status} />
@@ -236,11 +236,11 @@ export function InputCodiceFiscale({
             const size = s.to - s.from
             const active = focused && s === segment && current.length < 16
             return (
-              <div key={s.label} title={s.label} className="h-1 overflow-hidden rounded-full bg-muted" style={{ flexGrow: size }}>
+              <div key={s.label} title={s.label} className="h-1.5 overflow-hidden rounded-full bg-muted shadow-[inset_0_0_0_1px_var(--border)] dark:bg-input/50" style={{ flexGrow: size }}>
                 <div
                   className={cn(
                     "h-full rounded-full transition-[width,background-color] duration-200 ease-out motion-reduce:transition-none",
-                    status === "error" ? "bg-destructive" : status === "valid" ? "bg-success" : active ? "bg-brand" : "bg-foreground/70"
+                    status === "error" ? "bg-destructive" : status === "valid" ? "bg-success" : active ? "bg-brand shadow-[0_0_8px_-1px_var(--brand)]" : "bg-foreground/60"
                   )}
                   style={{ width: `${(filled / size) * 100}%` }}
                 />
@@ -256,7 +256,7 @@ export function InputCodiceFiscale({
           aria-live="polite"
           className={cn(
             "min-h-4 text-xs leading-4",
-            status === "error" ? "text-destructive" : status === "valid" ? "text-success" : "text-muted-foreground tabular-nums"
+            status === "error" ? "font-medium text-destructive" : status === "valid" ? "font-medium text-success" : "text-muted-foreground tabular-nums"
           )}
         >
           {message}
@@ -275,7 +275,7 @@ function StatusIcon({ status }: { status: "idle" | "valid" | "error" }) {
     <Icon
       aria-hidden="true"
       className={cn(
-        "pointer-events-none absolute right-2.5 size-4 motion-safe:animate-in",
+        "pointer-events-none absolute right-3 size-4 motion-safe:animate-in",
         status === "valid" ? "text-success" : "text-destructive"
       )}
     />
@@ -292,7 +292,7 @@ function age(d: Date) {
 }
 
 function CodiceFiscaleDetails({ info }: { info: CodiceFiscaleInfo }) {
-  const chip = "inline-flex items-center gap-1.5 rounded-md border bg-muted/40 px-2 py-1 text-xs text-foreground [&_svg]:size-3.5 [&_svg]:text-muted-foreground"
+  const chip = "inline-flex h-7 items-center gap-1.5 rounded-full bg-muted/60 px-2.5 text-xs font-medium text-foreground ring-1 ring-inset ring-border dark:bg-input/30 [&_svg]:size-3.5 [&_svg]:text-brand/80"
   const luogo = info.estero
     ? `Nato/a all'estero (${info.codiceCatastale})`
     : info.comune
@@ -316,7 +316,7 @@ function CodiceFiscaleDetails({ info }: { info: CodiceFiscaleInfo }) {
         {luogo}
       </span>
       {info.omocodia && (
-        <span className={cn(chip, "border-brand/30 bg-brand/10 text-brand")} title="Codice modificato per evitare duplicati: alcune cifre sono sostituite da lettere">
+        <span className={cn(chip, "bg-brand/10 text-brand ring-brand/20 dark:bg-brand/15")} title="Codice modificato per evitare duplicati: alcune cifre sono sostituite da lettere">
           Omocodia
         </span>
       )}
