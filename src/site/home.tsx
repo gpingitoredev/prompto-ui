@@ -46,11 +46,11 @@ function Hero() {
         <a
           href={href("docs", "esplora")}
           style={enter(0)}
-          className="group mb-8 inline-flex items-center gap-2 rounded-full border bg-background/60 py-1 pr-3 pl-1 text-sm text-foreground/80 shadow-xs backdrop-blur transition-colors hover:bg-background dark:border-white/10 dark:bg-white/5 dark:shadow-none dark:hover:bg-white/10"
+          className="group mb-8 inline-flex max-w-full items-center gap-2 rounded-full border text-[13px] sm:text-sm bg-background/60 py-1 pr-3 pl-1 text-foreground/80 shadow-xs backdrop-blur transition-colors hover:bg-background dark:border-white/10 dark:bg-white/5 dark:shadow-none dark:hover:bg-white/10"
         >
-          <span className="rounded-full bg-brand px-2 py-0.5 text-xs font-medium text-brand-foreground">{t.badgeNew}</span>
-          {t.badge}
-          <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" />
+          <span className="shrink-0 rounded-full bg-brand px-2 py-0.5 text-xs font-medium text-brand-foreground">{t.badgeNew}</span>
+          <span className="truncate">{t.badge}</span>
+          <ArrowRight className="size-3.5 shrink-0 transition-transform group-hover:translate-x-0.5" />
         </a>
 
         <h1 style={enter(1)} className="font-display text-[44px] leading-[1.02] font-medium tracking-[-0.035em] text-balance md:text-7xl lg:text-[84px]">
@@ -80,7 +80,7 @@ function Hero() {
           </a>
         </div>
 
-        <div style={enter(4)}><InstallPill label={t.copyInstall} /></div>
+        <div style={enter(4)} className="flex w-full justify-center"><InstallPill label={t.copyInstall} /></div>
 
         <p style={enter(4)} className="mt-5 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-sm text-muted-foreground">
           {[
@@ -124,7 +124,7 @@ function InstallPill({ label }: { label: string }) {
   return (
     <button
       onClick={() => copy(INSTALL)}
-      className="mt-6 flex max-w-full cursor-pointer items-center gap-3 rounded-xl border bg-background/70 px-4 py-2.5 font-mono text-xs text-muted-foreground shadow-xs backdrop-blur transition-colors hover:border-foreground/20 sm:text-[13px] dark:border-white/10 dark:bg-black/40 dark:shadow-none dark:hover:border-white/20"
+      className="mt-6 flex w-full max-w-[min(100%,calc(100vw-2rem))] min-w-0 cursor-pointer items-center gap-3 rounded-xl border sm:w-auto bg-background/70 px-4 py-2.5 font-mono text-xs text-muted-foreground shadow-xs backdrop-blur transition-colors hover:border-foreground/20 sm:text-[13px] dark:border-white/10 dark:bg-black/40 dark:shadow-none dark:hover:border-white/20"
       aria-label={label}
     >
       <span className="text-brand">$</span>
