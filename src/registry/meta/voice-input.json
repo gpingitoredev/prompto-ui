@@ -3,6 +3,7 @@
   "title": "Voice Input",
   "type": "ui",
   "category": "AI",
+  "group": "Voce",
   "description": "Pulsante microfono che si espande in una pillola di registrazione con forma d'onda animata e timer.",
   "spec": [
     "VoiceInput: recording/defaultRecording/onRecordingChange, onComplete(secondi), onCancel, maxDuration (conferma automatica), levels (livelli reali 0..1 opzionali), disabled, size sm | default | lg",

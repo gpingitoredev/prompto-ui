@@ -10,6 +10,8 @@ export type Meta = {
   dependencies?: string[]
   registryDependencies?: string[]
   new?: boolean
+  /** Sottogruppo (es. per la categoria AI: Input, Conversazione, Ragionamento, Agenti, Voce, Output) */
+  group?: string
 }
 
 const metaFiles = import.meta.glob<Meta>("../registry/meta/*.json", { eager: true, import: "default" })

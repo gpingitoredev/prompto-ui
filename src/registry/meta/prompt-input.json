@@ -3,6 +3,7 @@
   "title": "Prompt Input",
   "type": "ui",
   "category": "AI",
+  "group": "Input",
   "description": "Campo di prompt per chat AI: textarea che cresce, allegati con anteprima, selettore modello, microfono, contatore e pulsante Invia/Stop.",
   "spec": [
     "API composita: PromptInput (form + contesto), PromptInputAttachments, PromptInputTextarea, PromptInputToolbar, PromptInputTools, PromptInputButton, PromptInputAttachButton, PromptInputModelSelect, PromptInputMicButton, PromptInputCounter, PromptInputSubmit; hook usePromptInput()",

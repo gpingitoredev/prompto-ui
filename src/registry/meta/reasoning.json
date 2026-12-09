@@ -3,6 +3,7 @@
   "title": "Reasoning",
   "type": "ui",
   "category": "AI",
+  "group": "Ragionamento",
   "description": "Pannello richiudibile del ragionamento del modello: “Sto pensando…” con shimmer, poi “Ha ragionato per N secondi” e i passi.",
   "spec": [
     "Reasoning: isThinking, duration (s, altrimenti misurata automaticamente), open/defaultOpen/onOpenChange, autoCollapse (apre durante il ragionamento e richiude 1 s dopo la fine)",

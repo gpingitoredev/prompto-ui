@@ -3,6 +3,7 @@
   "title": "Suggestions",
   "type": "ui",
   "category": "AI",
+  "group": "Conversazione",
   "description": "Chip di prompt suggeriti in una riga scorrevole orizzontalmente con sfumature ai bordi.",
   "spec": [
     "Suggestions: contenitore role=group con scorrimento orizzontale, snap, scrollbar nascosta e maschera sfumata solo sui lati in cui c'è altro contenuto",

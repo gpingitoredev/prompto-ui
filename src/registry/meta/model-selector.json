@@ -3,6 +3,7 @@
   "title": "Model Selector",
   "type": "ui",
   "category": "AI",
+  "group": "Input",
   "description": "Selettore del modello AI con descrizione, badge (Veloce, Più capace, Economico) e indicatori di velocità e costo.",
   "spec": [
     "Tipo Model: { id, name, description?, badge?: fast | capable | cheap, speed 1-5, cost 1-5, icon?, disabled? }",

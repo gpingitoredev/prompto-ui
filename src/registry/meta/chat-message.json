@@ -3,6 +3,7 @@
   "title": "Chat Message",
   "type": "ui",
   "category": "AI",
+  "group": "Conversazione",
   "description": "Messaggio di chat utente/assistente con avatar, nome, ora, markdown leggero, blocchi di codice copiabili, azioni al passaggio e indicatore di scrittura.",
   "spec": [
     "ChatMessage: from=\"user\" | \"assistant\", name, avatar (ReactNode), time; l'utente è allineato a destra con bolla, l'assistente a sinistra senza bolla",

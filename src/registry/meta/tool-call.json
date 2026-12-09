@@ -3,6 +3,7 @@
   "title": "Tool Call",
   "type": "ui",
   "category": "AI",
+  "group": "Agenti",
   "description": "Card di chiamata a uno strumento dell'agente con stato, durata, parametri e risultato JSON espandibili.",
   "spec": [
     "Props: name (monospace), title, icon, status: pending | running | completed | error, input, output, error, duration (ms), open/defaultOpen/onOpenChange",

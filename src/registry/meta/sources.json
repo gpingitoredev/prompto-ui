@@ -3,6 +3,7 @@
   "title": "Sources",
   "type": "ui",
   "category": "AI",
+  "group": "Output",
   "description": "Fonti e citazioni: chip numerati inline con anteprima al passaggio ed elenco delle fonti in fondo alla risposta.",
   "spec": [
     "Tipo Source: { title, url, description?, favicon? }; helper getDomain(url)",
