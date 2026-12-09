@@ -1,20 +1,102 @@
-# Kopia UI
+# Prompto UI
 
 > Componenti React + Tailwind CSS v4 gratuiti e open source (MIT), da copiare nel proprio progetto.
 
 ## Componenti
-- [Accordion](https://gpingitoredev.github.io/kopia-ui/r/accordion.json): Sezioni espandibili, ognuna apribile indipendentemente.
-- [Alert](https://gpingitoredev.github.io/kopia-ui/r/alert.json): Messaggio in evidenza con titolo e descrizione.
-- [Avatar](https://gpingitoredev.github.io/kopia-ui/r/avatar.json): Immagine profilo circolare con iniziali di fallback.
-- [Badge](https://gpingitoredev.github.io/kopia-ui/r/badge.json): Etichetta piccola e arrotondata per stati, tag e contatori.
-- [Button](https://gpingitoredev.github.io/kopia-ui/r/button.json): Bottone con 6 varianti (default, secondary, outline, ghost, destructive, link) e 4 dimensioni.
-- [Card](https://gpingitoredev.github.io/kopia-ui/r/card.json): Contenitore con header, titolo, descrizione, contenuto e footer.
-- [Checkbox](https://gpingitoredev.github.io/kopia-ui/r/checkbox.json): Casella di controllo basata sull'input nativo, con spunta SVG.
-- [Input](https://gpingitoredev.github.io/kopia-ui/r/input.json): Campo di testo con stile coerente, focus ring e stato disabilitato.
-- [Label](https://gpingitoredev.github.io/kopia-ui/r/label.json): Etichetta accessibile per i campi dei form.
-- [Switch](https://gpingitoredev.github.io/kopia-ui/r/switch.json): Interruttore on/off accessibile, controllato o non controllato.
-- [Tabs](https://gpingitoredev.github.io/kopia-ui/r/tabs.json): Schede accessibili con navigazione da tastiera.
-- [Textarea](https://gpingitoredev.github.io/kopia-ui/r/textarea.json): Area di testo multilinea, stessa estetica dell'Input.
+- [Accordion](https://gpingitoredev.github.io/prompto-ui/r/accordion.json): Sezioni espandibili, ognuna apribile indipendentemente.
+- [Alert](https://gpingitoredev.github.io/prompto-ui/r/alert.json): Messaggio in evidenza con titolo e descrizione.
+- [Alert Dialog](https://gpingitoredev.github.io/prompto-ui/r/alert-dialog.json): Finestra di conferma per azioni distruttive: non si chiude cliccando fuori e richiede una scelta esplicita.
+- [Animated Beam](https://gpingitoredev.github.io/prompto-ui/r/animated-beam.json): Linee curve SVG che collegano due elementi, con un bagliore a gradiente che scorre: ideale per diagrammi di integrazioni.
+- [Animated Tabs](https://gpingitoredev.github.io/prompto-ui/r/animated-tabs.json): Tab con un indicatore che scivola fino al tab attivo: sfondo a pillola o sottolineatura violet.
+- [Avatar](https://gpingitoredev.github.io/prompto-ui/r/avatar.json): Immagine profilo circolare con iniziali di fallback.
+- [Badge](https://gpingitoredev.github.io/prompto-ui/r/badge.json): Etichetta piccola e arrotondata per stati, tag e contatori.
+- [Bento Grid](https://gpingitoredev.github.io/prompto-ui/r/bento-grid.json): Griglia a mattonelle con card che hanno icona, sfondo decorativo e una CTA che compare al passaggio del mouse.
+- [Border Beam](https://gpingitoredev.github.io/prompto-ui/r/border-beam.json): Raggio di luce violet che percorre il bordo di un contenitore.
+- [Breadcrumb](https://gpingitoredev.github.io/prompto-ui/r/breadcrumb.json): Percorso di navigazione gerarchico con separatori personalizzabili ed ellissi.
+- [Button](https://gpingitoredev.github.io/prompto-ui/r/button.json): Bottone con 6 varianti (default, secondary, outline, ghost, destructive, link) e 4 dimensioni.
+- [Calendar](https://gpingitoredev.github.io/prompto-ui/r/calendar.json): Calendario mensile in italiano con selezione singola, intervallo o multipla, festività italiane evidenziate e navigazione completa da tastiera.
+- [Card](https://gpingitoredev.github.io/prompto-ui/r/card.json): Contenitore con header, titolo, descrizione, contenuto e footer.
+- [Chat Message](https://gpingitoredev.github.io/prompto-ui/r/chat-message.json): Messaggio di chat utente/assistente con avatar, nome, ora, markdown leggero, blocchi di codice copiabili, azioni al passaggio e indicatore di scrittura.
+- [Checkbox](https://gpingitoredev.github.io/prompto-ui/r/checkbox.json): Casella di controllo basata sull'input nativo, con spunta SVG.
+- [Combobox](https://gpingitoredev.github.io/prompto-ui/r/combobox.json): Campo con ricerca a selezione singola o multipla, gruppi, creazione di nuove voci e caricamento asincrono.
+- [Command](https://gpingitoredev.github.io/prompto-ui/r/command.json): Palette comandi componibile con ricerca fuzzy a punteggio, gruppi, scorciatoie e modale ⌘K.
+- [Contribution Heatmap](https://gpingitoredev.github.io/prompto-ui/r/contribution-heatmap.json): Griglia annuale delle attività in stile GitHub con 5 livelli di violet, mesi e giorni in italiano e tooltip con data e conteggio.
+- [Cookie Banner](https://gpingitoredev.github.io/prompto-ui/r/cookie-banner.json): Banner cookie conforme alle linee guida del Garante Privacy: Rifiuta e Accetta con pari evidenza, preferenze per categoria e scelta memorizzata.
+- [Copy Button](https://gpingitoredev.github.io/prompto-ui/r/copy-button.json): Pulsante che copia negli appunti con transizione dell'icona da copia a spunta e tooltip 'Copiato!'.
+- [Data Table](https://gpingitoredev.github.io/prompto-ui/r/data-table.json): Tabella dati generica tipizzata con ricerca, ordinamento, selezione righe, paginazione e colonne nascondibili.
+- [Date Picker](https://gpingitoredev.github.io/prompto-ui/r/date-picker.json): Campo data digitabile con calendario in popover e selettore di periodo con scorciatoie (Oggi, Ultimi 7 giorni, Mese scorso…).
+- [Dialog](https://gpingitoredev.github.io/prompto-ui/r/dialog.json): Finestra modale accessibile con focus trap, chiusura con Escape o click fuori, blocco dello scroll e animazioni di entrata e uscita.
+- [Dock](https://gpingitoredev.github.io/prompto-ui/r/dock.json): Barra di icone in stile macOS con ingrandimento magnetico al passaggio del mouse e tooltip.
+- [Dot Pattern](https://gpingitoredev.github.io/prompto-ui/r/dot-pattern.json): Sfondo decorativo a punti in SVG, con sfumatura radiale e punti violet che pulsano.
+- [Dropdown Menu](https://gpingitoredev.github.io/prompto-ui/r/dropdown-menu.json): Menu di azioni con icone, scorciatoie, voci a scelta multipla o singola, navigazione da tastiera e ricerca digitando.
+- [Empty](https://gpingitoredev.github.io/prompto-ui/r/empty.json): Stato vuoto con icona, titolo, descrizione e azioni.
+- [Field](https://gpingitoredev.github.io/prompto-ui/r/field.json): Primitive per comporre form accessibili: etichetta, controllo, descrizione ed errore.
+- [File Dropzone](https://gpingitoredev.github.io/prompto-ui/r/file-dropzone.json): Area di caricamento con trascina e rilascia, validazione di tipo, dimensione e numero, elenco file con anteprime e avanzamento.
+- [Grid Pattern](https://gpingitoredev.github.io/prompto-ui/r/grid-pattern.json): Sfondo decorativo a griglia in SVG, con celle evidenziate, linee tratteggiate e sfumatura radiale.
+- [Input](https://gpingitoredev.github.io/prompto-ui/r/input.json): Campo di testo con stile coerente, focus ring e stato disabilitato.
+- [Input Codice Fiscale](https://gpingitoredev.github.io/prompto-ui/r/input-codice-fiscale.json): Campo per il codice fiscale con maiuscolo automatico, verifica del carattere di controllo, omocodia ed estrazione di sesso e data di nascita.
+- [Input IBAN](https://gpingitoredev.github.io/prompto-ui/r/input-iban.json): Campo IBAN con raggruppamento a 4 caratteri, validazione mod-97 per tutta l'area SEPA, bandiera del paese, pulsante Incolla e dettagli CIN/ABI/CAB.
+- [Input Indirizzo](https://gpingitoredev.github.io/prompto-ui/r/input-indirizzo.json): Indirizzo italiano completo: via, civico, CAP, comune con autocompletamento e provincia tra tutte le 107 sigle.
+- [Input OTP](https://gpingitoredev.github.io/prompto-ui/r/input-otp.json): Campo per codici monouso a più caselle con incolla, cancellazione e navigazione da tastiera.
+- [Input Partita IVA](https://gpingitoredev.github.io/prompto-ui/r/input-partita-iva.json): Campo per la partita IVA italiana a 11 cifre con algoritmo di controllo ufficiale e prefisso IT opzionale.
+- [Input Telefono](https://gpingitoredev.github.io/prompto-ui/r/input-telefono.json): Numero di telefono con selettore del prefisso internazionale e bandiere, formattazione italiana e uscita in formato E.164.
+- [Input Valuta](https://gpingitoredev.github.io/prompto-ui/r/input-valuta.json): Importi in euro formattati all'italiana (1.234,56 €) durante la digitazione, con valore numerico in uscita e limiti min/max.
+- [Kanban](https://gpingitoredev.github.io/prompto-ui/r/kanban.json): Bacheca a colonne con card trascinabili con il mouse o da tastiera, contatori, limiti WIP e aggiunta rapida di card.
+- [Kbd](https://gpingitoredev.github.io/prompto-ui/r/kbd.json): Rappresentazione di tasti e scorciatoie da tastiera.
+- [Label](https://gpingitoredev.github.io/prompto-ui/r/label.json): Etichetta accessibile per i campi dei form.
+- [Marquee](https://gpingitoredev.github.io/prompto-ui/r/marquee.json): Scorrimento infinito orizzontale o verticale, con pausa al passaggio del mouse e bordi sfumati.
+- [Model Selector](https://gpingitoredev.github.io/prompto-ui/r/model-selector.json): Selettore del modello AI con descrizione, badge (Veloce, Più capace, Economico) e indicatori di velocità e costo.
+- [Notification Center](https://gpingitoredev.github.io/prompto-ui/r/notification-center.json): Campanella con contatore che apre un pannello di notifiche con filtri Tutte/Non lette, tempi relativi in italiano e segna come letto.
+- [Number Ticker](https://gpingitoredev.github.io/prompto-ui/r/number-ticker.json): Numero che scorre fino al valore finale quando entra in vista, formattato in it-IT (anche valuta e percentuale).
+- [Pagination](https://gpingitoredev.github.io/prompto-ui/r/pagination.json): Navigazione tra pagine con Precedente/Successiva, numeri di pagina ed ellissi.
+- [Password Strength](https://gpingitoredev.github.io/prompto-ui/r/password-strength.json): Campo password con mostra/nascondi, indicatore di sicurezza a 4 segmenti e requisiti che si spuntano mentre scrivi.
+- [Popover](https://gpingitoredev.github.io/prompto-ui/r/popover.json): Contenuto flottante ancorato al trigger, con posizionamento intelligente che evita i bordi dello schermo.
+- [Progress](https://gpingitoredev.github.io/prompto-ui/r/progress.json): Barra di avanzamento determinata o indeterminata animata, accessibile come progressbar.
+- [Prompt Input](https://gpingitoredev.github.io/prompto-ui/r/prompt-input.json): Campo di prompt per chat AI: textarea che cresce, allegati con anteprima, selettore modello, microfono, contatore e pulsante Invia/Stop.
+- [Radio Group](https://gpingitoredev.github.io/prompto-ui/r/radio-group.json): Gruppo di opzioni a scelta singola accessibile, con navigazione da tastiera e varianti a scheda.
+- [Rating](https://gpingitoredev.github.io/prompto-ui/r/rating.json): Valutazione a stelle con mezze stelle, anteprima al passaggio del mouse, controllo da tastiera e modalità sola lettura.
+- [Reasoning](https://gpingitoredev.github.io/prompto-ui/r/reasoning.json): Pannello richiudibile del ragionamento del modello: “Sto pensando…” con shimmer, poi “Ha ragionato per N secondi” e i passi.
+- [Scroll Area](https://gpingitoredev.github.io/prompto-ui/r/scroll-area.json): Area scorrevole con scrollbar sottili personalizzate, trascinabili e accessibili da tastiera.
+- [Select](https://gpingitoredev.github.io/prompto-ui/r/select.json): Menu a tendina personalizzato con gruppi, ricerca da tastiera e stato controllato o non controllato.
+- [Separator](https://gpingitoredev.github.io/prompto-ui/r/separator.json): Linea di separazione orizzontale o verticale tra contenuti.
+- [Sheet](https://gpingitoredev.github.io/prompto-ui/r/sheet.json): Pannello che scorre da un lato dello schermo (sopra, destra, sotto, sinistra) per form, filtri e navigazione.
+- [Shimmer Button](https://gpingitoredev.github.io/prompto-ui/r/shimmer-button.json): Pulsante CTA con un riflesso che lo attraversa e un bordo di luce violet che gira intorno.
+- [Skeleton](https://gpingitoredev.github.io/prompto-ui/r/skeleton.json): Segnaposto animato da mostrare durante il caricamento dei contenuti.
+- [Slider](https://gpingitoredev.github.io/prompto-ui/r/slider.json): Cursore per scegliere un valore o un intervallo, con trascinamento e controllo da tastiera.
+- [Sources](https://gpingitoredev.github.io/prompto-ui/r/sources.json): Fonti e citazioni: chip numerati inline con anteprima al passaggio ed elenco delle fonti in fondo alla risposta.
+- [Spinner](https://gpingitoredev.github.io/prompto-ui/r/spinner.json): Indicatore di caricamento rotante e accessibile.
+- [Spotlight Card](https://gpingitoredev.github.io/prompto-ui/r/spotlight-card.json): Card con un alone violet che segue il puntatore, sullo sfondo e lungo il bordo.
+- [Stat Card](https://gpingitoredev.github.io/prompto-ui/r/stat-card.json): Scheda KPI con valore in evidenza, variazione percentuale colorata, confronto con il periodo precedente e sparkline SVG animata.
+- [Stepper](https://gpingitoredev.github.io/prompto-ui/r/stepper.json): Procedura a passi orizzontale o verticale con stati completato, attivo, futuro ed errore e linee di collegamento animate.
+- [Streaming Text](https://gpingitoredev.github.io/prompto-ui/r/streaming-text.json): Testo che compare progressivamente come una risposta AI in streaming, con cursore lampeggiante.
+- [Suggestions](https://gpingitoredev.github.io/prompto-ui/r/suggestions.json): Chip di prompt suggeriti in una riga scorrevole orizzontalmente con sfumature ai bordi.
+- [Switch](https://gpingitoredev.github.io/prompto-ui/r/switch.json): Interruttore on/off accessibile, controllato o non controllato.
+- [Table](https://gpingitoredev.github.io/prompto-ui/r/table.json): Tabella semantica e responsive con intestazione, corpo, footer e didascalia, pronta per dati tabellari.
+- [Tabs](https://gpingitoredev.github.io/prompto-ui/r/tabs.json): Schede accessibili con navigazione da tastiera.
+- [Tag Input](https://gpingitoredev.github.io/prompto-ui/r/tag-input.json): Campo per inserire più tag con Invio o virgola, suggerimenti, validazione e limite massimo.
+- [Text Reveal](https://gpingitoredev.github.io/prompto-ui/r/text-reveal.json): Testo che compare parola per parola, con sfocatura, dissolvenza e leggera salita, quando entra in vista.
+- [Textarea](https://gpingitoredev.github.io/prompto-ui/r/textarea.json): Area di testo multilinea, stessa estetica dell'Input.
+- [Time Picker](https://gpingitoredev.github.io/prompto-ui/r/time-picker.json): Selezione dell'ora in formato 24h con colonne scorrevoli o digitazione libera.
+- [Timeline](https://gpingitoredev.github.io/prompto-ui/r/timeline.json): Cronologia verticale con marcatori a icona o a punto, data, titolo, descrizione e contenuto ricco per ogni evento.
+- [Toast](https://gpingitoredev.github.io/prompto-ui/r/toast.json): Notifiche temporanee impilate in basso a destra, con varianti, azione opzionale e pausa al passaggio del mouse.
+- [Toggle](https://gpingitoredev.github.io/prompto-ui/r/toggle.json): Bottone a due stati (attivo/non attivo), ad esempio per la formattazione del testo.
+- [Toggle Group](https://gpingitoredev.github.io/prompto-ui/r/toggle-group.json): Gruppo di toggle a scelta singola o multipla, uniti in un'unica barra o separati.
+- [Tool Call](https://gpingitoredev.github.io/prompto-ui/r/tool-call.json): Card di chiamata a uno strumento dell'agente con stato, durata, parametri e risultato JSON espandibili.
+- [Tooltip](https://gpingitoredev.github.io/prompto-ui/r/tooltip.json): Etichetta breve che appare su hover o focus da tastiera, con ritardo, freccia e posizionamento automatico.
+- [Tree View](https://gpingitoredev.github.io/prompto-ui/r/tree-view.json): Albero di cartelle e file espandibile con icone, selezione, linee guida e navigazione completa da tastiera.
+- [Voice Input](https://gpingitoredev.github.io/prompto-ui/r/voice-input.json): Pulsante microfono che si espande in una pillola di registrazione con forma d'onda animata e timer.
 
 ## Blocchi
-
+- [App chat AI](https://gpingitoredev.github.io/prompto-ui/r/app-chat-ai.json): App di chat AI completa a tutta pagina: cronologia raggruppata, schermata iniziale con suggerimenti e risposte in streaming con ragionamento, strumenti e fonti.
+- [Checkout Italia](https://gpingitoredev.github.io/prompto-ui/r/checkout-italia.json): Checkout e-commerce italiano a due colonne con indirizzo, fattura elettronica (codice fiscale o partita IVA con SDI/PEC), carta, PayPal o bonifico e riepilogo con IVA 22%.
+- [Dashboard analytics](https://gpingitoredev.github.io/prompto-ui/r/dashboard-analytics.json): Panoramica analytics con sidebar, 4 KPI con trend e sparkline, grafico ad area interattivo e tabella dei documenti recenti.
+- [Dashboard finanza](https://gpingitoredev.github.io/prompto-ui/r/dashboard-finanza.json): Dashboard di finanza personale e aziendale con saldo, carte, entrate e uscite, budget per categoria, transazioni e obiettivi di risparmio.
+- [Dashboard progetti](https://gpingitoredev.github.io/prompto-ui/r/dashboard-progetti.json): Gestione progetti con bacheca kanban trascinabile, calendario delle scadenze e attività del team.
+- [Dashboard vendite](https://gpingitoredev.github.io/prompto-ui/r/dashboard-vendite.json): Dashboard e-commerce con KPI di vendita, ricavi per canale, ordini recenti, prodotti più venduti e vendite per regione italiana.
+- [Griglia funzionalità bento](https://gpingitoredev.github.io/prompto-ui/r/funzionalita.json): Griglia bento di funzionalità con card di dimensioni diverse e mini-illustrazioni costruite in markup.
+- [Impostazioni account](https://gpingitoredev.github.io/prompto-ui/r/impostazioni.json): Pagina impostazioni con navigazione laterale, profilo con avatar, preferenze con switch e zona pericolo.
+- [Hero landing page](https://gpingitoredev.github.io/prompto-ui/r/landing-hero.json): Sezione hero di un SaaS con navbar, annuncio, CTA, mockup del prodotto in markup e loghi clienti.
+- [Login semplice](https://gpingitoredev.github.io/prompto-ui/r/login-semplice.json): Card di accesso centrata con email, password, accesso con Google e Apple e note legali.
+- [Login a schermo diviso](https://gpingitoredev.github.io/prompto-ui/r/login-split.json): Accesso a due colonne: form a sinistra, pannello visivo con gradienti SVG e testimonianza a destra.
+- [Tabella prezzi](https://gpingitoredev.github.io/prompto-ui/r/prezzi.json): Tre piani (Gratis, Pro, Team) con toggle mensile/annuale, piano consigliato evidenziato e FAQ.
+- [Registrazione](https://gpingitoredev.github.io/prompto-ui/r/registrazione.json): Creazione account in due colonne con requisiti della password che si spuntano in tempo reale.

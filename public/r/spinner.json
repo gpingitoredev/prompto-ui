@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "spinner",
+  "type": "registry:ui",
+  "title": "Spinner",
+  "description": "Indicatore di caricamento rotante e accessibile.",
+  "categories": [
+    "Feedback"
+  ],
+  "dependencies": [
+    "clsx",
+    "tailwind-merge",
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/ui/spinner.tsx",
+      "type": "registry:ui",
+      "content": "import * as React from \"react\"\nimport { LoaderCircle } from \"lucide-react\"\nimport { cn } from \"@/lib/utils\"\n\nexport interface SpinnerProps extends React.ComponentProps<\"svg\"> {\n  /** Testo letto dagli screen reader. */\n  label?: string\n}\n\nexport function Spinner({ className, label = \"Caricamento in corso\", ...props }: SpinnerProps) {\n  return (\n    <LoaderCircle\n      data-slot=\"spinner\"\n      role=\"status\"\n      aria-label={label}\n      aria-live=\"polite\"\n      className={cn(\"size-4 shrink-0 animate-spin motion-reduce:animate-[spin_1.5s_linear_infinite]\", className)}\n      {...props}\n    />\n  )\n}\n"
+    },
+    {
+      "path": "lib/utils.ts",
+      "type": "registry:lib",
+      "content": "import { clsx, type ClassValue } from \"clsx\"\nimport { twMerge } from \"tailwind-merge\"\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs))\n}\n"
+    }
+  ]
+}

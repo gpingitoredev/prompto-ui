@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "spotlight-card",
+  "type": "registry:ui",
+  "title": "Spotlight Card",
+  "description": "Card con un alone violet che segue il puntatore, sullo sfondo e lungo il bordo.",
+  "categories": [
+    "Effetti"
+  ],
+  "dependencies": [
+    "clsx",
+    "tailwind-merge"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/ui/spotlight-card.tsx",
+      "type": "registry:ui",
+      "content": "import * as React from \"react\"\nimport { cn } from \"@/lib/utils\"\n\nexport interface SpotlightCardProps extends React.ComponentProps<\"div\"> {\n  /** Diametro dell'alone in px (default 360). */\n  size?: number\n  /** Intensità dell'alone sullo sfondo, 0–100 (default 12). */\n  intensity?: number\n}\n\n/**\n * Card con alone violet che segue il puntatore: una luce morbida sullo sfondo e una più netta sul bordo.\n * La posizione è scritta in variabili CSS (--spot-x / --spot-y), quindi nessun re-render al movimento.\n */\nexport function SpotlightCard({\n  size = 360,\n  intensity = 12,\n  className,\n  style,\n  children,\n  onPointerMove,\n  onFocus,\n  ...props\n}: SpotlightCardProps) {\n  const ref = React.useRef<HTMLDivElement>(null)\n\n  const place = (x: number, y: number) => {\n    ref.current?.style.setProperty(\"--spot-x\", `${x}px`)\n    ref.current?.style.setProperty(\"--spot-y\", `${y}px`)\n  }\n\n  return (\n    <div\n      ref={ref}\n      data-slot=\"spotlight-card\"\n      onPointerMove={(e) => {\n        onPointerMove?.(e)\n        const r = e.currentTarget.getBoundingClientRect()\n        place(e.clientX - r.left, e.clientY - r.top)\n      }}\n      onFocus={(e) => {\n        onFocus?.(e)\n        // Con la tastiera l'alone si accende al centro in alto.\n        if (e.currentTarget.matches(\":focus-within:not(:hover)\")) place(e.currentTarget.offsetWidth / 2, 0)\n      }}\n      style={\n        {\n          \"--spot-size\": `${size}px`,\n          \"--spot-x\": \"50%\",\n          \"--spot-y\": \"0px\",\n          \"--spot-intensity\": `${intensity}%`,\n          ...style,\n        } as React.CSSProperties\n      }\n      className={cn(\n        \"group/spotlight relative isolate flex flex-col gap-6 rounded-xl border bg-card py-6 text-card-foreground shadow-sm\",\n        className\n      )}\n      {...props}\n    >\n      {/* Alone sullo sfondo */}\n      <span\n        aria-hidden=\"true\"\n        className=\"pointer-events-none absolute inset-0 -z-10 rounded-[inherit] opacity-0 transition-opacity duration-300 group-focus-within/spotlight:opacity-100 group-hover/spotlight:opacity-100 motion-reduce:transition-none\"\n        style={{\n          background:\n            \"radial-gradient(var(--spot-size) circle at var(--spot-x) var(--spot-y), color-mix(in oklch, var(--brand) var(--spot-intensity), transparent), transparent 70%)\",\n        }}\n      />\n      {/* Alone sul bordo: stesso gradiente, visibile solo nella fascia di 1px del bordo */}\n      <span\n        aria-hidden=\"true\"\n        className=\"pointer-events-none absolute -inset-px z-10 rounded-[inherit] border border-transparent opacity-0 transition-opacity duration-300 group-focus-within/spotlight:opacity-100 group-hover/spotlight:opacity-100 motion-reduce:transition-none\"\n        style={{\n          background:\n            \"radial-gradient(calc(var(--spot-size) * 0.6) circle at calc(var(--spot-x) + 1px) calc(var(--spot-y) + 1px), var(--brand), transparent 70%) border-box\",\n          maskImage: \"linear-gradient(#000 0 0), linear-gradient(#000 0 0)\",\n          maskClip: \"padding-box, border-box\",\n          maskComposite: \"exclude\",\n        }}\n      />\n      {children}\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "lib/utils.ts",
+      "type": "registry:lib",
+      "content": "import { clsx, type ClassValue } from \"clsx\"\nimport { twMerge } from \"tailwind-merge\"\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs))\n}\n"
+    }
+  ]
+}

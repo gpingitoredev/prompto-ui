@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "alert-dialog",
+  "type": "registry:ui",
+  "title": "Alert Dialog",
+  "description": "Finestra di conferma per azioni distruttive: non si chiude cliccando fuori e richiede una scelta esplicita.",
+  "categories": [
+    "Overlay"
+  ],
+  "dependencies": [
+    "clsx",
+    "tailwind-merge"
+  ],
+  "registryDependencies": [
+    "https://gpingitoredev.github.io/prompto-ui/r/dialog.json",
+    "https://gpingitoredev.github.io/prompto-ui/r/button.json"
+  ],
+  "files": [
+    {
+      "path": "registry/ui/alert-dialog.tsx",
+      "type": "registry:ui",
+      "content": "import * as React from \"react\"\nimport { cn } from \"@/lib/utils\"\nimport { buttonVariants, type ButtonVariant } from \"@/components/ui/button\"\nimport {\n  Dialog,\n  DialogClose,\n  DialogContent,\n  DialogDescription,\n  DialogFooter,\n  DialogHeader,\n  DialogTitle,\n  DialogTrigger,\n  type DialogProps,\n  type DialogTriggerProps,\n  type DialogContentProps,\n} from \"@/components/ui/dialog\"\n\n/**\n * Finestra di conferma per azioni importanti o distruttive.\n * A differenza di Dialog non si chiude cliccando fuori e non mostra la \"X\":\n * l'utente deve scegliere esplicitamente fra Azione e Annulla (Escape equivale ad Annulla).\n */\nexport function AlertDialog(props: DialogProps) {\n  return <Dialog {...props} />\n}\n\nexport function AlertDialogTrigger(props: DialogTriggerProps) {\n  return <DialogTrigger data-slot=\"alert-dialog-trigger\" {...props} />\n}\n\nexport function AlertDialogContent({ className, ...props }: Omit<DialogContentProps, \"showCloseButton\" | \"closeOnOutsideClick\">) {\n  return (\n    <DialogContent\n      role=\"alertdialog\"\n      data-slot=\"alert-dialog-content\"\n      showCloseButton={false}\n      closeOnOutsideClick={false}\n      className={cn(\"sm:max-w-md\", className)}\n      {...props}\n    />\n  )\n}\n\nexport function AlertDialogHeader({ className, ...props }: React.ComponentProps<\"div\">) {\n  return <DialogHeader data-slot=\"alert-dialog-header\" className={cn(\"pr-0\", className)} {...props} />\n}\n\nexport function AlertDialogFooter(props: React.ComponentProps<\"div\">) {\n  return <DialogFooter data-slot=\"alert-dialog-footer\" {...props} />\n}\n\nexport function AlertDialogTitle(props: React.ComponentProps<\"h2\">) {\n  return <DialogTitle data-slot=\"alert-dialog-title\" {...props} />\n}\n\nexport function AlertDialogDescription(props: React.ComponentProps<\"p\">) {\n  return <DialogDescription data-slot=\"alert-dialog-description\" {...props} />\n}\n\n/** Icona/medaglione opzionale sopra il titolo. Con `variant=\"destructive\"` usa i toni di errore. */\nexport function AlertDialogMedia({\n  className,\n  variant = \"default\",\n  ...props\n}: React.ComponentProps<\"div\"> & { variant?: \"default\" | \"destructive\" }) {\n  return (\n    <div\n      data-slot=\"alert-dialog-media\"\n      data-variant={variant}\n      className={cn(\n        \"mx-auto mb-1 flex size-11 items-center justify-center rounded-full bg-muted text-foreground sm:mx-0 [&_svg:not([class*='size-'])]:size-5\",\n        \"data-[variant=destructive]:bg-destructive/10 data-[variant=destructive]:text-destructive dark:data-[variant=destructive]:bg-destructive/20\",\n        className\n      )}\n      {...props}\n    />\n  )\n}\n\nexport interface AlertDialogActionProps extends React.ComponentProps<\"button\"> {\n  /** Variante del bottone di conferma. Default: \"default\". Usa \"destructive\" per eliminazioni. */\n  variant?: ButtonVariant\n}\n\n/** Conferma l'azione e chiude. Esegui la logica in `onClick`; `event.preventDefault()` mantiene aperta la finestra (es. durante un caricamento). */\nexport function AlertDialogAction({ className, variant = \"default\", ...props }: AlertDialogActionProps) {\n  return <DialogClose data-slot=\"alert-dialog-action\" className={buttonVariants({ variant, className })} {...props} />\n}\n\n/** Annulla e chiude. Riceve il focus all'apertura, così Invio non conferma per errore. */\nexport function AlertDialogCancel({ className, ...props }: React.ComponentProps<\"button\">) {\n  return (\n    <DialogClose\n      data-slot=\"alert-dialog-cancel\"\n      data-autofocus=\"\"\n      className={buttonVariants({ variant: \"outline\", className })}\n      {...props}\n    />\n  )\n}\n"
+    },
+    {
+      "path": "lib/utils.ts",
+      "type": "registry:lib",
+      "content": "import { clsx, type ClassValue } from \"clsx\"\nimport { twMerge } from \"tailwind-merge\"\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs))\n}\n"
+    }
+  ]
+}

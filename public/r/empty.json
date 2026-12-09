@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "empty",
+  "type": "registry:ui",
+  "title": "Empty",
+  "description": "Stato vuoto con icona, titolo, descrizione e azioni.",
+  "categories": [
+    "Feedback"
+  ],
+  "dependencies": [
+    "clsx",
+    "tailwind-merge"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/ui/empty.tsx",
+      "type": "registry:ui",
+      "content": "import * as React from \"react\"\nimport { cn } from \"@/lib/utils\"\n\nexport function Empty({ className, ...props }: React.ComponentProps<\"div\">) {\n  return (\n    <div\n      data-slot=\"empty\"\n      className={cn(\n        \"flex min-w-0 flex-1 flex-col items-center justify-center gap-6 rounded-xl border-dashed p-6 text-center text-balance md:p-12\",\n        className\n      )}\n      {...props}\n    />\n  )\n}\n\nexport function EmptyHeader({ className, ...props }: React.ComponentProps<\"div\">) {\n  return <div data-slot=\"empty-header\" className={cn(\"flex max-w-sm flex-col items-center gap-2 text-center\", className)} {...props} />\n}\n\nconst mediaVariants = {\n  default: \"bg-transparent\",\n  icon: \"size-10 rounded-lg border bg-card text-foreground shadow-xs dark:bg-input/30 [&_svg:not([class*='size-'])]:size-5\",\n} as const\n\nexport interface EmptyMediaProps extends React.ComponentProps<\"div\"> {\n  variant?: keyof typeof mediaVariants\n}\n\nexport function EmptyMedia({ className, variant = \"default\", ...props }: EmptyMediaProps) {\n  return (\n    <div\n      data-slot=\"empty-media\"\n      data-variant={variant}\n      aria-hidden=\"true\"\n      className={cn(\n        \"mb-2 flex shrink-0 items-center justify-center [&_svg]:pointer-events-none [&_svg]:shrink-0\",\n        mediaVariants[variant],\n        className\n      )}\n      {...props}\n    />\n  )\n}\n\nexport function EmptyTitle({ className, ...props }: React.ComponentProps<\"h3\">) {\n  return <h3 data-slot=\"empty-title\" className={cn(\"text-lg font-medium tracking-tight\", className)} {...props} />\n}\n\nexport function EmptyDescription({ className, ...props }: React.ComponentProps<\"p\">) {\n  return (\n    <p\n      data-slot=\"empty-description\"\n      className={cn(\n        \"text-sm/relaxed text-muted-foreground [&>a]:underline [&>a]:underline-offset-4 [&>a:hover]:text-primary\",\n        className\n      )}\n      {...props}\n    />\n  )\n}\n\nexport function EmptyContent({ className, ...props }: React.ComponentProps<\"div\">) {\n  return (\n    <div\n      data-slot=\"empty-content\"\n      className={cn(\"flex w-full max-w-sm min-w-0 flex-col items-center gap-4 text-sm text-balance\", className)}\n      {...props}\n    />\n  )\n}\n"
+    },
+    {
+      "path": "lib/utils.ts",
+      "type": "registry:lib",
+      "content": "import { clsx, type ClassValue } from \"clsx\"\nimport { twMerge } from \"tailwind-merge\"\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs))\n}\n"
+    }
+  ]
+}

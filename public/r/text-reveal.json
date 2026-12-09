@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "text-reveal",
+  "type": "registry:ui",
+  "title": "Text Reveal",
+  "description": "Testo che compare parola per parola, con sfocatura, dissolvenza e leggera salita, quando entra in vista.",
+  "categories": [
+    "Effetti"
+  ],
+  "dependencies": [
+    "clsx",
+    "tailwind-merge"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/ui/text-reveal.tsx",
+      "type": "registry:ui",
+      "content": "import * as React from \"react\"\nimport { cn } from \"@/lib/utils\"\n\nconst REDUCED = \"(prefers-reduced-motion: reduce)\"\nfunction useReducedMotion() {\n  return React.useSyncExternalStore(\n    (cb) => {\n      const m = window.matchMedia(REDUCED)\n      m.addEventListener(\"change\", cb)\n      return () => m.removeEventListener(\"change\", cb)\n    },\n    () => window.matchMedia(REDUCED).matches,\n    () => false\n  )\n}\n\ntype Tag = \"p\" | \"h1\" | \"h2\" | \"h3\" | \"h4\" | \"span\" | \"div\" | \"blockquote\"\n\nexport interface TextRevealProps extends Omit<React.HTMLAttributes<HTMLElement>, \"children\"> {\n  /** Testo da rivelare parola per parola. */\n  text: string\n  /** Elemento HTML da usare (default \"p\"). */\n  as?: Tag\n  /** Parole da evidenziare con il colore brand (confronto senza punteggiatura, case-insensitive). */\n  highlight?: string[]\n  /** Ritardo iniziale in ms (default 0). */\n  delay?: number\n  /** Ritardo tra una parola e la successiva in ms (default 55). */\n  stagger?: number\n  /** Durata della transizione di ogni parola in ms (default 700). */\n  duration?: number\n  /** Se false, nasconde di nuovo il testo quando esce dalla vista (default true). */\n  once?: boolean\n}\n\nconst clean = (w: string) => w.toLowerCase().replace(/[^\\p{L}\\p{N}]/gu, \"\")\n\n/** Testo che compare parola per parola (sfocatura + dissolvenza + leggera salita) quando entra in vista. */\nexport function TextReveal({\n  text,\n  as: Comp = \"p\",\n  highlight = [],\n  delay = 0,\n  stagger = 55,\n  duration = 700,\n  once = true,\n  className,\n  ...props\n}: TextRevealProps) {\n  const ref = React.useRef<HTMLElement>(null)\n  const [visible, setVisible] = React.useState(false)\n  const reduced = useReducedMotion()\n  const words = text.split(/\\s+/).filter(Boolean)\n  const marks = new Set(highlight.map(clean))\n\n  React.useEffect(() => {\n    const el = ref.current\n    if (!el) return\n    const io = new IntersectionObserver(\n      ([entry]) => {\n        if (entry.isIntersecting) {\n          setVisible(true)\n          if (once) io.disconnect()\n        } else if (!once) setVisible(false)\n      },\n      { threshold: 0.3, rootMargin: \"0px 0px -8% 0px\" }\n    )\n    io.observe(el)\n    return () => io.disconnect()\n  }, [once])\n\n  const shown = visible || reduced\n\n  return React.createElement(\n    Comp,\n    { ref, \"data-slot\": \"text-reveal\", \"data-state\": shown ? \"visible\" : \"hidden\", className: cn(className), ...props },\n    <span className=\"sr-only\">{text}</span>,\n    <span aria-hidden=\"true\">\n      {words.map((w, i) => (\n        <React.Fragment key={i}>\n          <span\n            className={cn(\"inline-block\", marks.has(clean(w)) && \"text-brand\")}\n            style={\n              reduced\n                ? undefined\n                : {\n                    opacity: shown ? 1 : 0,\n                    filter: shown ? \"blur(0)\" : \"blur(8px)\",\n                    transform: shown ? \"none\" : \"translateY(0.35em)\",\n                    transition: `opacity ${duration}ms ease-out, filter ${duration}ms ease-out, transform ${duration}ms cubic-bezier(0.22,1,0.36,1)`,\n                    transitionDelay: shown ? `${delay + i * stagger}ms` : \"0ms\",\n                  }\n            }\n          >\n            {w}\n          </span>\n          {i < words.length - 1 && \" \"}\n        </React.Fragment>\n      ))}\n    </span>\n  )\n}\n"
+    },
+    {
+      "path": "lib/utils.ts",
+      "type": "registry:lib",
+      "content": "import { clsx, type ClassValue } from \"clsx\"\nimport { twMerge } from \"tailwind-merge\"\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs))\n}\n"
+    }
+  ]
+}

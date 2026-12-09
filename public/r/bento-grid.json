@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "bento-grid",
+  "type": "registry:ui",
+  "title": "Bento Grid",
+  "description": "Griglia a mattonelle con card che hanno icona, sfondo decorativo e una CTA che compare al passaggio del mouse.",
+  "categories": [
+    "Effetti"
+  ],
+  "dependencies": [
+    "clsx",
+    "tailwind-merge",
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/ui/bento-grid.tsx",
+      "type": "registry:ui",
+      "content": "import * as React from \"react\"\nimport { ArrowRight } from \"lucide-react\"\nimport { cn } from \"@/lib/utils\"\n\n/** Griglia a mattonelle: 1 colonna su mobile, 3 da md in su, righe di altezza fissa. */\nexport function BentoGrid({ className, ...props }: React.ComponentProps<\"div\">) {\n  return (\n    <div\n      data-slot=\"bento-grid\"\n      className={cn(\"grid w-full auto-rows-[20rem] grid-cols-1 gap-4 md:grid-cols-3\", className)}\n      {...props}\n    />\n  )\n}\n\nexport interface BentoCardProps extends Omit<React.ComponentProps<\"div\">, \"title\"> {\n  /** Titolo della mattonella. */\n  name: React.ReactNode\n  description: React.ReactNode\n  /** Icona (es. un'icona lucide-react). */\n  icon?: React.ComponentType<{ className?: string }>\n  /** Contenuto decorativo che riempie la parte alta (illustrazione, pattern, mini-UI). */\n  background?: React.ReactNode\n  /** Link della CTA: se presente, l'intera card diventa cliccabile. */\n  href?: string\n  /** Testo della CTA (default \"Scopri di più\"). */\n  cta?: string\n}\n\nexport function BentoCard({\n  name,\n  description,\n  icon: Icon,\n  background,\n  href,\n  cta = \"Scopri di più\",\n  className,\n  ...props\n}: BentoCardProps) {\n  const id = React.useId()\n  return (\n    <div\n      data-slot=\"bento-card\"\n      className={cn(\n        \"group/bento relative isolate flex flex-col justify-end overflow-hidden rounded-xl border bg-card text-card-foreground shadow-sm\",\n        \"transition-[box-shadow,border-color] duration-300 hover:border-foreground/15 hover:shadow-md\",\n        \"has-[a:focus-visible]:ring-[3px] has-[a:focus-visible]:ring-ring/50\",\n        className\n      )}\n      {...props}\n    >\n      {background && (\n        <div\n          aria-hidden=\"true\"\n          className=\"pointer-events-none absolute inset-0 -z-10 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-safe:group-hover/bento:scale-[1.03]\"\n          style={{ maskImage: \"linear-gradient(to bottom, #000 40%, transparent 85%)\" }}\n        >\n          {background}\n        </div>\n      )}\n\n      <div\n        className={cn(\n          \"flex flex-col gap-1 p-6 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none\",\n          href && \"group-hover/bento:-translate-y-9 group-has-[a:focus-visible]/bento:-translate-y-9 [@media(hover:none)]:-translate-y-9\"\n        )}\n      >\n        {Icon && (\n          <Icon className=\"mb-3 size-10 origin-left rounded-lg border bg-background p-2 text-foreground shadow-xs transition-[transform,color] duration-300 group-hover/bento:text-brand motion-safe:group-hover/bento:scale-90\" />\n        )}\n        <h3 id={`${id}-title`} className=\"text-lg font-semibold tracking-tight\">{name}</h3>\n        <p id={`${id}-desc`} className=\"max-w-sm text-sm text-muted-foreground\">{description}</p>\n      </div>\n\n      {href && (\n        <div\n          className={cn(\n            \"absolute bottom-0 flex w-full translate-y-full items-center px-6 pb-5 opacity-0 transition-[transform,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]\",\n            \"group-hover/bento:translate-y-0 group-hover/bento:opacity-100 group-has-[a:focus-visible]/bento:translate-y-0 group-has-[a:focus-visible]/bento:opacity-100\",\n            \"[@media(hover:none)]:translate-y-0 [@media(hover:none)]:opacity-100 motion-reduce:transition-none\"\n          )}\n        >\n          <span aria-hidden=\"true\" className=\"inline-flex items-center gap-1.5 text-sm font-medium group-hover/bento:text-brand\">\n            {cta}\n            <ArrowRight className=\"size-4 transition-transform motion-safe:group-hover/bento:translate-x-0.5\" />\n          </span>\n        </div>\n      )}\n\n      <div\n        aria-hidden=\"true\"\n        className=\"pointer-events-none absolute inset-0 transition-colors duration-300 group-hover/bento:bg-foreground/[0.015]\"\n      />\n      {href && (\n        <a\n          href={href}\n          aria-labelledby={`${id}-title`}\n          aria-describedby={`${id}-desc`}\n          className=\"absolute inset-0 z-10 rounded-[inherit] outline-none\"\n        />\n      )}\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "lib/utils.ts",
+      "type": "registry:lib",
+      "content": "import { clsx, type ClassValue } from \"clsx\"\nimport { twMerge } from \"tailwind-merge\"\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs))\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "dot-pattern",
+  "type": "registry:ui",
+  "title": "Dot Pattern",
+  "description": "Sfondo decorativo a punti in SVG, con sfumatura radiale e punti violet che pulsano.",
+  "categories": [
+    "Effetti"
+  ],
+  "dependencies": [
+    "clsx",
+    "tailwind-merge"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/ui/dot-pattern.tsx",
+      "type": "registry:ui",
+      "content": "import * as React from \"react\"\nimport { cn } from \"@/lib/utils\"\n\nconst CSS = `@keyframes prompto-dot-glow{0%,100%{opacity:.15}50%{opacity:1}}`\n\nconst fades = {\n  none: undefined,\n  radial: \"radial-gradient(ellipse 60% 60% at 50% 50%, #000 30%, transparent 100%)\",\n  top: \"linear-gradient(to bottom, #000 0%, transparent 85%)\",\n  bottom: \"linear-gradient(to top, #000 0%, transparent 85%)\",\n  edges: \"radial-gradient(ellipse 80% 70% at 50% 40%, #000 40%, transparent 90%)\",\n} as const\n\nexport interface DotPatternProps extends Omit<React.ComponentProps<\"svg\">, \"x\" | \"y\"> {\n  /** Passo della griglia di punti in px (default 16). */\n  width?: number\n  height?: number\n  x?: number\n  y?: number\n  /** Raggio dei punti in px (default 1). */\n  radius?: number\n  /** Punti accesi in violet che pulsano lentamente, come coppie [colonna, riga]. */\n  glow?: Array<[number, number]>\n  /** Sfumatura applicata con mask-image (default \"radial\"). */\n  fade?: keyof typeof fades\n}\n\n/** Sfondo decorativo a punti in SVG. Va dentro un contenitore `relative`. */\nexport function DotPattern({\n  width = 16,\n  height = 16,\n  x = 0,\n  y = 0,\n  radius = 1,\n  glow,\n  fade = \"radial\",\n  className,\n  style,\n  ...props\n}: DotPatternProps) {\n  const id = \"dots-\" + React.useId().replace(/[^a-zA-Z0-9_-]/g, \"\")\n  return (\n    <>\n      {glow && <style href=\"prompto-dot-pattern\" precedence=\"prompto\">{CSS}</style>}\n      <svg\n        aria-hidden=\"true\"\n        data-slot=\"dot-pattern\"\n        className={cn(\"pointer-events-none absolute inset-0 size-full fill-foreground/20\", className)}\n        style={{ maskImage: fades[fade], ...style }}\n        {...props}\n      >\n        <defs>\n          <pattern id={id} width={width} height={height} patternUnits=\"userSpaceOnUse\" x={x} y={y}>\n            <circle cx={width / 2} cy={height / 2} r={radius} />\n          </pattern>\n        </defs>\n        <rect width=\"100%\" height=\"100%\" fill={`url(#${id})`} />\n        {glow?.map(([cx, cy], i) => (\n          <circle\n            key={`${cx}-${cy}`}\n            cx={x + cx * width + width / 2}\n            cy={y + cy * height + height / 2}\n            r={radius * 1.8}\n            className=\"fill-brand opacity-60 motion-safe:animate-[prompto-dot-glow_3.2s_ease-in-out_infinite]\"\n            style={{ animationDelay: `${(i * 0.73) % 3.2}s`, filter: \"drop-shadow(0 0 3px var(--brand))\" }}\n          />\n        ))}\n      </svg>\n    </>\n  )\n}\n"
+    },
+    {
+      "path": "lib/utils.ts",
+      "type": "registry:lib",
+      "content": "import { clsx, type ClassValue } from \"clsx\"\nimport { twMerge } from \"tailwind-merge\"\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs))\n}\n"
+    }
+  ]
+}
