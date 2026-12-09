@@ -1,0 +1,37 @@
+{
+  "name": "stat-card",
+  "title": "Stat Card",
+  "type": "ui",
+  "category": "Dati",
+  "description": "Scheda KPI con valore in evidenza, variazione percentuale colorata, confronto con il periodo precedente e sparkline SVG animata.",
+  "spec": [
+    "Esporta StatCard e Sparkline",
+    "StatCard: props label, value, delta (numero percentuale), comparison (default 'rispetto al mese scorso'), invertDelta, data (number[] per la sparkline), icon, action, variant (default | muted | brand)",
+    "Valore text-3xl font-semibold tabular-nums; etichetta text-sm muted con icona in un riquadro 32px bordato",
+    "Delta in un chip con freccia ArrowUpRight / ArrowDownRight / Minus: verde success se positivo, rosso destructive se negativo, neutro se zero; invertDelta inverte il significato (es. tempo di risposta)",
+    "Formattazione italiana con Intl.NumberFormat('it-IT'), segno + o − tipografico, testo sr-only 'Aumento del' / 'Calo del'",
+    "Sparkline in SVG senza dipendenze: curva morbida Catmull-Rom, area con gradiente da currentColor, punto finale, colore brand (destructive se l'andamento è negativo)",
+    "Animazione di disegno della linea con pathLength e stroke-dashoffset (900ms) solo con motion-safe",
+    "Variante brand con gradiente leggero from-brand/[0.07] e bordo brand/20; rounded-xl, padding 20px, dark mode curata",
+    "Prop `labels` per tradurre tutti i testi (default in italiano)"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "new": true,
+  "en": {
+    "description": "KPI card with a prominent value, colored percentage change, comparison with the previous period and an animated SVG sparkline.",
+    "spec": [
+      "Exports StatCard and Sparkline",
+      "StatCard: props label, value, delta (percentage number), comparison (default 'rispetto al mese scorso'), invertDelta, data (number[] for the sparkline), icon, action, variant (default | muted | brand)",
+      "Value text-3xl font-semibold tabular-nums; label text-sm muted with an icon in a 32px bordered box",
+      "Delta in a chip with ArrowUpRight / ArrowDownRight / Minus arrow: success green if positive, destructive red if negative, neutral if zero; invertDelta inverts the meaning (e.g. response time)",
+      "Italian formatting with Intl.NumberFormat('it-IT'), typographic + or − sign, sr-only text 'Aumento del' / 'Calo del'",
+      "Dependency-free SVG sparkline: smooth Catmull-Rom curve, area with gradient from currentColor, end dot, brand color (destructive if the trend is negative)",
+      "Line-drawing animation with pathLength and stroke-dashoffset (900ms) only with motion-safe",
+      "Brand variant with a light from-brand/[0.07] gradient and brand/20 border; rounded-xl, 20px padding, polished dark mode",
+      "`labels` prop to translate all texts (default in Italian)"
+    ]
+  }
+}
