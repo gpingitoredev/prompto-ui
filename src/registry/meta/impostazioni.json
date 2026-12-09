@@ -1,0 +1,43 @@
+{
+  "name": "impostazioni",
+  "title": "Impostazioni account",
+  "type": "block",
+  "category": "Applicazione",
+  "description": "Pagina impostazioni con navigazione laterale, profilo con avatar, preferenze con switch e zona pericolo.",
+  "spec": [
+    "Header sticky con ritorno all'app e avatar utente",
+    "Navigazione laterale (Profilo, Account, Aspetto, Notifiche, Fatturazione) con aria-current; su mobile diventa una barra orizzontale scorrevole",
+    "Profilo: avatar con carica/rimuovi, nome, cognome, nome utente con prefisso, ruolo, fuso orario, biografia con contatore caratteri",
+    "Footer di sezione con Annulla/Salva e messaggio di conferma role=status",
+    "Righe di preferenze con Switch collegati a Label e aria-describedby",
+    "Zona pericolo con bordo destructive: esportazione dati ed eliminazione account con conferma digitando il nome utente",
+    "Sezioni Account (email, password, 2FA, sessioni), Aspetto (scelta tema con anteprime), Notifiche, Fatturazione (piano, spazio, fatture)"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "alert",
+    "avatar",
+    "badge",
+    "button",
+    "input",
+    "label",
+    "switch",
+    "textarea"
+  ],
+  "new": true,
+  "en": {
+    "title": "Account Settings",
+    "description": "Settings page with side navigation, profile with avatar, preferences with switches and a danger zone.",
+    "spec": [
+      "Sticky header with back-to-app link and user avatar",
+      "Side navigation (Profilo, Account, Aspetto, Notifiche, Fatturazione) with aria-current; on mobile it becomes a scrollable horizontal bar",
+      "Profile: avatar with upload/remove, first name, last name, username with prefix, role, time zone, bio with character counter",
+      "Section footer with Cancel/Save and a role=status confirmation message",
+      "Preference rows with Switches linked to Label and aria-describedby",
+      "Danger zone with destructive border: data export and account deletion confirmed by typing the username",
+      "Sections Account (email, password, 2FA, sessions), Appearance (theme choice with previews), Notifications, Billing (plan, storage, invoices)"
+    ]
+  }
+}
