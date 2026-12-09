@@ -1,0 +1,51 @@
+{
+  "name": "app-chat-ai",
+  "title": "App chat AI",
+  "type": "block",
+  "category": "Applicazione",
+  "description": "App di chat AI completa a tutta pagina: cronologia raggruppata, schermata iniziale con suggerimenti e risposte in streaming con ragionamento, strumenti e fonti.",
+  "spec": [
+    "Layout h-svh: sidebar w-72 (bg-sidebar) + area principale; su mobile la sidebar è un pannello a scomparsa con overlay sfocato, Esc e inert quando chiusa; su desktop si può comprimere (larghezza animata)",
+    "Sidebar: logo Prompto (Montserrat), Nuova chat con scorciatoia ⇧⌘O / Ctrl+Maiusc+O, ricerca che filtra le chat, gruppi Oggi / Ieri / Ultimi 7 giorni con voce attiva (aria-current e barretta violet) ed eliminazione al passaggio, card utilizzo messaggi con barra di avanzamento, profilo utente",
+    "Header: menu mobile, ModelSelector compatto (Pro, Flash, Mini con badge e indicatori), titolo della chat, Condividi che copia il link",
+    "Schermata iniziale: alone violet sfocato e trama a puntini, pill di stato del modello, saluto in base all'ora in font-display text-4xl/5xl font-medium tracking-[-0.03em], PromptInput e Suggestions scorrevoli",
+    "Invio: messaggio utente in bolla (con chip degli allegati), poi risposta simulata: tre puntini → Reasoning con passi progressivi e shimmer → ToolCall in esecuzione e completato → testo markdown in streaming con cursore inline e citazioni [n] con anteprima → elenco Sources → azioni copia/rigenera/feedback",
+    "Il pulsante Invia diventa Stop: interrompe timer e streaming lasciando il testo parziale e segnando lo strumento in errore",
+    "Rigenera ripete la simulazione sull'ultima risposta; le chat della cronologia mostrano risposte già complete senza animazione",
+    "Dettatura simulata: il microfono sostituisce la textarea con forma d'onda e timer, allo stop inserisce il testo dettato",
+    "Thread max-w-3xl con scorrimento che segue la risposta finché l'utente non scrolla in su, pulsante “Vai all'ultimo messaggio”, composer fisso in basso con sfumatura e disclaimer",
+    "Risposte scelte per parole chiave (viaggio, codice React, email) con risposta generica di ripiego; dark mode solo con token del tema"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "button",
+    "chat-message",
+    "model-selector",
+    "prompt-input",
+    "reasoning",
+    "sources",
+    "streaming-text",
+    "suggestions",
+    "tool-call",
+    "voice-input"
+  ],
+  "new": true,
+  "en": {
+    "title": "AI Chat App",
+    "description": "Full-page AI chat app: grouped history, start screen with suggestions, and streaming replies with reasoning, tools and sources.",
+    "spec": [
+      "h-svh layout: w-72 sidebar (bg-sidebar) + main area; on mobile the sidebar is a slide-in panel with blurred overlay, Esc and inert when closed; on desktop it can be collapsed (animated width)",
+      "Sidebar: Prompto logo (Montserrat), New chat with shortcut ⇧⌘O / Ctrl+Shift+O, search that filters chats, Today / Yesterday / Last 7 days groups with active item (aria-current and violet bar) and delete on hover, message usage card with progress bar, user profile",
+      "Header: mobile menu, compact ModelSelector (Pro, Flash, Mini with badges and indicators), chat title, Share that copies the link",
+      "Start screen: blurred violet glow and dot texture, model status pill, time-based greeting in font-display text-4xl/5xl font-medium tracking-[-0.03em], PromptInput and scrollable Suggestions",
+      "Send: user message in a bubble (with attachment chips), then a simulated reply: three dots → Reasoning with progressive steps and shimmer → ToolCall running and completed → streaming markdown text with inline cursor and [n] citations with preview → Sources list → copy/regenerate/feedback actions",
+      "The Send button becomes Stop: it interrupts timers and streaming, leaving the partial text and marking the tool as errored",
+      "Regenerate repeats the simulation on the last reply; history chats show already complete replies without animation",
+      "Simulated dictation: the microphone replaces the textarea with a waveform and timer, and on stop inserts the dictated text",
+      "max-w-3xl thread whose scroll follows the reply until the user scrolls up, “Jump to latest message” button, composer fixed at the bottom with gradient fade and disclaimer",
+      "Replies chosen by keywords (travel, React code, email) with a generic fallback reply; dark mode using theme tokens only"
+    ]
+  }
+}
