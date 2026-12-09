@@ -1,86 +1,95 @@
 @import "tailwindcss";
 @import "@fontsource-variable/geist";
 @import "@fontsource-variable/geist-mono";
+@import "@fontsource-variable/montserrat";
 
 @custom-variant dark (&:is(.dark *));
 
-/* ───────────────── Tema Kopia UI (copia queste variabili nel tuo progetto) ───────────────── */
+/* ───────────────── Tema Prompto UI (copia queste variabili nel tuo progetto) ─────────────────
+   Neutri leggermente freddi (tinta 285) + un solo colore di brand: Violet #7B61FF. */
 :root {
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
+  --radius: 0.75rem;
+  --background: oklch(0.995 0.002 285);
+  --foreground: oklch(0.16 0.012 285);
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
+  --card-foreground: oklch(0.16 0.012 285);
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --success: oklch(0.6 0.15 155);
-  --warning: oklch(0.75 0.16 70);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+  --popover-foreground: oklch(0.16 0.012 285);
+  --primary: oklch(0.17 0.014 285);
+  --primary-foreground: oklch(0.985 0.002 285);
+  --secondary: oklch(0.967 0.005 285);
+  --secondary-foreground: oklch(0.2 0.014 285);
+  --muted: oklch(0.967 0.005 285);
+  --muted-foreground: oklch(0.52 0.016 285);
+  --accent: oklch(0.955 0.012 285);
+  --accent-foreground: oklch(0.2 0.014 285);
+  --destructive: oklch(0.577 0.215 27);
+  --success: oklch(0.62 0.15 160);
+  --warning: oklch(0.76 0.15 70);
+  --border: oklch(0.915 0.006 285);
+  --input: oklch(0.905 0.008 285);
+  --ring: oklch(0.6 0.22 287);
+  --brand: oklch(0.6 0.22 287);
+  --brand-foreground: oklch(0.99 0 0);
+  --chart-1: oklch(0.6 0.22 287);
+  --chart-2: oklch(0.72 0.14 287);
+  --chart-3: oklch(0.45 0.16 287);
+  --chart-4: oklch(0.82 0.08 287);
+  --chart-5: oklch(0.3 0.08 287);
+  --sidebar: oklch(0.985 0.003 285);
+  --sidebar-foreground: oklch(0.16 0.012 285);
+  --sidebar-primary: oklch(0.6 0.22 287);
+  --sidebar-primary-foreground: oklch(0.99 0 0);
+  --sidebar-accent: oklch(0.955 0.012 285);
+  --sidebar-accent-foreground: oklch(0.2 0.014 285);
+  --sidebar-border: oklch(0.915 0.006 285);
+  --sidebar-ring: oklch(0.6 0.22 287);
 }
 
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --success: oklch(0.7 0.15 155);
+  --background: oklch(0.13 0.008 285);
+  --foreground: oklch(0.975 0.003 285);
+  --card: oklch(0.17 0.01 285);
+  --card-foreground: oklch(0.975 0.003 285);
+  --popover: oklch(0.18 0.011 285);
+  --popover-foreground: oklch(0.975 0.003 285);
+  --primary: oklch(0.975 0.003 285);
+  --primary-foreground: oklch(0.17 0.014 285);
+  --secondary: oklch(0.24 0.012 285);
+  --secondary-foreground: oklch(0.975 0.003 285);
+  --muted: oklch(0.24 0.012 285);
+  --muted-foreground: oklch(0.7 0.015 285);
+  --accent: oklch(0.25 0.02 285);
+  --accent-foreground: oklch(0.975 0.003 285);
+  --destructive: oklch(0.68 0.19 22);
+  --success: oklch(0.72 0.15 160);
   --warning: oklch(0.8 0.15 75);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+  --border: oklch(1 0 0 / 9%);
+  --input: oklch(1 0 0 / 14%);
+  --ring: oklch(0.66 0.2 287);
+  --brand: oklch(0.66 0.2 287);
+  --brand-foreground: oklch(0.99 0 0);
+  --chart-1: oklch(0.66 0.2 287);
+  --chart-2: oklch(0.78 0.12 287);
+  --chart-3: oklch(0.52 0.18 287);
+  --chart-4: oklch(0.88 0.06 287);
+  --chart-5: oklch(0.4 0.1 287);
+  --sidebar: oklch(0.16 0.01 285);
+  --sidebar-foreground: oklch(0.975 0.003 285);
+  --sidebar-primary: oklch(0.66 0.2 287);
+  --sidebar-primary-foreground: oklch(0.99 0 0);
+  --sidebar-accent: oklch(0.25 0.02 285);
+  --sidebar-accent-foreground: oklch(0.975 0.003 285);
+  --sidebar-border: oklch(1 0 0 / 9%);
+  --sidebar-ring: oklch(0.66 0.2 287);
 }
 
 @theme inline {
   --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "Geist Mono Variable", ui-monospace, monospace;
+  --font-display: "Montserrat Variable", "Geist Variable", ui-sans-serif, sans-serif;
+  --color-brand: var(--brand);
+  --color-brand-foreground: var(--brand-foreground);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -162,4 +171,60 @@
   --sh-entity: oklch(0.78 0.13 300);
   --sh-string: oklch(0.8 0.13 150);
   --sh-keyword: oklch(0.75 0.15 20);
+}
+
+/* ───────────────── Solo per il sito: superfici del brand Prompto ───────────────── */
+.prompto-night {
+  background-color: #07070b;
+  background-image:
+    radial-gradient(ellipse 70% 80% at 100% 0%, rgb(123 97 255 / 0.55), rgb(123 97 255 / 0.12) 45%, transparent 75%),
+    radial-gradient(ellipse 45% 60% at 0% 100%, rgb(123 97 255 / 0.22), transparent 70%);
+}
+/* Hero: bianca con bagliore viola tenue in tema chiaro, notte viola in tema scuro */
+.prompto-hero {
+  background-color: var(--background);
+  background-image:
+    radial-gradient(ellipse 65% 75% at 100% 0%, rgb(123 97 255 / 0.2), rgb(123 97 255 / 0.05) 45%, transparent 75%),
+    radial-gradient(ellipse 45% 60% at 0% 100%, rgb(123 97 255 / 0.1), transparent 70%);
+}
+.dark .prompto-hero {
+  background-color: #07070b;
+  background-image:
+    radial-gradient(ellipse 70% 80% at 100% 0%, rgb(123 97 255 / 0.55), rgb(123 97 255 / 0.12) 45%, transparent 75%),
+    radial-gradient(ellipse 45% 60% at 0% 100%, rgb(123 97 255 / 0.22), transparent 70%);
+}
+.prompto-grid {
+  --grid-line: rgb(20 18 40 / 0.06);
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, black, transparent 80%);
+}
+.dark .prompto-grid { --grid-line: rgb(255 255 255 / 0.045); }
+.prompto-dots {
+  background-image: radial-gradient(color-mix(in oklch, var(--foreground) 12%, transparent) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+.text-silver {
+  background: linear-gradient(180deg, #14121f 0%, #4a4858 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.dark .text-silver {
+  background: linear-gradient(180deg, #ffffff 0%, #c9c9d2 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Card fluttuanti della hero: oscillazione lenta (la rotazione resta quella della card) */
+@keyframes prompto-float {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -10px; }
+}
+.prompto-float { animation: prompto-float 7s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .prompto-float { animation: none; }
 }

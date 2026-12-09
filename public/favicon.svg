@@ -1,18 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512"><defs>
-    <linearGradient id="p-g" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#6D28FF"/>
-      <stop offset="0.55" stop-color="#D026C8"/>
-      <stop offset="1" stop-color="#FF5F45"/>
-    </linearGradient>
-    <radialGradient id="p-hl" cx="0.22" cy="0.12" r="0.75">
-      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.38"/>
-      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Livello_1" data-name="Livello 1" xmlns="http://www.w3.org/2000/svg" width="512" height="512" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512">
+  <defs>
+    <radialGradient id="Sfumatura_senza_nome_6" data-name="Sfumatura senza nome 6" cx="-1020" cy="1120" fx="-1020" fy="1120" r="368.64" gradientTransform="translate(-508 1120) rotate(-180)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#7b61ff" stop-opacity=".62"/>
+      <stop offset="1" stop-color="#7b61ff" stop-opacity="0"/>
     </radialGradient>
-</defs>
-  <g id="p-icona" transform="translate(0 0) scale(1)">
-    <rect width="512" height="512" rx="116" fill="url(#p-g)"/>
-    <rect width="512" height="512" rx="116" fill="url(#p-hl)"/>
-    <path d="M150 176 L232 256 L150 336" fill="none" stroke="#FFFFFF" stroke-width="46" stroke-linecap="round" stroke-linejoin="round"/>
-    <rect x="276" y="314" width="108" height="44" rx="22" fill="#FFFFFF"/>
+  </defs>
+  <g id="icona-app">
+    <rect width="512" height="512" rx="116" ry="116" fill="#14141b"/>
+    <rect width="512" height="512" rx="116" ry="116" fill="url(#Sfumatura_senza_nome_6)"/>
+    <rect x="1" y="1" width="510" height="510" rx="115" ry="115" fill="none" stroke="rgba(255, 255, 255, .1)" stroke-width="2"/>
+    <g id="icona-app-simbolo">
+      <path d="M148,148h60l90,108h-60L148,148Z" fill="#fff"/>
+      <path d="M238,256h60l-90,108h-60L238,256Z" fill="rgba(255, 255, 255, .45)"/>
+      <rect x="310" y="317.8" width="66" height="46.2" rx="7.5" ry="7.5" fill="#7b61ff"/>
+    </g>
   </g>
 </svg>
