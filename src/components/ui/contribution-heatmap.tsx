@@ -27,7 +27,7 @@ const MONTHS = ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "
 const DAYS = ["lun", "", "mer", "", "ven", "", ""]
 
 const levelClass = [
-  "bg-muted dark:bg-input/40",
+  "bg-muted/80 dark:bg-input/40",
   "bg-brand/20 dark:bg-brand/25",
   "bg-brand/45 dark:bg-brand/50",
   "bg-brand/70 dark:bg-brand/75",
@@ -204,10 +204,10 @@ export function ContributionHeatmap({
                     }
                   }}
                   className={cn(
-                    "rounded-[3px] outline-none transition-[transform,box-shadow] duration-150",
+                    "rounded-[4px] outline-none transition-[transform,box-shadow] duration-150 motion-reduce:transition-none",
                     "shadow-[inset_0_0_0_1px_rgb(0_0_0/0.04)] dark:shadow-[inset_0_0_0_1px_rgb(255_255_255/0.03)]",
-                    "hover:ring-2 hover:ring-foreground/20 motion-safe:hover:scale-125",
-                    "focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 focus-visible:ring-offset-background",
+                    "hover:ring-2 hover:ring-brand/30 motion-safe:hover:scale-125",
+                    "focus-visible:ring-4 focus-visible:ring-brand/30",
                     levelClass[level]
                   )}
                 />
@@ -221,7 +221,7 @@ export function ContributionHeatmap({
         <div className="mt-3 flex items-center justify-end gap-1.5 text-[11px] text-muted-foreground" aria-hidden>
           <span className="mr-1">Meno</span>
           {levelClass.map((c, i) => (
-            <span key={i} className={cn("size-3 rounded-[3px]", c)} />
+            <span key={i} className={cn("size-3 rounded-[4px]", c)} />
           ))}
           <span className="ml-1">Più</span>
         </div>
@@ -233,7 +233,7 @@ export function ContributionHeatmap({
           className="pointer-events-none absolute z-10 -translate-x-1/2 -translate-y-full pb-2 motion-safe:animate-fade"
           style={{ left: tip.x, top: tip.y }}
         >
-          <div className="rounded-md bg-primary px-2.5 py-1.5 text-center text-xs whitespace-nowrap text-primary-foreground shadow-md">
+          <div className="rounded-lg bg-primary px-2.5 py-1.5 text-center text-xs whitespace-nowrap text-primary-foreground shadow-[inset_0_1px_0_rgb(255_255_255/0.12),0_1px_2px_rgb(0_0_0/0.18),0_6px_16px_-6px_rgb(0_0_0/0.3)] dark:shadow-[inset_0_1px_0_rgb(255_255_255/0.5),0_6px_16px_-6px_rgb(0_0_0/0.5)]">
             <span className="font-semibold">{formatCount(tipDay.count)}</span>
             <span className="block text-[11px] opacity-70 first-letter:uppercase">{dateFmt.format(tipDay.date)}</span>
           </div>

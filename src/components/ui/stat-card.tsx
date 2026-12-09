@@ -107,10 +107,10 @@ export function Sparkline({ data, area = true, dot = true, strokeWidth = 1.75, c
 /* ───────────────── Stat card ───────────────── */
 
 const variants = {
-  default: "border bg-card text-card-foreground shadow-xs",
-  muted: "border border-transparent bg-muted/60 text-foreground dark:bg-muted/40",
+  default: "bg-card text-card-foreground shadow-[0_0_0_1px_var(--border),0_1px_2px_rgb(0_0_0/0.04),0_12px_32px_-16px_rgb(0_0_0/0.12)] dark:shadow-[0_0_0_1px_var(--border),inset_0_1px_0_rgb(255_255_255/0.05)]",
+  muted: "bg-muted/55 text-foreground shadow-[inset_0_0_0_1px_var(--border)] dark:bg-input/20",
   brand:
-    "border border-brand/20 bg-gradient-to-b from-brand/[0.07] to-card text-card-foreground shadow-xs dark:from-brand/15 dark:border-brand/25",
+    "bg-gradient-to-b from-brand/[0.08] to-card text-card-foreground shadow-[0_0_0_1px_color-mix(in_oklch,var(--brand)_22%,var(--border)),0_1px_2px_rgb(0_0_0/0.04),0_12px_32px_-16px_color-mix(in_oklch,var(--brand)_35%,transparent)] dark:from-brand/15 dark:shadow-[0_0_0_1px_color-mix(in_oklch,var(--brand)_30%,var(--border)),inset_0_1px_0_rgb(255_255_255/0.06)]",
 } as const
 
 export interface StatCardLabels {
@@ -177,35 +177,35 @@ export function StatCard({
     <div
       data-slot="stat-card"
       data-variant={variant}
-      className={cn("relative flex flex-col gap-4 overflow-hidden rounded-xl p-5", variants[variant], className)}
+      className={cn("relative flex flex-col gap-4 overflow-hidden rounded-2xl p-5", variants[variant], className)}
       {...props}
     >
       <div className="flex items-center gap-2.5">
         {icon && (
           <span
             className={cn(
-              "flex size-8 shrink-0 items-center justify-center rounded-lg border bg-background text-muted-foreground shadow-xs dark:bg-input/30 [&_svg]:size-4",
-              variant === "brand" && "border-brand/20 text-brand"
+              "flex size-8 shrink-0 items-center justify-center rounded-[10px] bg-background text-muted-foreground shadow-[inset_0_0_0_1px_var(--border),0_1px_2px_rgb(0_0_0/0.05)] dark:bg-input/30 [&_svg]:size-4",
+              variant === "brand" && "bg-brand/10 text-brand shadow-[inset_0_0_0_1px_color-mix(in_oklch,var(--brand)_25%,transparent)] dark:bg-brand/15"
             )}
           >
             {icon}
           </span>
         )}
-        <span className="text-sm font-medium text-muted-foreground">{label}</span>
+        <span className="text-sm font-semibold text-muted-foreground">{label}</span>
         {action && <span className="ml-auto">{action}</span>}
       </div>
 
       <div className="flex items-end justify-between gap-4">
         <div className="grid min-w-0 gap-2">
-          <span className="truncate text-3xl font-semibold tracking-tight tabular-nums">{value}</span>
+          <span className="truncate font-display text-3xl font-bold tracking-[-0.03em] tabular-nums">{value}</span>
           {formatted && (
             <span className="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-xs">
               <span
                 className={cn(
-                  "inline-flex items-center gap-0.5 rounded-md px-1.5 py-0.5 font-medium tabular-nums",
-                  good === true && "bg-success/12 text-success",
-                  good === false && "bg-destructive/10 text-destructive",
-                  good === null && "bg-muted text-muted-foreground"
+                  "inline-flex items-center gap-0.5 rounded-full px-2 py-0.5 font-semibold tabular-nums ring-1 ring-inset",
+                  good === true && "bg-success/10 text-success ring-success/20",
+                  good === false && "bg-destructive/10 text-destructive ring-destructive/20",
+                  good === null && "bg-muted text-muted-foreground ring-border"
                 )}
               >
                 <DeltaIcon className="size-3.5" strokeWidth={2.25} aria-hidden />

@@ -15,7 +15,7 @@ export default function StatCardDemo() {
           <button
             type="button"
             aria-label="Altre opzioni"
-            className="flex size-7 items-center justify-center rounded-md text-muted-foreground outline-none transition-colors hover:bg-accent hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50"
+            className="flex size-7 cursor-pointer items-center justify-center rounded-lg text-muted-foreground outline-none transition-[background-color,color,transform] duration-150 motion-safe:active:scale-[0.97] hover:bg-accent hover:text-foreground focus-visible:ring-4 focus-visible:ring-brand/25"
           >
             <MoreHorizontal className="size-4" />
           </button>

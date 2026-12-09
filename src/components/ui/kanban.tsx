@@ -1,6 +1,7 @@
 import * as React from "react"
 import { Plus, X } from "lucide-react"
 import { cn } from "@/lib/utils"
+import { buttonVariants } from "@/components/ui/button"
 
 export interface KanbanCardData {
   id: string
@@ -70,13 +71,13 @@ function DefaultCard({ card }: { card: KanbanCardData }) {
       {card.tags && card.tags.length > 0 && (
         <div className="mb-2 flex flex-wrap gap-1">
           {card.tags.map((t) => (
-            <span key={t} className="rounded-md bg-muted px-1.5 py-0.5 text-[11px] font-medium text-muted-foreground dark:bg-input/40">
+            <span key={t} className="rounded-full bg-muted px-2 py-0.5 text-[11px] font-semibold text-muted-foreground ring-1 ring-border ring-inset dark:bg-input/40">
               {t}
             </span>
           ))}
         </div>
       )}
-      <p className="text-sm leading-snug font-medium">{card.title}</p>
+      <p className="text-sm leading-snug font-semibold tracking-[-0.01em]">{card.title}</p>
       {card.description && <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-muted-foreground">{card.description}</p>}
       {(card.priority || card.assignee || card.meta) && (
         <div className="mt-3 flex items-center gap-2 text-xs text-muted-foreground">
@@ -90,7 +91,7 @@ function DefaultCard({ card }: { card: KanbanCardData }) {
           {card.assignee && (
             <span
               title={card.assignee}
-              className="ml-auto flex size-6 items-center justify-center rounded-full border bg-background text-[10px] font-semibold text-foreground uppercase dark:bg-input/40"
+              className="ml-auto flex size-6 items-center justify-center rounded-full bg-brand/10 text-[10px] font-bold text-brand uppercase ring-1 ring-brand/20 ring-inset dark:bg-brand/15"
             >
               {card.assignee.slice(0, 2)}
             </span>
@@ -244,7 +245,7 @@ export function Kanban({
         const isTarget = target?.columnId === col.id
         const over = col.limit != null && col.cards.length > col.limit
         let visibleIndex = 0
-        const indicator = <li aria-hidden className="h-0.5 rounded-full bg-brand shadow-[0_0_0_3px] shadow-brand/15 motion-safe:animate-fade" />
+        const indicator = <li aria-hidden className="h-0.5 rounded-full bg-brand shadow-[0_0_0_3px_color-mix(in_oklch,var(--brand)_18%,transparent),0_0_12px_var(--brand)] motion-safe:animate-fade" />
 
         return (
           <section
@@ -253,8 +254,8 @@ export function Kanban({
             aria-labelledby={`${instructionsId}-${col.id}`}
             data-over={isTarget || undefined}
             className={cn(
-              "flex w-72 shrink-0 flex-col rounded-xl border border-transparent bg-muted/50 p-2 transition-colors duration-150 dark:bg-muted/30",
-              "data-over:border-brand/30 data-over:bg-brand/[0.04] dark:data-over:bg-brand/[0.08]"
+              "flex w-72 shrink-0 flex-col rounded-2xl bg-muted/50 p-2 shadow-[inset_0_0_0_1px_var(--border)] transition-[background-color,box-shadow] duration-150 dark:bg-input/15",
+              "data-over:bg-brand/[0.05] data-over:shadow-[inset_0_0_0_1px_color-mix(in_oklch,var(--brand)_35%,transparent)] dark:data-over:bg-brand/[0.08]"
             )}
             onDragOver={(e) => {
               if (!dragId) return
@@ -271,13 +272,13 @@ export function Kanban({
             }}
           >
             <header className="flex items-center gap-2 px-2 pt-1 pb-3">
-              <h3 id={`${instructionsId}-${col.id}`} className="text-sm font-medium">
+              <h3 id={`${instructionsId}-${col.id}`} className="font-display text-sm font-semibold tracking-[-0.02em]">
                 {col.title}
               </h3>
               <span
                 className={cn(
-                  "rounded-full bg-background px-2 py-0.5 text-xs font-medium text-muted-foreground tabular-nums shadow-xs dark:bg-input/40",
-                  over && "bg-warning/15 text-warning shadow-none dark:bg-warning/15"
+                  "rounded-full bg-background px-2 py-0.5 text-xs font-semibold text-muted-foreground tabular-nums ring-1 ring-border ring-inset dark:bg-input/40",
+                  over && "bg-warning/15 text-[color-mix(in_oklch,var(--warning)_60%,var(--foreground))] ring-warning/30 dark:bg-warning/15"
                 )}
                 aria-label={`${col.cards.length} card${col.limit != null ? ` su un limite di ${col.limit}` : ""}`}
               >
@@ -323,12 +324,13 @@ export function Kanban({
                         setTarget(null)
                       }}
                       className={cn(
-                        "group/card relative cursor-grab rounded-lg border bg-card p-3 text-card-foreground shadow-xs outline-none select-none active:cursor-grabbing",
-                        "transition-[box-shadow,transform,opacity,border-color] duration-150 ease-out hover:border-foreground/15 hover:shadow-sm",
-                        "focus-visible:ring-[3px] focus-visible:ring-ring/50",
+                        "group/card relative cursor-grab rounded-xl bg-card p-3 text-card-foreground outline-none select-none active:cursor-grabbing",
+                        "shadow-[0_0_0_1px_var(--border),0_1px_2px_rgb(0_0_0/0.05)] dark:shadow-[0_0_0_1px_var(--border),inset_0_1px_0_rgb(255_255_255/0.05)]",
+                        "transition-[box-shadow,transform,opacity] duration-150 ease-out hover:shadow-[0_0_0_1px_color-mix(in_oklch,var(--foreground)_15%,var(--border)),0_4px_12px_-4px_rgb(0_0_0/0.12)] motion-reduce:transition-none",
+                        "focus-visible:ring-4 focus-visible:ring-brand/25",
                         isDragging && "opacity-40",
                         isGrabbed &&
-                          "border-brand shadow-lg ring-[3px] ring-brand/25 motion-safe:-rotate-1 motion-safe:scale-[1.02] focus-visible:ring-brand/25"
+                          "shadow-[0_0_0_1px_var(--brand),0_12px_28px_-8px_rgb(0_0_0/0.25)] ring-4 ring-brand/25 motion-safe:-rotate-1 motion-safe:scale-[1.02] focus-visible:ring-brand/25"
                       )}
                     >
                       {renderCard ? renderCard(card) : <DefaultCard card={card} />}
@@ -338,7 +340,7 @@ export function Kanban({
               })}
               {isTarget && target!.index >= visibleIndex && indicator}
               {col.cards.length === 0 && !isTarget && adding !== col.id && (
-                <li className="flex h-16 items-center justify-center rounded-lg border border-dashed text-xs text-muted-foreground">
+                <li className="flex h-16 items-center justify-center rounded-xl border border-dashed border-border text-xs text-muted-foreground">
                   Trascina qui una card
                 </li>
               )}
@@ -369,12 +371,12 @@ export function Kanban({
                         setDraft("")
                       }
                     }}
-                    className="w-full resize-none rounded-lg border border-input bg-card px-3 py-2 text-sm shadow-xs outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 dark:bg-input/30"
+                    className="w-full resize-none rounded-[10px] border-0 bg-background px-3 py-2 text-sm shadow-[inset_0_0_0_1px_var(--border)] outline-none transition-[background-color,box-shadow] duration-150 placeholder:text-muted-foreground focus-visible:shadow-[inset_0_0_0_1px_var(--brand),0_0_0_4px_color-mix(in_oklch,var(--brand)_18%,transparent)] dark:bg-input/25 dark:shadow-[inset_0_0_0_1px_var(--input)]"
                   />
                   <div className="flex items-center gap-1.5">
                     <button
                       type="submit"
-                      className="inline-flex h-8 items-center rounded-md bg-primary px-3 text-sm font-medium text-primary-foreground shadow-xs outline-none transition-colors hover:bg-primary/90 focus-visible:ring-[3px] focus-visible:ring-ring/50"
+                      className={buttonVariants({ size: "sm" })}
                     >
                       Aggiungi
                     </button>
@@ -382,7 +384,7 @@ export function Kanban({
                       type="button"
                       aria-label="Annulla"
                       onClick={() => setAdding(null)}
-                      className="flex size-8 items-center justify-center rounded-md text-muted-foreground outline-none transition-colors hover:bg-background hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50 dark:hover:bg-input/40"
+                      className="flex size-8 cursor-pointer items-center justify-center rounded-[9px] text-muted-foreground outline-none transition-[background-color,color,transform] duration-150 hover:bg-background hover:text-foreground motion-safe:active:scale-[0.97] focus-visible:ring-4 focus-visible:ring-brand/25 dark:hover:bg-input/40"
                     >
                       <X className="size-4" />
                     </button>
@@ -395,7 +397,7 @@ export function Kanban({
                     setAdding(col.id)
                     setDraft("")
                   }}
-                  className="mt-2 flex h-9 items-center gap-2 rounded-lg px-2 text-sm text-muted-foreground outline-none transition-colors hover:bg-background hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50 dark:hover:bg-input/30"
+                  className="mt-2 flex h-9 cursor-pointer items-center gap-2 rounded-[10px] px-2 text-sm font-medium text-muted-foreground outline-none transition-[background-color,color,box-shadow,transform] duration-150 hover:bg-background hover:text-foreground hover:shadow-[0_0_0_1px_var(--border)] motion-safe:active:scale-[0.98] focus-visible:ring-4 focus-visible:ring-brand/25 dark:hover:bg-input/30"
                 >
                   <Plus className="size-4" /> Aggiungi card
                 </button>

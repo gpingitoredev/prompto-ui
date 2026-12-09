@@ -33,7 +33,7 @@ export default function ContributionHeatmapDemo() {
   const data = useMemo(generate, [])
   const [picked, setPicked] = useState<ContributionDay | null>(null)
   return (
-    <div className="w-full max-w-[880px] rounded-xl border bg-card p-6 shadow-sm">
+    <div className="w-full max-w-[880px] rounded-2xl bg-card p-6 shadow-[0_0_0_1px_var(--border),0_1px_2px_rgb(0_0_0/0.04),0_12px_32px_-16px_rgb(0_0_0/0.12)] dark:shadow-[0_0_0_1px_var(--border),inset_0_1px_0_rgb(255_255_255/0.05)]">
       <ContributionHeatmap data={data} onDayClick={setPicked} />
       <p className="mt-4 border-t pt-4 text-xs text-muted-foreground" aria-live="polite">
         {picked ? (

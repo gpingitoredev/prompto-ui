@@ -19,14 +19,12 @@ function StatoBadge({ stato }: { stato: Stato }) {
   if (stato === "pagata") return <Badge variant="success">Pagata</Badge>
   if (stato === "scaduta")
     return (
-      <Badge variant="outline" className="border-destructive/30 text-destructive dark:border-destructive/40">
-        <span className="size-1.5 rounded-full bg-destructive" aria-hidden="true" />
+      <Badge variant="destructive" dot>
         Scaduta
       </Badge>
     )
   return (
-    <Badge variant="outline" className="text-muted-foreground">
-      <span className="size-1.5 rounded-full bg-warning" aria-hidden="true" />
+    <Badge variant="warning" dot>
       In attesa
     </Badge>
   )
