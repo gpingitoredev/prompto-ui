@@ -6,6 +6,7 @@ import { Slider } from "@/components/ui/slider"
 import { Switch } from "@/components/ui/switch"
 import { cn } from "@/lib/utils"
 import { useI18n } from "./i18n"
+import { BrandIcon, STACK_LOGOS } from "./brand-logos"
 
 /* ─────────────────────────────────────────────────────────────
    Intro a schermo intero in motion graphics (stile della tavola Illustrator):
@@ -22,8 +23,11 @@ export const INTRO_DONE = "prompto:intro-done"
 // Pagina con cui il sito è stato aperto (letta al caricamento, prima di qualsiasi navigazione interna).
 const BOOT_ON_HOME = location.hash.replace(/^#\/?/, "") === ""
 let played = false
-const END = 7200 // fine dell'uscita
-const EXIT = 6150 // inizio dell'uscita
+// Linea del tempo (ms): logo 0–2800 · parole 2650–5250 · integrazioni 5100–7100 · open source 7000 → uscita
+const INTEGRATE = 5100 // "si integra con il tuo agente" + loghi a raffica
+const BURST = 7000 // componenti veri + "open source, gratis"
+const EXIT = 8150 // inizio dell'uscita
+const END = 9200 // fine dell'uscita
 
 const TXT = {
   en: {
@@ -31,6 +35,7 @@ const TXT = {
     words: ["Components.", "Ready.", "For you.", "And your AI."],
     oss1: "Open source code.",
     oss2: "Free. Forever.",
+    integrate: "Plugs into your stack and your AI agent.",
     skip: "Skip intro",
     copy: "Copy prompt",
     os: "Open source",
@@ -43,6 +48,7 @@ const TXT = {
     words: ["Componenti.", "Pronti.", "Per te.", "E per la tua AI."],
     oss1: "Codice open source.",
     oss2: "Gratis. Per sempre.",
+    integrate: "Si integra con il tuo stack e il tuo agente AI.",
     skip: "Salta intro",
     copy: "Copia prompt",
     os: "Open source",
@@ -188,6 +194,7 @@ export function Intro() {
       <Backdrop t={t} />
       <Logo t={t} x={x} />
       <Words t={t} words={x.words} />
+      <Integrate t={t} label={x.integrate} />
       <Burst t={t} x={x} />
 
       <button
@@ -309,7 +316,7 @@ function Words({ t, words }: { t: number; words: string[] }) {
 
 /* ─────────────── 3. componenti veri che esplodono in scena + "open source, gratis" ─────────────── */
 function Burst({ t, x }: { t: number; x: (typeof TXT)["en"] }) {
-  const start = 5000
+  const start = BURST
   const out = inOutCubic(prog(t, EXIT - 150, EXIT + 450))
   if (t < start) return null
 
@@ -417,6 +424,65 @@ function Burst({ t, x }: { t: number; x: (typeof TXT)["en"] }) {
         >
           <Heart className="size-4 fill-brand text-brand" /> React · Tailwind · MIT
         </p>
+      </div>
+    </div>
+  )
+}
+
+/* ─────────────── 3. "si integra con il tuo agente": loghi a raffica, poi tutti insieme ─────────────── */
+function Integrate({ t, label }: { t: number; label: string }) {
+  const start = INTEGRATE
+  const flashAt = start + 350 // inizio raffica
+  const step = 105 // ms per logo
+  const n = STACK_LOGOS.length
+  const flashEnd = flashAt + n * step
+  const gather = flashEnd + 80 // tutti insieme
+  const out = inOutCubic(prog(t, BURST - 150, BURST + 250))
+  if (t < start || out >= 1) return null
+
+  const title = outExpo(prog(t, start, start + 500))
+  const current = Math.floor((t - flashAt) / step)
+  const flashing = t >= flashAt && t < flashEnd
+
+  return (
+    <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center px-6" style={{ opacity: 1 - out, transform: `scale(${1 + out * 0.05})`, filter: `blur(${out * 10}px)` }}>
+      <p
+        className="mb-[7vmin] text-center font-display text-[clamp(22px,4.4vmin,56px)] leading-tight font-medium tracking-[-0.03em]"
+        style={{ opacity: title, transform: `translateY(${(1 - title) * 3}vmin)`, filter: `blur(${(1 - title) * 8}px)` }}
+      >
+        <span className="text-silver">{label}</span>
+      </p>
+
+      {/* raffica: un logo alla volta, grande e colorato */}
+      <div className="relative flex h-[22vmin] items-center justify-center">
+        {flashing &&
+          STACK_LOGOS.map((logo, i) => {
+            if (i !== current) return null
+            const k = prog(t, flashAt + i * step, flashAt + i * step + step)
+            return (
+              <div key={logo.id} className="absolute flex flex-col items-center gap-[1.6vmin]" style={{ transform: `scale(${0.82 + outExpo(k) * 0.18})` }}>
+                <BrandIcon logo={logo} colored className={cn("size-[15vmin]", !logo.color && "text-white")} />
+                <span className="font-display text-[clamp(14px,2.4vmin,26px)] font-medium tracking-[-0.02em] text-white/80">{logo.name}</span>
+              </div>
+            )
+          })}
+
+        {/* poi tutti insieme, in fila */}
+        {t >= gather && (
+          <ul className="flex max-w-[92vw] flex-wrap items-center justify-center gap-x-[3.2vmin] gap-y-[3vmin]">
+            {STACK_LOGOS.map((logo, i) => {
+              const k = outBack(prog(t, gather + i * 35, gather + i * 35 + 500))
+              return (
+                <li key={logo.id} className="flex flex-col items-center gap-[1.2vmin]" style={{ opacity: clamp(k * 2), transform: `translateY(${(1 - clamp(k)) * 2.5}vmin) scale(${0.8 + clamp(k) * 0.2})` }}>
+                  <span className="flex size-[clamp(48px,9vmin,96px)] items-center justify-center rounded-[28%] border border-white/10 bg-white/[0.06] backdrop-blur">
+                    <BrandIcon logo={logo} colored className={cn("size-1/2", !logo.color && "text-white")} />
+                  </span>
+                  <span className="text-[clamp(10px,1.3vmin,14px)] font-medium text-white/60">{logo.name}</span>
+                </li>
+              )
+            })}
+          </ul>
+        )}
       </div>
     </div>
   )
