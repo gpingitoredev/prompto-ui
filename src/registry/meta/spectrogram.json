@@ -1,0 +1,34 @@
+{
+  "name": "spectrogram",
+  "title": "Spectrogram",
+  "type": "ui",
+  "category": "AI",
+  "group": "Voce",
+  "description": "Spettrogramma a scorrimento in tempo reale su Canvas: FFT da AnalyserNode o segnale di prova sintetico, asse log/mel/lineare, colormap percettivamente uniformi, tooltip con frequenza, nota e dB.",
+  "spec": [
+    "Spectrogram: analyser oppure source=\"demo\", fftSize 1024–8192 (smoothingTimeConstant 0), minDecibels/maxDecibels, minFrequency/maxFrequency (limitati a Nyquist), duration in secondi visibili",
+    "Scala log, mel o lineare: ogni riga di pixel è mappata ai bin FFT con interpolazione tra bin vicini alle basse frequenze e massimo sui bin coperti alle alte",
+    "Colormap \"prompto\" (inchiostro → indaco → violet --brand → rosa → bianco caldo) interpolata in OKLab con luminosità lineare, più magma e viridis; ricolorazione dello storico al cambio tema o range",
+    "Ring buffer offscreen con putImageData + drawImage: scorrimento legato al tempo reale (px/s) e interpolazione tra fotogrammi; modalità sweep con prefers-reduced-motion",
+    "Assi frequenza e tempo con tacche e griglia, legenda dB a gradiente, tooltip e mirino con frequenza, nota (es. A4 +3¢), dB e tempo; esplorabile da tastiera (frecce, Spazio per la pausa)",
+    "Segnale di prova (renderSpectrogramDemo, OfflineAudioContext, senza gesto utente): glissando, accordo con armoniche, chirp, rumore rosa a impulsi, voce a formanti con vibrato; ascoltabile con un clic",
+    "Nitido su retina, ResizeObserver, pausa automatica fuori vista o a scheda nascosta, cleanup completo; prop `labels` per tradurre tutti i testi"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "new": true,
+  "en": {
+    "description": "Real-time scrolling spectrogram on Canvas: FFT from an AnalyserNode or a synthetic test signal, log/mel/linear axis, perceptually uniform colormaps, tooltip with frequency, note and dB.",
+    "spec": [
+      "Spectrogram: analyser or source=\"demo\", fftSize 1024–8192 (smoothingTimeConstant 0), minDecibels/maxDecibels, minFrequency/maxFrequency (clamped to Nyquist), duration in visible seconds",
+      "Log, mel or linear scale: each pixel row is mapped to FFT bins, interpolating between neighbouring bins at low frequencies and taking the max over covered bins at high ones",
+      "\"prompto\" colormap (ink → indigo → violet --brand → pink → warm white) interpolated in OKLab with linear lightness, plus magma and viridis; history is recoloured on theme or range change",
+      "Offscreen ring buffer with putImageData + drawImage: scrolling tied to real time (px/s) with inter-frame interpolation; sweep mode with prefers-reduced-motion",
+      "Frequency and time axes with ticks and grid, gradient dB legend, tooltip and crosshair with frequency, note (e.g. A4 +3¢), dB and time; keyboard explorable (arrows, Space to pause)",
+      "Test signal (renderSpectrogramDemo, OfflineAudioContext, no user gesture): glissando, chord with harmonics, chirp, pink noise bursts, formant voice with vibrato; audible with one click",
+      "Sharp on retina, ResizeObserver, auto-pause off screen or in hidden tabs, full cleanup; `labels` prop to translate all texts"
+    ]
+  }
+}
