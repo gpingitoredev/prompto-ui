@@ -1,0 +1,36 @@
+{
+  "name": "checkout-italia",
+  "title": "Checkout Italia",
+  "type": "block",
+  "category": "Applicazione",
+  "description": "Checkout e-commerce italiano a due colonne con indirizzo, fattura elettronica (codice fiscale o partita IVA con SDI/PEC), carta, PayPal o bonifico e riepilogo con IVA 22%.",
+  "spec": [
+    "Layout: intestazione sticky con logo, passaggi (Carrello ✓ › Dati e pagamento › Conferma) e 'Checkout sicuro'; griglia lg:grid-cols-[1fr_400px] con riepilogo sticky a destra",
+    "Mobile/tablet: riepilogo compresso in alto ('Mostra riepilogo · 3 articoli · totale') che si espande con animazione grid-rows",
+    "Sezioni numerate in card: 1 Contatti (email, InputTelefono, newsletter), 2 Spedizione (nome, cognome, metodo di consegna a schede, InputIndirizzo), 3 Fattura elettronica, 4 Pagamento",
+    "Metodi di consegna: Standard 4,90 € (gratis sopra 49 €), Express 9,90 €, Ritiro in negozio (nasconde l'indirizzo)",
+    "Switch 'Richiedi fattura': schede Privato (InputCodiceFiscale) / Azienda (ragione sociale, InputPartitaIva, controllo segmentato Codice destinatario SDI a 7 caratteri o PEC)",
+    "Pagamento a schede: carta (numero formattato a gruppi di 4 con Luhn e rilevamento circuito, scadenza MM/AA non scaduta, CVC, intestatario), PayPal, bonifico con beneficiario, IBAN, causale e importo copiabili",
+    "Riepilogo: prodotti con miniatura, badge quantità e stepper, codice sconto (BENVENUTO10, CAFFE5) con errore e rimozione, barra di avanzamento verso la spedizione gratuita",
+    "Totali in centesimi: subtotale, sconto, spedizione, 'di cui IVA 22%' (prezzi IVA inclusa come da normativa B2C), totale in font display",
+    "Invio: validazione di tutti i campi, avviso con numero di errori, scroll e focus sul primo campo non valido, pulsante con spinner, schermata 'Grazie' con numero d'ordine",
+    "Violet solo per stato selezionato, passo attivo, sconto e progresso; dark mode e prefers-reduced-motion curati"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "button",
+    "checkbox",
+    "input",
+    "label",
+    "radio-group",
+    "switch",
+    "input-codice-fiscale",
+    "input-indirizzo",
+    "input-partita-iva",
+    "input-telefono",
+    "input-iban"
+  ],
+  "new": true
+}
