@@ -1,0 +1,39 @@
+{
+  "name": "command",
+  "title": "Command",
+  "type": "ui",
+  "category": "Navigazione",
+  "description": "Palette comandi componibile con ricerca fuzzy a punteggio, gruppi, scorciatoie e modale ⌘K.",
+  "spec": [
+    "API composita: Command, CommandInput, CommandList, CommandEmpty, CommandGroup (heading), CommandItem, CommandSeparator, CommandShortcut, CommandDialog e hook useCommandShortcut(callback, 'k')",
+    "Command: value/onValueChange (ricerca controllata), filter personalizzabile, shouldFilter=false per risultati già filtrati, loop, label accessibile",
+    "Filtro fuzzy commandScore(text, query, keywords) senza accenti: corrispondenze esatte > inizio parola > sottosequenze (premia caratteri consecutivi, penalizza i salti); più parole devono corrispondere tutte",
+    "Voci e gruppi riordinati per punteggio (CSS order) e nascosti se non corrispondono; separatori nascosti durante la ricerca (alwaysRender per mantenerli)",
+    "CommandItem: value (default: testo dei children), keywords, disabled, onSelect(value), icon in un riquadro che diventa violet sulla voce attiva, shortcut ['⌘','K'] resa con Kbd",
+    "Tastiera: ↑/↓ (con loop), PageUp/PageDown, Home/End, Invio esegue; la prima voce si attiva a ogni ricerca e la voce attiva resta visibile nello scroll",
+    "ARIA: input role=combobox con aria-activedescendant e aria-controls, lista role=listbox, voci role=option con aria-selected, gruppi role=group",
+    "CommandEmpty mostra il testo cercato quando non ci sono risultati",
+    "CommandDialog: createPortal, overlay sfocato, contenitore a 12vh largo max-w-xl, focus sull'input all'apertura, trappola del focus, Escape e click sull'overlay chiudono, blocco dello scroll, focus restituito alla chiusura"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "kbd"
+  ],
+  "new": true,
+  "en": {
+    "description": "Composable command palette with scored fuzzy search, groups, shortcuts and a ⌘K modal.",
+    "spec": [
+      "Composite API: Command, CommandInput, CommandList, CommandEmpty, CommandGroup (heading), CommandItem, CommandSeparator, CommandShortcut, CommandDialog and the useCommandShortcut(callback, 'k') hook",
+      "Command: value/onValueChange (controlled search), custom filter, shouldFilter=false for already-filtered results, loop, accessible label",
+      "Accent-insensitive fuzzy filter commandScore(text, query, keywords): exact matches > word start > subsequences (rewards consecutive characters, penalizes gaps); multiple words must all match",
+      "Items and groups reordered by score (CSS order) and hidden if they don't match; separators hidden during search (alwaysRender to keep them)",
+      "CommandItem: value (default: children text), keywords, disabled, onSelect(value), icon in a box that turns violet on the active item, shortcut ['⌘','K'] rendered with Kbd",
+      "Keyboard: ↑/↓ (with loop), PageUp/PageDown, Home/End, Enter runs; the first item is activated on every search and the active item stays visible in the scroll",
+      "ARIA: input role=combobox with aria-activedescendant and aria-controls, list role=listbox, items role=option with aria-selected, groups role=group",
+      "CommandEmpty shows the searched text when there are no results",
+      "CommandDialog: createPortal, blurred overlay, container at 12vh with max-w-xl width, input focused on open, focus trap, Escape and overlay click close, scroll lock, focus returned on close"
+    ]
+  }
+}
