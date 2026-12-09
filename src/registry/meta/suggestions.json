@@ -1,0 +1,29 @@
+{
+  "name": "suggestions",
+  "title": "Suggestions",
+  "type": "ui",
+  "category": "AI",
+  "description": "Chip di prompt suggeriti in una riga scorrevole orizzontalmente con sfumature ai bordi.",
+  "spec": [
+    "Suggestions: contenitore role=group con scorrimento orizzontale, snap, scrollbar nascosta e maschera sfumata solo sui lati in cui c'è altro contenuto",
+    "Frecce di scorrimento su desktop (showArrows) quando c'è overflow; scorrimento fluido salvo prefers-reduced-motion",
+    "Tastiera: frecce ←/→, Home/End spostano il focus tra i chip",
+    "Suggestion: suggestion (testo), onSelect(testo), icon; pill h-9 con bordo che si tinge di violet al passaggio, active:scale-[0.98]",
+    "Prop `labels` per tradurre tutti i testi (default in italiano)"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "new": true,
+  "en": {
+    "description": "Suggested prompt chips in a horizontally scrollable row with faded edges.",
+    "spec": [
+      "Suggestions: role=group container with horizontal scrolling, snap, hidden scrollbar and a fade mask only on the sides where there is more content",
+      "Scroll arrows on desktop (showArrows) when there is overflow; smooth scrolling unless prefers-reduced-motion",
+      "Keyboard: ←/→ arrows, Home/End move focus between chips",
+      "Suggestion: suggestion (text), onSelect(text), icon; h-9 pill with a border that tints violet on hover, active:scale-[0.98]",
+      "`labels` prop to translate all texts (default in Italian)"
+    ]
+  }
+}

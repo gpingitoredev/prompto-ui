@@ -1,0 +1,33 @@
+{
+  "name": "model-selector",
+  "title": "Model Selector",
+  "type": "ui",
+  "category": "AI",
+  "description": "Selettore del modello AI con descrizione, badge (Veloce, Più capace, Economico) e indicatori di velocità e costo.",
+  "spec": [
+    "Tipo Model: { id, name, description?, badge?: fast | capable | cheap, speed 1-5, cost 1-5, icon?, disabled? }",
+    "Props: models, value/defaultValue/onValueChange, placeholder, disabled, variant outline | ghost, contentWidth (340)",
+    "Pannello in portale posizionato sotto o sopra il pulsante a seconda dello spazio, vincolato al viewport",
+    "Ogni opzione: icona, nome, badge colorato, descrizione, misuratori a 5 barre per Velocità e Costo, spunta violet sull'opzione scelta",
+    "role=listbox con aria-activedescendant; frecce (saltando le opzioni disabilitate), Home/End, Invio/Spazio, Esc, Tab, click fuori",
+    "ModelBadgeTag esportato",
+    "Prop `labels` per tradurre tutti i testi (default in italiano)"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "new": true,
+  "en": {
+    "description": "AI model selector with description, badges (Fast, More capable, Cheap) and speed and cost indicators.",
+    "spec": [
+      "Model type: { id, name, description?, badge?: fast | capable | cheap, speed 1-5, cost 1-5, icon?, disabled? }",
+      "Props: models, value/defaultValue/onValueChange, placeholder, disabled, variant outline | ghost, contentWidth (340)",
+      "Panel in a portal positioned below or above the button depending on available space, constrained to the viewport",
+      "Each option: icon, name, colored badge, description, 5-bar meters for Speed and Cost, violet checkmark on the selected option",
+      "role=listbox with aria-activedescendant; arrows (skipping disabled options), Home/End, Enter/Space, Esc, Tab, outside click",
+      "ModelBadgeTag exported",
+      "`labels` prop to translate all texts (default in Italian)"
+    ]
+  }
+}
