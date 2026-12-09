@@ -9,6 +9,7 @@ import { GithubIcon, Mark, useCopy } from "./shared"
 import { useT } from "./i18n"
 import { HeroStage } from "./hero-showcase"
 import { Intro, useIntroActive } from "./intro"
+import { BrandIcon, STACK_LOGOS } from "./brand-logos"
 
 const INSTALL = `npx shadcn@latest add ${SITE.registryUrl}/button.json`
 
@@ -115,16 +116,24 @@ function InstallPill({ label }: { label: string }) {
 /* ─────────────── Funziona con ─────────────── */
 function Stack() {
   const t = useT().home
-  const items = ["React 19", "Tailwind CSS v4", "TypeScript", "Vite", "Next.js", "Claude", "Cursor", "v0", "Lovable"]
   return (
     <section className="border-b">
-      <div className="mx-auto flex max-w-6xl flex-col items-center gap-4 px-4 py-8 md:flex-row md:gap-8">
-        <p className="shrink-0 text-xs font-medium tracking-[0.2em] text-muted-foreground uppercase">{t.worksWith}</p>
-        <div className="flex flex-wrap justify-center gap-x-7 gap-y-2 md:justify-start">
-          {items.map((i) => (
-            <span key={i} className="font-display text-[15px] font-medium text-foreground/55">{i}</span>
+      <div className="mx-auto flex max-w-7xl flex-col items-center gap-6 px-4 py-10">
+        <p className="text-xs font-medium tracking-[0.2em] text-muted-foreground uppercase">{t.worksWith}</p>
+        <ul className="flex flex-wrap items-center justify-center gap-x-9 gap-y-5">
+          {STACK_LOGOS.map((logo) => (
+            <li key={logo.id}>
+              <span
+                className="group flex items-center gap-2 text-foreground/55 transition-colors duration-300 hover:text-foreground"
+                style={{ "--logo": logo.color ?? "currentColor" } as React.CSSProperties}
+                title={logo.name}
+              >
+                <BrandIcon logo={logo} className="size-[22px] transition-colors duration-300 group-hover:text-[var(--logo)]" />
+                <span className="font-display text-[15px] font-medium tracking-tight">{logo.name}</span>
+              </span>
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
     </section>
   )
