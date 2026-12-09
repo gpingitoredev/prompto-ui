@@ -1,0 +1,37 @@
+{
+  "name": "notification-center",
+  "title": "Notification Center",
+  "type": "ui",
+  "category": "Overlay",
+  "description": "Campanella con contatore che apre un pannello di notifiche con filtri Tutte/Non lette, tempi relativi in italiano e segna come letto.",
+  "spec": [
+    "Componente NotificationCenter con props notifications: NotificationItem[], onMarkRead(id)?, onMarkAllRead()?, onItemClick(item)?, open/defaultOpen/onOpenChange, title (default 'Notifiche'), footer?, align (start | end)",
+    "NotificationItem: { id, title, description?, time (Date | string | number), read?, avatar? (URL), initials?, icon?, action? }",
+    "Trigger 36px con icona Bell e badge brand con il numero di non lette (99+ oltre 99), ring-2 ring-background; la campanella oscilla quando aumentano le non lette (solo motion-safe)",
+    "Pannello 380px renderizzato con createPortal in document.body, posizione fixed calcolata dal trigger, allineamento a destra o sinistra, ribaltamento sopra se manca spazio, aggiornato su scroll e resize",
+    "Chiusura con Esc (focus restituito al trigger) e clic all'esterno; focus iniziale sulla tab attiva; animazione di ingresso 150ms",
+    "Tab Tutte / Non lette con contatori (role tablist/tab/tabpanel, frecce sinistra/destra); stato vuoto 'Sei in pari!'",
+    "Elemento: avatar 36px (immagine, iniziali o icona), titolo, descrizione su 2 righe, tempo relativo con <time>, azioni opzionali; non lette con sfondo brand tenue e pallino brand",
+    "Pulsante 'Segna come letta' che appare al passaggio o al focus, e 'Segna tutte come lette' nell'intestazione",
+    "Utility formatRelativeTime(date) esportata, basata su Intl.RelativeTimeFormat('it') (adesso, 5 minuti fa, ieri, 2 settimane fa) e aggiornata ogni 30 secondi a pannello aperto"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "new": true,
+  "en": {
+    "description": "Bell with a counter that opens a notification panel with All/Unread filters, relative times in Italian and mark as read.",
+    "spec": [
+      "NotificationCenter component with props notifications: NotificationItem[], onMarkRead(id)?, onMarkAllRead()?, onItemClick(item)?, open/defaultOpen/onOpenChange, title (default 'Notifiche'), footer?, align (start | end)",
+      "NotificationItem: { id, title, description?, time (Date | string | number), read?, avatar? (URL), initials?, icon?, action? }",
+      "36px trigger with Bell icon and brand badge showing the unread count (99+ above 99), ring-2 ring-background; the bell wiggles when unread count increases (motion-safe only)",
+      "380px panel rendered with createPortal into document.body, fixed position computed from the trigger, right or left alignment, flips above if there is no room, updated on scroll and resize",
+      "Closes with Esc (focus returned to the trigger) and outside click; initial focus on the active tab; 150ms entry animation",
+      "Tabs All / Unread with counters (role tablist/tab/tabpanel, left/right arrows); empty state 'Sei in pari!'",
+      "Item: 36px avatar (image, initials or icon), title, 2-line description, relative time with <time>, optional actions; unread items with a subtle brand background and brand dot",
+      "'Segna come letta' button that appears on hover or focus, and 'Segna tutte come lette' in the header",
+      "Exported formatRelativeTime(date) utility, based on Intl.RelativeTimeFormat('it') (adesso, 5 minuti fa, ieri, 2 settimane fa) and refreshed every 30 seconds while the panel is open"
+    ]
+  }
+}
