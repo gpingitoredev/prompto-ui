@@ -79,7 +79,7 @@ export function HighlightMatch({ text, query }: { text: string; query: string })
   return (
     <>
       {chars.slice(0, at).join("")}
-      <mark className="rounded-[3px] bg-brand/15 px-px text-inherit font-semibold text-foreground dark:bg-brand/30">
+      <mark className="rounded-[4px] bg-brand/12 px-px font-semibold text-brand dark:bg-brand/25">
         {chars.slice(at, at + q.length).join("")}
       </mark>
       {chars.slice(at + q.length).join("")}
@@ -370,10 +370,10 @@ export function Combobox(props: ComboboxProps) {
           }
         }}
         className={cn(
-          "group/combobox relative flex min-h-9 w-full min-w-0 cursor-text flex-wrap items-center gap-1 rounded-md border border-input bg-transparent py-1 pr-9 pl-3 shadow-xs transition-[color,box-shadow] dark:bg-input/30",
-          multiple && chips.length > 0 && "pl-1",
-          "focus-within:border-ring focus-within:ring-[3px] focus-within:ring-ring/50",
-          ariaInvalid && "border-destructive ring-destructive/20 dark:ring-destructive/40",
+          "group/combobox relative flex min-h-10 w-full min-w-0 cursor-text flex-wrap items-center gap-1.5 py-1.5 pr-9 pl-3.5 rounded-[10px] bg-muted/55 shadow-[inset_0_0_0_1px_var(--border)] transition-[background-color,box-shadow] duration-150 hover:bg-muted/80 dark:bg-input/25 dark:shadow-[inset_0_0_0_1px_var(--input)] dark:hover:bg-input/35",
+          multiple && chips.length > 0 && "pl-1.5",
+          "focus-within:bg-background focus-within:shadow-[inset_0_0_0_1px_var(--brand),0_0_0_4px_color-mix(in_oklch,var(--brand)_18%,transparent)] dark:focus-within:bg-input/15 dark:focus-within:shadow-[inset_0_0_0_1px_var(--brand),0_0_0_4px_color-mix(in_oklch,var(--brand)_18%,transparent)]",
+          ariaInvalid && "shadow-[inset_0_0_0_1px_var(--destructive),0_0_0_4px_color-mix(in_oklch,var(--destructive)_15%,transparent)] dark:shadow-[inset_0_0_0_1px_var(--destructive),0_0_0_4px_color-mix(in_oklch,var(--destructive)_15%,transparent)] focus-within:shadow-[inset_0_0_0_1px_var(--destructive),0_0_0_4px_color-mix(in_oklch,var(--destructive)_15%,transparent)] dark:focus-within:shadow-[inset_0_0_0_1px_var(--destructive),0_0_0_4px_color-mix(in_oklch,var(--destructive)_15%,transparent)]",
           disabled && "pointer-events-none cursor-not-allowed opacity-50",
           className
         )}
@@ -383,7 +383,7 @@ export function Combobox(props: ComboboxProps) {
           return (
             <span
               key={v}
-              className="inline-flex h-6 max-w-48 items-center gap-1 rounded-md border border-brand/20 bg-brand/10 pr-0.5 pl-2 text-xs font-medium text-foreground motion-safe:animate-in dark:bg-brand/20"
+              className="inline-flex h-6 max-w-48 items-center gap-1 rounded-full bg-brand/10 pr-0.5 pl-2.5 text-xs font-semibold text-brand ring-1 ring-inset ring-brand/20 motion-safe:animate-in dark:bg-brand/15 dark:ring-brand/30"
             >
               {o.icon && <span className="flex text-brand [&_svg]:size-3">{o.icon}</span>}
               <span className="truncate">{o.label}</span>
@@ -393,7 +393,7 @@ export function Combobox(props: ComboboxProps) {
                 aria-label={`Rimuovi ${o.label}`}
                 onPointerDown={(e) => e.preventDefault()}
                 onClick={() => remove(v)}
-                className="flex size-5 cursor-pointer items-center justify-center rounded-[5px] text-muted-foreground transition-colors hover:bg-brand/15 hover:text-foreground"
+                className="flex size-5 cursor-pointer items-center justify-center rounded-full text-brand/70 transition-[color,background-color,transform] duration-150 hover:bg-brand/15 hover:text-brand motion-safe:active:scale-[0.97]"
               >
                 <XIcon className="size-3" />
               </button>
@@ -401,7 +401,7 @@ export function Combobox(props: ComboboxProps) {
           )
         })}
         {hiddenChips > 0 && (
-          <span className="inline-flex h-6 items-center rounded-md bg-muted px-2 text-xs font-medium text-muted-foreground">
+          <span className="inline-flex h-6 items-center rounded-full bg-muted px-2.5 text-xs font-semibold text-muted-foreground ring-1 ring-inset ring-border">
             +{hiddenChips}
           </span>
         )}
@@ -439,9 +439,9 @@ export function Combobox(props: ComboboxProps) {
           aria-label={ariaLabel}
           aria-labelledby={ariaLabelledby}
           aria-describedby={ariaDescribedby}
-          className="h-7 min-w-16 flex-1 bg-transparent px-1 text-base outline-none placeholder:text-muted-foreground md:text-sm"
+          className="h-7 min-w-16 flex-1 bg-transparent px-1.5 text-base outline-none placeholder:text-muted-foreground md:text-sm"
         />
-        <span className="pointer-events-none absolute top-1/2 right-2.5 flex -translate-y-1/2 items-center text-muted-foreground">
+        <span className="pointer-events-none absolute top-1/2 right-3 flex -translate-y-1/2 items-center text-muted-foreground group-focus-within/combobox:text-brand">
           {loading ? (
             <LoaderCircleIcon aria-hidden className="size-4 animate-spin text-brand motion-reduce:animate-[spin_1.5s_linear_infinite]" />
           ) : (
@@ -463,8 +463,7 @@ export function Combobox(props: ComboboxProps) {
             onPointerDown={(e) => e.preventDefault()}
             style={{ position: "fixed", top: pos?.top ?? -9999, left: pos?.left ?? -9999, width: pos?.width, maxHeight: pos?.maxHeight }}
             className={cn(
-              "z-50 overflow-y-auto overscroll-contain rounded-lg border bg-popover p-1 text-popover-foreground",
-              "shadow-[0_1px_2px_rgb(0_0_0/0.04),0_12px_32px_-8px_rgb(0_0_0/0.18)] dark:shadow-[0_12px_40px_-8px_rgb(0_0_0/0.6)]",
+              "z-50 overflow-y-auto overscroll-contain rounded-xl bg-popover p-1.5 text-popover-foreground shadow-[0_0_0_1px_var(--border),0_2px_4px_rgb(0_0_0/0.04),0_16px_40px_-12px_rgb(0_0_0/0.2)] dark:shadow-[0_0_0_1px_var(--border),inset_0_1px_0_rgb(255_255_255/0.05),0_16px_40px_-12px_rgb(0_0_0/0.6)]",
               pos ? "motion-safe:animate-in" : "invisible"
             )}
           >
@@ -475,7 +474,7 @@ export function Combobox(props: ComboboxProps) {
             )}
             {!loading && rows.length === 0 && (
               <div role="status" className="flex flex-col items-center gap-2 px-3 py-6 text-center text-sm text-muted-foreground">
-                <span className="flex size-9 items-center justify-center rounded-full bg-muted">
+                <span className="flex size-10 items-center justify-center rounded-full bg-brand/10 text-brand">
                   <SearchXIcon className="size-4" />
                 </span>
                 {emptyMessage}
@@ -487,7 +486,7 @@ export function Combobox(props: ComboboxProps) {
                   <div
                     id={`${baseId}-g-${gi}`}
                     className={cn(
-                      "px-2 pt-2 pb-1 text-[11px] font-medium tracking-wider text-muted-foreground uppercase",
+                      "px-2.5 pt-2 pb-1 text-[11px] font-semibold tracking-wider text-muted-foreground uppercase",
                       gi > 0 && "mt-1 border-t pt-2.5"
                     )}
                   >
@@ -510,7 +509,7 @@ export function Combobox(props: ComboboxProps) {
                       onPointerMove={() => !o.disabled && active !== row.id && setActive(row.id)}
                       onClick={() => choose(row)}
                       className={cn(
-                        "relative flex cursor-pointer items-center gap-2.5 rounded-md px-2 py-1.5 text-sm outline-none select-none",
+                        "relative flex cursor-pointer items-center gap-2.5 rounded-lg px-2.5 py-2 text-sm outline-none select-none transition-colors duration-150",
                         "data-[active]:bg-accent data-[active]:text-accent-foreground",
                         o.disabled && "pointer-events-none opacity-50"
                       )}
@@ -519,8 +518,8 @@ export function Combobox(props: ComboboxProps) {
                         <span
                           aria-hidden
                           className={cn(
-                            "flex size-4 shrink-0 items-center justify-center rounded-[5px] border border-input transition-colors",
-                            isSel && "border-brand bg-brand text-brand-foreground"
+                            "flex size-4 shrink-0 items-center justify-center rounded-[5px] bg-background shadow-[inset_0_0_0_1.5px_var(--input)] transition-[background-color,box-shadow] duration-150 dark:bg-input/25",
+                            isSel && "bg-brand text-brand-foreground shadow-[inset_0_0_0_1px_var(--brand),inset_0_1px_0_rgb(255_255_255/0.2),0_2px_6px_-2px_var(--brand)] dark:bg-brand"
                           )}
                         >
                           {isSel && <CheckIcon className="size-3" strokeWidth={3} />}
@@ -537,7 +536,7 @@ export function Combobox(props: ComboboxProps) {
                           </span>
                         )}
                       </span>
-                      {!multiple && isSel && <CheckIcon className="size-4 shrink-0 text-brand" />}
+                      {!multiple && isSel && <CheckIcon className="size-4 shrink-0 text-brand" strokeWidth={2.5} />}
                     </div>
                   )
                 })}
@@ -552,15 +551,15 @@ export function Combobox(props: ComboboxProps) {
                 onPointerMove={() => active !== createRow.id && setActive(createRow.id)}
                 onClick={() => choose(createRow)}
                 className={cn(
-                  "flex cursor-pointer items-center gap-2.5 rounded-md px-2 py-1.5 text-sm select-none data-[active]:bg-accent",
+                  "flex cursor-pointer items-center gap-2.5 rounded-lg px-2.5 py-2 text-sm select-none transition-colors duration-150 data-[active]:bg-accent",
                   rows.length > 1 && "mt-1"
                 )}
               >
-                <span className="flex size-5 items-center justify-center rounded-md bg-brand/12 text-brand">
+                <span className="flex size-5 items-center justify-center rounded-full bg-brand/12 text-brand">
                   <PlusIcon className="size-3.5" />
                 </span>
                 <span className="truncate">
-                  Crea <span className="font-medium">“{createRow.text}”</span>
+                  Crea <span className="font-semibold">“{createRow.text}”</span>
                 </span>
               </div>
             )}

@@ -148,7 +148,7 @@ function PickerPopover({ open, onClose, anchorRef, align = "start", className, c
       data-side={pos?.side}
       style={{ position: "fixed", top: pos?.top ?? -9999, left: pos?.left ?? -9999 }}
       className={cn(
-        "z-50 rounded-xl border bg-popover text-popover-foreground shadow-[0_1px_2px_rgb(0_0_0/0.04),0_12px_32px_-8px_rgb(0_0_0/0.18)] outline-none dark:shadow-[0_12px_40px_-8px_rgb(0_0_0/0.6)]",
+        "z-50 rounded-2xl bg-popover text-popover-foreground outline-none shadow-[0_0_0_1px_var(--border),0_2px_4px_rgb(0_0_0/0.04),0_16px_40px_-12px_rgb(0_0_0/0.2)] dark:shadow-[0_0_0_1px_var(--border),inset_0_1px_0_rgb(255_255_255/0.05),0_16px_40px_-12px_rgb(0_0_0/0.6)]",
         pos && "motion-safe:animate-in",
         !pos && "invisible",
         className
@@ -164,9 +164,10 @@ function PickerPopover({ open, onClose, anchorRef, align = "start", className, c
 /* ───────────────────────── Stile del campo ───────────────────────── */
 
 const fieldClass = cn(
-  "group/field relative flex h-9 w-full min-w-0 items-center rounded-md border border-input bg-transparent shadow-xs transition-[color,box-shadow] dark:bg-input/30",
-  "focus-within:border-ring focus-within:ring-[3px] focus-within:ring-ring/50",
-  "has-[[aria-invalid=true]]:border-destructive has-[[aria-invalid=true]]:ring-destructive/20 dark:has-[[aria-invalid=true]]:ring-destructive/40"
+  "group/field relative flex h-10 w-full min-w-0 items-center rounded-[10px] bg-muted/55 shadow-[inset_0_0_0_1px_var(--border)] transition-[background-color,box-shadow] duration-150 hover:bg-muted/80 dark:bg-input/25 dark:shadow-[inset_0_0_0_1px_var(--input)] dark:hover:bg-input/35",
+  "focus-within:bg-background focus-within:shadow-[inset_0_0_0_1px_var(--brand),0_0_0_4px_color-mix(in_oklch,var(--brand)_18%,transparent)] dark:focus-within:bg-input/15 dark:focus-within:shadow-[inset_0_0_0_1px_var(--brand),0_0_0_4px_color-mix(in_oklch,var(--brand)_18%,transparent)]",
+  "has-[[aria-invalid=true]]:shadow-[inset_0_0_0_1px_var(--destructive),0_0_0_4px_color-mix(in_oklch,var(--destructive)_15%,transparent)] dark:has-[[aria-invalid=true]]:shadow-[inset_0_0_0_1px_var(--destructive),0_0_0_4px_color-mix(in_oklch,var(--destructive)_15%,transparent)]",
+  "aria-invalid:shadow-[inset_0_0_0_1px_var(--destructive),0_0_0_4px_color-mix(in_oklch,var(--destructive)_15%,transparent)] dark:aria-invalid:shadow-[inset_0_0_0_1px_var(--destructive),0_0_0_4px_color-mix(in_oklch,var(--destructive)_15%,transparent)]"
 )
 
 /* ───────────────────────── DatePicker ───────────────────────── */
@@ -294,7 +295,7 @@ export function DatePicker({
           <Button
             size="sm"
             variant="ghost"
-            className="h-7 rounded-md px-2 text-xs text-muted-foreground"
+            className="h-7 rounded-lg px-2.5 text-xs text-muted-foreground"
             onClick={() => {
               commit(undefined)
               close("select")
@@ -305,7 +306,7 @@ export function DatePicker({
           <Button
             size="sm"
             variant="outline"
-            className="h-7 rounded-md px-2.5 text-xs"
+            className="h-7 rounded-lg px-2.5 text-xs"
             disabled={!!isBlocked(startOfDay(new Date()))}
             onClick={() => {
               commit(startOfDay(new Date()))
@@ -354,7 +355,7 @@ export function DatePicker({
                 setOpen(true)
               }
             }}
-            className="h-full min-w-0 flex-1 bg-transparent pr-1 pl-3 text-base tabular-nums outline-none placeholder:text-muted-foreground md:text-sm"
+            className="h-full min-w-0 flex-1 bg-transparent pr-1 pl-3.5 text-base tabular-nums outline-none placeholder:text-muted-foreground md:text-sm"
             {...aria}
           />
           {clearable && current && !disabled && (
@@ -366,7 +367,7 @@ export function DatePicker({
                 setText("")
                 inputRef.current?.focus()
               }}
-              className="flex size-6 cursor-pointer items-center justify-center rounded-md text-muted-foreground opacity-0 transition-opacity group-focus-within/field:opacity-100 group-hover/field:opacity-100 hover:text-foreground focus-visible:opacity-100 focus-visible:outline-none"
+              className="flex size-6 cursor-pointer items-center justify-center rounded-full text-muted-foreground opacity-0 transition-[opacity,background-color,color] duration-150 group-focus-within/field:opacity-100 group-hover/field:opacity-100 hover:bg-foreground/10 hover:text-foreground focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand/25"
             >
               <XIcon className="size-3.5" />
             </button>
@@ -380,7 +381,7 @@ export function DatePicker({
             disabled={disabled}
             onClick={() => setOpen((o) => !o)}
             className={cn(
-              "mr-1 flex size-7 cursor-pointer items-center justify-center rounded-md text-muted-foreground transition-colors outline-none hover:bg-accent hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50",
+              "mr-1.5 flex size-7 cursor-pointer items-center justify-center rounded-lg text-muted-foreground outline-none transition-[color,background-color,transform] duration-150 hover:bg-foreground/[0.06] hover:text-brand focus-visible:ring-4 focus-visible:ring-brand/25 motion-safe:active:scale-[0.97] aria-expanded:bg-brand/10 aria-expanded:text-brand",
               open && "bg-brand/10 text-brand hover:bg-brand/15 hover:text-brand"
             )}
           >
@@ -400,8 +401,8 @@ export function DatePicker({
             onClick={() => setOpen((o) => !o)}
             className={cn(
               fieldClass,
-              "cursor-pointer gap-2 px-3 text-left text-sm outline-none hover:bg-accent/50 focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50",
-              open && "border-ring ring-[3px] ring-ring/50"
+              "cursor-pointer gap-2.5 px-3.5 text-left text-sm outline-none motion-safe:active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-50",
+              open && "bg-background shadow-[inset_0_0_0_1px_var(--brand),0_0_0_4px_color-mix(in_oklch,var(--brand)_18%,transparent)] dark:bg-input/15 dark:shadow-[inset_0_0_0_1px_var(--brand),0_0_0_4px_color-mix(in_oklch,var(--brand)_18%,transparent)]"
             )}
             {...aria}
           >
@@ -536,8 +537,8 @@ export function DateRangePicker({
           onClick={() => (open ? close("escape") : openPicker())}
           className={cn(
             fieldClass,
-            "cursor-pointer gap-2 px-3 text-left text-sm outline-none hover:bg-accent/50 focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50",
-            open && "border-ring ring-[3px] ring-ring/50"
+            "cursor-pointer gap-2.5 px-3.5 text-left text-sm outline-none motion-safe:active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-50",
+            open && "bg-background shadow-[inset_0_0_0_1px_var(--brand),0_0_0_4px_color-mix(in_oklch,var(--brand)_18%,transparent)] dark:bg-input/15 dark:shadow-[inset_0_0_0_1px_var(--brand),0_0_0_4px_color-mix(in_oklch,var(--brand)_18%,transparent)]"
           )}
           {...aria}
         >
@@ -553,9 +554,9 @@ export function DateRangePicker({
             <div
               role="group"
               aria-label="Periodi rapidi"
-              className="flex gap-1 overflow-x-auto border-b p-2 sm:w-44 sm:flex-col sm:overflow-visible sm:border-r sm:border-b-0 sm:p-3"
+              className="flex gap-1 overflow-x-auto border-b border-border/70 p-2 sm:w-44 sm:flex-col sm:overflow-visible sm:border-r sm:border-b-0 sm:p-3"
             >
-              <p className="hidden px-2 pt-1 pb-2 text-[11px] font-medium tracking-wider text-muted-foreground uppercase sm:block">
+              <p className="hidden px-2.5 pt-1 pb-2 text-[11px] font-semibold tracking-wider text-muted-foreground uppercase sm:block">
                 Periodi rapidi
               </p>
               {list.map((p) => {
@@ -571,9 +572,9 @@ export function DateRangePicker({
                       setViewMonth(viewFor(r))
                     }}
                     className={cn(
-                      "relative shrink-0 cursor-pointer rounded-lg px-2.5 py-1.5 text-left text-sm whitespace-nowrap transition-colors outline-none",
-                      "text-muted-foreground hover:bg-accent hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50",
-                      active && "bg-brand/10 font-medium text-brand hover:bg-brand/15 hover:text-brand dark:bg-brand/20"
+                      "relative shrink-0 cursor-pointer rounded-lg px-2.5 py-1.5 text-left text-sm whitespace-nowrap outline-none transition-[color,background-color,transform] duration-150 motion-safe:active:scale-[0.97]",
+                      "text-muted-foreground hover:bg-accent hover:text-foreground focus-visible:ring-4 focus-visible:ring-brand/25",
+                      active && "bg-brand/10 font-semibold text-brand hover:bg-brand/15 hover:text-brand dark:bg-brand/20"
                     )}
                   >
                     {p.label}
@@ -595,11 +596,11 @@ export function DateRangePicker({
               disabled={disabledDates}
               autoFocus
             />
-            <div className="flex flex-col gap-3 border-t px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex flex-col gap-3 border-t border-border/70 px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
               <p className="text-sm tabular-nums" aria-live="polite">
                 {draft?.from ? (
                   <>
-                    <span className="font-medium">{formatRange(draft)}</span>
+                    <span className="font-semibold">{formatRange(draft)}</span>
                     <span className="text-muted-foreground">
                       {" · "}
                       {draft.to ? `${count} ${count === 1 ? "giorno" : "giorni"}` : "scegli la data di fine"}

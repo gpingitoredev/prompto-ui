@@ -208,10 +208,11 @@ export function SelectTrigger({ className, size = "default", children, onKeyDown
         }
       }}
       className={cn(
-        "flex w-fit cursor-pointer items-center justify-between gap-2 whitespace-nowrap rounded-md border border-input bg-transparent px-3 py-2 text-sm shadow-xs transition-[color,box-shadow] outline-none dark:bg-input/30 dark:hover:bg-input/50",
-        "data-[size=default]:h-9 data-[size=sm]:h-8 data-[placeholder]:text-muted-foreground",
-        "focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50",
-        "aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40",
+        "flex w-fit cursor-pointer items-center justify-between gap-2 whitespace-nowrap border-0 px-3.5 py-2 text-sm font-medium outline-none rounded-[10px] bg-muted/55 shadow-[inset_0_0_0_1px_var(--border)] transition-[background-color,box-shadow] duration-150 hover:bg-muted/80 dark:bg-input/25 dark:shadow-[inset_0_0_0_1px_var(--input)] dark:hover:bg-input/35",
+        "data-[size=default]:h-10 data-[size=sm]:h-8 data-[size=sm]:rounded-[9px] data-[size=sm]:px-3 data-[placeholder]:font-normal data-[placeholder]:text-muted-foreground",
+        "focus-visible:bg-background focus-visible:shadow-[inset_0_0_0_1px_var(--brand),0_0_0_4px_color-mix(in_oklch,var(--brand)_18%,transparent)] dark:focus-visible:bg-input/15 dark:focus-visible:shadow-[inset_0_0_0_1px_var(--brand),0_0_0_4px_color-mix(in_oklch,var(--brand)_18%,transparent)]",
+        "aria-expanded:bg-background aria-expanded:shadow-[inset_0_0_0_1px_var(--brand),0_0_0_4px_color-mix(in_oklch,var(--brand)_18%,transparent)] dark:aria-expanded:bg-input/15 dark:aria-expanded:shadow-[inset_0_0_0_1px_var(--brand),0_0_0_4px_color-mix(in_oklch,var(--brand)_18%,transparent)]",
+        "aria-invalid:shadow-[inset_0_0_0_1px_var(--destructive),0_0_0_4px_color-mix(in_oklch,var(--destructive)_15%,transparent)] dark:aria-invalid:shadow-[inset_0_0_0_1px_var(--destructive),0_0_0_4px_color-mix(in_oklch,var(--destructive)_15%,transparent)]",
         "disabled:cursor-not-allowed disabled:opacity-50",
         "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 [&_svg:not([class*='text-'])]:text-muted-foreground",
         "*:data-[slot=select-value]:line-clamp-1 *:data-[slot=select-value]:flex *:data-[slot=select-value]:items-center *:data-[slot=select-value]:gap-2",
@@ -222,7 +223,7 @@ export function SelectTrigger({ className, size = "default", children, onKeyDown
       {children}
       <ChevronDownIcon
         aria-hidden="true"
-        className={cn("size-4 opacity-50 transition-transform duration-200", s.open && "rotate-180")}
+        className={cn("size-4 opacity-60 transition-transform duration-200 ease-out motion-reduce:transition-none", s.open && "rotate-180 text-brand opacity-100")}
       />
     </button>
   )
@@ -399,7 +400,7 @@ export function SelectContent({ className, children, sideOffset = 4, align = "st
         ...style,
       }}
       className={cn(
-        "z-50 flex min-w-[8rem] animate-in flex-col overflow-x-hidden overflow-y-auto rounded-md border bg-popover p-1 text-popover-foreground shadow-md outline-none",
+        "z-50 flex min-w-[8rem] motion-safe:animate-in flex-col overflow-x-hidden overflow-y-auto rounded-xl bg-popover p-1.5 text-popover-foreground shadow-[0_0_0_1px_var(--border),0_2px_4px_rgb(0_0_0/0.04),0_16px_40px_-12px_rgb(0_0_0/0.2)] dark:shadow-[0_0_0_1px_var(--border),inset_0_1px_0_rgb(255_255_255/0.05),0_16px_40px_-12px_rgb(0_0_0/0.6)] outline-none",
         "data-[side=top]:origin-bottom data-[side=bottom]:origin-top",
         className
       )}
@@ -428,7 +429,7 @@ export function SelectLabel({ className, ...props }: React.ComponentProps<"div">
     <div
       id={id}
       data-slot="select-label"
-      className={cn("px-2 py-1.5 text-xs font-medium text-muted-foreground", className)}
+      className={cn("px-2.5 pt-2 pb-1 text-[11px] font-semibold tracking-wider text-muted-foreground uppercase", className)}
       {...props}
     />
   )
@@ -440,7 +441,7 @@ export function SelectSeparator({ className, ...props }: React.ComponentProps<"d
       role="separator"
       aria-hidden="true"
       data-slot="select-separator"
-      className={cn("pointer-events-none -mx-1 my-1 h-px bg-border", className)}
+      className={cn("pointer-events-none -mx-1.5 my-1.5 h-px bg-border/70", className)}
       {...props}
     />
   )
@@ -492,8 +493,8 @@ export function SelectItem({ value, disabled = false, textValue, className, chil
         s.triggerRef.current?.focus()
       }}
       className={cn(
-        "relative flex w-full cursor-default select-none items-center gap-2 rounded-sm py-1.5 pr-8 pl-2 text-sm outline-hidden",
-        "data-[highlighted]:bg-accent data-[highlighted]:text-accent-foreground",
+        "relative flex w-full cursor-pointer select-none items-center gap-2 rounded-lg py-2 pr-8 pl-2.5 text-sm outline-hidden transition-colors duration-150",
+        "data-[highlighted]:bg-accent data-[highlighted]:text-accent-foreground aria-selected:font-semibold",
         "data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
         "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 [&_svg:not([class*='text-'])]:text-muted-foreground",
         "*:[span]:last:flex *:[span]:last:items-center *:[span]:last:gap-2",
@@ -501,8 +502,8 @@ export function SelectItem({ value, disabled = false, textValue, className, chil
       )}
       {...props}
     >
-      <span className="absolute right-2 flex size-3.5 items-center justify-center">
-        {selected && <CheckIcon className="size-4" aria-hidden="true" />}
+      <span className="absolute right-2.5 flex size-3.5 items-center justify-center">
+        {selected && <CheckIcon className="size-4 text-brand motion-safe:animate-in" strokeWidth={2.5} aria-hidden="true" />}
       </span>
       <span>{children}</span>
     </div>

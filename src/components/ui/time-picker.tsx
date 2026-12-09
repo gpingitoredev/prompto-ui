@@ -97,7 +97,7 @@ function TimeColumn({ label, values, value, onChange, onConfirm, onSideKey, colu
 
   return (
     <div className="flex flex-col items-center gap-1.5">
-      <span className="text-[11px] font-medium tracking-wider text-muted-foreground uppercase">{label}</span>
+      <span className="text-[11px] font-semibold tracking-wider text-muted-foreground uppercase">{label}</span>
       <div
         ref={setRefs}
         role="listbox"
@@ -106,10 +106,10 @@ function TimeColumn({ label, values, value, onChange, onConfirm, onSideKey, colu
         aria-activedescendant={value !== undefined ? `${id}-${value}` : undefined}
         onKeyDown={onKeyDown}
         className={cn(
-          "relative h-56 w-16 snap-y snap-mandatory overflow-y-auto overscroll-contain rounded-lg py-24 outline-none",
+          "relative h-56 w-16 snap-y snap-mandatory overflow-y-auto overscroll-contain rounded-xl py-24 outline-none transition-shadow duration-150",
           "[scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
           "[mask-image:linear-gradient(to_bottom,transparent,black_28%,black_72%,transparent)]",
-          "focus-visible:ring-[3px] focus-visible:ring-ring/50"
+          "focus-visible:ring-4 focus-visible:ring-brand/25"
         )}
       >
         {values.map((v) => {
@@ -123,8 +123,8 @@ function TimeColumn({ label, values, value, onChange, onConfirm, onSideKey, colu
               data-value={v}
               onClick={() => onChange(v)}
               className={cn(
-                "mx-1 flex h-8 cursor-pointer snap-center items-center justify-center rounded-md font-mono text-sm tabular-nums transition-colors duration-150",
-                sel ? "bg-brand font-medium text-brand-foreground shadow-[0_6px_16px_-6px] shadow-brand/70" : "text-muted-foreground hover:bg-accent hover:text-foreground"
+                "mx-1 flex h-8 cursor-pointer snap-center items-center justify-center rounded-lg font-mono text-sm tabular-nums transition-[color,background-color,transform] duration-150 motion-safe:active:scale-[0.97]",
+                sel ? "bg-brand font-semibold text-brand-foreground shadow-[inset_0_1px_0_rgb(255_255_255/0.2),0_6px_16px_-6px_var(--brand)]" : "text-muted-foreground hover:bg-accent hover:text-foreground"
               )}
             >
               {pad(v)}
@@ -177,7 +177,7 @@ export function TimeSelector({ value, onValueChange, minuteStep = 5, onConfirm, 
         onSideKey={(d) => d === 1 && minuteRef.current?.focus()}
         columnRef={hourRef}
       />
-      <span aria-hidden className="mt-[7.6rem] font-mono text-lg font-medium text-muted-foreground">
+      <span aria-hidden className="mt-[7.6rem] font-mono text-lg font-semibold text-brand/60">
         :
       </span>
       <TimeColumn
@@ -326,14 +326,15 @@ export function TimePicker({
         ref={anchorRef}
         data-slot="time-picker"
         className={cn(
-          "group/field relative flex h-9 w-full min-w-0 items-center rounded-md border border-input bg-transparent shadow-xs transition-[color,box-shadow] dark:bg-input/30",
-          "focus-within:border-ring focus-within:ring-[3px] focus-within:ring-ring/50",
-          (ariaInvalid || invalid) && "border-destructive ring-destructive/20 dark:ring-destructive/40",
+          "group/field relative flex h-10 w-full min-w-0 items-center rounded-[10px] bg-muted/55 shadow-[inset_0_0_0_1px_var(--border)] transition-[background-color,box-shadow] duration-150 hover:bg-muted/80 dark:bg-input/25 dark:shadow-[inset_0_0_0_1px_var(--input)] dark:hover:bg-input/35",
+          "focus-within:bg-background focus-within:shadow-[inset_0_0_0_1px_var(--brand),0_0_0_4px_color-mix(in_oklch,var(--brand)_18%,transparent)] dark:focus-within:bg-input/15 dark:focus-within:shadow-[inset_0_0_0_1px_var(--brand),0_0_0_4px_color-mix(in_oklch,var(--brand)_18%,transparent)]",
+          open && "bg-background shadow-[inset_0_0_0_1px_var(--brand),0_0_0_4px_color-mix(in_oklch,var(--brand)_18%,transparent)] dark:bg-input/15 dark:shadow-[inset_0_0_0_1px_var(--brand),0_0_0_4px_color-mix(in_oklch,var(--brand)_18%,transparent)]",
+          (ariaInvalid || invalid) && "shadow-[inset_0_0_0_1px_var(--destructive),0_0_0_4px_color-mix(in_oklch,var(--destructive)_15%,transparent)] dark:shadow-[inset_0_0_0_1px_var(--destructive),0_0_0_4px_color-mix(in_oklch,var(--destructive)_15%,transparent)] focus-within:shadow-[inset_0_0_0_1px_var(--destructive),0_0_0_4px_color-mix(in_oklch,var(--destructive)_15%,transparent)] dark:focus-within:shadow-[inset_0_0_0_1px_var(--destructive),0_0_0_4px_color-mix(in_oklch,var(--destructive)_15%,transparent)]",
           disabled && "pointer-events-none opacity-50",
           className
         )}
       >
-        {variant === "input" && <ClockIcon aria-hidden className="ml-3 size-4 shrink-0 text-muted-foreground" />}
+        {variant === "input" && <ClockIcon aria-hidden className="ml-3.5 size-4 shrink-0 text-muted-foreground transition-colors duration-150 group-focus-within/field:text-brand" />}
         <input
           ref={inputRef}
           id={id}
@@ -371,7 +372,7 @@ export function TimePicker({
           }}
           className={cn(
             "h-full min-w-0 flex-1 bg-transparent font-mono text-base tabular-nums outline-none placeholder:font-sans placeholder:text-muted-foreground md:text-sm",
-            variant === "input" ? "px-2.5" : "pr-1 pl-3"
+            variant === "input" ? "px-2.5" : "pr-1 pl-3.5"
           )}
           {...aria}
         />
@@ -384,7 +385,7 @@ export function TimePicker({
             disabled={disabled}
             onClick={() => setOpen((o) => !o)}
             className={cn(
-              "mr-1 flex size-7 cursor-pointer items-center justify-center rounded-md text-muted-foreground transition-colors outline-none hover:bg-accent hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50",
+              "mr-1.5 flex size-7 cursor-pointer items-center justify-center rounded-lg text-muted-foreground outline-none transition-[color,background-color,transform] duration-150 hover:bg-foreground/[0.06] hover:text-brand focus-visible:ring-4 focus-visible:ring-brand/25 motion-safe:active:scale-[0.97]",
               open && "bg-brand/10 text-brand hover:bg-brand/15 hover:text-brand"
             )}
           >
@@ -401,12 +402,12 @@ export function TimePicker({
             aria-label="Scegli un orario"
             style={{ position: "fixed", top: pos?.top ?? -9999, left: pos?.left ?? -9999 }}
             className={cn(
-              "z-50 rounded-xl border bg-popover text-popover-foreground shadow-[0_1px_2px_rgb(0_0_0/0.04),0_12px_32px_-8px_rgb(0_0_0/0.18)] dark:shadow-[0_12px_40px_-8px_rgb(0_0_0/0.6)]",
+              "z-50 rounded-2xl bg-popover text-popover-foreground shadow-[0_0_0_1px_var(--border),0_2px_4px_rgb(0_0_0/0.04),0_16px_40px_-12px_rgb(0_0_0/0.2)] dark:shadow-[0_0_0_1px_var(--border),inset_0_1px_0_rgb(255_255_255/0.05),0_16px_40px_-12px_rgb(0_0_0/0.6)]",
               pos ? "motion-safe:animate-in" : "invisible"
             )}
           >
-            <div className="flex items-baseline justify-center gap-1 border-b px-4 pt-3 pb-2.5">
-              <span className="font-mono text-2xl font-medium tracking-tight tabular-nums">{current ?? "--:--"}</span>
+            <div className="flex items-baseline justify-center gap-1 border-b border-border/70 px-4 pt-3.5 pb-3">
+              <span className="font-display text-[28px] leading-none font-semibold tracking-[-0.02em] tabular-nums">{current ?? "--:--"}</span>
             </div>
             <TimeSelector
               value={current}
@@ -420,8 +421,8 @@ export function TimePicker({
               onConfirm={() => close(true)}
               className="justify-center px-3"
             />
-            <div className="flex items-center justify-between gap-2 border-t p-2">
-              <Button size="sm" variant="ghost" className="h-7 px-2 text-xs text-muted-foreground" onClick={() => {
+            <div className="flex items-center justify-between gap-2 border-t border-border/70 p-2">
+              <Button size="sm" variant="ghost" className="h-7 rounded-lg px-2.5 text-xs text-muted-foreground" onClick={() => {
                   const v = now()
                   commit(v)
                   setText(v)
@@ -429,7 +430,7 @@ export function TimePicker({
                 }}>
                 Adesso
               </Button>
-              <Button size="sm" className="h-7 px-3 text-xs" onClick={() => close(true)}>
+              <Button size="sm" variant="brand" className="h-7 rounded-lg px-3 text-xs" onClick={() => close(true)}>
                 Fatto
               </Button>
             </div>
