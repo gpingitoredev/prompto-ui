@@ -221,7 +221,7 @@ export function HeroStage() {
               </Tagged>
 
               <Tagged name="chat-message" label="ChatMessage" tagClassName="hidden group-hover/tag:block left-auto right-2">
-                <ChatMessage from="assistant" name="Prompto" avatar={<Sparkles />}>
+                <ChatMessage from="assistant" name="Prompto" avatar={<Mark className="h-3.5 w-[15px]" />}>
                   <ChatMessageContent markdown={x.answer} labels={L.chatMessage} />
                   <ChatMessageActions content={x.answer} onRegenerate={() => {}} labels={L.chatMessage} />
                 </ChatMessage>

@@ -325,7 +325,7 @@ function SectionTitle({ eyebrow, title, desc, center }: { eyebrow: string; title
   return (
     <div className={cn("flex max-w-2xl flex-col gap-3", center && "mx-auto items-center text-center")}>
       <Eyebrow>{eyebrow}</Eyebrow>
-      <h2 className="text-silver font-display text-[34px] leading-[1.05] font-light tracking-[-0.035em] text-balance md:text-[56px]">{title}</h2>
+      <h2 className="text-silver font-display text-3xl leading-[1.08] font-medium tracking-[-0.03em] text-balance md:text-5xl">{title}</h2>
       {desc && <p className="text-base leading-relaxed text-balance text-muted-foreground md:text-lg">{desc}</p>}
     </div>
   )
@@ -392,11 +392,11 @@ function Hero({ t, lang, groupsCount, blocksCount }: { t: Tx; lang: Lang; groups
       <div className="mx-auto flex max-w-5xl flex-col items-center px-4 pt-20 text-center md:pt-28">
         <span className="mb-9 inline-flex items-center gap-2 rounded-full bg-background/60 py-1 pr-3.5 pl-1 text-[13px] tracking-[0.01em] text-foreground/75 shadow-[0_0_0_1px_var(--border)] backdrop-blur dark:bg-white/[0.04]">
           <span className="inline-flex items-center gap-1 rounded-full bg-brand px-2 py-0.5 text-[11px] font-medium tracking-[0.04em] text-brand-foreground">
-            <Sparkles className="size-3" /> AI
+            <Mark className="h-2.5 w-[11px]" /> AI
           </span>
           {t.eyebrow}
         </span>
-        <h1 className="font-display text-[44px] leading-[1] font-light tracking-[-0.045em] text-balance md:text-7xl lg:text-[92px]">
+        <h1 className="font-display text-[44px] leading-[1.02] font-medium tracking-[-0.035em] text-balance md:text-7xl lg:text-[84px]">
           <span className="text-silver">{t.h1a}</span>
           <span className="bg-gradient-to-r from-[#8f7aff] via-brand to-[#b9acff] bg-clip-text pb-1 text-transparent">{t.h1b}</span>
         </h1>
@@ -419,7 +419,7 @@ function Hero({ t, lang, groupsCount, blocksCount }: { t: Tx; lang: Lang; groups
             const [n, ...rest] = s.split(" ")
             return (
               <div key={s} className="flex flex-col items-center gap-1 px-2">
-                <dt className="text-silver font-display text-4xl leading-none font-extralight tracking-[-0.04em] tabular-nums md:text-5xl">{n}</dt>
+                <dt className="text-silver font-display text-3xl leading-none font-medium tracking-[-0.03em] tabular-nums md:text-4xl">{n}</dt>
                 <dd className="text-[11px] tracking-[0.16em] text-muted-foreground uppercase">{rest.join(" ")}</dd>
               </div>
             )
@@ -551,10 +551,10 @@ function LiveDemo({ t, lang }: { t: Tx; lang: Lang }) {
             {p === 0 ? (
               <div className="flex flex-col items-center gap-5 pb-6 text-center motion-safe:animate-[kopia-fade_400ms_ease-out]">
                 <span className="flex size-12 items-center justify-center rounded-2xl bg-brand/10 text-brand ring-1 ring-brand/20 ring-inset">
-                  <Sparkles className="size-5" />
+                  <Mark className="h-5 w-[21px] text-foreground" />
                 </span>
                 <div>
-                  <p className="font-display text-2xl font-light tracking-[-0.03em]">{t.welcome}</p>
+                  <p className="font-display text-xl font-medium tracking-[-0.02em]">{t.welcome}</p>
                   <p className="mt-1 text-sm text-muted-foreground">{t.welcomeSub}</p>
                 </div>
                 <Suggestions className="w-full" labels={en ? { group: "Suggested prompts" } : undefined}>
@@ -569,7 +569,7 @@ function LiveDemo({ t, lang }: { t: Tx; lang: Lang }) {
                   <ChatMessageContent>{q}</ChatMessageContent>
                 </ChatMessage>
 
-                <ChatMessage from="assistant" avatar={<Sparkles />} className="motion-safe:animate-in">
+                <ChatMessage from="assistant" avatar={<Mark className="h-3.5 w-[15px]" />} className="motion-safe:animate-in">
                   {p === 1 ? (
                     <ChatTypingIndicator labels={en ? LABELS_EN.chat : undefined} />
                   ) : (
@@ -731,14 +731,14 @@ function GroupSection({ t, group, list, index }: { t: Tx; group: string; list: M
   return (
     <section id={groupId(group)} aria-labelledby={`${groupId(group)}-title`} className="mx-auto max-w-[1400px] scroll-mt-32 px-4 pt-14 md:px-6 md:pt-20">
       <div className="flex items-end gap-5 border-t pt-8 md:gap-8 md:pt-10">
-        <span aria-hidden className="bg-gradient-to-b from-brand to-brand/30 bg-clip-text font-display text-[56px] leading-[0.8] font-extralight tracking-[-0.06em] text-transparent tabular-nums md:text-[88px]">
+        <span aria-hidden className="bg-gradient-to-b from-brand to-brand/30 bg-clip-text font-display text-[48px] leading-[0.85] font-medium tracking-[-0.05em] text-transparent tabular-nums md:text-[64px]">
           {String(index + 1).padStart(2, "0")}
         </span>
         <div className="flex min-w-0 flex-col gap-1.5 pb-1">
           <p className="flex items-center gap-1.5 text-[11px] font-medium tracking-[0.24em] text-brand uppercase">
             <Icon className="size-3.5" /> {list.length} {list.length === 1 ? t.oneComponent : t.manyComponents}
           </p>
-          <h3 id={`${groupId(group)}-title`} className="font-display text-[28px] leading-tight font-light tracking-[-0.035em] md:text-[40px]">
+          <h3 id={`${groupId(group)}-title`} className="font-display text-2xl leading-tight font-medium tracking-[-0.025em] md:text-[34px]">
             {txt.name}
           </h3>
           {txt.desc && <p className="max-w-xl text-sm leading-relaxed text-balance text-muted-foreground md:text-base">{txt.desc}</p>}
@@ -776,7 +776,7 @@ function ComponentCard({ t, m }: { t: Tx; m: Meta }) {
         )}
       </div>
       <div className="flex flex-1 flex-col gap-2 p-5">
-        <a href={href("componenti", m.name)} className="self-start font-display text-[19px] font-normal tracking-[-0.025em] underline-offset-4 outline-none hover:underline focus-visible:underline">
+        <a href={href("componenti", m.name)} className="self-start font-display text-lg font-medium tracking-[-0.02em] underline-offset-4 outline-none hover:underline focus-visible:underline">
           {x.title}
         </a>
         <p className="line-clamp-2 text-sm text-muted-foreground">{x.description}</p>
@@ -886,7 +886,7 @@ function BlockCard({ t, m, large }: { t: Tx; m: Meta; large?: boolean }) {
       </a>
       <div className={cn("flex flex-col gap-3 p-5", large && "md:flex-row md:items-center md:gap-6")}>
         <div className="flex min-w-0 flex-1 flex-col gap-1">
-          <a href={href("blocchi", "vista", m.name)} className="self-start font-display text-[19px] font-normal tracking-[-0.025em] underline-offset-4 hover:underline">
+          <a href={href("blocchi", "vista", m.name)} className="self-start font-display text-lg font-medium tracking-[-0.02em] underline-offset-4 hover:underline">
             {x.title}
           </a>
           <p className={cn("text-sm text-muted-foreground", !large && "line-clamp-2")}>{x.description}</p>
@@ -920,7 +920,7 @@ function Why({ t }: { t: Tx }) {
               <span className="flex size-10 items-center justify-center rounded-xl bg-brand/10 text-brand ring-1 ring-brand/20 ring-inset">
                 <Icon className="size-[18px]" />
               </span>
-              <h3 className="font-display text-[17px] font-normal tracking-[-0.02em]">{w.title}</h3>
+              <h3 className="font-display text-base font-medium tracking-[-0.015em]">{w.title}</h3>
               <p className="text-sm leading-6 text-muted-foreground">{renderTicks(w.desc)}</p>
             </div>
           )
@@ -932,7 +932,7 @@ function Why({ t }: { t: Tx }) {
           <span className="flex size-12 items-center justify-center rounded-2xl bg-white/10 ring-1 ring-white/15 ring-inset">
             <Mark className="h-5 w-[21px] text-white" />
           </span>
-          <h2 className="text-silver font-display text-[34px] leading-[1.05] font-light tracking-[-0.035em] text-balance md:text-[56px]">{t.ctaTitle}</h2>
+          <h2 className="text-silver font-display text-3xl leading-[1.08] font-medium tracking-[-0.03em] text-balance md:text-5xl">{t.ctaTitle}</h2>
           <p className="text-base text-balance text-white/70 md:text-lg">{t.ctaSub}</p>
           <div className="mt-3 flex flex-col items-center gap-3 sm:flex-row">
             <Button variant="brand" size="lg" className="rounded-full px-6" onClick={() => scrollToId("ai-components")}>
