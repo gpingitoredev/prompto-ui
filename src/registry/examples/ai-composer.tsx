@@ -1,0 +1,92 @@
+import { useRef, useState } from "react"
+import { CalendarDays, Database, FileSpreadsheet, FileText, Languages, ListChecks, Mail, Wand2, Zap } from "lucide-react"
+import { AiComposer, type AiComposerMention, type AiComposerMessage, type AiComposerStatus } from "@/components/ui/ai-composer"
+import type { SlashCommand } from "@/components/ui/slash-command-menu"
+
+const commands: SlashCommand[] = [
+  { id: "riassumi", label: "Riassumi", description: "Sintesi in 5 punti chiave", icon: <ListChecks />, group: "Scrittura" },
+  { id: "migliora", label: "Migliora", description: "Più chiaro, stesso significato", icon: <Wand2 />, group: "Scrittura" },
+  { id: "traduci", label: "Traduci", description: "In una qualsiasi lingua", icon: <Languages />, group: "Scrittura" },
+  { id: "email", label: "Email", description: "Bozza pronta da inviare", icon: <Mail />, group: "Azioni" },
+  { id: "riunione", label: "Pianifica riunione", description: "Trova uno slot libero", icon: <CalendarDays />, group: "Azioni" },
+]
+
+const mentions: AiComposerMention[] = [
+  { id: "giulia", label: "Giulia Romano", type: "person", description: "Product designer", avatar: "https://i.pravatar.cc/80?img=47" },
+  { id: "marco", label: "Marco Bianchi", type: "person", description: "Engineering lead", avatar: "https://i.pravatar.cc/80?img=12" },
+  { id: "luca", label: "Luca Ferri", type: "person", description: "Vendite" },
+  { id: "brief", label: "brief-q3.pdf", type: "file", description: "2,4 MB · ieri", icon: <FileText /> },
+  { id: "budget", label: "budget-2026.xlsx", type: "file", description: "180 KB · 3 giorni fa", icon: <FileSpreadsheet /> },
+  { id: "crm", label: "CRM", type: "tool", description: "Clienti e trattative", icon: <Database /> },
+]
+
+const models = [
+  { id: "pro", label: "Prompto Pro", description: "Ragionamento profondo", icon: <PromptoMark /> },
+  { id: "flash", label: "Prompto Flash", description: "Risposte immediate", icon: <Zap /> },
+]
+
+export default function AiComposerDemo() {
+  const [status, setStatus] = useState<AiComposerStatus>("idle")
+  const [last, setLast] = useState<AiComposerMessage | null>(null)
+  const timer = useRef(0)
+
+  const send = (m: AiComposerMessage) => {
+    setLast(m)
+    setStatus("generating")
+    timer.current = window.setTimeout(() => setStatus("idle"), 3000)
+  }
+  const stop = () => {
+    window.clearTimeout(timer.current)
+    setStatus("idle")
+  }
+
+  return (
+    <div className="flex w-full max-w-3xl flex-col gap-10 py-4">
+      {/* Floating */}
+      <div className="flex flex-col gap-3">
+        <AiComposer
+          variant="floating"
+          status={status}
+          onSubmit={send}
+          onStop={stop}
+          commands={commands}
+          mentions={mentions}
+          models={models}
+          defaultActiveTools={["web"]}
+        />
+        <p className="px-2 text-center text-xs text-muted-foreground" aria-live="polite">
+          {status === "generating"
+            ? "Generazione in corso… premi ■ per interrompere."
+            : last
+              ? `Inviato: “${last.text || "(solo allegati)"}” · ${last.mentions.length} menzioni · strumenti: ${last.tools.join(", ") || "nessuno"} · ${last.model}`
+              : "Digita / per i comandi, @ per menzionare persone e file."}
+        </p>
+      </div>
+
+      {/* Docked */}
+      <div className="overflow-hidden rounded-2xl bg-card shadow-[0_0_0_1px_var(--border),0_12px_32px_-16px_rgb(0_0_0/0.12)]">
+        <div className="flex flex-col gap-3 p-5 text-sm">
+          <div className="max-w-[80%] self-end rounded-2xl rounded-br-md bg-muted px-4 py-2.5 dark:bg-input/30">Puoi preparare la scaletta della riunione di lunedì?</div>
+          <div className="max-w-[85%] leading-relaxed text-foreground/90">
+            Certo! Ecco una proposta in quattro punti: aggiornamento sul Q3, roadmap del prodotto, budget 2026 e prossimi passi.
+          </div>
+        </div>
+        <AiComposer variant="docked" commands={commands} mentions={mentions} models={models} onSubmit={() => {}} />
+      </div>
+
+      {/* Compact */}
+      <AiComposer variant="compact" mentions={mentions} className="max-w-md self-center" onSubmit={() => {}} />
+    </div>
+  )
+}
+
+/** Marchio Prompto: identità dell'assistente. */
+function PromptoMark({ className }: { className?: string }) {
+  return (
+    <svg viewBox="12 12 80 76" className={className} aria-hidden="true">
+      <path d="M14 14H34L64 50H44Z" fill="currentColor" />
+      <path d="M44 50H64L34 86H14Z" fill="currentColor" fillOpacity="0.45" />
+      <rect x="68" y="70.6" width="22" height="15.4" rx="2.5" className="fill-brand" />
+    </svg>
+  )
+}

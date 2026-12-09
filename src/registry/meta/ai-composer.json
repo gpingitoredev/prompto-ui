@@ -1,0 +1,44 @@
+{
+  "name": "ai-composer",
+  "title": "AI Composer",
+  "type": "ui",
+  "category": "AI",
+  "group": "Input",
+  "description": "Barra di input di punta per assistenti AI: comandi con “/”, menzioni con “@” come chip inline, allegati, strumenti attivabili, selettore modello e Invio/Stop. Varianti floating, docked e compact.",
+  "spec": [
+    "Varianti: floating (pillola centrata con ombra stratificata e alone violet al focus), docked (in fondo alla chat, vetro sfocato, nota di avviso) e compact (una riga: allega · campo · invia)",
+    "Campo contenteditable che cresce fino a 240px; Invio invia, Maiusc+Invio va a capo, rispetta la composizione IME; incolla solo testo (i file incollati diventano allegati)",
+    "Menu “/” (comandi) e “@” (persone con avatar, file e strumenti con icona) basati su SlashCommandMenu: filtro, gruppi, frecce/Home/End/Invio/Tab/Esc, ancorato al carattere digitato",
+    "Comandi e menzioni inseriti come chip inline non modificabili; il comando è ammesso solo a inizio messaggio",
+    "onSubmit({ text, mentions, command, files, tools, model }): il testo serializza le menzioni come @Etichetta e il comando come /id",
+    "Strumenti come pillole aria-pressed (default: Ricerca web, Ragionamento esteso), controllati o non controllati (activeTools / defaultActiveTools)",
+    "Selettore modello compatto con listbox (aria-activedescendant, frecce, spunta sul modello attivo)",
+    "Allegati da pulsante, trascinamento (overlay tratteggiato) o incolla; chip con miniatura, peso e rimozione; URL oggetto revocati",
+    "Pulsante Invia brand che si accende quando c'è contenuto; durante la generazione diventa Stop con anello rotante (onStop)",
+    "Accessibilità: role=textbox con aria-controls/aria-activedescendant verso il menu, annunci live per strumenti e allegati, prefers-reduced-motion rispettato",
+    "Prop `labels` per tradurre tutti i testi (default in italiano, `aiComposerLabelsIt`)"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "slash-command-menu"
+  ],
+  "new": true,
+  "en": {
+    "description": "Flagship input bar for AI assistants: “/” commands, “@” mentions as inline chips, attachments, toggleable tools, model picker and Send/Stop. Floating, docked and compact variants.",
+    "spec": [
+      "Variants: floating (centered pill with layered shadow and violet glow on focus), docked (bottom of the chat, frosted glass, disclaimer) and compact (single row: attach · field · send)",
+      "contenteditable field that grows up to 240px; Enter sends, Shift+Enter adds a line, respects IME composition; pastes plain text only (pasted files become attachments)",
+      "“/” (commands) and “@” (people with avatars, files and tools with icons) menus built on SlashCommandMenu: filtering, groups, arrows/Home/End/Enter/Tab/Esc, anchored to the typed character",
+      "Commands and mentions are inserted as non-editable inline chips; a command is only allowed at the start of the message",
+      "onSubmit({ text, mentions, command, files, tools, model }): text serializes mentions as @Label and the command as /id",
+      "Tools as aria-pressed pills (default: Web search, Extended thinking), controlled or uncontrolled (activeTools / defaultActiveTools)",
+      "Compact model picker with a listbox (aria-activedescendant, arrows, check on the active model)",
+      "Attachments via button, drag (dashed overlay) or paste; chips with thumbnail, size and remove; object URLs revoked",
+      "Brand Send button lights up when there is content; while generating it becomes Stop with a spinning ring (onStop)",
+      "Accessibility: role=textbox with aria-controls/aria-activedescendant to the menu, live announcements for tools and attachments, prefers-reduced-motion respected",
+      "`labels` prop to translate every text (Italian by default, `aiComposerLabelsIt`)"
+    ]
+  }
+}
