@@ -10,5 +10,14 @@
     "Attributi data-slot per lo styling dei figli"
   ],
   "type": "ui",
-  "dependencies": []
+  "dependencies": [],
+  "en": {
+    "description": "Container with header, title, description, content and footer.",
+    "spec": [
+      "Subcomponents: Card, CardHeader, CardTitle, CardDescription, CardAction, CardContent, CardFooter",
+      "CardAction sits at the top right of the header (grid)",
+      "Thin border, rounded-xl, shadow-sm, vertical gap-6 spacing",
+      "data-slot attributes for styling children"
+    ]
+  }
 }

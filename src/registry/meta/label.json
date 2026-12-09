@@ -8,5 +8,12 @@
     "Si attenua se il campo associato (peer) è disabilitato"
   ],
   "type": "ui",
-  "dependencies": []
+  "dependencies": [],
+  "en": {
+    "description": "Accessible label for form fields.",
+    "spec": [
+      "Native <label> element, sm medium text",
+      "Dims when the associated (peer) field is disabled"
+    ]
+  }
 }

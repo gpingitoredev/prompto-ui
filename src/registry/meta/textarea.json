@@ -8,5 +8,12 @@
     "Altezza minima 80px, stessi bordi/focus dell'Input"
   ],
   "type": "ui",
-  "dependencies": []
+  "dependencies": [],
+  "en": {
+    "description": "Multiline text area, same look as Input.",
+    "spec": [
+      "Extends native <textarea> attributes",
+      "Minimum height 80px, same borders/focus as Input"
+    ]
+  }
 }

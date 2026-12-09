@@ -9,5 +9,13 @@
     "Icona di spunta SVG visibile solo quando checked"
   ],
   "type": "ui",
-  "dependencies": []
+  "dependencies": [],
+  "en": {
+    "description": "Checkbox based on the native input, with an SVG checkmark.",
+    "spec": [
+      "Based on the native <input type=\"checkbox\"> (accessible by default)",
+      "16px, primary border, primary background when checked",
+      "SVG checkmark icon visible only when checked"
+    ]
+  }
 }

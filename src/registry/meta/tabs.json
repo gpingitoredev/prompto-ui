@@ -11,5 +11,15 @@
     "Scheda attiva con sfondo chiaro e ombra dentro una lista grigia"
   ],
   "type": "ui",
-  "dependencies": []
+  "dependencies": [],
+  "en": {
+    "description": "Accessible tabs with keyboard navigation.",
+    "spec": [
+      "Subcomponents: Tabs, TabsList, TabsTrigger, TabsContent",
+      "Tabs: defaultValue, value, onValueChange (controlled or not)",
+      "ARIA roles tablist/tab/tabpanel with aria-selected and aria-controls",
+      "Left/right arrows move the active tab",
+      "Active tab with a light background and shadow inside a gray list"
+    ]
+  }
 }

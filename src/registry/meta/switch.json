@@ -10,5 +10,14 @@
     "Colore primario quando acceso, colore input quando spento"
   ],
   "type": "ui",
-  "dependencies": []
+  "dependencies": [],
+  "en": {
+    "description": "Accessible on/off switch, controlled or uncontrolled.",
+    "spec": [
+      "<button role=\"switch\"> with aria-checked",
+      "Props: checked, defaultChecked, onCheckedChange(boolean), disabled",
+      "36x20px track; 16px thumb that slides with a transition",
+      "Primary color when on, input color when off"
+    ]
+  }
 }

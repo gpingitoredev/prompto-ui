@@ -9,5 +9,13 @@
     "Prop `variant`: default | destructive | success"
   ],
   "type": "ui",
-  "dependencies": []
+  "dependencies": [],
+  "en": {
+    "description": "Highlighted message with title and description.",
+    "spec": [
+      "Subcomponents: Alert, AlertTitle, AlertDescription",
+      "role=\"alert\"",
+      "Prop `variant`: default | destructive | success"
+    ]
+  }
 }

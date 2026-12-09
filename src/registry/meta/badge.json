@@ -9,5 +9,13 @@
     "Supporta un'icona SVG (size-3) prima del testo"
   ],
   "type": "ui",
-  "dependencies": []
+  "dependencies": [],
+  "en": {
+    "description": "Small rounded label for statuses, tags and counters.",
+    "spec": [
+      "<span> with border, rounded-md, xs medium text",
+      "Prop `variant`: default | secondary | outline | destructive | success",
+      "Supports an SVG icon (size-3) before the text"
+    ]
+  }
 }

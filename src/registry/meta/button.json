@@ -12,5 +12,16 @@
     "Focus con ring di 3px, stato aria-invalid, disabled al 50%"
   ],
   "type": "ui",
-  "dependencies": []
+  "dependencies": [],
+  "en": {
+    "description": "Button with 6 variants (default, secondary, outline, ghost, destructive, link) and 4 sizes.",
+    "spec": [
+      "Extends all native <button> attributes (type=\"button\" by default)",
+      "Prop `variant`: default | secondary | outline | ghost | destructive | link",
+      "Prop `size`: sm | default | lg | icon | icon-sm",
+      "`buttonVariants()` function exported to style links as buttons",
+      "SVG icons automatically sized (size-4) with gap-2",
+      "Focus with 3px ring, aria-invalid state, disabled at 50%"
+    ]
+  }
 }

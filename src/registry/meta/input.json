@@ -9,5 +9,13 @@
     "Placeholder attenuato, focus-visible con ring, supporto type=file"
   ],
   "type": "ui",
-  "dependencies": []
+  "dependencies": [],
+  "en": {
+    "description": "Text field with consistent styling, focus ring and disabled state.",
+    "spec": [
+      "Extends all native <input> attributes",
+      "36px height, border, rounded-md corners, sm text",
+      "Muted placeholder, focus-visible with ring, type=file support"
+    ]
+  }
 }
