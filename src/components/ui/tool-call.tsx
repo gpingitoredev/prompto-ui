@@ -40,10 +40,10 @@ export const toolCallLabelsIt: ToolCallLabels = {
 }
 
 const statusMeta: Record<ToolCallStatus, { icon: typeof Check; className: string; iconClass?: string }> = {
-  pending: { icon: CircleDashed, className: "bg-muted text-muted-foreground" },
-  running: { icon: Loader2, className: "bg-brand/10 text-brand", iconClass: "motion-safe:animate-spin" },
-  completed: { icon: CheckCircle2, className: "bg-success/12 text-success" },
-  error: { icon: XCircle, className: "bg-destructive/10 text-destructive" },
+  pending: { icon: CircleDashed, className: "bg-muted text-muted-foreground ring-border" },
+  running: { icon: Loader2, className: "bg-brand/10 text-brand ring-brand/20 dark:bg-brand/15", iconClass: "motion-safe:animate-spin" },
+  completed: { icon: CheckCircle2, className: "bg-success/10 text-success ring-success/20 dark:bg-success/15" },
+  error: { icon: XCircle, className: "bg-destructive/10 text-destructive ring-destructive/20 dark:bg-destructive/15" },
 }
 
 /* ───────────────── JSON evidenziato ───────────────── */
@@ -105,17 +105,17 @@ export function JsonView({
   return (
     <div data-slot="json-view" className={cn("group/json relative", className)}>
       <div className="mb-1.5 flex items-center justify-between">
-        <span className="text-[11px] font-medium tracking-wider text-muted-foreground uppercase">{label}</span>
+        <span className="text-[11px] font-semibold tracking-[0.08em] text-muted-foreground uppercase">{label}</span>
         <button
           type="button"
           onClick={() => navigator.clipboard?.writeText(json).then(() => setCopied(true), () => {})}
           aria-label={copied ? l.copied(label) : l.copy(label)}
-          className="inline-flex size-6 cursor-pointer items-center justify-center rounded-md text-muted-foreground opacity-0 transition-opacity outline-none group-hover/json:opacity-100 hover:bg-accent hover:text-foreground focus-visible:opacity-100 focus-visible:ring-[3px] focus-visible:ring-ring/50 [@media(hover:none)]:opacity-100"
+          className="inline-flex size-6 cursor-pointer items-center justify-center rounded-lg text-muted-foreground opacity-0 outline-none transition-[opacity,background-color,color,transform] duration-150 group-hover/json:opacity-100 hover:bg-accent hover:text-foreground focus-visible:opacity-100 focus-visible:ring-4 focus-visible:ring-brand/25 motion-safe:active:scale-[0.92] [@media(hover:none)]:opacity-100"
         >
           {copied ? <Check className="size-3.5 text-success" /> : <Copy className="size-3.5" />}
         </button>
       </div>
-      <pre className="max-h-72 overflow-auto rounded-lg border bg-muted/40 p-3 font-mono text-[12.5px] leading-5 [scrollbar-width:thin] dark:bg-black/25">
+      <pre className="max-h-72 overflow-auto rounded-[10px] bg-muted/50 p-3 font-mono text-[12.5px] leading-5 shadow-[inset_0_0_0_1px_var(--border)] [scrollbar-width:thin] dark:bg-black/25">
         <code>{highlightJson(json)}</code>
       </pre>
     </div>
@@ -177,9 +177,10 @@ export function ToolCall({
       data-slot="tool-call"
       data-status={status}
       className={cn(
-        "w-full overflow-hidden rounded-xl border bg-card text-card-foreground shadow-xs transition-colors",
-        status === "running" && "border-brand/30",
-        status === "error" && "border-destructive/30",
+        "w-full overflow-hidden rounded-xl bg-card text-card-foreground transition-shadow duration-200",
+        "shadow-[0_0_0_1px_var(--border),0_1px_2px_rgb(0_0_0/0.04),0_8px_24px_-14px_rgb(0_0_0/0.12)] dark:shadow-[0_0_0_1px_var(--border),inset_0_1px_0_rgb(255_255_255/0.05)]",
+        status === "running" && "shadow-[0_0_0_1px_color-mix(in_oklch,var(--brand)_40%,var(--border)),0_0_0_4px_color-mix(in_oklch,var(--brand)_8%,transparent),0_8px_24px_-14px_rgb(0_0_0/0.12)] dark:shadow-[0_0_0_1px_color-mix(in_oklch,var(--brand)_45%,var(--border)),inset_0_1px_0_rgb(255_255_255/0.05)]",
+        status === "error" && "shadow-[0_0_0_1px_color-mix(in_oklch,var(--destructive)_35%,var(--border)),0_8px_24px_-14px_rgb(0_0_0/0.12)] dark:shadow-[0_0_0_1px_color-mix(in_oklch,var(--destructive)_40%,var(--border)),inset_0_1px_0_rgb(255_255_255/0.05)]",
         className
       )}
       {...props}
@@ -190,19 +191,19 @@ export function ToolCall({
         disabled={!hasBody}
         aria-expanded={hasBody ? open : undefined}
         aria-controls={hasBody ? id : undefined}
-        className="flex w-full cursor-pointer items-center gap-3 px-3.5 py-2.5 text-left outline-none transition-colors hover:bg-muted/40 focus-visible:bg-muted/40 focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:ring-inset disabled:cursor-default disabled:hover:bg-transparent"
+        className="flex w-full cursor-pointer items-center gap-3 px-3.5 py-2.5 text-left outline-none transition-colors duration-150 hover:bg-muted/40 focus-visible:bg-muted/40 focus-visible:ring-4 focus-visible:ring-brand/25 focus-visible:ring-inset disabled:cursor-default disabled:hover:bg-transparent"
       >
-        <span className="flex size-7 shrink-0 items-center justify-center rounded-lg border bg-background text-muted-foreground [&_svg]:size-3.5 dark:bg-input/30">
+        <span className="flex size-7 shrink-0 items-center justify-center rounded-lg bg-muted/55 text-muted-foreground shadow-[inset_0_0_0_1px_var(--border)] [&_svg]:size-3.5 dark:bg-input/30">
           {icon ?? <Wrench />}
         </span>
         <span className="flex min-w-0 flex-1 flex-wrap items-baseline gap-x-2">
-          <span className="truncate font-mono text-[13px] font-medium">{name}</span>
+          <span className="truncate font-mono text-[13px] font-semibold">{name}</span>
           {title && <span className="truncate text-sm text-muted-foreground">{title}</span>}
         </span>
         {duration !== undefined && status !== "running" && status !== "pending" && (
           <span className="hidden font-mono text-xs text-muted-foreground tabular-nums sm:inline">{l.duration(duration)}</span>
         )}
-        <span className={cn("inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium", meta.className)}>
+        <span className={cn("inline-flex h-6 shrink-0 items-center gap-1 rounded-full px-2.5 text-xs font-semibold ring-1 ring-inset", meta.className)}>
           <StatusIcon className={cn("size-3.5", meta.iconClass)} />
           {l.status[status]}
         </span>
@@ -224,7 +225,7 @@ export function ToolCall({
             <div className="grid gap-3 border-t px-3.5 py-3">
               {input !== undefined && <JsonView label={l.input} value={input} labels={l} />}
               {status === "error" && error ? (
-                <div role="alert" className="rounded-lg border border-destructive/25 bg-destructive/5 p-3 font-mono text-[12.5px] leading-5 text-destructive">
+                <div role="alert" className="rounded-[10px] bg-destructive/[0.06] p-3 shadow-[inset_0_0_0_1px_color-mix(in_oklch,var(--destructive)_25%,transparent)] font-mono text-[12.5px] leading-5 text-destructive">
                   {error}
                 </div>
               ) : output !== undefined ? (

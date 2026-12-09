@@ -66,7 +66,7 @@ export function Suggestions({ showArrows = true, labels, className, children, "a
           ? "[mask-image:linear-gradient(to_right,black_calc(100%-40px),transparent)]"
           : ""
 
-  const arrow = "absolute top-1/2 z-10 hidden size-7 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border bg-background text-muted-foreground shadow-sm transition-all outline-none hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50 sm:flex dark:bg-popover [&_svg]:size-4"
+  const arrow = "absolute top-1/2 z-10 hidden size-7 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-card text-muted-foreground outline-none shadow-[0_0_0_1px_var(--border),0_4px_12px_-4px_rgb(0_0_0/0.18)] transition-[color,transform] duration-150 hover:text-foreground focus-visible:ring-4 focus-visible:ring-brand/25 motion-safe:active:scale-[0.92] sm:flex dark:bg-popover dark:shadow-[0_0_0_1px_var(--border),inset_0_1px_0_rgb(255_255_255/0.05)] [&_svg]:size-4"
 
   return (
     <div data-slot="suggestions" className={cn("group/suggestions relative w-full", className)} {...props}>
@@ -111,9 +111,11 @@ export function Suggestion({ suggestion, onSelect, icon, className, children, on
         onSelect?.(suggestion)
       }}
       className={cn(
-        "inline-flex h-9 shrink-0 cursor-pointer snap-start items-center gap-2 rounded-full border bg-background px-3.5 text-sm whitespace-nowrap text-foreground/85 shadow-xs transition-all outline-none",
-        "hover:border-brand/30 hover:bg-brand/5 hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50 active:scale-[0.98]",
-        "disabled:pointer-events-none disabled:opacity-50 dark:bg-input/20 dark:hover:bg-brand/10",
+        "inline-flex h-9 shrink-0 cursor-pointer snap-start items-center gap-2 rounded-full px-4 text-sm font-medium whitespace-nowrap text-foreground/85 outline-none",
+        "bg-card shadow-[inset_0_0_0_1px_var(--border),inset_0_-1px_0_rgb(0_0_0/0.04),0_1px_2px_rgb(0_0_0/0.05)] dark:bg-input/20 dark:shadow-[inset_0_0_0_1px_var(--input),inset_0_1px_0_rgb(255_255_255/0.04)]",
+        "transition-[background-color,box-shadow,color,transform] duration-150 ease-out motion-safe:active:scale-[0.97]",
+        "hover:bg-brand/[0.06] hover:text-foreground hover:shadow-[inset_0_0_0_1px_color-mix(in_oklch,var(--brand)_35%,var(--border)),0_1px_2px_rgb(0_0_0/0.05)] focus-visible:ring-4 focus-visible:ring-brand/25",
+        "disabled:pointer-events-none disabled:opacity-50 dark:hover:bg-brand/10",
         "[&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:text-muted-foreground hover:[&_svg]:text-brand",
         className
       )}

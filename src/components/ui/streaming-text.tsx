@@ -88,7 +88,7 @@ export function StreamingCursor({ className, ...props }: React.ComponentProps<"s
         aria-hidden
         data-slot="streaming-cursor"
         className={cn(
-          "ml-0.5 inline-block h-[1.1em] w-[2px] translate-y-[0.18em] rounded-full bg-brand motion-safe:animate-[prompto-blink_1s_steps(2,start)_infinite]",
+          "ml-0.5 inline-block h-[1.1em] w-[2px] translate-y-[0.18em] rounded-full bg-brand shadow-[0_0_8px_var(--brand)] motion-safe:animate-[prompto-blink_1s_steps(2,start)_infinite]",
           className
         )}
         {...props}

@@ -41,9 +41,9 @@ export const modelSelectorLabelsIt: ModelSelectorLabels = {
 }
 
 const badgeMeta: Record<ModelBadge, { icon: typeof Zap; className: string }> = {
-  fast: { icon: Zap, className: "bg-muted text-foreground/80" },
-  capable: { icon: Sparkles, className: "bg-brand/12 text-brand" },
-  cheap: { icon: Coins, className: "bg-success/12 text-success" },
+  fast: { icon: Zap, className: "bg-muted text-foreground/80 ring-border" },
+  capable: { icon: Sparkles, className: "bg-brand/10 text-brand ring-brand/20 dark:bg-brand/15" },
+  cheap: { icon: Coins, className: "bg-success/10 text-success ring-success/20 dark:bg-success/15" },
 }
 
 export function ModelBadgeTag({ badge, className, labels }: { badge: ModelBadge; className?: string; labels?: Partial<Pick<ModelSelectorLabels, "badges">> }) {
@@ -51,7 +51,7 @@ export function ModelBadgeTag({ badge, className, labels }: { badge: ModelBadge;
   const text = { ...modelSelectorLabelsIt.badges, ...labels?.badges }[badge]
   const Icon = b.icon
   return (
-    <span className={cn("inline-flex h-5 shrink-0 items-center gap-1 rounded-full px-1.5 text-[11px] font-medium", b.className, className)}>
+    <span className={cn("inline-flex h-5 shrink-0 items-center gap-1 rounded-full px-2 text-[11px] font-semibold ring-1 ring-inset", b.className, className)}>
       <Icon className="size-3" />
       {text}
     </span>
@@ -64,7 +64,7 @@ function Meter({ label, value, max = 5, format }: { label: string; value: number
       <span className="text-[11px] text-muted-foreground">{label}</span>
       <span className="flex items-end gap-[2px]" aria-hidden>
         {Array.from({ length: max }, (_, i) => (
-          <span key={i} style={{ height: 4 + i * 1.5 }} className={cn("w-[3px] rounded-full", i < value ? "bg-foreground/75" : "bg-foreground/12")} />
+          <span key={i} style={{ height: 4 + i * 1.5 }} className={cn("w-[3px] rounded-full", i < value ? "bg-brand" : "bg-foreground/12")} />
         ))}
       </span>
     </span>
@@ -185,17 +185,18 @@ export function ModelSelector({
           }
         }}
         className={cn(
-          "inline-flex h-9 cursor-pointer items-center gap-2 rounded-lg px-3 text-sm font-medium transition-all outline-none",
-          "focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50",
-          variant === "outline" && "border bg-background shadow-xs hover:bg-accent dark:border-input dark:bg-input/30 dark:hover:bg-input/50",
-          variant === "ghost" && "hover:bg-accent",
-          open && "bg-accent",
+          "inline-flex h-10 cursor-pointer items-center gap-2 rounded-[10px] px-3.5 text-sm font-semibold outline-none transition-[background-color,box-shadow,transform] duration-150 ease-out motion-safe:active:scale-[0.98]",
+          "disabled:pointer-events-none disabled:opacity-50",
+          variant === "outline" && "bg-muted/55 shadow-[inset_0_0_0_1px_var(--border)] hover:bg-muted/80 dark:bg-input/25 dark:shadow-[inset_0_0_0_1px_var(--input)] dark:hover:bg-input/35 focus-visible:bg-background focus-visible:shadow-[inset_0_0_0_1px_var(--brand),0_0_0_4px_color-mix(in_oklch,var(--brand)_18%,transparent)] dark:focus-visible:bg-input/15 aria-invalid:shadow-[inset_0_0_0_1px_var(--destructive),0_0_0_4px_color-mix(in_oklch,var(--destructive)_15%,transparent)]",
+          variant === "outline" && open && "bg-background shadow-[inset_0_0_0_1px_var(--brand),0_0_0_4px_color-mix(in_oklch,var(--brand)_18%,transparent)] dark:bg-input/15",
+          variant === "ghost" && "hover:bg-accent focus-visible:ring-4 focus-visible:ring-brand/25",
+          variant === "ghost" && open && "bg-accent",
           className
         )}
       >
         {current?.icon && <span className="flex [&_svg]:size-4">{current.icon}</span>}
         <span className={cn("truncate", !current && "text-muted-foreground")}>{current?.name ?? placeholder}</span>
-        <ChevronsUpDown className="size-3.5 shrink-0 opacity-50" />
+        <ChevronsUpDown className="size-3.5 shrink-0 text-muted-foreground" />
       </button>
       {open &&
         createPortal(
@@ -231,13 +232,13 @@ export function ModelSelector({
               }
             }}
             className={cn(
-              "fixed z-50 max-h-[min(420px,70vh)] overflow-y-auto rounded-xl border bg-popover p-1.5 text-popover-foreground outline-none",
-              "shadow-[0_16px_40px_-12px_rgb(0_0_0/0.22),0_2px_6px_rgb(0_0_0/0.05)]",
+              "fixed z-50 max-h-[min(420px,70vh)] overflow-y-auto rounded-2xl bg-popover p-1.5 text-popover-foreground outline-none [scrollbar-width:thin]",
+              "shadow-[0_0_0_1px_var(--border),0_4px_8px_-2px_rgb(0_0_0/0.06),0_16px_40px_-12px_rgb(0_0_0/0.2)] dark:shadow-[0_0_0_1px_var(--border),inset_0_1px_0_rgb(255_255_255/0.05)]",
               pos ? "motion-safe:animate-in" : "invisible",
               pos?.origin === "bottom" ? "origin-bottom" : "origin-top"
             )}
           >
-            <p className="px-2.5 pt-1.5 pb-2 text-[11px] font-medium tracking-wider text-muted-foreground uppercase">{ariaLabel}</p>
+            <p className="px-2.5 pt-1.5 pb-2 text-[11px] font-semibold tracking-[0.08em] text-muted-foreground uppercase">{ariaLabel}</p>
             {models.map((m, i) => {
               const selected = m.id === value
               return (
@@ -250,19 +251,19 @@ export function ModelSelector({
                   onPointerMove={() => !m.disabled && setActive(i)}
                   onClick={() => choose(i)}
                   className={cn(
-                    "relative flex cursor-pointer gap-3 rounded-lg px-2.5 py-2.5 transition-colors",
+                    "relative flex cursor-pointer gap-3 rounded-xl px-2.5 py-2.5 transition-colors duration-150",
                     i === active && "bg-accent",
                     m.disabled && "cursor-not-allowed opacity-50"
                   )}
                 >
                   {m.icon && (
-                    <span className={cn("mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-lg border bg-background [&_svg]:size-4 dark:bg-input/30", selected && "border-brand/30 text-brand")}>
+                    <span className={cn("mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-[10px] bg-muted/55 shadow-[inset_0_0_0_1px_var(--border)] transition-colors [&_svg]:size-4 dark:bg-input/30", selected && "bg-brand/10 text-brand shadow-[inset_0_0_0_1px_color-mix(in_oklch,var(--brand)_30%,transparent)]")}>
                       {m.icon}
                     </span>
                   )}
                   <span className="grid min-w-0 flex-1 gap-1">
                     <span className="flex flex-wrap items-center gap-2">
-                      <span className="text-sm font-medium">{m.name}</span>
+                      <span className="text-sm font-semibold tracking-[-0.01em]">{m.name}</span>
                       {m.badge && <ModelBadgeTag badge={m.badge} labels={l} />}
                     </span>
                     {m.description && <span className="text-xs leading-5 text-muted-foreground">{m.description}</span>}

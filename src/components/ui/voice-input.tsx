@@ -164,7 +164,7 @@ export function VoiceInput({
     requestAnimationFrame(() => micRef.current?.focus())
   }
 
-  const base = "inline-flex shrink-0 cursor-pointer items-center justify-center rounded-full transition-all outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+  const base = "inline-flex shrink-0 cursor-pointer items-center justify-center rounded-full outline-none transition-[background-color,box-shadow,color,transform] duration-150 ease-out motion-safe:active:scale-[0.92] focus-visible:ring-4 focus-visible:ring-brand/25"
   const iconBtn = cn(base, s.btn)
   const innerBtn = cn(base, "aspect-square h-full [&_svg]:size-4")
 
@@ -181,7 +181,7 @@ export function VoiceInput({
             set(true)
             requestAnimationFrame(() => stopRef.current?.focus())
           }}
-          className={cn(iconBtn, "border bg-background text-foreground shadow-xs hover:border-brand/30 hover:text-brand disabled:pointer-events-none disabled:opacity-50 dark:bg-input/30")}
+          className={cn(iconBtn, "bg-card shadow-[inset_0_0_0_1px_var(--border),inset_0_-1px_0_rgb(0_0_0/0.04),0_1px_2px_rgb(0_0_0/0.05)] dark:bg-input/20 dark:shadow-[inset_0_0_0_1px_var(--input),inset_0_1px_0_rgb(255_255_255/0.04)] text-foreground hover:bg-brand/[0.06] hover:text-brand disabled:pointer-events-none disabled:opacity-50")}
         >
           <Mic />
         </button>
@@ -202,7 +202,7 @@ export function VoiceInput({
         }
       }}
       className={cn(
-        "inline-flex items-center gap-1 rounded-full border bg-background p-1 shadow-[0_0_0_4px_color-mix(in_oklch,var(--brand)_10%,transparent),0_4px_16px_-6px_rgb(0_0_0/0.15)] motion-safe:animate-in dark:bg-input/30",
+        "inline-flex items-center gap-1 rounded-full bg-card p-1 shadow-[0_0_0_1px_color-mix(in_oklch,var(--brand)_40%,var(--border)),0_0_0_5px_color-mix(in_oklch,var(--brand)_12%,transparent),0_8px_24px_-10px_rgb(0_0_0/0.2)] motion-safe:animate-in dark:bg-input/30 dark:shadow-[0_0_0_1px_color-mix(in_oklch,var(--brand)_45%,var(--border)),0_0_0_5px_color-mix(in_oklch,var(--brand)_18%,transparent),inset_0_1px_0_rgb(255_255_255/0.05)]",
         s.pill,
         className
       )}
@@ -228,7 +228,7 @@ export function VoiceInput({
         onClick={confirm}
         aria-label={l.confirm}
         title={l.confirmTitle}
-        className={cn(innerBtn, "bg-primary text-primary-foreground shadow-xs hover:bg-primary/85")}
+        className={cn(innerBtn, "bg-brand text-brand-foreground hover:bg-brand/90 bg-[linear-gradient(to_bottom,rgb(255_255_255/0.16),transparent_60%)] shadow-[inset_0_1px_0_rgb(255_255_255/0.22),0_1px_2px_rgb(0_0_0/0.15),0_6px_16px_-6px_var(--brand)]")}
       >
         <Check />
       </button>

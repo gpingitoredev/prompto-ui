@@ -93,8 +93,10 @@ export function ChatMessage({ from, name, avatar, time, className, children, ...
         {avatar !== undefined && (
           <div
             className={cn(
-              "flex size-8 shrink-0 items-center justify-center overflow-hidden rounded-full text-xs font-medium [&_img]:size-full [&_img]:object-cover [&_svg]:size-4",
-              isUser ? "bg-muted text-foreground" : "bg-foreground text-background shadow-[0_0_0_4px_color-mix(in_oklch,var(--brand)_12%,transparent)]"
+              "flex size-8 shrink-0 items-center justify-center overflow-hidden rounded-full text-xs font-semibold [&_img]:size-full [&_img]:object-cover [&_svg]:size-4",
+              isUser
+                ? "bg-muted text-foreground shadow-[inset_0_0_0_1px_var(--border)] dark:bg-input/40"
+                : "bg-foreground text-background bg-[linear-gradient(to_bottom,rgb(255_255_255/0.14),transparent_60%)] shadow-[inset_0_1px_0_rgb(255_255_255/0.18),0_0_0_4px_color-mix(in_oklch,var(--brand)_14%,transparent)]"
             )}
           >
             {avatar}
@@ -103,7 +105,7 @@ export function ChatMessage({ from, name, avatar, time, className, children, ...
         <div className={cn("flex min-w-0 flex-1 flex-col gap-1.5", isUser && "items-end")}>
           {(name || time) && (
             <div className={cn("flex items-baseline gap-2 text-xs", isUser && "flex-row-reverse")}>
-              {name && <span className="font-medium text-foreground">{name}</span>}
+              {name && <span className="font-semibold text-foreground">{name}</span>}
               {time && <time className="text-muted-foreground tabular-nums">{time}</time>}
             </div>
           )}
@@ -129,7 +131,7 @@ export function ChatMessageContent({ markdown, labels, className, children, ...p
       className={cn(
         "min-w-0 text-[15px] leading-7 text-foreground",
         role === "user"
-          ? "max-w-[85%] rounded-2xl rounded-tr-md bg-secondary px-4 py-2.5 text-secondary-foreground sm:max-w-[75%] dark:bg-accent"
+          ? "max-w-[85%] rounded-2xl rounded-tr-md bg-muted/70 px-4 py-2.5 text-foreground shadow-[inset_0_0_0_1px_var(--border)] sm:max-w-[75%] dark:bg-input/30 dark:shadow-[inset_0_0_0_1px_var(--border),inset_0_1px_0_rgb(255_255_255/0.04)]"
           : "w-full",
         className
       )}
@@ -213,9 +215,9 @@ export function ChatMessageAction({ label, className, children, ...props }: Reac
       aria-label={label}
       title={label}
       className={cn(
-        "inline-flex size-7 cursor-pointer items-center justify-center rounded-md text-muted-foreground transition-colors outline-none",
-        "hover:bg-accent hover:text-accent-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50",
-        "aria-pressed:text-brand [&_svg]:size-3.5",
+        "inline-flex size-7 cursor-pointer items-center justify-center rounded-lg text-muted-foreground outline-none transition-[color,background-color,transform] duration-150 motion-safe:active:scale-[0.92]",
+        "hover:bg-accent hover:text-accent-foreground focus-visible:ring-4 focus-visible:ring-brand/25",
+        "aria-pressed:bg-brand/10 aria-pressed:text-brand [&_svg]:size-3.5",
         className
       )}
       {...props}
@@ -240,7 +242,7 @@ export function ChatTypingIndicator({
         <span
           key={d}
           style={{ animationDelay: `${d}ms` }}
-          className="size-1.5 rounded-full bg-muted-foreground/70 motion-safe:animate-[prompto-typing_1.2s_ease-in-out_infinite]"
+          className="size-1.5 rounded-full bg-brand/70 motion-safe:animate-[prompto-typing_1.2s_ease-in-out_infinite]"
         />
       ))}
       <style href="prompto-typing" precedence="prompto">{`@keyframes prompto-typing{0%,60%,100%{transform:translateY(0);opacity:.45}30%{transform:translateY(-4px);opacity:1}}`}</style>
@@ -264,14 +266,14 @@ export function CodeBlock({
   const l = { ...chatMessageLabelsIt, ...labels }
   const { copied, copy } = useCopy()
   return (
-    <div data-slot="code-block" className={cn("my-3 overflow-hidden rounded-xl border bg-muted/50 dark:bg-black/30", className)}>
+    <div data-slot="code-block" className={cn("my-3 overflow-hidden rounded-xl bg-muted/50 shadow-[inset_0_0_0_1px_var(--border)] dark:bg-black/30 dark:shadow-[inset_0_0_0_1px_var(--border),inset_0_1px_0_rgb(255_255_255/0.04)]", className)}>
       <div className="flex h-9 items-center justify-between border-b bg-muted/60 pr-1.5 pl-3.5 dark:bg-white/[0.03]">
         <span className="font-mono text-xs text-muted-foreground">{language || l.codeFallbackLanguage}</span>
         <button
           type="button"
           onClick={() => copy(code)}
           aria-label={copied ? l.codeCopiedAria : l.codeCopyAria}
-          className="inline-flex h-6 cursor-pointer items-center gap-1.5 rounded-md px-2 text-xs text-muted-foreground transition-colors outline-none hover:bg-background hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50 dark:hover:bg-white/5 [&_svg]:size-3.5"
+          className="inline-flex h-6 cursor-pointer items-center gap-1.5 rounded-lg px-2 text-xs font-medium text-muted-foreground outline-none transition-[color,background-color,transform] duration-150 hover:bg-background hover:text-foreground hover:shadow-[0_0_0_1px_var(--border)] focus-visible:ring-4 focus-visible:ring-brand/25 motion-safe:active:scale-[0.97] dark:hover:bg-white/5 [&_svg]:size-3.5"
         >
           {copied ? <Check className="text-success" /> : <Copy />}
           {copied ? l.codeCopied : l.codeCopy}
@@ -353,7 +355,7 @@ function renderInline(text: string, cite?: (n: number) => React.ReactNode): Reac
     if (part.startsWith("**") && part.endsWith("**") && part.length > 4) return <strong key={i} className="font-semibold text-foreground">{part.slice(2, -2)}</strong>
     if (part.startsWith("`") && part.endsWith("`") && part.length > 2)
       return (
-        <code key={i} className="rounded-md border bg-muted/70 px-1.5 py-0.5 font-mono text-[0.85em] dark:bg-white/5">
+        <code key={i} className="rounded-md bg-muted/70 px-1.5 py-0.5 font-mono text-[0.85em] shadow-[inset_0_0_0_1px_var(--border)] dark:bg-white/5">
           {part.slice(1, -1)}
         </code>
       )
@@ -402,9 +404,9 @@ export function Markdown({ content, renderCitation, trailing, labels, className,
             )
           case "h":
             return b.level <= 2 ? (
-              <h3 key={i} className="pt-2 text-lg font-semibold tracking-tight">{renderInline(b.text, renderCitation)}{tail(i)}</h3>
+              <h3 key={i} className="pt-2 font-display text-lg font-semibold tracking-[-0.02em]">{renderInline(b.text, renderCitation)}{tail(i)}</h3>
             ) : (
-              <h4 key={i} className="pt-1 font-semibold">{renderInline(b.text, renderCitation)}{tail(i)}</h4>
+              <h4 key={i} className="pt-1 font-display font-semibold tracking-[-0.01em]">{renderInline(b.text, renderCitation)}{tail(i)}</h4>
             )
           case "ul":
             return (
@@ -430,7 +432,7 @@ export function Markdown({ content, renderCitation, trailing, labels, className,
             )
           case "quote":
             return (
-              <blockquote key={i} className="border-l-2 border-brand/50 pl-4 text-muted-foreground italic">
+              <blockquote key={i} className="rounded-r-lg border-l-2 border-brand/60 bg-brand/[0.04] py-1.5 pl-4 pr-3 text-muted-foreground italic">
                 {renderInline(b.text, renderCitation)}
                 {tail(i)}
               </blockquote>

@@ -229,10 +229,12 @@ export function PromptInput({
           if (e.dataTransfer.files.length) addFiles(e.dataTransfer.files)
         }}
         className={cn(
-          "group/prompt relative flex w-full flex-col rounded-2xl border border-input bg-card text-card-foreground",
-          "shadow-[0_1px_2px_rgb(0_0_0/0.04),0_8px_24px_-12px_rgb(0_0_0/0.12)] transition-[border-color,box-shadow] duration-200 dark:bg-input/20 dark:shadow-none",
-          "focus-within:border-brand/50 focus-within:ring-4 focus-within:ring-brand/10 dark:focus-within:ring-brand/15",
-          dragging && "border-brand/60 ring-4 ring-brand/15",
+          "group/prompt relative flex w-full flex-col rounded-2xl bg-card text-card-foreground",
+          "shadow-[0_0_0_1px_var(--border),0_1px_2px_rgb(0_0_0/0.04),0_12px_32px_-16px_rgb(0_0_0/0.14)] transition-[box-shadow,background-color] duration-200 ease-out",
+          "dark:bg-input/20 dark:shadow-[0_0_0_1px_var(--input),inset_0_1px_0_rgb(255_255_255/0.05)]",
+          "focus-within:shadow-[0_0_0_1px_var(--brand),0_0_0_5px_color-mix(in_oklch,var(--brand)_16%,transparent),0_12px_32px_-16px_rgb(0_0_0/0.14)]",
+          "dark:focus-within:shadow-[0_0_0_1px_var(--brand),0_0_0_5px_color-mix(in_oklch,var(--brand)_22%,transparent),inset_0_1px_0_rgb(255_255_255/0.05)]",
+          dragging && "shadow-[0_0_0_1px_var(--brand),0_0_0_5px_color-mix(in_oklch,var(--brand)_18%,transparent)]",
           disabled && "cursor-not-allowed opacity-60",
           className
         )}
@@ -240,7 +242,7 @@ export function PromptInput({
       >
         {children}
         {dragging && (
-          <div className="pointer-events-none absolute inset-1 flex items-center justify-center rounded-xl border-2 border-dashed border-brand/40 bg-brand/5 text-sm font-medium text-brand backdrop-blur-[1px]">
+          <div className="pointer-events-none absolute inset-1.5 flex items-center justify-center rounded-xl border-2 border-dashed border-brand/45 bg-brand/[0.06] text-sm font-semibold text-brand backdrop-blur-[1px]">
             {labels.dropFiles}
           </div>
         )}
@@ -338,7 +340,7 @@ export function PromptInputAttachments({ className, ...props }: React.ComponentP
           <div
             key={a.id}
             role="listitem"
-            className="group/chip relative flex h-12 max-w-56 items-center gap-2.5 rounded-xl border bg-background py-1.5 pr-3 pl-1.5 shadow-xs motion-safe:animate-in dark:bg-input/30"
+            className="group/chip relative flex h-12 max-w-56 items-center gap-2.5 rounded-xl bg-muted/55 py-1.5 pr-3 pl-1.5 shadow-[inset_0_0_0_1px_var(--border)] motion-safe:animate-in dark:bg-input/30"
           >
             {a.url ? (
               <img src={a.url} alt="" className="size-9 shrink-0 rounded-lg object-cover" />
@@ -348,7 +350,7 @@ export function PromptInputAttachments({ className, ...props }: React.ComponentP
               </span>
             )}
             <span className="grid min-w-0 leading-tight">
-              <span className="truncate text-xs font-medium">{a.file.name}</span>
+              <span className="truncate text-xs font-semibold">{a.file.name}</span>
               <span className="text-[11px] text-muted-foreground">
                 {ext} · {labels.formatBytes(a.file.size)}
               </span>
@@ -358,8 +360,8 @@ export function PromptInputAttachments({ className, ...props }: React.ComponentP
               onClick={() => removeAttachment(a.id)}
               aria-label={labels.removeAttachment(a.file.name)}
               className={cn(
-                "absolute -top-1.5 -right-1.5 flex size-5 cursor-pointer items-center justify-center rounded-full border bg-background text-muted-foreground shadow-sm transition-opacity",
-                "hover:text-foreground focus-visible:opacity-100 focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none",
+                "absolute -top-1.5 -right-1.5 flex size-5 cursor-pointer items-center justify-center rounded-full bg-card text-muted-foreground shadow-[0_0_0_1px_var(--border),0_2px_6px_-1px_rgb(0_0_0/0.15)] transition-[opacity,color,transform] duration-150 motion-safe:active:scale-[0.9]",
+                "hover:text-foreground focus-visible:opacity-100 focus-visible:ring-4 focus-visible:ring-brand/25 focus-visible:outline-none",
                 "opacity-0 group-hover/chip:opacity-100 [@media(hover:none)]:opacity-100"
               )}
             >
@@ -390,8 +392,8 @@ export function PromptInputButton({ className, ...props }: React.ComponentProps<
       data-slot="prompt-input-button"
       disabled={disabled || props.disabled}
       className={cn(
-        "inline-flex h-8 shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-lg px-2 text-sm text-muted-foreground transition-colors outline-none",
-        "hover:bg-accent hover:text-accent-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50",
+        "inline-flex h-8 shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-[9px] px-2 text-sm text-muted-foreground outline-none transition-[color,background-color,transform] duration-150 motion-safe:active:scale-[0.97]",
+        "hover:bg-accent hover:text-accent-foreground focus-visible:ring-4 focus-visible:ring-brand/25 disabled:pointer-events-none disabled:opacity-50",
         "aria-pressed:bg-brand/10 aria-pressed:text-brand [&_svg]:size-4 [&_svg]:shrink-0",
         className
       )}
@@ -511,7 +513,7 @@ export function PromptInputModelSelect({
             setOpen(true)
           }
         }}
-        className="font-medium text-foreground/80"
+        className="font-semibold text-foreground/80"
       >
         <span className="truncate">{current?.label}</span>
         <ChevronDown className={cn("opacity-60 transition-transform duration-200", open && "rotate-180")} />
@@ -549,7 +551,7 @@ export function PromptInputModelSelect({
               setOpen(false)
             }
           }}
-          className="absolute bottom-full left-0 z-50 mb-2 w-64 rounded-xl border bg-popover p-1 text-popover-foreground shadow-lg outline-none motion-safe:animate-in"
+          className="absolute bottom-full left-0 z-50 mb-2 w-64 rounded-xl bg-popover p-1.5 text-popover-foreground shadow-[0_0_0_1px_var(--border),0_4px_8px_-2px_rgb(0_0_0/0.06),0_16px_40px_-12px_rgb(0_0_0/0.2)] dark:shadow-[0_0_0_1px_var(--border),inset_0_1px_0_rgb(255_255_255/0.05)] outline-none motion-safe:animate-in"
         >
           {models.map((m, i) => {
             const selected = m.value === value
@@ -562,12 +564,12 @@ export function PromptInputModelSelect({
                 onPointerMove={() => setActive(i)}
                 onClick={() => choose(i)}
                 className={cn(
-                  "flex cursor-pointer items-start gap-2 rounded-lg px-2.5 py-2 text-sm",
+                  "flex cursor-pointer items-start gap-2 rounded-lg px-2.5 py-2 text-sm transition-colors duration-150",
                   i === active && "bg-accent text-accent-foreground"
                 )}
               >
                 <span className="grid min-w-0 flex-1 gap-0.5">
-                  <span className="font-medium">{m.label}</span>
+                  <span className={cn("font-medium", selected && "font-semibold")}>{m.label}</span>
                   {m.description && <span className="text-xs text-muted-foreground">{m.description}</span>}
                 </span>
                 <Check className={cn("mt-0.5 size-4 shrink-0 text-brand", !selected && "invisible")} />
@@ -618,9 +620,10 @@ export function PromptInputSubmit({ className, ...props }: React.ComponentProps<
       aria-label={generating ? labels.stopGeneration : labels.send}
       title={generating ? labels.stopTitle : labels.sendTitle}
       className={cn(
-        "relative inline-flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-full transition-all duration-200 outline-none",
-        "bg-primary text-primary-foreground shadow-xs hover:bg-primary/85 focus-visible:ring-[3px] focus-visible:ring-ring/50",
-        "disabled:cursor-not-allowed disabled:bg-muted disabled:text-muted-foreground disabled:shadow-none",
+        "relative inline-flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-full outline-none transition-[background-color,box-shadow,transform,color] duration-200 ease-out motion-safe:active:scale-[0.92]",
+        "bg-brand text-brand-foreground hover:bg-brand/90 bg-[linear-gradient(to_bottom,rgb(255_255_255/0.16),transparent_60%)] shadow-[inset_0_1px_0_rgb(255_255_255/0.22),0_1px_2px_rgb(0_0_0/0.15),0_6px_16px_-6px_var(--brand)]",
+        "focus-visible:ring-4 focus-visible:ring-brand/25",
+        "disabled:cursor-not-allowed disabled:bg-muted disabled:bg-none disabled:text-muted-foreground disabled:shadow-[inset_0_0_0_1px_var(--border)]",
         className
       )}
       {...props}

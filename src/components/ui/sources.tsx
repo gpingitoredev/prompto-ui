@@ -85,20 +85,20 @@ function SourcePreview({ source, index, anchor, id, onEnter, onLeave }: { source
       onPointerLeave={onLeave}
       style={{ top: pos?.top ?? -9999, left: pos?.left ?? -9999 }}
       className={cn(
-        "fixed z-50 w-[300px] rounded-xl border bg-popover p-3.5 text-popover-foreground shadow-[0_12px_32px_-8px_rgb(0_0_0/0.18),0_2px_6px_rgb(0_0_0/0.06)]",
+        "fixed z-50 w-[300px] rounded-xl bg-popover p-3.5 text-popover-foreground shadow-[0_0_0_1px_var(--border),0_4px_8px_-2px_rgb(0_0_0/0.06),0_16px_40px_-12px_rgb(0_0_0/0.2)] dark:shadow-[0_0_0_1px_var(--border),inset_0_1px_0_rgb(255_255_255/0.05)]",
         pos ? "motion-safe:animate-in" : "invisible"
       )}
     >
       <div className="flex items-center gap-2 text-xs text-muted-foreground">
         <SourceFavicon source={source} />
         <span className="truncate">{getDomain(source.url)}</span>
-        <span className="ml-auto font-mono tabular-nums">[{index}]</span>
+        <span className="ml-auto rounded-full bg-brand/10 px-1.5 font-mono text-[10.5px] font-semibold text-brand tabular-nums">{index}</span>
       </div>
       <a
         href={source.url}
         target="_blank"
         rel="noreferrer"
-        className="mt-2 line-clamp-2 block text-sm leading-snug font-medium outline-none hover:underline focus-visible:underline"
+        className="mt-2 line-clamp-2 block text-sm leading-snug font-semibold tracking-[-0.01em] outline-none underline-offset-4 decoration-brand/40 hover:text-brand hover:underline focus-visible:underline"
       >
         {source.title}
       </a>
@@ -154,9 +154,9 @@ export function SourceCitation({ index, source, labels, className, ...props }: S
         onFocus={() => setOpen(true)}
         onBlur={hide}
         className={cn(
-          "mx-0.5 inline-flex h-[1.15rem] min-w-[1.15rem] -translate-y-[0.1em] items-center justify-center rounded-[6px] bg-muted px-1 align-middle font-mono text-[10.5px] font-medium text-muted-foreground no-underline transition-colors outline-none",
-          "hover:bg-brand/12 hover:text-brand focus-visible:ring-[3px] focus-visible:ring-ring/50",
-          open && "bg-brand/12 text-brand",
+          "mx-0.5 inline-flex h-[1.15rem] min-w-[1.15rem] -translate-y-[0.1em] items-center justify-center rounded-full bg-muted px-1.5 align-middle font-mono text-[10.5px] font-semibold text-muted-foreground no-underline outline-none shadow-[inset_0_0_0_1px_var(--border)] transition-[color,background-color,box-shadow] duration-150",
+          "hover:bg-brand/10 hover:text-brand hover:shadow-[inset_0_0_0_1px_color-mix(in_oklch,var(--brand)_25%,transparent)] focus-visible:ring-4 focus-visible:ring-brand/25",
+          open && "bg-brand/10 text-brand shadow-[inset_0_0_0_1px_color-mix(in_oklch,var(--brand)_25%,transparent)]",
           className
         )}
         {...props}
@@ -192,8 +192,8 @@ export function Sources({ sources, label: labelProp, labels, collapsible = true,
       <Heading
         {...(collapsible ? { type: "button" as const, onClick: () => setOpen(!open), "aria-expanded": open, "aria-controls": id } : {})}
         className={cn(
-          "group/src -mx-1 inline-flex items-center gap-2 rounded-lg px-1 py-1 text-sm font-medium text-muted-foreground outline-none",
-          collapsible && "cursor-pointer transition-colors hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50"
+          "group/src -mx-2 inline-flex items-center gap-2 rounded-full px-2 py-1 text-sm font-semibold text-muted-foreground outline-none",
+          collapsible && "cursor-pointer transition-[color,background-color,transform] duration-150 hover:bg-accent hover:text-foreground focus-visible:ring-4 focus-visible:ring-brand/25 motion-safe:active:scale-[0.97]"
         )}
       >
         <span className="flex -space-x-1">
@@ -213,19 +213,19 @@ export function Sources({ sources, label: labelProp, labels, collapsible = true,
                   href={s.url}
                   target="_blank"
                   rel="noreferrer"
-                  className="group/card flex h-full items-start gap-3 rounded-xl border bg-card p-3 text-card-foreground shadow-xs transition-all outline-none hover:border-brand/30 hover:shadow-sm focus-visible:ring-[3px] focus-visible:ring-ring/50"
+                  className="group/card flex h-full items-start gap-3 rounded-xl bg-card p-3 text-card-foreground outline-none shadow-[0_0_0_1px_var(--border),0_1px_2px_rgb(0_0_0/0.04)] transition-[box-shadow,transform] duration-200 ease-out hover:shadow-[0_0_0_1px_color-mix(in_oklch,var(--brand)_35%,var(--border)),0_8px_20px_-10px_rgb(0_0_0/0.18)] focus-visible:ring-4 focus-visible:ring-brand/25 motion-safe:hover:-translate-y-px motion-safe:active:scale-[0.98] dark:shadow-[0_0_0_1px_var(--border),inset_0_1px_0_rgb(255_255_255/0.04)]"
                 >
-                  <span className="flex size-5 shrink-0 items-center justify-center rounded-md bg-muted font-mono text-[11px] font-medium text-muted-foreground transition-colors group-hover/card:bg-brand/12 group-hover/card:text-brand">
+                  <span className="flex size-5 shrink-0 items-center justify-center rounded-full bg-muted font-mono text-[10.5px] font-semibold text-muted-foreground transition-colors duration-150 group-hover/card:bg-brand/10 group-hover/card:text-brand">
                     {i + 1}
                   </span>
                   <span className="grid min-w-0 flex-1 gap-1">
-                    <span className="line-clamp-2 text-sm leading-snug font-medium">{s.title}</span>
+                    <span className="line-clamp-2 text-sm leading-snug font-semibold tracking-[-0.01em]">{s.title}</span>
                     <span className="flex items-center gap-1.5 text-xs text-muted-foreground">
                       <SourceFavicon source={s} className="size-3.5 text-[8px]" />
                       <span className="truncate">{getDomain(s.url)}</span>
                     </span>
                   </span>
-                  <ArrowUpRight className="size-4 shrink-0 text-muted-foreground opacity-0 transition-all group-hover/card:translate-x-0.5 group-hover/card:-translate-y-0.5 group-hover/card:opacity-100" />
+                  <ArrowUpRight className="size-4 shrink-0 text-brand opacity-0 transition-[opacity,transform] duration-200 group-hover/card:translate-x-0.5 group-hover/card:-translate-y-0.5 group-hover/card:opacity-100" />
                 </a>
               </li>
             ))}
