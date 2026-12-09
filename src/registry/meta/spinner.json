@@ -1,0 +1,25 @@
+{
+  "name": "spinner",
+  "title": "Spinner",
+  "type": "ui",
+  "category": "Feedback",
+  "description": "Indicatore di caricamento rotante e accessibile.",
+  "spec": [
+    "Icona LoaderCircle con animate-spin, size-4 di default, dimensione e colore via className",
+    "role=\"status\" con aria-label personalizzabile (prop `label`, default \"Caricamento in corso\")",
+    "Si integra in Button e Badge; rotazione rallentata con prefers-reduced-motion"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "new": true,
+  "en": {
+    "description": "Rotating, accessible loading indicator.",
+    "spec": [
+      "LoaderCircle icon with animate-spin, size-4 by default, size and color via className",
+      "role=\"status\" with a customizable aria-label (`label` prop, default \"Caricamento in corso\")",
+      "Integrates into Button and Badge; slower rotation with prefers-reduced-motion"
+    ]
+  }
+}
