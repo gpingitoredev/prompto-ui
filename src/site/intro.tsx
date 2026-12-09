@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react"
-import { ArrowRight, Check, Heart, Sparkles, Star, Zap } from "lucide-react"
+import { ArrowRight, Check, Heart, Star, Zap } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Slider } from "@/components/ui/slider"
@@ -7,6 +7,7 @@ import { Switch } from "@/components/ui/switch"
 import { cn } from "@/lib/utils"
 import { useI18n } from "./i18n"
 import { BrandIcon, STACK_LOGOS } from "./brand-logos"
+import { AiToolIcon } from "./ai-tool-icon"
 
 /* ─────────────────────────────────────────────────────────────
    Intro a schermo intero in motion graphics (stile della tavola Illustrator):
@@ -323,7 +324,7 @@ function Burst({ t, x }: { t: number; x: (typeof TXT)["en"] }) {
   // posizione finale (in % dello schermo), da dove arriva, rotazione
   const pieces: { node: React.ReactNode; to: [number, number]; from: [number, number]; rot: number; d: number }[] = [
     {
-      node: <Button variant="brand" size="lg" tabIndex={-1} className="pointer-events-none"><Sparkles /> {x.copy}</Button>,
+      node: <Button variant="brand" size="lg" tabIndex={-1} className="pointer-events-none"><AiToolIcon /> {x.copy}</Button>,
       to: [22, 26], from: [-20, 10], rot: -6, d: 0,
     },
     {

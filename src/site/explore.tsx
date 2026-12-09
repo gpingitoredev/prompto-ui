@@ -1,5 +1,5 @@
 import { useLayoutEffect, useMemo, useRef, useState } from "react"
-import { ArrowUpRight, Check, Code2, Search, Sparkles } from "lucide-react"
+import { ArrowUpRight, Check, Code2, Search } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 import { buildPrompt } from "./prompt"
@@ -7,6 +7,7 @@ import { ExampleOf, UI_CATEGORIES, components, sourceOf, type Meta } from "./reg
 import { href } from "./router"
 import { useCopy } from "./shared"
 import { useI18n } from "./i18n"
+import { AiToolIcon } from "./ai-tool-icon"
 
 /** Galleria con l'anteprima dal vivo di ogni componente, filtrabile per categoria e testo. */
 export function Explore() {
@@ -120,7 +121,7 @@ function ExploreCard({ m }: { m: Meta }) {
             {copyCode.copied ? <Check /> : <Code2 />} {copyCode.copied ? t.copied : t.code}
           </Button>
           <Button size="sm" className="flex-1 bg-brand text-brand-foreground hover:bg-brand/90" onClick={() => copyPrompt.copy(buildPrompt(m, code, lang))}>
-            {copyPrompt.copied ? <Check /> : <Sparkles />} {copyPrompt.copied ? t.copied : t.prompt}
+            {copyPrompt.copied ? <Check /> : <AiToolIcon />} {copyPrompt.copied ? t.copied : t.prompt}
           </Button>
         </div>
       </div>

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react"
-import { ArrowLeft, ArrowRight, Sparkles, Terminal } from "lucide-react"
+import { ArrowLeft, ArrowRight, Check, Terminal } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
@@ -11,6 +11,7 @@ import { href } from "./router"
 import { CodeBlock, useCopy } from "./shared"
 import { Explore } from "./explore"
 import { useI18n, useT } from "./i18n"
+import { AiToolIcon } from "./ai-tool-icon"
 
 const GUIDES = [
   { slug: "", key: "intro" },
@@ -120,7 +121,7 @@ function ComponentPage({ m }: { m: Meta }) {
       <div className="mt-5 flex flex-wrap gap-2">
         <Button size="sm" variant="outline" onClick={() => copyCode.copy(code)}>{copyCode.copied ? t.codeCopied : t.copyCode}</Button>
         <Button size="sm" className="bg-brand text-brand-foreground hover:bg-brand/90" onClick={() => copyPrompt.copy(prompt)}>
-          <Sparkles /> {copyPrompt.copied ? t.promptCopied : t.copyPrompt}
+          {copyPrompt.copied ? <Check /> : <AiToolIcon />} {copyPrompt.copied ? t.promptCopied : t.copyPrompt}
         </Button>
         {m.dependencies?.map((d) => <Badge key={d} variant="secondary" className="self-center font-mono">{d}</Badge>)}
       </div>

@@ -49,6 +49,7 @@ import { BlockOf, ExampleOf, blockList, components, sourceOf, type Meta } from "
 import { href } from "./router"
 import { Mark, useCopy } from "./shared"
 import { useI18n, type Lang } from "./i18n"
+import { AiToolIcon } from "./ai-tool-icon"
 
 /* ─────────────────────────────────────────────────────────────
    Prompto AI Kit — la sezione dedicata ai componenti per assistenti AI.
@@ -782,7 +783,7 @@ function ComponentCard({ t, m }: { t: Tx; m: Meta }) {
         <p className="line-clamp-2 text-sm text-muted-foreground">{x.description}</p>
         <div className="mt-auto flex gap-2 pt-3">
           <Button size="sm" variant="brand" className="flex-1" onClick={() => copy.copy(buildPrompt(m, sourceOf(m), lang))}>
-            {copy.copied ? <Check /> : <Sparkles />} {copy.copied ? t.copied : t.copyPrompt}
+            {copy.copied ? <Check /> : <AiToolIcon />} {copy.copied ? t.copied : t.copyPrompt}
           </Button>
           <a href={href("componenti", m.name)} aria-label={t.openAria(x.title)} className={buttonVariants({ variant: "outline", size: "sm" })}>
             {t.open} <ArrowUpRight />
@@ -893,7 +894,7 @@ function BlockCard({ t, m, large }: { t: Tx; m: Meta; large?: boolean }) {
         </div>
         <div className="flex shrink-0 gap-2">
           <Button size="sm" variant="brand" onClick={() => copy.copy(buildPrompt(m, sourceOf(m), lang))}>
-            {copy.copied ? <Check /> : <Sparkles />} {copy.copied ? t.copied : t.copyPrompt}
+            {copy.copied ? <Check /> : <AiToolIcon />} {copy.copied ? t.copied : t.copyPrompt}
           </Button>
           <a href={href("blocchi", "vista", m.name)} target="_blank" rel="noreferrer" className={buttonVariants({ variant: "outline", size: "sm" })}>
             <Maximize2 /> {t.fullScreen}
