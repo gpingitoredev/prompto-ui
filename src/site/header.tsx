@@ -13,6 +13,7 @@ const NAV = [
   { key: "docs", to: "docs" },
   { key: "components", to: "componenti" },
   { key: "explore", to: "docs/esplora" },
+  { key: "ai", to: "ai" },
   { key: "blocks", to: "blocchi" },
 ] as const
 
@@ -50,6 +51,7 @@ export function Header({ route, dark, setDark }: { route: string[]; dark: boolea
               )}
             >
               {t.nav[n.key]}
+              {n.key === "ai" && <span className="ml-1 inline-block size-1.5 -translate-y-1.5 rounded-full bg-brand" aria-hidden="true" />}
             </a>
           ))}
         </nav>

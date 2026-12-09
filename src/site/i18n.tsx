@@ -1,3 +1,4 @@
+// @refresh reset
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react"
 import type { Meta } from "./registry"
 
@@ -26,7 +27,7 @@ function detect(): Lang {
 const en = {
   langName: "English",
   pageTitle: "Prompto UI — ready-made components, for you and your AI",
-  nav: { home: "Home", docs: "Docs", components: "Components", explore: "Explore", blocks: "Blocks" },
+  nav: { home: "Home", docs: "Docs", components: "Components", explore: "Explore", ai: "AI", blocks: "Blocks" },
   header: {
     search: "Search documentation…",
     searchShort: "Search…",
@@ -211,7 +212,7 @@ type Dict = typeof en
 const it: Dict = {
   langName: "Italiano",
   pageTitle: "Prompto UI — componenti pronti, per te e per la tua AI",
-  nav: { home: "Home", docs: "Documentazione", components: "Componenti", explore: "Esplora", blocks: "Blocchi" },
+  nav: { home: "Home", docs: "Documentazione", components: "Componenti", explore: "Esplora", ai: "AI", blocks: "Blocchi" },
   header: {
     search: "Cerca nella documentazione…",
     searchShort: "Cerca…",
