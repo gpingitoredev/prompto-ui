@@ -12,7 +12,7 @@ export default function CalendarDemo() {
     <div className="flex w-full flex-col items-center gap-8">
       <div className="flex flex-wrap items-start justify-center gap-6">
         <figure className="flex flex-col gap-2">
-          <Calendar mode="single" selected={giorno} onSelect={setGiorno} className="rounded-xl border bg-card shadow-xs" />
+          <Calendar mode="single" selected={giorno} onSelect={setGiorno} className="rounded-2xl bg-card shadow-[0_0_0_1px_var(--border),0_1px_2px_rgb(0_0_0/0.04),0_12px_32px_-16px_rgb(0_0_0/0.12)] dark:shadow-[0_0_0_1px_var(--border),inset_0_1px_0_rgb(255_255_255/0.05)]" />
           <figcaption className="text-center text-xs text-muted-foreground">Singolo · passa sui pallini per le festività</figcaption>
         </figure>
         <figure className="flex flex-col gap-2">
@@ -23,7 +23,7 @@ export default function CalendarDemo() {
             maxSelected={5}
             captionLayout="dropdown"
             disabled={(d) => d.getDay() === 0 || d.getDay() === 6}
-            className="rounded-xl border bg-card shadow-xs"
+            className="rounded-2xl bg-card shadow-[0_0_0_1px_var(--border),0_1px_2px_rgb(0_0_0/0.04),0_12px_32px_-16px_rgb(0_0_0/0.12)] dark:shadow-[0_0_0_1px_var(--border),inset_0_1px_0_rgb(255_255_255/0.05)]"
           />
           <figcaption className="text-center text-xs text-muted-foreground">
             Multipla (max 5) · weekend disabilitati · {giorni.length} selezionati
@@ -37,7 +37,7 @@ export default function CalendarDemo() {
           onSelect={setPeriodo}
           numberOfMonths={2}
           minDate={addDays(oggi, -60)}
-          className="rounded-xl border bg-card shadow-xs"
+          className="rounded-2xl bg-card shadow-[0_0_0_1px_var(--border),0_1px_2px_rgb(0_0_0/0.04),0_12px_32px_-16px_rgb(0_0_0/0.12)] dark:shadow-[0_0_0_1px_var(--border),inset_0_1px_0_rgb(255_255_255/0.05)]"
         />
         <figcaption className="text-center text-xs text-muted-foreground">Intervallo su due mesi · min 60 giorni fa</figcaption>
       </figure>

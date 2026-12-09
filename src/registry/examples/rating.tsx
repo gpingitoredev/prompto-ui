@@ -10,7 +10,7 @@ export default function RatingDemo() {
 
   return (
     <div className="grid w-full max-w-md gap-6">
-      <div className="grid gap-3 rounded-xl border bg-card p-6 shadow-sm">
+      <div className="grid gap-3 rounded-2xl bg-card shadow-[0_0_0_1px_var(--border),0_1px_2px_rgb(0_0_0/0.04),0_12px_32px_-16px_rgb(0_0_0/0.12)] dark:shadow-[0_0_0_1px_var(--border),inset_0_1px_0_rgb(255_255_255/0.05)] p-6">
         <p id="rt-q" className="text-sm font-medium">Come valuti la tua esperienza?</p>
         <div className="flex items-center gap-3">
           <Rating aria-labelledby="rt-q" size="lg" value={value} onValueChange={setValue} labels={labels} />
@@ -18,7 +18,7 @@ export default function RatingDemo() {
         </div>
       </div>
 
-      <div className="grid gap-4 rounded-xl border bg-card p-6 shadow-sm">
+      <div className="grid gap-4 rounded-2xl bg-card shadow-[0_0_0_1px_var(--border),0_1px_2px_rgb(0_0_0/0.04),0_12px_32px_-16px_rgb(0_0_0/0.12)] dark:shadow-[0_0_0_1px_var(--border),inset_0_1px_0_rgb(255_255_255/0.05)] p-6">
         <div className="flex items-center justify-between">
           <span className="text-sm text-muted-foreground">Mezze stelle</span>
           <div className="flex items-center gap-2">

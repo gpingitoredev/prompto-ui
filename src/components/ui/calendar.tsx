@@ -398,7 +398,7 @@ export function Calendar(props: CalendarProps) {
                     />
                   </div>
                 ) : (
-                  <div id={captionId} aria-live="polite" className="text-sm font-medium tracking-tight tabular-nums">
+                  <div id={captionId} aria-live="polite" className="font-display text-[15px] font-semibold tracking-[-0.02em] tabular-nums">
                     {MONTHS_IT[m.getMonth()]} <span className="text-muted-foreground">{m.getFullYear()}</span>
                   </div>
                 )}
@@ -430,7 +430,7 @@ export function Calendar(props: CalendarProps) {
                       role="columnheader"
                       aria-label={w.long}
                       className={cn(
-                        "flex h-8 w-10 items-center justify-center text-[11px] font-medium tracking-wide text-muted-foreground uppercase",
+                        "flex h-8 w-10 items-center justify-center text-[11px] font-semibold tracking-wider text-muted-foreground/80 uppercase",
                         i >= 5 && "text-muted-foreground/70"
                       )}
                     >
@@ -515,14 +515,14 @@ export function Calendar(props: CalendarProps) {
                               onMouseEnter={() => mode === "range" && !dis && setHovered(d)}
                               className={cn(
                                 "relative flex size-10 cursor-pointer flex-col items-center justify-center rounded-lg text-sm tabular-nums outline-none",
-                                "transition-[background-color,color,box-shadow] duration-150 ease-out",
-                                "focus-visible:z-10 focus-visible:ring-[3px] focus-visible:ring-ring/50",
+                                "transition-[background-color,color,box-shadow,transform] duration-150 ease-out motion-safe:active:scale-[0.94]",
+                                "focus-visible:z-10 focus-visible:ring-4 focus-visible:ring-brand/25",
                                 !sel && !middle && "hover:bg-accent hover:text-accent-foreground dark:hover:bg-accent/70",
                                 middle && "text-foreground hover:bg-brand/15 dark:hover:bg-brand/25",
                                 outside && "text-muted-foreground/45",
                                 isToday && !sel && "font-semibold text-brand ring-1 ring-brand/35 ring-inset",
                                 sel &&
-                                  "bg-brand font-medium text-brand-foreground shadow-[0_6px_16px_-6px] shadow-brand/70 hover:bg-brand/90",
+                                  "bg-brand font-semibold text-brand-foreground shadow-[inset_0_1px_0_rgb(255_255_255/0.2),0_6px_16px_-6px_var(--brand)] hover:bg-brand/92",
                                 outside && sel && "bg-brand/15 text-brand shadow-none hover:bg-brand/20",
                                 previewEnd && "bg-brand/10 text-foreground outline-1 -outline-offset-2 outline-brand/70 outline-dashed",
                                 dis &&
@@ -546,7 +546,7 @@ export function Calendar(props: CalendarProps) {
                                 role="tooltip"
                                 aria-hidden
                                 className={cn(
-                                  "pointer-events-none absolute bottom-full left-1/2 z-20 mb-1.5 -translate-x-1/2 translate-y-1 rounded-md bg-primary px-2 py-1 text-xs font-medium whitespace-nowrap text-primary-foreground opacity-0 shadow-md",
+                                  "pointer-events-none absolute bottom-full left-1/2 z-20 mb-1.5 -translate-x-1/2 translate-y-1 rounded-lg bg-primary px-2.5 py-1 text-xs font-semibold whitespace-nowrap text-primary-foreground opacity-0 shadow-[inset_0_1px_0_rgb(255_255_255/0.12),0_4px_12px_-4px_rgb(0_0_0/0.3)]",
                                   "transition-[opacity,translate] duration-150 ease-out motion-reduce:transition-none",
                                   "group-hover/day:translate-y-0 group-hover/day:opacity-100 group-has-[button:focus-visible]/day:translate-y-0 group-has-[button:focus-visible]/day:opacity-100"
                                 )}
@@ -565,7 +565,7 @@ export function Calendar(props: CalendarProps) {
           )
         })}
       </div>
-      {footer && <div className="mt-3 border-t pt-3">{footer}</div>}
+      {footer && <div className="mt-3 border-t border-border/70 pt-3">{footer}</div>}
     </div>
   )
 }
@@ -589,8 +589,8 @@ function CaptionSelect({
         value={value}
         onChange={(e) => onChange(Number(e.target.value))}
         className={cn(
-          "h-8 cursor-pointer appearance-none rounded-lg bg-transparent py-1 pr-7 pl-2.5 text-sm font-medium tabular-nums outline-none",
-          "transition-colors hover:bg-accent focus-visible:ring-[3px] focus-visible:ring-ring/50 dark:hover:bg-accent/70",
+          "h-8 cursor-pointer appearance-none rounded-lg bg-transparent py-1 pr-7 pl-2.5 font-display text-sm font-semibold tracking-[-0.01em] tabular-nums outline-none",
+          "transition-colors duration-150 hover:bg-accent focus-visible:ring-4 focus-visible:ring-brand/25 dark:hover:bg-accent/70",
           "[&>option]:bg-popover [&>option]:text-popover-foreground"
         )}
         {...props}

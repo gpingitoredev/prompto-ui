@@ -91,7 +91,7 @@ export function Rating({
       onKeyDown={onKeyDown}
       onPointerLeave={() => setHover(null)}
       className={cn(
-        "inline-flex items-center gap-0.5 rounded-md outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50",
+        "inline-flex items-center gap-0.5 rounded-lg outline-none transition-shadow duration-150 focus-visible:ring-4 focus-visible:ring-brand/25",
         disabled && "pointer-events-none opacity-50",
         className
       )}
@@ -115,8 +115,8 @@ export function Rating({
                 : undefined
             }
             className={cn(
-              "relative inline-flex shrink-0 transition-transform duration-150 ease-out",
-              interactive && "cursor-pointer motion-safe:hover:scale-115",
+              "relative inline-flex shrink-0 transition-transform duration-200 ease-[cubic-bezier(0.3,1.4,0.6,1)] motion-reduce:transition-none",
+              interactive && "cursor-pointer motion-safe:hover:scale-115 motion-safe:active:scale-[0.97]",
               active && "motion-safe:scale-105"
             )}
           >
@@ -125,7 +125,7 @@ export function Rating({
               className="absolute inset-0 overflow-hidden transition-[width] duration-150 ease-out"
               style={{ width: `${fill * 100}%` }}
             >
-              <Icon className={cn(sizes[size], "fill-brand text-brand")} strokeWidth={1.5} />
+              <Icon className={cn(sizes[size], "fill-brand text-brand drop-shadow-[0_2px_6px_color-mix(in_oklch,var(--brand)_35%,transparent)]")} strokeWidth={1.5} />
             </span>
           </span>
         )

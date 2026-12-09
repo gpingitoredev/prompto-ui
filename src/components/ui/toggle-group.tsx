@@ -108,9 +108,9 @@ export function ToggleGroup(props: ToggleGroupProps) {
         }}
         style={{ gap: spacing ? `${spacing}px` : undefined, ...style }}
         className={cn(
-          "group/toggle-group flex w-fit items-center rounded-md",
+          "group/toggle-group flex w-fit items-center rounded-[10px]",
           orientation === "vertical" && "flex-col items-stretch",
-          spacing === 0 && variant === "outline" && "shadow-xs",
+          spacing === 0 && variant === "outline" && "shadow-[0_1px_2px_rgb(0_0_0/0.05)]",
           className
         )}
         {...rest}
@@ -150,11 +150,11 @@ export function ToggleGroupItem({ value, variant, size, className, disabled, onC
         toggleVariants({ variant: v, size: size ?? g.size }),
         "w-auto min-w-0 shrink-0 px-3 focus:z-10 focus-visible:z-10",
         g.spacing === 0 && [
-          "rounded-none shadow-none",
-          "group-aria-[orientation=horizontal]/toggle-group:first:rounded-l-md group-aria-[orientation=horizontal]/toggle-group:last:rounded-r-md",
-          "group-aria-[orientation=vertical]/toggle-group:first:rounded-t-md group-aria-[orientation=vertical]/toggle-group:last:rounded-b-md",
+          "rounded-none motion-safe:active:scale-100",
+          "group-aria-[orientation=horizontal]/toggle-group:first:rounded-l-[10px] group-aria-[orientation=horizontal]/toggle-group:last:rounded-r-[10px]",
+          "group-aria-[orientation=vertical]/toggle-group:first:rounded-t-[10px] group-aria-[orientation=vertical]/toggle-group:last:rounded-b-[10px]",
           v === "outline" &&
-            "group-aria-[orientation=horizontal]/toggle-group:border-l-0 group-aria-[orientation=horizontal]/toggle-group:first:border-l group-aria-[orientation=vertical]/toggle-group:border-t-0 group-aria-[orientation=vertical]/toggle-group:first:border-t",
+            "group-aria-[orientation=horizontal]/toggle-group:-ml-px group-aria-[orientation=horizontal]/toggle-group:first:ml-0 group-aria-[orientation=vertical]/toggle-group:-mt-px group-aria-[orientation=vertical]/toggle-group:first:mt-0 data-[state=on]:z-[1]",
         ],
         className
       )}

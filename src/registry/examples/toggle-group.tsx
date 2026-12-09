@@ -40,7 +40,7 @@ export default function ToggleGroupDemo() {
         value={periodo}
         onValueChange={(v) => v && setPeriodo(v)}
         aria-label="Periodo"
-        className="rounded-lg bg-muted p-1"
+        className="rounded-xl bg-muted/80 p-1 shadow-[inset_0_0_0_1px_var(--border)] dark:bg-input/25"
       >
         {[
           ["7g", "7 giorni"],
@@ -51,7 +51,7 @@ export default function ToggleGroupDemo() {
           <ToggleGroupItem
             key={v}
             value={v}
-            className="h-7 text-muted-foreground hover:bg-transparent data-[state=on]:bg-background data-[state=on]:text-foreground data-[state=on]:shadow-sm dark:data-[state=on]:bg-input/50"
+            className="h-7 rounded-[9px] text-muted-foreground hover:bg-transparent hover:text-foreground data-[state=on]:bg-card data-[state=on]:text-foreground data-[state=on]:shadow-[0_0_0_1px_var(--border),0_1px_3px_rgb(0_0_0/0.08)] dark:data-[state=on]:bg-input/50 dark:data-[state=on]:shadow-[inset_0_1px_0_rgb(255_255_255/0.06)]"
           >
             {l}
           </ToggleGroupItem>

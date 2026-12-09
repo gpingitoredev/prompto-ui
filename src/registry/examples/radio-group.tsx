@@ -45,7 +45,7 @@ export default function RadioGroupDemo() {
             <label
               key={p.id}
               htmlFor={`piano-${p.id}`}
-              className="flex cursor-pointer items-start gap-3 rounded-lg border p-4 transition-colors hover:bg-accent/50 has-[[data-state=checked]]:border-primary has-[[data-state=checked]]:bg-primary/[0.03] dark:has-[[data-state=checked]]:bg-primary/[0.06]"
+              className="flex cursor-pointer items-start gap-3 rounded-xl bg-card p-4 shadow-[0_0_0_1px_var(--border),0_1px_2px_rgb(0_0_0/0.04)] transition-[background-color,box-shadow] duration-150 hover:bg-muted/40 has-[[data-state=checked]]:bg-brand/5 has-[[data-state=checked]]:shadow-[0_0_0_1.5px_var(--brand),0_4px_14px_-6px_var(--brand)] dark:has-[[data-state=checked]]:bg-brand/10"
             >
               <RadioGroupItem value={p.id} id={`piano-${p.id}`} className="mt-0.5" />
               <div className="grid flex-1 gap-1">

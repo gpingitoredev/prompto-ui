@@ -122,10 +122,11 @@ export function RadioGroupItem({ value, className, disabled, onClick, ...props }
         if (!e.defaultPrevented) g.select(value)
       }}
       className={cn(
-        "peer relative aspect-square size-4 shrink-0 cursor-pointer rounded-full border border-input text-primary shadow-xs transition-[color,box-shadow] outline-none dark:bg-input/30",
-        "data-[state=checked]:border-primary",
-        "focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50",
-        "aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40",
+        "peer relative aspect-square size-[18px] shrink-0 cursor-pointer rounded-full bg-background outline-none transition-[background-color,box-shadow] duration-150 dark:bg-input/25",
+        "shadow-[inset_0_0_0_1.5px_var(--input),0_1px_2px_rgb(0_0_0/0.05)] hover:shadow-[inset_0_0_0_1.5px_color-mix(in_oklch,var(--brand)_55%,var(--input))]",
+        "data-[state=checked]:bg-brand data-[state=checked]:shadow-[inset_0_0_0_1px_var(--brand),inset_0_1px_0_rgb(255_255_255/0.2),0_2px_8px_-2px_var(--brand)] dark:data-[state=checked]:bg-brand",
+        "focus-visible:ring-4 focus-visible:ring-brand/25",
+        "aria-invalid:shadow-[inset_0_0_0_1.5px_var(--destructive)] aria-invalid:ring-destructive/20",
         "disabled:cursor-not-allowed disabled:opacity-50",
         className
       )}
@@ -134,7 +135,7 @@ export function RadioGroupItem({ value, className, disabled, onClick, ...props }
       <span
         data-slot="radio-group-indicator"
         className={cn(
-          "absolute top-1/2 left-1/2 size-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary transition-transform duration-150 ease-out",
+          "absolute top-1/2 left-1/2 size-[7px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand-foreground shadow-[0_1px_1px_rgb(0_0_0/0.15)] transition-transform duration-150 ease-[cubic-bezier(0.3,1.4,0.6,1)] motion-reduce:transition-none",
           checked ? "scale-100" : "scale-0"
         )}
         aria-hidden="true"

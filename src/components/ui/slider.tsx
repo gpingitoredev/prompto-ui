@@ -118,11 +118,11 @@ export function Slider({
       <div
         ref={trackRef}
         data-slot="slider-track"
-        className="relative h-1.5 w-full grow overflow-hidden rounded-full bg-muted"
+        className="relative h-1.5 w-full grow overflow-hidden rounded-full bg-muted shadow-[inset_0_0_0_1px_var(--border),inset_0_1px_2px_rgb(0_0_0/0.06)] dark:bg-input/50"
       >
         <div
           data-slot="slider-range"
-          className="absolute h-full bg-primary"
+          className="absolute h-full rounded-full bg-brand bg-[linear-gradient(to_bottom,rgb(255_255_255/0.18),transparent)]"
           style={{ left: `${start}%`, right: `${100 - end}%` }}
         />
       </div>
@@ -162,9 +162,10 @@ export function Slider({
           }}
           style={{ left: `${pct(v)}%` }}
           className={cn(
-            "absolute top-1/2 block size-4 -translate-x-1/2 -translate-y-1/2 rounded-full border border-primary bg-background shadow-sm transition-[color,box-shadow] outline-none",
-            "ring-ring/50 hover:ring-4 focus-visible:ring-4",
-            "dark:bg-foreground dark:border-foreground",
+            "absolute top-1/2 block size-[18px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-white outline-none",
+            "shadow-[0_0_0_1px_color-mix(in_oklch,var(--brand)_40%,transparent),0_1px_3px_rgb(0_0_0/0.2),0_4px_10px_-4px_var(--brand)]",
+            "transition-[box-shadow,transform] duration-150 ease-out motion-safe:active:scale-110",
+            "ring-brand/20 hover:ring-4 focus-visible:ring-4 focus-visible:ring-brand/25",
             disabled && "pointer-events-none"
           )}
         />

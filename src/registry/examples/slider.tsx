@@ -45,7 +45,7 @@ export default function SliderDemo() {
       <div className="grid gap-3">
         <div className="flex items-center justify-between">
           <Label>Temperatura</Label>
-          <span className="rounded-md border px-1.5 py-0.5 font-mono text-xs tabular-nums">{temperatura[0].toFixed(1)}</span>
+          <span className="rounded-full bg-brand/10 px-2 py-0.5 font-mono text-xs font-semibold text-brand tabular-nums ring-1 ring-inset ring-brand/20">{temperatura[0].toFixed(1)}</span>
         </div>
         <Slider value={temperatura} onValueChange={setTemperatura} min={0} max={2} step={0.1} thumbLabels={["Temperatura"]} />
         <p className="text-sm text-muted-foreground">Valori più alti rendono le risposte più creative.</p>
