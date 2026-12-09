@@ -1,0 +1,39 @@
+{
+  "name": "login-split",
+  "title": "Login a schermo diviso",
+  "type": "block",
+  "category": "Autenticazione",
+  "description": "Accesso a due colonne: form a sinistra, pannello visivo con gradienti SVG e testimonianza a destra.",
+  "spec": [
+    "Griglia min-h-svh: una colonna su mobile, lg:grid-cols-2 su desktop",
+    "Colonna sinistra: logo, link 'Crea un account', form centrato max-w-sm, copyright in fondo",
+    "Form con email, password, link 'Password dimenticata?', bottone Accedi con spinner",
+    "Alternanza tra accesso con password e 'link via email' (il campo password scompare)",
+    "Bottone 'Continua con Google' con icona SVG",
+    "Pannello destro (nascosto sotto lg) sempre scuro: gradienti radiali, griglia SVG mascherata, anelli concentrici",
+    "Indicatore di stato animato (rispetta prefers-reduced-motion), testimonianza con 5 stelle, avatar e 3 statistiche"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "avatar",
+    "button",
+    "input",
+    "label"
+  ],
+  "new": true,
+  "en": {
+    "title": "Split-Screen Login",
+    "description": "Two-column sign-in: form on the left, visual panel with SVG gradients and a testimonial on the right.",
+    "spec": [
+      "min-h-svh grid: one column on mobile, lg:grid-cols-2 on desktop",
+      "Left column: logo, 'Crea un account' link, centered max-w-sm form, copyright at the bottom",
+      "Form with email, password, 'Password dimenticata?' link, Accedi button with spinner",
+      "Toggle between password sign-in and 'link via email' (the password field disappears)",
+      "'Continua con Google' button with SVG icon",
+      "Right panel (hidden below lg) always dark: radial gradients, masked SVG grid, concentric rings",
+      "Animated status indicator (respects prefers-reduced-motion), testimonial with 5 stars, avatar and 3 statistics"
+    ]
+  }
+}

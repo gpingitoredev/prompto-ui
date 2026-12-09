@@ -1,0 +1,39 @@
+{
+  "name": "registrazione",
+  "title": "Registrazione",
+  "type": "block",
+  "category": "Autenticazione",
+  "description": "Creazione account in due colonne con requisiti della password che si spuntano in tempo reale.",
+  "spec": [
+    "Layout a due colonne su lg (vantaggi a sinistra, form in card a destra); su mobile il form viene prima",
+    "Campi Nome/Cognome e Azienda/Dimensione team affiancati da sm in su, email di lavoro",
+    "Password con mostra/nascondi, barra di robustezza a 4 segmenti (rosso/giallo/verde) ed etichetta aria-live",
+    "Elenco requisiti (8 caratteri, maiuscola, numero, simbolo) con check animato e testo sr-only di stato",
+    "aria-invalid sulla password finché i requisiti non sono soddisfatti; bottone di invio disabilitato fino ad allora",
+    "Checkbox per termini e newsletter, social proof con AvatarGroup"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "avatar",
+    "button",
+    "card",
+    "checkbox",
+    "input",
+    "label"
+  ],
+  "new": true,
+  "en": {
+    "title": "Sign up",
+    "description": "Two-column account creation with password requirements that get checked off in real time.",
+    "spec": [
+      "Two-column layout on lg (benefits on the left, form in a card on the right); on mobile the form comes first",
+      "First name/Last name and Company/Team size fields side by side from sm up, work email",
+      "Password with show/hide, 4-segment strength bar (red/yellow/green) and an aria-live label",
+      "Requirements list (8 characters, uppercase, number, symbol) with animated check and sr-only status text",
+      "aria-invalid on the password until the requirements are met; submit button disabled until then",
+      "Checkboxes for terms and newsletter, social proof with AvatarGroup"
+    ]
+  }
+}
