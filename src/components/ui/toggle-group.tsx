@@ -2,11 +2,14 @@ import * as React from "react"
 import { cn } from "@/lib/utils"
 import { toggleVariants, type ToggleSize, type ToggleVariant } from "@/components/ui/toggle"
 
+/** "segmented": controllo a segmenti con binario incassato e pastiglia in rilievo sulla voce attiva. */
+export type ToggleGroupVariant = ToggleVariant | "segmented"
+
 type ToggleGroupCtx = {
   type: "single" | "multiple"
   values: string[]
   toggle: (v: string) => void
-  variant: ToggleVariant
+  variant: ToggleGroupVariant
   size: ToggleSize
   spacing: number
   disabled: boolean
@@ -21,7 +24,7 @@ function useToggleGroup() {
 }
 
 type Common = Omit<React.ComponentProps<"div">, "defaultValue" | "onChange" | "dir"> & {
-  variant?: ToggleVariant
+  variant?: ToggleGroupVariant
   size?: ToggleSize
   /** Spazio tra gli elementi in px: 0 li unisce in un unico blocco */
   spacing?: number
@@ -111,6 +114,8 @@ export function ToggleGroup(props: ToggleGroupProps) {
           "group/toggle-group flex w-fit items-center rounded-[10px]",
           orientation === "vertical" && "flex-col items-stretch",
           spacing === 0 && variant === "outline" && "shadow-[0_1px_2px_rgb(0_0_0/0.05)]",
+          variant === "segmented" &&
+            "gap-0.5 rounded-xl bg-muted/70 p-1 shadow-[inset_0_0_0_1px_var(--border),inset_0_1px_2px_rgb(0_0_0/0.04)] dark:bg-input/25 dark:shadow-[inset_0_0_0_1px_var(--input)]",
           className
         )}
         {...rest}
@@ -121,9 +126,16 @@ export function ToggleGroup(props: ToggleGroupProps) {
   )
 }
 
+const segmentedItem = cn(
+  "rounded-[9px] text-muted-foreground hover:bg-transparent hover:text-foreground motion-safe:active:scale-[0.97]",
+  "data-[state=on]:bg-card data-[state=on]:text-foreground data-[state=on]:shadow-[0_0_0_1px_var(--border),0_1px_2px_rgb(0_0_0/0.06),0_2px_8px_-2px_rgb(0_0_0/0.08)] data-[state=on]:hover:bg-card",
+  "dark:data-[state=on]:bg-input/50 dark:data-[state=on]:hover:bg-input/50 dark:data-[state=on]:shadow-[inset_0_1px_0_rgb(255_255_255/0.07),0_1px_2px_rgb(0_0_0/0.3)]",
+  "data-[state=on]:[&_svg]:text-brand"
+)
+
 export interface ToggleGroupItemProps extends Omit<React.ComponentProps<"button">, "value"> {
   value: string
-  variant?: ToggleVariant
+  variant?: ToggleGroupVariant
   size?: ToggleSize
 }
 
@@ -131,6 +143,8 @@ export function ToggleGroupItem({ value, variant, size, className, disabled, onC
   const g = useToggleGroup()
   const on = g.values.includes(value)
   const v = variant ?? g.variant
+  const segmented = v === "segmented"
+  const sz = size ?? g.size
 
   return (
     <button
@@ -147,9 +161,10 @@ export function ToggleGroupItem({ value, variant, size, className, disabled, onC
         if (!e.defaultPrevented) g.toggle(value)
       }}
       className={cn(
-        toggleVariants({ variant: v, size: size ?? g.size }),
+        toggleVariants({ variant: segmented ? "default" : v, size: sz }),
         "w-auto min-w-0 shrink-0 px-3 focus:z-10 focus-visible:z-10",
-        g.spacing === 0 && [
+        segmented && [segmentedItem, sz === "sm" ? "h-7" : sz === "lg" ? "h-9" : "h-8"],
+        !segmented && g.spacing === 0 && [
           "rounded-none motion-safe:active:scale-100",
           "group-aria-[orientation=horizontal]/toggle-group:first:rounded-l-[10px] group-aria-[orientation=horizontal]/toggle-group:last:rounded-r-[10px]",
           "group-aria-[orientation=vertical]/toggle-group:first:rounded-t-[10px] group-aria-[orientation=vertical]/toggle-group:last:rounded-b-[10px]",

@@ -5,11 +5,11 @@
   "category": "Feedback",
   "description": "Barra di avanzamento determinata o indeterminata animata, accessibile come progressbar.",
   "spec": [
-    "Props: value (number | null), max (default 100), indicatorClassName, getValueLabel",
+    "Props: value (number | null), max (default 100), variant (brand | success | warning | destructive), indicatorClassName, getValueLabel",
     "Se value è null/undefined la barra è indeterminata con animazione scorrevole (keyframes iniettati via <style> React 19)",
     "role=progressbar con aria-valuemin, aria-valuemax, aria-valuenow e aria-valuetext in percentuale it-IT",
-    "Traccia h-2 rounded-full bg-primary/20, indicatore bg-primary con transizione transform 500ms",
-    "data-state: indeterminate | loading | complete; rispetta prefers-reduced-motion"
+    "Traccia h-2 rounded-full incassata (bg-muted + anello interno), indicatore con luce dall'alto e bagliore nel colore della variante, transizione transform 500ms",
+    "Durante l'avanzamento un riflesso scorre lungo la barra; data-state: indeterminate | loading | complete; rispetta prefers-reduced-motion"
   ],
   "dependencies": [],
   "registryDependencies": [],
@@ -17,11 +17,11 @@
   "en": {
     "description": "Determinate or animated indeterminate progress bar, accessible as a progressbar.",
     "spec": [
-      "Props: value (number | null), max (default 100), indicatorClassName, getValueLabel",
+      "Props: value (number | null), max (default 100), variant (brand | success | warning | destructive), indicatorClassName, getValueLabel",
       "If value is null/undefined the bar is indeterminate with a sliding animation (keyframes injected via React 19 <style>)",
       "role=progressbar with aria-valuemin, aria-valuemax, aria-valuenow and aria-valuetext as an it-IT percentage",
-      "h-2 rounded-full bg-primary/20 track, bg-primary indicator with a 500ms transform transition",
-      "data-state: indeterminate | loading | complete; respects prefers-reduced-motion"
+      "Inset h-2 rounded-full track (bg-muted + inner ring), indicator with top light and a glow in the variant color, 500ms transform transition",
+      "While loading a sheen slides along the bar; data-state: indeterminate | loading | complete; respects prefers-reduced-motion"
     ]
   }
 }

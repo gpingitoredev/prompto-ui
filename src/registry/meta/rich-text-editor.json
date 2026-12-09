@@ -1,0 +1,31 @@
+{
+  "name": "rich-text-editor",
+  "title": "Rich Text Editor",
+  "type": "ui",
+  "category": "Form",
+  "description": "Editor di testo formattato leggero su contentEditable, senza dipendenze: titoli, grassetto, elenchi, link, citazioni e codice, con barra strumenti, menu flottante sulla selezione e output HTML.",
+  "spec": [
+    "Componente RichTextEditor con defaultValue o value (HTML), onValueChange(html), placeholder, toolbar, selectionMenu, showCount, markdownShortcuts, readOnly, minHeight e maxHeight",
+    "Formati: testo normale, titoli H1–H3, grassetto, corsivo, sottolineato, barrato, codice in linea, blocco di codice, elenco puntato e numerato, citazione, link con modifica e rimozione",
+    "Barra strumenti role='toolbar' con navigazione a frecce (roving tabindex), pulsanti aria-pressed che riflettono il formato sotto il cursore e scorciatoie mostrate nel title (⌘B, ⌘I, ⌘U, ⌘E, ⌘K, ⌘⌥1…)",
+    "Menu flottante sopra (o sotto) la selezione con animazione morbida, che non ruba la selezione; il link si inserisce in un campo inline con Invio ed Esc",
+    "Scorciatoie Markdown a inizio riga: #, ##, ###, -, 1., > e ``` seguiti da spazio",
+    "Incolla sanificato: solo tag supportati, link http(s)/mailto/tel con target _blank e rel noopener; sanitizeRichText esportato",
+    "Superficie card rounded-2xl con alone brand al focus, tipografia dei titoli in Montserrat, citazioni con filo violet, contatore di parole e caratteri"
+  ],
+  "dependencies": ["lucide-react"],
+  "registryDependencies": [],
+  "new": true,
+  "en": {
+    "description": "Lightweight rich text editor built on contentEditable with no dependencies: headings, bold, lists, links, quotes and code, with a toolbar, a floating selection menu and HTML output.",
+    "spec": [
+      "RichTextEditor component with defaultValue or value (HTML), onValueChange(html), placeholder, toolbar, selectionMenu, showCount, markdownShortcuts, readOnly, minHeight and maxHeight",
+      "Formats: normal text, H1–H3 headings, bold, italic, underline, strikethrough, inline code, code block, bulleted and numbered lists, quote, link with editing and removal",
+      "role='toolbar' with arrow-key navigation (roving tabindex), aria-pressed buttons reflecting the format under the caret and shortcuts shown in the title (⌘B, ⌘I, ⌘U, ⌘E, ⌘K, ⌘⌥1…)",
+      "Floating menu above (or below) the selection with a soft animation that does not steal the selection; links are entered in an inline field with Enter and Esc",
+      "Markdown shortcuts at line start: #, ##, ###, -, 1., > and ``` followed by a space",
+      "Sanitized paste: only supported tags, http(s)/mailto/tel links with target _blank and rel noopener; sanitizeRichText exported",
+      "rounded-2xl card surface with a brand halo on focus, Montserrat heading typography, quotes with a violet rule, word and character counter"
+    ]
+  }
+}

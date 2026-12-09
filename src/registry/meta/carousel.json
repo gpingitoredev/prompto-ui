@@ -1,0 +1,33 @@
+{
+  "name": "carousel",
+  "title": "Carousel",
+  "type": "ui",
+  "category": "Layout",
+  "description": "Carosello basato su scroll-snap nativo con frecce, punti con progresso, miniature, swipe e trascinamento, autoplay con pausa e navigazione da tastiera.",
+  "spec": [
+    "API: Carousel (orientation, loop, autoplay ms, defaultIndex, onIndexChange, labels), CarouselContent (fade), CarouselItem, CarouselPrevious, CarouselNext, CarouselDots, CarouselThumbnails, CarouselCounter, CarouselAutoplayToggle, hook useCarousel",
+    "Scroll-snap nativo: swipe touch e trackpad fluidi; con il mouse trascinamento con inerzia (un colpo rapido passa alla slide successiva) senza clic accidentali sui link",
+    "Più slide per vista con basis personalizzata: i punti di snap raggiungibili vengono misurati (ResizeObserver, MutationObserver, scroll-padding, RTL)",
+    "Autoplay guidato da requestAnimationFrame: pausa su hover, focus da tastiera, scheda nascosta e prefers-reduced-motion; il punto attivo si riempie col progresso; pulsante play/pausa (WCAG 2.2.2)",
+    "Accessibilità: role=\"region\" con aria-roledescription=\"carosello\", slide role=\"group\" con aria-roledescription=\"slide\" e etichetta 'n di N', annuncio aria-live a ogni cambio manuale, aria-live off durante l'autoplay",
+    "Tastiera: frecce sinistra/destra (su/giù in verticale), Home/End; contenuto focalizzabile con alone brand",
+    "Frecce rotonde in vetro che svaniscono ai bordi, miniature con anello brand che scorrono solo il proprio contenitore, contatore 01 / 05 in cifre tabellari"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "new": true,
+  "en": {
+    "description": "Native scroll-snap carousel with arrows, progress dots, thumbnails, swipe and drag, autoplay with pause and keyboard navigation.",
+    "spec": [
+      "API: Carousel (orientation, loop, autoplay ms, defaultIndex, onIndexChange, labels), CarouselContent (fade), CarouselItem, CarouselPrevious, CarouselNext, CarouselDots, CarouselThumbnails, CarouselCounter, CarouselAutoplayToggle, useCarousel hook",
+      "Native scroll-snap: smooth touch and trackpad swipes; with the mouse, drag with inertia (a quick flick moves to the next slide) without accidental clicks on links",
+      "Multiple slides per view with custom basis: reachable snap points are measured (ResizeObserver, MutationObserver, scroll-padding, RTL)",
+      "requestAnimationFrame-driven autoplay: pauses on hover, keyboard focus, hidden tab and prefers-reduced-motion; the active dot fills with progress; play/pause button (WCAG 2.2.2)",
+      "Accessibility: role=\"region\" with aria-roledescription=\"carousel\", slides with role=\"group\", aria-roledescription=\"slide\" and an 'n of N' label, aria-live announcement on every manual change, aria-live off during autoplay",
+      "Keyboard: left/right arrows (up/down when vertical), Home/End; focusable content with brand halo",
+      "Round glass arrows that fade out at the edges, thumbnails with brand ring that scroll only their own container, tabular 01 / 05 counter"
+    ]
+  }
+}

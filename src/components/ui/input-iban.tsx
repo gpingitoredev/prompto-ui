@@ -2,6 +2,8 @@ import * as React from "react"
 import { CircleAlert, CircleCheck, ClipboardPaste, Landmark } from "lucide-react"
 import { cn } from "@/lib/utils"
 
+const fieldKeyframes = `@keyframes prompto-field-in{from{opacity:0;transform:translateY(-2px) scale(.96)}to{opacity:1;transform:none}}`
+
 /* ───────────────────────── Dati e algoritmo (ISO 13616, mod-97) ───────────────────────── */
 
 /** Paesi dell'area SEPA: [lunghezza IBAN, nome] */
@@ -199,21 +201,27 @@ export function InputIban({
 
   return (
     <div data-slot="input-iban" className={cn("grid w-full gap-2", className)}>
+      <style href="prompto-field-in" precedence="prompto">
+        {fieldKeyframes}
+      </style>
       <div
         data-status={status}
         className={cn(
-          "relative flex h-10 w-full items-center rounded-[10px] bg-muted/55 shadow-[inset_0_0_0_1px_var(--border)] transition-[background-color,box-shadow] duration-150 hover:bg-muted/80 dark:bg-input/25 dark:shadow-[inset_0_0_0_1px_var(--input)] dark:hover:bg-input/35",
-          "focus-within:bg-background focus-within:shadow-[inset_0_0_0_1px_var(--brand),0_0_0_4px_color-mix(in_oklch,var(--brand)_18%,transparent)] dark:focus-within:bg-input/15 dark:focus-within:shadow-[inset_0_0_0_1px_var(--brand),0_0_0_4px_color-mix(in_oklch,var(--brand)_18%,transparent)]",
+          "@container/iban relative flex h-10 w-full items-center rounded-[10px] bg-muted/55 shadow-[inset_0_0_0_1px_var(--border)] transition-[background-color,box-shadow] duration-150 hover:bg-muted/80 dark:bg-input/25 dark:shadow-[inset_0_0_0_1px_var(--input)] dark:hover:bg-input/35",
+          "focus-within:bg-background focus-within:shadow-[inset_0_0_0_1px_var(--brand),0_0_0_4px_color-mix(in_oklch,var(--brand)_18%,transparent)] dark:focus-within:bg-input/15 dark:focus-within:shadow-[inset_0_0_0_1px_var(--brand),0_0_0_4px_color-mix(in_oklch,var(--brand)_22%,transparent)]",
           "data-[status=valid]:shadow-[inset_0_0_0_1px_color-mix(in_oklch,var(--success)_65%,transparent)] dark:data-[status=valid]:shadow-[inset_0_0_0_1px_color-mix(in_oklch,var(--success)_65%,transparent)] data-[status=valid]:focus-within:shadow-[inset_0_0_0_1px_var(--success),0_0_0_4px_color-mix(in_oklch,var(--success)_16%,transparent)] dark:data-[status=valid]:focus-within:shadow-[inset_0_0_0_1px_var(--success),0_0_0_4px_color-mix(in_oklch,var(--success)_16%,transparent)]",
           "data-[status=error]:shadow-[inset_0_0_0_1px_var(--destructive),0_0_0_4px_color-mix(in_oklch,var(--destructive)_15%,transparent)] dark:data-[status=error]:shadow-[inset_0_0_0_1px_var(--destructive),0_0_0_4px_color-mix(in_oklch,var(--destructive)_15%,transparent)]",
           disabled && "pointer-events-none opacity-50"
         )}
       >
-        <span aria-hidden="true" className="flex w-9 shrink-0 items-center justify-center text-base leading-none">
+        <span
+          aria-hidden="true"
+          className={cn("ml-1 flex h-7 w-8 shrink-0 items-center justify-center rounded-[7px] text-base leading-none transition-colors duration-150 has-[svg]:text-muted-foreground", !country && "max-sm:hidden")}
+        >
           {country ? (
-            <span key={country} className="motion-safe:animate-in">{flagOf(country)}</span>
+            <span key={country} className="motion-safe:animate-[prompto-field-in_180ms_cubic-bezier(0.2,0.8,0.2,1)_both]">{flagOf(country)}</span>
           ) : (
-            <Landmark className="size-4 text-muted-foreground" />
+            <Landmark className="size-4" />
           )}
         </span>
         <input
@@ -236,14 +244,14 @@ export function InputIban({
             if (current) setTouched(true)
             onBlur?.(e)
           }}
-          className="h-full w-full min-w-0 bg-transparent pr-2 font-mono text-base tracking-wide uppercase tabular-nums outline-none placeholder:text-muted-foreground/60 md:text-sm"
+          className={cn("h-full w-full min-w-0 bg-transparent pr-2 pl-1 font-mono text-[length:clamp(11.5px,3.8cqi,16px)] tracking-normal uppercase @sm/iban:tracking-wide tabular-nums outline-none placeholder:text-muted-foreground/50 max-sm:placeholder:text-[length:clamp(10px,3.3cqi,16px)] disabled:cursor-not-allowed md:text-sm", !country && "max-sm:pl-3")}
           {...props}
         />
         {status !== "idle" &&
           (status === "valid" ? (
-            <CircleCheck aria-hidden="true" className="pointer-events-none mr-1.5 size-4 shrink-0 text-success motion-safe:animate-in" />
+            <CircleCheck aria-hidden="true" className="pointer-events-none mr-1.5 size-4 shrink-0 text-success motion-safe:animate-[prompto-field-in_180ms_cubic-bezier(0.2,0.8,0.2,1)_both]" />
           ) : (
-            <CircleAlert aria-hidden="true" className="pointer-events-none mr-1.5 size-4 shrink-0 text-destructive motion-safe:animate-in" />
+            <CircleAlert aria-hidden="true" className="pointer-events-none mr-1.5 size-4 shrink-0 text-destructive motion-safe:animate-[prompto-field-in_180ms_cubic-bezier(0.2,0.8,0.2,1)_both]" />
           ))}
         {showPaste && (
           <button
@@ -251,14 +259,23 @@ export function InputIban({
             onClick={paste}
             disabled={disabled}
             className={cn(
-              "mr-1.5 inline-flex h-7 shrink-0 cursor-pointer items-center gap-1.5 rounded-lg bg-background px-2.5 text-xs font-semibold text-muted-foreground outline-none shadow-[0_0_0_1px_var(--border),0_1px_2px_rgb(0_0_0/0.05)] dark:bg-input/40",
-              "transition-[color,background-color,box-shadow,transform] duration-150 motion-safe:active:scale-[0.97] hover:text-foreground focus-visible:ring-4 focus-visible:ring-brand/25"
+              current && "max-sm:hidden",
+              "mr-1.5 inline-flex h-7 shrink-0 cursor-pointer items-center gap-1.5 rounded-[7px] bg-background px-2.5 text-xs font-semibold text-muted-foreground outline-none shadow-[0_0_0_1px_var(--border),inset_0_-1px_0_rgb(0_0_0/0.03),0_1px_2px_rgb(0_0_0/0.05)] dark:bg-input/40 dark:shadow-[0_0_0_1px_var(--input),inset_0_1px_0_rgb(255_255_255/0.05)]",
+              "transition-[color,background-color,box-shadow,transform] duration-150 motion-safe:active:scale-[0.97] hover:text-foreground hover:[&_svg]:text-brand focus-visible:ring-4 focus-visible:ring-brand/25"
             )}
           >
             <ClipboardPaste className="size-3.5" aria-hidden="true" />
             <span className="max-sm:sr-only">Incolla</span>
           </button>
         )}
+        {status === "idle" && info.length ? (
+          <span aria-hidden="true" className="pointer-events-none absolute inset-x-3 bottom-0 h-[2px] overflow-hidden rounded-full">
+            <span
+              className="block h-full origin-left rounded-full bg-brand/70 transition-transform duration-200 ease-out motion-reduce:transition-none"
+              style={{ transform: `scaleX(${Math.min(1, current.length / info.length)})` }}
+            />
+          </span>
+        ) : null}
       </div>
       {!hideMessage && (
         <p
@@ -266,14 +283,14 @@ export function InputIban({
           aria-live="polite"
           className={cn(
             "min-h-4 text-xs leading-4",
-            tone === "error" ? "font-medium text-destructive" : tone === "valid" ? "font-medium text-success" : "text-muted-foreground tabular-nums"
+            tone === "error" ? "font-medium text-destructive" : tone === "valid" ? "font-medium text-[color-mix(in_oklch,var(--success)_80%,var(--foreground))] dark:text-success" : "text-muted-foreground tabular-nums"
           )}
         >
           {message}
         </p>
       )}
       {showDetails && info.valid && info.abi && (
-        <dl className="grid grid-cols-[auto_auto_auto_minmax(0,1fr)] overflow-hidden rounded-xl bg-card text-xs shadow-[0_0_0_1px_var(--border),0_1px_2px_rgb(0_0_0/0.04)] motion-safe:animate-in dark:shadow-[0_0_0_1px_var(--border),inset_0_1px_0_rgb(255_255_255/0.04)]" aria-label="Coordinate bancarie">
+        <dl className="grid grid-cols-[auto_auto_auto_minmax(0,1fr)] overflow-hidden rounded-xl bg-card text-xs shadow-[0_0_0_1px_var(--border),0_1px_2px_rgb(0_0_0/0.04)] motion-safe:animate-[prompto-field-in_180ms_cubic-bezier(0.2,0.8,0.2,1)_both] dark:shadow-[0_0_0_1px_var(--border),inset_0_1px_0_rgb(255_255_255/0.04)]" aria-label="Coordinate bancarie">
           {[
             ["CIN", info.cin],
             ["ABI", info.abi],
@@ -281,8 +298,8 @@ export function InputIban({
             ["Conto", info.conto],
           ].map(([k, v], i) => (
             <div key={k} className={cn("grid gap-0.5 px-3 py-2", i > 0 && "border-l border-border/70", k === "Conto" && "min-w-0")}>
-              <dt className="text-[10px] font-semibold tracking-wider text-muted-foreground uppercase">{k}</dt>
-              <dd className="truncate font-mono tabular-nums" title={v}>{v}</dd>
+              <dt className="text-[10px] font-semibold tracking-[0.08em] text-muted-foreground uppercase">{k}</dt>
+              <dd className="truncate font-mono text-[13px] font-medium tabular-nums" title={v}>{v}</dd>
             </div>
           ))}
         </dl>

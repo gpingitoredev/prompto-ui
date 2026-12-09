@@ -158,10 +158,12 @@ export function InputOTPSlot({ index, className, ...props }: InputOTPSlotProps) 
       data-filled={char ? "" : undefined}
       aria-invalid={o.invalid || undefined}
       className={cn(
-        "relative flex h-11 w-10 items-center justify-center font-display text-base font-semibold tabular-nums rounded-[10px] bg-muted/55 shadow-[inset_0_0_0_1px_var(--border)] transition-[background-color,box-shadow] duration-150 hover:bg-muted/80 dark:bg-input/25 dark:shadow-[inset_0_0_0_1px_var(--input)] dark:hover:bg-input/35",
-        "data-[filled]:bg-background dark:data-[filled]:bg-input/15",
+        "relative flex h-11 w-10 items-center justify-center font-display text-base font-semibold tabular-nums rounded-[10px] bg-muted/55 shadow-[inset_0_0_0_1px_var(--border),inset_0_1px_2px_rgb(0_0_0/0.03)] transition-[background-color,box-shadow] duration-150 ease-out hover:bg-muted/80 dark:bg-input/25 dark:shadow-[inset_0_0_0_1px_var(--input)] dark:hover:bg-input/35",
+        // Casella compilata: diventa una piccola tessera chiara in rilievo
+        "data-[filled]:bg-background data-[filled]:shadow-[inset_0_0_0_1px_var(--border),0_1px_2px_rgb(0_0_0/0.05),0_4px_10px_-6px_rgb(0_0_0/0.12)] dark:data-[filled]:bg-input/15 dark:data-[filled]:shadow-[inset_0_0_0_1px_var(--input),inset_0_1px_0_rgb(255_255_255/0.05)]",
         "data-[active=true]:z-10 data-[active=true]:bg-background data-[active=true]:shadow-[inset_0_0_0_1px_var(--brand),0_0_0_4px_color-mix(in_oklch,var(--brand)_18%,transparent)] dark:data-[active=true]:bg-input/15 dark:data-[active=true]:shadow-[inset_0_0_0_1px_var(--brand),0_0_0_4px_color-mix(in_oklch,var(--brand)_18%,transparent)]",
-        "aria-invalid:shadow-[inset_0_0_0_1px_var(--destructive),0_0_0_4px_color-mix(in_oklch,var(--destructive)_15%,transparent)] dark:aria-invalid:shadow-[inset_0_0_0_1px_var(--destructive),0_0_0_4px_color-mix(in_oklch,var(--destructive)_15%,transparent)]",
+        "aria-invalid:bg-destructive/[0.04] aria-invalid:text-destructive aria-invalid:shadow-[inset_0_0_0_1px_var(--destructive),0_0_0_4px_color-mix(in_oklch,var(--destructive)_15%,transparent)] dark:aria-invalid:shadow-[inset_0_0_0_1px_var(--destructive),0_0_0_4px_color-mix(in_oklch,var(--destructive)_20%,transparent)]",
+        "motion-safe:aria-invalid:animate-[prompto-otp-shake_320ms_ease-in-out]",
         className
       )}
       {...props}
@@ -175,7 +177,7 @@ export function InputOTPSlot({ index, className, ...props }: InputOTPSlotProps) 
         inputMode={o.numeric ? "numeric" : "text"}
         aria-label={`${o.label}, carattere ${index + 1} di ${o.maxLength}`}
         aria-invalid={o.invalid || undefined}
-        className="absolute inset-0 size-full cursor-text rounded-[10px] [text-transform:inherit] bg-transparent text-center font-display text-base font-semibold caret-transparent outline-none selection:bg-transparent disabled:cursor-not-allowed"
+        className="absolute inset-0 size-full cursor-text rounded-[10px] [text-transform:inherit] bg-transparent text-center font-display text-base font-semibold text-transparent caret-transparent outline-none selection:bg-transparent disabled:cursor-not-allowed"
         onFocus={(e) => {
           // Porta sempre alla prima casella vuota per evitare buchi nel codice
           if (index > o.value.length) {
@@ -226,9 +228,20 @@ export function InputOTPSlot({ index, className, ...props }: InputOTPSlotProps) 
           }
         }}
       />
+      <style href="prompto-input-otp" precedence="prompto">{`@keyframes prompto-otp-pop{from{opacity:0;transform:translateY(4px) scale(.7)}to{opacity:1;transform:none}}@keyframes prompto-otp-caret{0%,45%{opacity:1}55%,100%{opacity:0}}@keyframes prompto-otp-shake{0%,100%{transform:none}20%{transform:translateX(-3px)}40%{transform:translateX(3px)}60%{transform:translateX(-2px)}80%{transform:translateX(2px)}}`}</style>
+      {/* Il carattere è disegnato qui (l'input resta trasparente) per poterlo animare */}
+      {char && (
+        <span
+          key={char}
+          aria-hidden="true"
+          className="pointer-events-none relative [text-transform:inherit] motion-safe:animate-[prompto-otp-pop_200ms_cubic-bezier(0.3,1.4,0.6,1)]"
+        >
+          {char}
+        </span>
+      )}
       {focused && !char && (
         <div className="pointer-events-none absolute inset-0 flex items-center justify-center" aria-hidden="true">
-          <div className="h-5 w-0.5 rounded-full bg-brand motion-safe:animate-pulse motion-safe:duration-1000" />
+          <div className="h-5 w-0.5 rounded-full bg-brand motion-safe:animate-[prompto-otp-caret_1.1s_step-end_infinite]" />
         </div>
       )}
     </div>
@@ -237,8 +250,8 @@ export function InputOTPSlot({ index, className, ...props }: InputOTPSlotProps) 
 
 export function InputOTPSeparator({ className, ...props }: React.ComponentProps<"div">) {
   return (
-    <div role="separator" data-slot="input-otp-separator" className={cn("text-muted-foreground/60", className)} {...props}>
-      <MinusIcon className="size-4" aria-hidden="true" />
+    <div role="separator" data-slot="input-otp-separator" className={cn("flex items-center px-0.5 text-muted-foreground/50", className)} {...props}>
+      <MinusIcon className="size-4" strokeWidth={2.5} aria-hidden="true" />
     </div>
   )
 }

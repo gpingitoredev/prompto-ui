@@ -32,8 +32,11 @@ export default function BentoGridDemo() {
         background={
           <Marquee duration={40} gap="1rem" fade className="absolute top-8 w-full">
             {files.map((f) => (
-              <figure key={f.name} className="w-48 rounded-lg bg-card p-3 shadow-[inset_0_0_0_1px_var(--border),0_1px_2px_rgb(0_0_0/0.05)] dark:shadow-[inset_0_0_0_1px_var(--input),inset_0_1px_0_rgb(255_255_255/0.04)] dark:bg-input/30">
-                <figcaption className="truncate text-xs font-medium">{f.name}</figcaption>
+              <figure key={f.name} className="w-52 rounded-xl bg-card p-3.5 shadow-[inset_0_0_0_1px_var(--border),0_1px_2px_rgb(0_0_0/0.05)] dark:shadow-[inset_0_0_0_1px_var(--input),inset_0_1px_0_rgb(255_255_255/0.04)] dark:bg-input/30">
+                <figcaption className="flex items-center gap-2 truncate text-xs font-semibold">
+                  <span className="rounded-md bg-brand/10 px-1.5 py-0.5 font-mono text-[9px] uppercase text-brand ring-1 ring-inset ring-brand/20">{f.name.split(".").pop()}</span>
+                  <span className="truncate">{f.name}</span>
+                </figcaption>
                 <p className="mt-1 line-clamp-2 text-[11px] text-muted-foreground">{f.body}</p>
               </figure>
             ))}
@@ -47,19 +50,19 @@ export default function BentoGridDemo() {
         href="#"
         cta="Gestisci avvisi"
         background={
-          <div className="absolute inset-x-5 top-5 flex flex-col gap-2">
+          <div className="absolute inset-x-5 top-5 flex flex-col gap-2 [mask-image:linear-gradient(to_bottom,#000_45%,transparent_88%)]">
             {notifications.map((n, i) => (
               <div
                 key={n.title}
-                className="flex items-center gap-3 rounded-lg bg-card px-3 py-2 shadow-[inset_0_0_0_1px_var(--border),0_1px_2px_rgb(0_0_0/0.05)] dark:shadow-[inset_0_0_0_1px_var(--input),inset_0_1px_0_rgb(255_255_255/0.04)] dark:bg-input/30"
+                className="flex items-center gap-3 rounded-xl bg-card px-3 py-2.5 shadow-[inset_0_0_0_1px_var(--border),0_1px_2px_rgb(0_0_0/0.05)] dark:shadow-[inset_0_0_0_1px_var(--input),inset_0_1px_0_rgb(255_255_255/0.04)] dark:bg-input/30"
                 style={{ opacity: 1 - i * 0.22, transform: `scale(${1 - i * 0.03})` }}
               >
-                <span className="size-2 shrink-0 rounded-full bg-brand" />
+                <span aria-hidden="true" className="size-2 shrink-0 rounded-full bg-brand shadow-[0_0_0_3px_color-mix(in_oklch,var(--brand)_18%,transparent)]" />
                 <div className="min-w-0 flex-1">
                   <p className="truncate text-xs font-medium">{n.title}</p>
                   <p className="truncate text-[11px] text-muted-foreground">{n.meta}</p>
                 </div>
-                <span className="text-[10px] text-muted-foreground">{n.time}</span>
+                <span className="text-[10px] tabular-nums text-muted-foreground">{n.time}</span>
               </div>
             ))}
           </div>
@@ -80,14 +83,14 @@ export default function BentoGridDemo() {
         href="#"
         cta="Apri il calendario"
         background={
-          <div className="absolute top-5 right-5 grid grid-cols-7 gap-1 text-center text-[10px] text-muted-foreground">
+          <div className="absolute top-4 left-1/2 grid w-max -translate-x-1/2 grid-cols-7 gap-1 text-center text-[10px] tabular-nums text-muted-foreground [mask-image:linear-gradient(to_bottom,#000_55%,transparent_95%)]">
             {["L", "M", "M", "G", "V", "S", "D"].map((d, i) => <span key={i} className="font-medium">{d}</span>)}
             {days.map((d) => (
               <span
                 key={d}
                 className={
                   d === 12
-                    ? "grid size-6 place-items-center rounded-md bg-brand font-medium text-brand-foreground"
+                    ? "grid size-6 place-items-center rounded-md bg-brand font-semibold text-brand-foreground shadow-[inset_0_1px_0_rgb(255_255_255/0.25),0_4px_10px_-4px_var(--brand)]"
                     : d === 18 || d === 23
                       ? "grid size-6 place-items-center rounded-md bg-brand/12 text-brand"
                       : "grid size-6 place-items-center rounded-md"

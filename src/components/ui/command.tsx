@@ -1,6 +1,6 @@
 import * as React from "react"
 import { createPortal } from "react-dom"
-import { SearchIcon } from "lucide-react"
+import { SearchIcon, SearchX } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { Kbd } from "@/components/ui/kbd"
 
@@ -290,8 +290,17 @@ export function CommandInput({ className, placeholder = "Cerca un comando…", t
   const query = useStore(store, (s) => s.getQuery())
   const active = useStore(store, (s) => s.getActive())
   return (
-    <div data-slot="command-input-wrapper" className="flex h-12 items-center gap-2.5 border-b border-border/70 px-3.5">
-      <SearchIcon aria-hidden className="size-4 shrink-0 text-muted-foreground" />
+    <div
+      data-slot="command-input-wrapper"
+      className={cn(
+        "group/input relative flex h-12 items-center gap-2.5 border-b border-border/70 px-3.5",
+        "after:pointer-events-none after:absolute after:inset-x-6 after:-bottom-px after:h-px after:bg-[linear-gradient(to_right,transparent,var(--brand),transparent)] after:opacity-0 after:transition-opacity after:duration-200 focus-within:after:opacity-70"
+      )}
+    >
+      <SearchIcon
+        aria-hidden
+        className={cn("size-4 shrink-0 text-muted-foreground transition-colors duration-150 group-focus-within/input:text-foreground", query && "text-brand group-focus-within/input:text-brand")}
+      />
       <input
         id={inputId}
         type="text"
@@ -348,11 +357,17 @@ export function CommandEmpty({ className, children = "Nessun risultato.", ...pro
     <div
       role="status"
       data-slot="command-empty"
-      className={cn("order-last flex flex-col items-center gap-1 px-4 py-10 text-center text-sm text-muted-foreground", className)}
+      className={cn("order-last flex flex-col items-center gap-1 px-4 py-10 text-center text-sm font-medium text-foreground/80 motion-safe:animate-fade", className)}
       {...props}
     >
+      <span
+        aria-hidden
+        className="mb-2 grid size-10 place-items-center rounded-xl bg-muted/60 text-muted-foreground shadow-[inset_0_0_0_1px_var(--border),inset_0_1px_2px_rgb(0_0_0/0.04)] dark:bg-input/30"
+      >
+        <SearchX className="size-[18px]" />
+      </span>
       {children}
-      {query && <span className="max-w-full truncate text-xs text-muted-foreground/70">per “{query}”</span>}
+      {query && <span className="max-w-full truncate text-xs font-normal text-muted-foreground">per “<span className="text-foreground">{query}</span>”</span>}
     </div>
   )
 }
@@ -382,7 +397,7 @@ export function CommandGroup({ heading, className, children, style, ...props }: 
         {...props}
       >
         {heading && (
-          <div id={`${id}-heading`} aria-hidden className="px-2.5 pt-1.5 pb-1 text-[11px] font-medium tracking-wider text-muted-foreground uppercase">
+          <div id={`${id}-heading`} aria-hidden className="px-2.5 pt-1.5 pb-1 text-[11px] font-semibold tracking-[0.06em] text-muted-foreground/80 uppercase">
             {heading}
           </div>
         )}
@@ -477,9 +492,10 @@ export function CommandItem({
       onPointerMove={() => !disabled && store.setActive(id)}
       onClick={() => !disabled && onSelectRef.current?.(text)}
       className={cn(
-        "group/item relative flex min-h-9 cursor-pointer items-center gap-2.5 rounded-lg px-2.5 py-1.5 text-sm outline-none select-none",
+        "group/item relative flex min-h-9 cursor-pointer items-center gap-2.5 rounded-lg px-2.5 py-1.5 text-sm font-medium text-foreground/85 outline-none select-none",
         "transition-colors duration-100 data-[active]:bg-accent data-[active]:text-accent-foreground",
-        "aria-disabled:pointer-events-none aria-disabled:opacity-50",
+        "before:absolute before:inset-y-2 before:left-0 before:w-[3px] before:rounded-full before:bg-brand before:opacity-0 before:shadow-[0_0_8px_var(--brand)] before:transition-opacity before:duration-150 data-[active]:before:opacity-100",
+        "aria-disabled:pointer-events-none aria-disabled:opacity-45",
         "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
         className
       )}

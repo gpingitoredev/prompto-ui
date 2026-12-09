@@ -8,10 +8,10 @@ export default function TimelineDemo() {
       <div className="rounded-2xl bg-card p-6 shadow-[0_0_0_1px_var(--border),0_1px_2px_rgb(0_0_0/0.04),0_12px_32px_-16px_rgb(0_0_0/0.12)] dark:shadow-[0_0_0_1px_var(--border),inset_0_1px_0_rgb(255_255_255/0.05)]">
         <div className="mb-6 flex items-start justify-between gap-4">
           <div>
-            <h3 className="font-display font-semibold tracking-[-0.02em]">Stato dell'ordine</h3>
+            <h3 className="font-display text-[17px] font-semibold tracking-[-0.02em]">Stato dell'ordine</h3>
             <p className="mt-0.5 font-mono text-xs text-muted-foreground">#PRM-20481</p>
           </div>
-          <Badge variant="secondary">Consegna prevista: ven 12 dic</Badge>
+          <Badge pulse>Consegna ven 12 dic</Badge>
         </div>
         <Timeline>
           <TimelineItem
@@ -48,7 +48,7 @@ export default function TimelineDemo() {
       </div>
 
       <div className="rounded-2xl bg-card p-6 shadow-[0_0_0_1px_var(--border),0_1px_2px_rgb(0_0_0/0.04),0_12px_32px_-16px_rgb(0_0_0/0.12)] dark:shadow-[0_0_0_1px_var(--border),inset_0_1px_0_rgb(255_255_255/0.05)]">
-        <h3 className="mb-6 font-display font-semibold tracking-[-0.02em]">Attività recente</h3>
+        <h3 className="mb-6 font-display text-[17px] font-semibold tracking-[-0.02em]">Attività recente</h3>
         <Timeline>
           <TimelineItem title="Giulia ha approvato il preventivo" date="2 min fa" />
           <TimelineItem status="current" title="Revisione del design" date="1 h fa" description="In attesa di feedback da Marco." />

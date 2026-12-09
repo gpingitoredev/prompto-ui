@@ -1,6 +1,7 @@
 import * as React from "react"
 import {
   CircleAlert,
+  CircleCheck,
   CloudUpload,
   File as FileIcon,
   FileArchive,
@@ -193,13 +194,30 @@ export function FileDropzone({
           handleFiles(e.dataTransfer.files)
         }}
         className={cn(
-          "group relative flex cursor-pointer flex-col items-center justify-center gap-3 overflow-hidden rounded-2xl border-[1.5px] border-dashed border-foreground/15 bg-muted/45 px-6 py-10 text-center outline-none transition-[border-color,background-color,box-shadow] duration-200",
-          "hover:border-brand/40 hover:bg-muted/70 dark:border-foreground/20 dark:bg-input/15 dark:hover:bg-input/25",
-          "focus-visible:border-brand focus-visible:bg-background focus-visible:ring-4 focus-visible:ring-brand/20",
-          "data-dragging:border-brand data-dragging:bg-brand/[0.06] data-dragging:ring-4 data-dragging:ring-brand/15 dark:data-dragging:bg-brand/10",
+          "group relative isolate flex cursor-pointer flex-col items-center justify-center gap-3.5 overflow-hidden rounded-2xl bg-muted/45 px-6 py-10 text-center outline-none transition-[background-color,box-shadow] duration-200 ease-out",
+          "hover:bg-muted/70 dark:bg-input/15 dark:hover:bg-input/25",
+          "focus-visible:bg-background focus-visible:ring-4 focus-visible:ring-brand/20 dark:focus-visible:bg-input/15",
+          "data-dragging:bg-brand/[0.05] data-dragging:ring-4 data-dragging:ring-brand/15 dark:data-dragging:bg-brand/10",
+          // Alone di luce violet che sale dal basso durante il trascinamento
+          "before:absolute before:inset-0 before:-z-10 before:bg-[radial-gradient(120%_90%_at_50%_120%,color-mix(in_oklch,var(--brand)_22%,transparent),transparent_70%)] before:opacity-0 before:transition-opacity before:duration-300 data-dragging:before:opacity-100",
           disabled && "pointer-events-none cursor-not-allowed opacity-50"
         )}
       >
+        {/* Bordo tratteggiato disegnato in SVG: curve morbide e "formiche in marcia" durante il trascinamento */}
+        <svg aria-hidden className="pointer-events-none absolute inset-0 size-full overflow-visible text-foreground/15 transition-colors duration-200 group-hover:text-brand/45 group-focus-visible:text-brand group-data-dragging:text-brand dark:text-foreground/20">
+          <rect
+            width="100%"
+            height="100%"
+            rx="16"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="3"
+            strokeDasharray="7 7"
+            strokeLinecap="round"
+            className="motion-safe:group-data-dragging:animate-[prompto-dropzone-march_600ms_linear_infinite]"
+          />
+        </svg>
+        <style href="prompto-file-dropzone" precedence="prompto">{`@keyframes prompto-dropzone-march{to{stroke-dashoffset:-14}}@keyframes prompto-dropzone-shine{from{transform:translateX(-100%)}to{transform:translateX(250%)}}`}</style>
         <div
           aria-hidden
           className={cn(
@@ -208,10 +226,10 @@ export function FileDropzone({
             "group-data-dragging:shadow-[0_0_0_1px_color-mix(in_oklch,var(--brand)_40%,transparent),0_8px_24px_-8px_var(--brand)]"
           )}
         >
-          <CloudUpload className="size-5" />
+          <CloudUpload className="size-5 transition-transform duration-300 ease-out motion-safe:group-data-dragging:-translate-y-0.5" />
         </div>
         <div className="grid gap-1">
-          <p className="text-sm font-semibold">
+          <p className="font-display text-[15px] font-semibold tracking-[-0.01em]">
             {title ?? (
               <>
                 <span className="group-data-dragging:hidden">
@@ -244,7 +262,7 @@ export function FileDropzone({
       <div id={errId} aria-live="polite">
         {rejections.length > 0 && (
           <div className="flex items-start gap-2.5 rounded-xl bg-destructive/[0.06] px-3.5 py-2.5 text-sm ring-1 ring-inset ring-destructive/20 motion-safe:animate-in dark:bg-destructive/10">
-            <CircleAlert className="mt-0.5 size-4 shrink-0 text-destructive" />
+            <CircleAlert aria-hidden className="mt-0.5 size-4 shrink-0 text-destructive" />
             <ul className="grid flex-1 gap-1">
               {rejections.map((r, i) => (
                 <li key={i} className="min-w-0">
@@ -259,7 +277,7 @@ export function FileDropzone({
               onClick={() => setRejections([])}
               className="-m-1 cursor-pointer rounded-lg p-1 text-muted-foreground outline-none transition-colors duration-150 hover:bg-destructive/10 hover:text-foreground focus-visible:ring-4 focus-visible:ring-brand/25"
             >
-              <X className="size-3.5" />
+              <X aria-hidden className="size-3.5" />
             </button>
           </div>
         )}
@@ -319,7 +337,7 @@ export function FileItem({ file, progress = 0, status = "idle", error, preview =
           status === "error" && "bg-destructive/10 text-destructive ring-destructive/20"
         )}
       >
-        {url ? <img src={url} alt="" className="size-full object-cover" /> : <Icon className="size-[18px]" />}
+        {url ? <img src={url} alt="" className="size-full object-cover" /> : <Icon aria-hidden className="size-[18px]" />}
       </div>
 
       <div className="grid min-w-0 flex-1 gap-1">
@@ -327,7 +345,7 @@ export function FileItem({ file, progress = 0, status = "idle", error, preview =
           <p className="truncate text-sm font-semibold" title={file.name}>
             {file.name}
           </p>
-          {status === "uploading" && <span className="shrink-0 font-mono text-xs text-muted-foreground tabular-nums">{pct}%</span>}
+          {status === "uploading" && <span className="shrink-0 text-xs font-semibold text-brand tabular-nums">{pct}%</span>}
         </div>
         {status === "uploading" ? (
           <div
@@ -338,12 +356,23 @@ export function FileItem({ file, progress = 0, status = "idle", error, preview =
             aria-valuenow={pct}
             className="h-1.5 overflow-hidden rounded-full bg-muted shadow-[inset_0_0_0_1px_var(--border)] dark:bg-input/50"
           >
-            <div className="h-full rounded-full bg-brand bg-[linear-gradient(to_bottom,rgb(255_255_255/0.2),transparent)] transition-[width] duration-300 ease-out motion-reduce:transition-none" style={{ width: `${pct}%` }} />
+            <div
+              className="relative h-full overflow-hidden rounded-full bg-brand bg-[linear-gradient(to_bottom,rgb(255_255_255/0.2),transparent)] shadow-[0_0_8px_-1px_var(--brand)] transition-[width] duration-300 ease-out motion-reduce:transition-none"
+              style={{ width: `${pct}%` }}
+            >
+              <span className="absolute inset-y-0 left-0 w-1/2 bg-[linear-gradient(90deg,transparent,rgb(255_255_255/0.45),transparent)] motion-safe:animate-[prompto-dropzone-shine_1.4s_ease-in-out_infinite] motion-reduce:hidden" />
+            </div>
           </div>
         ) : (
-          <p className={cn("truncate text-xs text-muted-foreground", status === "error" && "text-destructive")}>
-            {status === "error" ? (error ?? "Caricamento non riuscito") : formatBytes(file.size)}
-            {status === "done" && <span className="font-medium text-success"> · Caricato</span>}
+          <p className={cn("flex min-w-0 items-center gap-1.5 text-xs text-muted-foreground tabular-nums", status === "error" && "font-medium text-destructive")}>
+            <span className={status === "error" ? "min-w-0 text-pretty" : "truncate"}>{status === "error" ? (error ?? "Caricamento non riuscito") : formatBytes(file.size)}</span>
+            {status === "done" && (
+              <span className="inline-flex shrink-0 items-center gap-1 font-semibold text-success">
+                <span aria-hidden>·</span>
+                <CircleCheck aria-hidden className="size-3.5" />
+                Caricato
+              </span>
+            )}
           </p>
         )}
       </div>
@@ -354,9 +383,9 @@ export function FileItem({ file, progress = 0, status = "idle", error, preview =
             type="button"
             onClick={onRetry}
             aria-label={`Riprova il caricamento di ${file.name}`}
-            className="flex size-7 cursor-pointer items-center justify-center rounded-lg text-muted-foreground outline-none transition-[color,background-color,transform] duration-150 hover:bg-accent hover:text-foreground focus-visible:ring-4 focus-visible:ring-brand/25 motion-safe:active:scale-[0.97]"
+            className="flex size-7 cursor-pointer items-center justify-center rounded-[8px] text-muted-foreground outline-none transition-[color,background-color,transform] duration-150 hover:bg-accent hover:text-foreground focus-visible:ring-4 focus-visible:ring-brand/25 motion-safe:active:scale-[0.92]"
           >
-            <RotateCw className="size-3.5" />
+            <RotateCw aria-hidden className="size-3.5" />
           </button>
         )}
         {onRemove && (
@@ -364,9 +393,9 @@ export function FileItem({ file, progress = 0, status = "idle", error, preview =
             type="button"
             onClick={onRemove}
             aria-label={status === "uploading" ? `Annulla il caricamento di ${file.name}` : `Rimuovi ${file.name}`}
-            className="flex size-7 cursor-pointer items-center justify-center rounded-lg text-muted-foreground outline-none transition-[color,background-color,transform] duration-150 hover:bg-accent hover:text-foreground focus-visible:ring-4 focus-visible:ring-brand/25 motion-safe:active:scale-[0.97]"
+            className="flex size-7 cursor-pointer items-center justify-center rounded-[8px] text-muted-foreground outline-none transition-[color,background-color,transform] duration-150 hover:bg-accent hover:text-foreground focus-visible:ring-4 focus-visible:ring-brand/25 motion-safe:active:scale-[0.92]"
           >
-            <X className="size-3.5" />
+            <X aria-hidden className="size-3.5" />
           </button>
         )}
       </div>

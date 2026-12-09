@@ -27,12 +27,14 @@ const MONTHS = ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "
 const DAYS = ["lun", "", "mer", "", "ven", "", ""]
 
 const levelClass = [
-  "bg-muted/80 dark:bg-input/40",
-  "bg-brand/20 dark:bg-brand/25",
-  "bg-brand/45 dark:bg-brand/50",
-  "bg-brand/70 dark:bg-brand/75",
-  "bg-brand",
+  "bg-muted/80 shadow-[inset_0_0_0_1px_rgb(0_0_0/0.035)] dark:bg-input/35 dark:shadow-[inset_0_0_0_1px_rgb(255_255_255/0.03)]",
+  "bg-brand/20 shadow-[inset_0_0_0_1px_color-mix(in_oklch,var(--brand)_14%,transparent)] dark:bg-brand/25",
+  "bg-brand/45 shadow-[inset_0_0_0_1px_color-mix(in_oklch,var(--brand)_20%,transparent)] dark:bg-brand/50",
+  "bg-brand/75 shadow-[inset_0_1px_0_rgb(255_255_255/0.18)] dark:bg-brand/75",
+  "bg-brand shadow-[inset_0_1px_0_rgb(255_255_255/0.25),0_0_8px_-1px_color-mix(in_oklch,var(--brand)_55%,transparent)]",
 ] as const
+
+const keyframes = `@keyframes prompto-heatmap-in{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}@keyframes prompto-heatmap-tip{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}`
 
 const dateFmt = new Intl.DateTimeFormat("it-IT", { weekday: "long", day: "numeric", month: "long", year: "numeric" })
 const numFmt = new Intl.NumberFormat("it-IT")
@@ -57,7 +59,7 @@ const defaultLevel = (count: number, max: number) => {
 }
 const defaultFormat = (n: number) => (n === 0 ? "Nessun contributo" : n === 1 ? "1 contributo" : `${numFmt.format(n)} contributi`)
 
-const CELL = 12
+const CELL = 10
 const GAP = 3
 
 export function ContributionHeatmap({
@@ -137,15 +139,18 @@ export function ContributionHeatmap({
   const tipDay = tip ? days[byKey.get(tip.key) ?? -1] : null
 
   return (
-    <div ref={wrapRef} data-slot="contribution-heatmap" className={cn("relative w-full", className)} {...props}>
+    <div ref={wrapRef} data-slot="contribution-heatmap" className={cn("relative w-full min-w-0", className)} {...props}>
+      <style href="prompto-contribution-heatmap" precedence="prompto">
+        {keyframes}
+      </style>
       {showTotal && (
-        <p className="mb-3 text-sm text-muted-foreground">
-          <span className="font-semibold text-foreground tabular-nums">{numFmt.format(total)}</span> {total === 1 ? "contributo" : "contributi"}{" "}
-          nell'ultimo anno
+        <p className="mb-4 flex items-baseline gap-1.5 text-sm text-muted-foreground">
+          <span className="font-display text-xl font-semibold tracking-[-0.02em] text-foreground tabular-nums">{numFmt.format(total)}</span>
+          {total === 1 ? "contributo" : "contributi"} nell'ultimo anno
         </p>
       )}
 
-      <div className="overflow-x-auto pb-1" onScroll={() => setTip(null)}>
+      <div className="w-full min-w-0 overflow-x-auto pb-1" onScroll={() => setTip(null)}>
         <div className="inline-grid grid-cols-[auto_1fr] gap-x-2">
           <span />
           <div className="relative h-5 text-[11px] text-muted-foreground" style={{ width: columns * (CELL + GAP) - GAP }} aria-hidden>
@@ -172,7 +177,7 @@ export function ContributionHeatmap({
             style={{ gridTemplateRows: `repeat(7, ${CELL}px)`, gridAutoColumns: `${CELL}px`, gap: GAP }}
             onMouseLeave={() => setTip(null)}
           >
-            {days.map((d) => {
+            {days.map((d, i) => {
               if (d.future) return <span key={d.key} aria-hidden />
               const level = getLevel(d.count, max)
               const label = `${formatCount(d.count)}, ${dateFmt.format(d.date)}`
@@ -191,6 +196,7 @@ export function ContributionHeatmap({
                     showTip(d.key, e.currentTarget)
                   }}
                   onBlur={() => setTip(null)}
+                  style={{ animationDelay: `${Math.floor(i / 7) * 9}ms` }}
                   onKeyDown={(e) => {
                     const map: Record<string, number> = { ArrowUp: -1, ArrowDown: 1, ArrowLeft: -7, ArrowRight: 7 }
                     if (e.key in map) {
@@ -204,10 +210,10 @@ export function ContributionHeatmap({
                     }
                   }}
                   className={cn(
-                    "rounded-[4px] outline-none transition-[transform,box-shadow] duration-150 motion-reduce:transition-none",
-                    "shadow-[inset_0_0_0_1px_rgb(0_0_0/0.04)] dark:shadow-[inset_0_0_0_1px_rgb(255_255_255/0.03)]",
-                    "hover:ring-2 hover:ring-brand/30 motion-safe:hover:scale-125",
-                    "focus-visible:ring-4 focus-visible:ring-brand/30",
+                    "cursor-pointer rounded-[3px] outline-none transition-[transform,box-shadow] duration-150 ease-out motion-reduce:transition-none",
+                    "motion-safe:animate-[prompto-heatmap-in_320ms_cubic-bezier(0.2,0.8,0.2,1)_both]",
+                    "hover:ring-2 hover:ring-brand/35 motion-safe:hover:scale-125",
+                    "focus-visible:z-10 focus-visible:ring-4 focus-visible:ring-brand/35 motion-safe:focus-visible:scale-125",
                     levelClass[level]
                   )}
                 />
@@ -221,7 +227,7 @@ export function ContributionHeatmap({
         <div className="mt-3 flex items-center justify-end gap-1.5 text-[11px] text-muted-foreground" aria-hidden>
           <span className="mr-1">Meno</span>
           {levelClass.map((c, i) => (
-            <span key={i} className={cn("size-3 rounded-[4px]", c)} />
+            <span key={i} className={cn("size-2.5 rounded-[3px]", c, i === 4 && "shadow-[inset_0_1px_0_rgb(255_255_255/0.25)]")} />
           ))}
           <span className="ml-1">Più</span>
         </div>
@@ -230,11 +236,11 @@ export function ContributionHeatmap({
       {tip && tipDay && (
         <div
           role="presentation"
-          className="pointer-events-none absolute z-10 -translate-x-1/2 -translate-y-full pb-2 motion-safe:animate-fade"
+          className="pointer-events-none absolute z-10 -translate-x-1/2 -translate-y-full pb-2 motion-safe:animate-[prompto-heatmap-tip_140ms_ease-out]"
           style={{ left: tip.x, top: tip.y }}
         >
-          <div className="rounded-lg bg-primary px-2.5 py-1.5 text-center text-xs whitespace-nowrap text-primary-foreground shadow-[inset_0_1px_0_rgb(255_255_255/0.12),0_1px_2px_rgb(0_0_0/0.18),0_6px_16px_-6px_rgb(0_0_0/0.3)] dark:shadow-[inset_0_1px_0_rgb(255_255_255/0.5),0_6px_16px_-6px_rgb(0_0_0/0.5)]">
-            <span className="font-semibold">{formatCount(tipDay.count)}</span>
+          <div className="relative rounded-lg bg-primary px-2.5 py-1.5 text-center text-xs whitespace-nowrap after:absolute after:top-full after:left-1/2 after:-translate-x-1/2 after:border-4 after:border-transparent after:border-t-primary text-primary-foreground shadow-[inset_0_1px_0_rgb(255_255_255/0.12),0_1px_2px_rgb(0_0_0/0.18),0_6px_16px_-6px_rgb(0_0_0/0.3)] dark:shadow-[inset_0_1px_0_rgb(255_255_255/0.5),0_6px_16px_-6px_rgb(0_0_0/0.5)]">
+            <span className="font-semibold tabular-nums">{formatCount(tipDay.count)}</span>
             <span className="block text-[11px] opacity-70 first-letter:uppercase">{dateFmt.format(tipDay.date)}</span>
           </div>
         </div>

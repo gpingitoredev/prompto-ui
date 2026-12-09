@@ -55,6 +55,9 @@ export function SpotlightCard({
       className={cn(
         "group/spotlight relative isolate flex flex-col gap-6 rounded-2xl bg-card py-6 text-card-foreground",
         "shadow-[0_0_0_1px_var(--border),0_1px_2px_rgb(0_0_0/0.04),0_12px_32px_-16px_rgb(0_0_0/0.12)] dark:shadow-[0_0_0_1px_var(--border),inset_0_1px_0_rgb(255_255_255/0.05)]",
+        "transition-shadow duration-300 hover:shadow-[0_0_0_1px_var(--border),0_2px_4px_rgb(0_0_0/0.04),0_20px_44px_-18px_color-mix(in_oklch,var(--brand)_35%,rgb(0_0_0/0.2))]",
+        // filo di luce sul bordo superiore
+        "before:pointer-events-none before:absolute before:inset-x-6 before:top-0 before:h-px before:bg-[linear-gradient(to_right,transparent,rgb(255_255_255/0.9),transparent)] dark:before:bg-[linear-gradient(to_right,transparent,rgb(255_255_255/0.14),transparent)]",
         className
       )}
       {...props}

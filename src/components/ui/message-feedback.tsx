@@ -147,9 +147,11 @@ export function MessageFeedback({ value: valueProp, defaultValue = null, onValue
         aria-controls={r === "down" && phase === "form" ? `${id}-form` : undefined}
         onClick={() => rate(r)}
         className={cn(
-          "inline-flex size-8 cursor-pointer items-center justify-center rounded-[9px] outline-none transition-[background-color,color] duration-150",
-          "focus-visible:ring-4 focus-visible:ring-brand/20 motion-safe:active:scale-90",
-          on ? "bg-brand/10 text-brand dark:bg-brand/20" : "text-muted-foreground hover:bg-accent hover:text-foreground"
+          "inline-flex size-8 cursor-pointer items-center justify-center rounded-full outline-none transition-[background-color,color,box-shadow,transform] duration-150 ease-[cubic-bezier(.2,.8,.2,1)]",
+          "focus-visible:ring-4 focus-visible:ring-brand/25 motion-safe:active:scale-90",
+          on
+            ? "bg-brand/10 text-brand shadow-[inset_0_0_0_1px_color-mix(in_oklch,var(--brand)_28%,transparent),0_4px_12px_-6px_var(--brand)] dark:bg-brand/20"
+            : "text-muted-foreground hover:bg-card hover:text-foreground hover:shadow-[0_0_0_1px_var(--border),0_1px_2px_rgb(0_0_0/0.06)] dark:hover:bg-accent dark:hover:shadow-none"
         )}
       >
         <Icon
@@ -166,7 +168,7 @@ export function MessageFeedback({ value: valueProp, defaultValue = null, onValue
       <style href="prompto-message-feedback" precedence="prompto">
         {CSS}
       </style>
-      <div className="flex items-center gap-0.5">
+      <div className="flex items-center gap-1">
         {thumb("up")}
         {thumb("down")}
         <span role="status" aria-live="polite" className={cn("ml-1.5 text-xs text-muted-foreground transition-opacity duration-300", phase === "thanks" && value === "up" ? "opacity-100" : "opacity-0")}>
@@ -195,20 +197,20 @@ export function MessageFeedback({ value: valueProp, defaultValue = null, onValue
                     close()
                   }
                 }}
-                className="relative rounded-2xl bg-card p-4 shadow-[0_0_0_1px_var(--border),0_1px_2px_rgb(0_0_0/0.04),0_12px_32px_-16px_rgb(0_0_0/0.14)] dark:shadow-[0_0_0_1px_var(--border),inset_0_1px_0_rgb(255_255_255/0.04)]"
+                className="relative overflow-hidden rounded-2xl bg-card p-4 shadow-[0_0_0_1px_var(--border),0_1px_2px_rgb(0_0_0/0.04),0_12px_32px_-16px_rgb(0_0_0/0.14)] before:pointer-events-none before:absolute before:inset-x-6 before:top-0 before:h-px before:bg-[linear-gradient(90deg,transparent,color-mix(in_oklch,var(--brand)_45%,transparent),transparent)] dark:shadow-[0_0_0_1px_var(--border),inset_0_1px_0_rgb(255_255_255/0.05)]"
               >
                 <button
                   type="button"
                   aria-label={labels.close}
                   onClick={close}
-                  className="absolute top-3 right-3 inline-flex size-7 cursor-pointer items-center justify-center rounded-lg text-muted-foreground outline-none hover:bg-accent hover:text-foreground focus-visible:ring-4 focus-visible:ring-brand/20"
+                  className="absolute top-3 right-3 inline-flex size-7 cursor-pointer items-center justify-center rounded-full text-muted-foreground outline-none transition-[background-color,color,transform] duration-150 hover:bg-accent hover:text-foreground focus-visible:ring-4 focus-visible:ring-brand/25 motion-safe:active:scale-90"
                 >
                   <X className="size-4" />
                 </button>
-                <h4 id={`${id}-title`} className="pr-8 font-display text-sm font-semibold tracking-[-0.02em]">
+                <h4 id={`${id}-title`} className="pr-8 font-display text-[15px] leading-tight font-semibold tracking-[-0.02em]">
                   {labels.formTitle}
                 </h4>
-                <p className="mt-0.5 text-xs text-muted-foreground">{labels.formDescription}</p>
+                <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{labels.formDescription}</p>
                 <div className="mt-3 flex flex-wrap gap-1.5">
                   {reasons.map((r) => {
                     const on = picked.includes(r.id)
@@ -220,10 +222,10 @@ export function MessageFeedback({ value: valueProp, defaultValue = null, onValue
                         onClick={() => setPicked((p) => (on ? p.filter((x) => x !== r.id) : [...p, r.id]))}
                         className={cn(
                           "inline-flex h-7 cursor-pointer items-center gap-1 rounded-full px-3 text-xs font-medium outline-none select-none",
-                          "transition-[background-color,color,box-shadow,transform] duration-150 motion-safe:active:scale-95 focus-visible:ring-4 focus-visible:ring-brand/20",
+                          "transition-[background-color,color,box-shadow,transform] duration-150 ease-out motion-safe:active:scale-95 focus-visible:ring-4 focus-visible:ring-brand/25",
                           on
                             ? "bg-brand/10 text-brand shadow-[inset_0_0_0_1px_color-mix(in_oklch,var(--brand)_35%,transparent)] dark:bg-brand/20"
-                            : "bg-muted/60 text-foreground/80 shadow-[inset_0_0_0_1px_var(--border)] hover:bg-accent dark:bg-input/25"
+                            : "bg-muted/55 text-foreground/80 shadow-[inset_0_0_0_1px_var(--border)] hover:bg-muted hover:text-foreground dark:bg-input/25 dark:hover:bg-input/40"
                         )}
                       >
                         <Check className={cn("-ml-0.5 size-3 transition-[width,opacity] duration-150", on ? "w-3 opacity-100" : "w-0 opacity-0")} aria-hidden />
@@ -244,13 +246,17 @@ export function MessageFeedback({ value: valueProp, defaultValue = null, onValue
                     if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) submit()
                   }}
                   placeholder={labels.commentPlaceholder}
-                  className="w-full resize-none rounded-xl border-0 bg-muted/55 px-3 py-2 text-sm shadow-[inset_0_0_0_1px_var(--border)] outline-none transition-[background-color,box-shadow] duration-150 placeholder:text-muted-foreground hover:bg-muted/80 focus-visible:bg-background focus-visible:shadow-[inset_0_0_0_1px_var(--brand),0_0_0_4px_color-mix(in_oklch,var(--brand)_18%,transparent)] dark:bg-input/25"
+                  className="w-full resize-none rounded-[10px] border-0 bg-muted/55 px-3 py-2 text-sm leading-relaxed shadow-[inset_0_0_0_1px_var(--border)] outline-none transition-[background-color,box-shadow] duration-150 placeholder:text-muted-foreground hover:bg-muted/80 focus-visible:bg-background focus-visible:shadow-[inset_0_0_0_1px_var(--brand),0_0_0_4px_color-mix(in_oklch,var(--brand)_18%,transparent)] dark:bg-input/25 dark:shadow-[inset_0_0_0_1px_var(--input)] dark:hover:bg-input/35 dark:focus-visible:bg-input/15 dark:focus-visible:shadow-[inset_0_0_0_1px_var(--brand),0_0_0_4px_color-mix(in_oklch,var(--brand)_22%,transparent)]"
                 />
-                <div className="mt-3 flex justify-end gap-2">
+                <div className="mt-3 flex items-center justify-end gap-2">
+                  <span className="mr-auto hidden text-[11px] text-muted-foreground sm:inline">
+                    <kbd className="rounded-[5px] bg-muted px-1 py-px font-mono text-[10px] shadow-[inset_0_0_0_1px_var(--border)]">⌘</kbd>{" "}
+                    <kbd className="rounded-[5px] bg-muted px-1 py-px font-mono text-[10px] shadow-[inset_0_0_0_1px_var(--border)]">↵</kbd>
+                  </span>
                   <button
                     type="button"
                     onClick={close}
-                    className="inline-flex h-8 cursor-pointer items-center rounded-[9px] px-3 text-[13px] font-semibold text-foreground/80 outline-none hover:bg-accent focus-visible:ring-4 focus-visible:ring-brand/20"
+                    className="inline-flex h-8 cursor-pointer items-center rounded-[9px] px-3 text-[13px] font-semibold text-foreground/80 outline-none transition-[background-color,transform] duration-150 hover:bg-accent focus-visible:ring-4 focus-visible:ring-brand/25 motion-safe:active:scale-[0.97]"
                   >
                     {labels.cancel}
                   </button>
@@ -258,7 +264,7 @@ export function MessageFeedback({ value: valueProp, defaultValue = null, onValue
                     type="button"
                     onClick={submit}
                     disabled={!picked.length && !comment.trim()}
-                    className="inline-flex h-8 cursor-pointer items-center rounded-[9px] bg-primary bg-[linear-gradient(to_bottom,rgb(255_255_255/0.14),transparent_60%)] px-3 text-[13px] font-semibold text-primary-foreground shadow-[inset_0_1px_0_rgb(255_255_255/0.16),0_1px_2px_rgb(0_0_0/0.18)] outline-none transition-[opacity,transform] duration-150 focus-visible:ring-4 focus-visible:ring-brand/25 disabled:cursor-not-allowed disabled:opacity-45 motion-safe:active:scale-[0.97]"
+                    className="inline-flex h-8 cursor-pointer items-center rounded-[9px] bg-primary bg-[linear-gradient(to_bottom,rgb(255_255_255/0.14),transparent_60%)] px-3 text-[13px] font-semibold text-primary-foreground shadow-[inset_0_1px_0_rgb(255_255_255/0.16),0_1px_2px_rgb(0_0_0/0.18),0_4px_12px_-4px_rgb(0_0_0/0.22)] outline-none transition-[opacity,transform] duration-150 dark:shadow-[inset_0_1px_0_rgb(255_255_255/0.5),0_1px_2px_rgb(0_0_0/0.4)] focus-visible:ring-4 focus-visible:ring-brand/25 disabled:cursor-not-allowed disabled:opacity-45 motion-safe:active:scale-[0.97]"
                   >
                     {labels.submit}
                   </button>
@@ -279,7 +285,7 @@ function Thanks({ title, detail }: { title: string; detail: string }) {
     return { dx: `${Math.cos(a) * 22}px`, dy: `${Math.sin(a) * 22}px` }
   })
   return (
-    <div role="status" aria-live="polite" className="flex items-center gap-3 rounded-2xl bg-card p-4 shadow-[0_0_0_1px_var(--border),0_12px_32px_-16px_rgb(0_0_0/0.14)] dark:shadow-[0_0_0_1px_var(--border)]">
+    <div role="status" aria-live="polite" className="flex items-center gap-3 rounded-2xl bg-card p-4 shadow-[0_0_0_1px_var(--border),0_1px_2px_rgb(0_0_0/0.04),0_12px_32px_-16px_rgb(0_0_0/0.14)] dark:shadow-[0_0_0_1px_var(--border),inset_0_1px_0_rgb(255_255_255/0.05)]">
       <span aria-hidden className="relative flex size-9 shrink-0 items-center justify-center">
         {sparks.map((s, i) => (
           <span
@@ -295,8 +301,8 @@ function Thanks({ title, detail }: { title: string; detail: string }) {
         </span>
       </span>
       <span className="flex flex-col">
-        <span className="font-display text-sm font-semibold tracking-[-0.02em]">{title}</span>
-        <span className="text-xs text-muted-foreground">{detail}</span>
+        <span className="font-display text-[15px] leading-tight font-semibold tracking-[-0.02em]">{title}</span>
+        <span className="mt-0.5 text-xs leading-relaxed text-muted-foreground">{detail}</span>
       </span>
     </div>
   )

@@ -290,7 +290,31 @@ export interface TooltipContentProps extends React.ComponentProps<"div"> {
   collisionPadding?: number
   /** Mostra la freccia. Default: true. */
   showArrow?: boolean
+  /** `default`: inchiostro scuro. `light`: superficie chiara in rilievo, per contenuti ricchi. `brand`: luce violet per suggerimenti e novità. */
+  variant?: "default" | "light" | "brand"
 }
+
+const tooltipVariants = {
+  default:
+    "bg-primary text-primary-foreground shadow-[inset_0_1px_0_rgb(255_255_255/0.12),0_1px_2px_rgb(0_0_0/0.18),0_6px_16px_-6px_rgb(0_0_0/0.3)] dark:shadow-[inset_0_1px_0_rgb(255_255_255/0.5),0_6px_16px_-6px_rgb(0_0_0/0.5)]",
+  light:
+    "bg-popover text-popover-foreground shadow-[0_0_0_1px_var(--border),0_2px_4px_rgb(0_0_0/0.04),0_10px_24px_-10px_rgb(0_0_0/0.2)] dark:shadow-[0_0_0_1px_var(--border),inset_0_1px_0_rgb(255_255_255/0.06),0_10px_24px_-10px_rgb(0_0_0/0.6)]",
+  brand:
+    "bg-brand bg-[linear-gradient(to_bottom,rgb(255_255_255/0.14),transparent)] text-brand-foreground shadow-[inset_0_1px_0_rgb(255_255_255/0.22),0_1px_2px_rgb(0_0_0/0.12),0_8px_20px_-8px_var(--brand)]",
+} as const
+
+const arrowVariants = {
+  default: "bg-primary",
+  brand: "bg-brand",
+  light: "bg-popover",
+} as const
+
+const lightArrowEdge = {
+  top: "shadow-[1px_1px_0_0_var(--border)]",
+  bottom: "shadow-[-1px_-1px_0_0_var(--border)]",
+  left: "shadow-[1px_-1px_0_0_var(--border)]",
+  right: "shadow-[-1px_1px_0_0_var(--border)]",
+} as const
 
 export function TooltipContent({
   className,
@@ -301,6 +325,7 @@ export function TooltipContent({
   alignOffset = 0,
   collisionPadding = 8,
   showArrow = true,
+  variant = "default",
   style,
   ref,
   ...props
@@ -337,10 +362,13 @@ export function TooltipContent({
       onPointerEnter={ctx.cancel}
       onPointerLeave={() => ctx.scheduleClose()}
       className={cn(
-        "z-50 flex w-fit max-w-xs items-center gap-2 rounded-lg bg-primary px-2.5 py-1.5 text-xs leading-snug font-medium text-balance text-primary-foreground",
-        "shadow-[inset_0_1px_0_rgb(255_255_255/0.12),0_1px_2px_rgb(0_0_0/0.18),0_6px_16px_-6px_rgb(0_0_0/0.3)] dark:shadow-[inset_0_1px_0_rgb(255_255_255/0.5),0_6px_16px_-6px_rgb(0_0_0/0.5)]",
-        "transition-[opacity,scale,translate] duration-150 ease-out motion-reduce:transition-none",
-        "data-[state=closed]:scale-95 data-[state=closed]:opacity-0",
+        "z-50 flex w-fit max-w-xs items-center gap-2 rounded-[9px] px-2.5 py-1.5 text-xs leading-snug font-semibold text-balance",
+        tooltipVariants[variant],
+        variant === "light" &&
+          "rounded-xl px-3 py-2.5 font-medium [&_[data-slot=kbd]]:bg-muted! [&_[data-slot=kbd]]:text-foreground/70! [&_[data-slot=kbd]]:shadow-[inset_0_0_0_1px_var(--border),inset_0_-1px_0_var(--border)]!",
+        variant === "brand" && "[&_[data-slot=kbd]]:bg-white/20! [&_[data-slot=kbd]]:text-brand-foreground!",
+        "transition-[opacity,scale,translate] duration-150 ease-[cubic-bezier(0.2,0.8,0.2,1)] motion-reduce:transition-none",
+        "data-[state=closed]:scale-[0.96] data-[state=closed]:opacity-0",
         "data-[state=closed]:data-[side=bottom]:-translate-y-0.5 data-[state=closed]:data-[side=top]:translate-y-0.5",
         "data-[state=closed]:data-[side=left]:translate-x-0.5 data-[state=closed]:data-[side=right]:-translate-x-0.5",
         className
@@ -353,7 +381,11 @@ export function TooltipContent({
           aria-hidden="true"
           data-slot="tooltip-arrow"
           style={arrowStyle}
-          className="pointer-events-none absolute size-2.5 rotate-45 rounded-[2px] bg-primary"
+          className={cn(
+            "pointer-events-none absolute size-2.5 rotate-45 rounded-[2px]",
+            arrowVariants[variant],
+            variant === "light" && lightArrowEdge[placed]
+          )}
         />
       )}
     </div>,

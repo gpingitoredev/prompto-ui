@@ -1,0 +1,39 @@
+{
+  "name": "sidebar",
+  "title": "Sidebar",
+  "type": "ui",
+  "category": "Navigazione",
+  "description": "Barra laterale per applicazioni: si comprime in una colonna di icone, gruppi con etichette, sotto-menu annidati, contatori, voce attiva in luce violet, card utente e pannello off-canvas su mobile.",
+  "spec": [
+    "API: SidebarProvider (open, defaultOpen, onOpenChange, shortcut \"b\", mobileBreakpoint 768, labels), Sidebar (side, variant sidebar | floating | inset, collapsible icon | offcanvas | none), SidebarTrigger, SidebarRail, SidebarInset, SidebarHeader, SidebarContent, SidebarFooter, SidebarSeparator, SidebarGroup, SidebarGroupLabel, SidebarGroupContent, SidebarMenu, SidebarMenuItem, SidebarMenuButton (asChild, isActive, tooltip, size), SidebarMenuBadge, SidebarMenuChevron, SidebarMenuSub, SidebarMenuSubItem, SidebarMenuSubButton, SidebarUserCard e hook useSidebar()",
+    "Compressione a icone con transizione di larghezza (250 ms, easing morbido): le etichette di gruppo si chiudono, i testi vengono tagliati, i contatori diventano un pallino violet sull'icona e ogni voce mostra il suo tooltip a destra",
+    "Voce attiva in luce violet (bg-brand/10 text-brand) con barretta luminosa a sinistra e aria-current=\"page\"; nei sotto-menu si accende il tratto della guida verticale accanto alla voce attiva",
+    "Sotto-menu annidati con Collapsible e SidebarMenuChevron che ruota; con la barra compressa un clic sulla voce espande la barra e apre il gruppo",
+    "Scorciatoia ⌘B / Ctrl+B (ignorata mentre si scrive), SidebarTrigger con tooltip, aria-expanded, aria-controls e aria-keyshortcuts, SidebarRail cliccabile sul bordo con linea violet al passaggio, annuncio aria-live a ogni cambio di stato",
+    "Mobile: sotto il breakpoint la barra diventa un pannello off-canvas (Sheet) con overlay, trappola del focus ed Esc; scegliere una destinazione chiude il pannello",
+    "Varianti: a filo con bordo, floating (card rounded-2xl in rilievo) e inset (il contenuto principale diventa una card su sfondo bg-sidebar); card utente con avatar, nome ed email che si riduce all'avatar"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "avatar",
+    "button",
+    "kbd",
+    "sheet",
+    "tooltip"
+  ],
+  "new": true,
+  "en": {
+    "description": "Application sidebar: collapses to an icon rail, groups with labels, nested sub-menus, counters, active item in violet light, user card and an off-canvas panel on mobile.",
+    "spec": [
+      "API: SidebarProvider (open, defaultOpen, onOpenChange, shortcut \"b\", mobileBreakpoint 768, labels), Sidebar (side, variant sidebar | floating | inset, collapsible icon | offcanvas | none), SidebarTrigger, SidebarRail, SidebarInset, SidebarHeader, SidebarContent, SidebarFooter, SidebarSeparator, SidebarGroup, SidebarGroupLabel, SidebarGroupContent, SidebarMenu, SidebarMenuItem, SidebarMenuButton (asChild, isActive, tooltip, size), SidebarMenuBadge, SidebarMenuChevron, SidebarMenuSub, SidebarMenuSubItem, SidebarMenuSubButton, SidebarUserCard and useSidebar() hook",
+      "Collapses to icons with a width transition (250 ms, soft easing): group labels close, texts are clipped, counters become a violet dot on the icon and every item shows its tooltip on the right",
+      "Active item in violet light (bg-brand/10 text-brand) with a glowing bar on the left and aria-current=\"page\"; in sub-menus the vertical guide segment next to the active item lights up",
+      "Nested sub-menus with Collapsible and a rotating SidebarMenuChevron; with the bar collapsed, clicking the item expands the bar and opens the group",
+      "⌘B / Ctrl+B shortcut (ignored while typing), SidebarTrigger with tooltip, aria-expanded, aria-controls and aria-keyshortcuts, clickable SidebarRail on the edge with a violet line on hover, aria-live announcement on every state change",
+      "Mobile: below the breakpoint the bar becomes an off-canvas panel (Sheet) with overlay, focus trap and Esc; choosing a destination closes the panel",
+      "Variants: flush with border, floating (raised rounded-2xl card) and inset (the main content becomes a card on a bg-sidebar background); user card with avatar, name and email that shrinks to the avatar"
+    ]
+  }
+}

@@ -12,7 +12,7 @@
     "Entrata dal basso e uscita in dissolvenza con transizioni 300ms cubic-bezier(0.32,0.72,0,1); altezze misurate con ResizeObserver",
     "Auto-chiusura con timer che si mette in pausa su hover, focus e scheda nascosta, e riprende dal tempo rimanente",
     "Icone per variante: success text-success, error text-destructive, warning text-warning, info text-brand, loading spinner",
-    "Stile: rounded-xl border bg-popover shadow-lg p-4, titolo text-sm font-medium, descrizione text-muted-foreground, bottone azione size sm, X visibile su hover/focus",
+    "Stile: rounded-2xl bg-popover con filo di luce e ombre stratificate, icona in un riquadro tinto rounded-[10px] con anello, titolo text-sm font-semibold, descrizione text-muted-foreground, bottone azione size sm, X visibile su hover/focus, filo del tempo rimanente in basso che si ferma con il timer",
     "Accessibilità: regione aria-label=\"Notifiche\" aria-live polite, role=\"status\" (role=\"alert\" per gli errori), bottone chiudi con aria-label"
   ],
   "dependencies": [
@@ -32,7 +32,7 @@
       "Enters from the bottom and exits with a fade using 300ms cubic-bezier(0.32,0.72,0,1) transitions; heights measured with ResizeObserver",
       "Auto-dismiss with a timer that pauses on hover, focus and hidden tab, and resumes from the remaining time",
       "Icons per variant: success text-success, error text-destructive, warning text-warning, info text-brand, loading spinner",
-      "Style: rounded-xl border bg-popover shadow-lg p-4, title text-sm font-medium, description text-muted-foreground, size sm action button, X visible on hover/focus",
+      "Style: rounded-2xl bg-popover with a light line and layered shadows, icon in a tinted rounded-[10px] box with a ring, title text-sm font-semibold, description text-muted-foreground, size sm action button, X visible on hover/focus, remaining-time line at the bottom that pauses with the timer",
       "Accessibility: aria-label=\"Notifiche\" aria-live polite region, role=\"status\" (role=\"alert\" for errors), close button with aria-label"
     ]
   }

@@ -1,6 +1,8 @@
 import * as React from "react"
 import { CircleAlert, CircleCheck, MapPin, TriangleAlert } from "lucide-react"
 import { cn } from "@/lib/utils"
+
+const fieldKeyframes = `@keyframes prompto-field-in{from{opacity:0;transform:translateY(-2px) scale(.96)}to{opacity:1;transform:none}}`
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Select, SelectContent, SelectItem, SelectTrigger } from "@/components/ui/select"
@@ -128,7 +130,28 @@ export function InputIndirizzo({
 
   return (
     <fieldset data-slot="input-indirizzo" disabled={disabled} className={cn("grid min-w-0 gap-4", className)} {...props}>
+      <style href="prompto-field-in" precedence="prompto">
+        {fieldKeyframes}
+      </style>
       <legend className={legend ? "mb-1 font-display text-[15px] font-semibold tracking-[-0.02em]" : "sr-only"}>{legend ?? "Indirizzo"}</legend>
+      {legend && (
+        <div className="-mt-2 flex items-center gap-2.5" aria-hidden="true">
+          <span className="flex h-1 flex-1 gap-1">
+            {(["via", "civico", "cap", "comune", "provincia"] as const).map((k) => (
+              <span
+                key={k}
+                className={cn(
+                  "h-full flex-1 rounded-full transition-colors duration-200 motion-reduce:transition-none",
+                  current[k] && !result.errors[k] ? "bg-brand" : "bg-muted shadow-[inset_0_0_0_1px_var(--border)] dark:bg-input/50"
+                )}
+              />
+            ))}
+          </span>
+          <span className="text-[11px] font-medium text-muted-foreground tabular-nums">
+            {(["via", "civico", "cap", "comune", "provincia"] as const).filter((k) => current[k] && !result.errors[k]).length}/5
+          </span>
+        </div>
+      )}
       <div className="grid grid-cols-12 gap-x-3 gap-y-4">
         <Part className="col-span-12 sm:col-span-9" label="Indirizzo" htmlFor={ids.via} error={errorOf("via")}>
           <Input
@@ -240,16 +263,18 @@ export function InputIndirizzo({
       </div>
 
       {result.warning && (touched.cap || touched.comune || showAllErrors) && (
-        <p role="status" className="flex items-start gap-2 rounded-xl bg-warning/10 px-3.5 py-2.5 text-xs text-foreground ring-1 ring-inset ring-warning/30 motion-safe:animate-in">
+        <p role="status" className="flex items-start gap-2 rounded-xl bg-warning/10 px-3.5 py-2.5 text-xs leading-relaxed text-foreground ring-1 ring-inset ring-warning/30 motion-safe:animate-[prompto-field-in_180ms_cubic-bezier(0.2,0.8,0.2,1)_both]">
           <TriangleAlert aria-hidden="true" className="mt-px size-3.5 shrink-0 text-warning" />
           {result.warning}
         </p>
       )}
       {showSummary && result.valid && !result.warning && (
-        <p role="status" className="flex items-center gap-2.5 rounded-xl bg-card px-3.5 py-2.5 text-sm shadow-[0_0_0_1px_var(--border),0_1px_2px_rgb(0_0_0/0.04),0_8px_24px_-16px_rgb(0_0_0/0.12)] motion-safe:animate-in dark:shadow-[0_0_0_1px_var(--border),inset_0_1px_0_rgb(255_255_255/0.04)]">
-          <MapPin aria-hidden="true" className="size-4 shrink-0 text-brand" />
-          <span className="min-w-0 flex-1 truncate">{formatIndirizzo(current)}</span>
-          <CircleCheck aria-label="Indirizzo completo" className="size-4 shrink-0 text-success" />
+        <p role="status" className="flex items-center gap-3 rounded-xl bg-card px-3 py-2.5 text-sm shadow-[0_0_0_1px_var(--border),0_1px_2px_rgb(0_0_0/0.04),0_8px_24px_-16px_rgb(0_0_0/0.12)] motion-safe:animate-[prompto-field-in_180ms_cubic-bezier(0.2,0.8,0.2,1)_both] dark:shadow-[0_0_0_1px_var(--border),inset_0_1px_0_rgb(255_255_255/0.04)]">
+          <span aria-hidden="true" className="flex size-8 shrink-0 items-center justify-center rounded-[9px] bg-brand/10 text-brand shadow-[inset_0_0_0_1px_color-mix(in_oklch,var(--brand)_20%,transparent)] dark:bg-brand/15">
+            <MapPin className="size-4" />
+          </span>
+          <span className="min-w-0 flex-1 truncate font-medium">{formatIndirizzo(current)}</span>
+          <CircleCheck aria-label="Indirizzo completo" className="size-4 shrink-0 text-[color-mix(in_oklch,var(--success)_85%,var(--foreground))] dark:text-success" />
         </p>
       )}
     </fieldset>
@@ -279,15 +304,15 @@ function Part({
         {(error || ok) && (
           <span aria-hidden="true" className="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2">
             {error ? (
-              <CircleAlert className="size-4 text-destructive motion-safe:animate-in" />
+              <CircleAlert className="size-4 text-destructive motion-safe:animate-[prompto-field-in_180ms_cubic-bezier(0.2,0.8,0.2,1)_both]" />
             ) : (
-              <CircleCheck className="size-4 text-success motion-safe:animate-in" />
+              <CircleCheck className="size-4 text-[color-mix(in_oklch,var(--success)_85%,var(--foreground))] dark:text-success motion-safe:animate-[prompto-field-in_180ms_cubic-bezier(0.2,0.8,0.2,1)_both]" />
             )}
           </span>
         )}
       </div>
       {error && (
-        <p id={`${htmlFor}-err`} className="-mt-0.5 text-xs font-medium text-destructive motion-safe:animate-fade">
+        <p id={`${htmlFor}-err`} className="-mt-0.5 text-xs font-medium text-destructive motion-safe:animate-[prompto-field-in_180ms_cubic-bezier(0.2,0.8,0.2,1)_both]">
           {error}
         </p>
       )}
@@ -385,7 +410,7 @@ function ComuneCombobox({
           id={listId}
           role="listbox"
           aria-label="Comuni suggeriti"
-          className="absolute top-[calc(100%+8px)] z-50 w-full overflow-hidden rounded-xl bg-popover p-1.5 text-popover-foreground shadow-[0_0_0_1px_var(--border),0_2px_4px_rgb(0_0_0/0.04),0_16px_40px_-12px_rgb(0_0_0/0.2)] dark:shadow-[0_0_0_1px_var(--border),inset_0_1px_0_rgb(255_255_255/0.05),0_16px_40px_-12px_rgb(0_0_0/0.6)] motion-safe:animate-in"
+          className="absolute top-[calc(100%+8px)] z-50 w-full overflow-hidden rounded-xl bg-popover p-1.5 text-popover-foreground shadow-[0_0_0_1px_var(--border),0_2px_4px_rgb(0_0_0/0.04),0_16px_40px_-12px_rgb(0_0_0/0.2)] dark:shadow-[0_0_0_1px_var(--border),inset_0_1px_0_rgb(255_255_255/0.05),0_16px_40px_-12px_rgb(0_0_0/0.6)] motion-safe:animate-[prompto-field-in_180ms_cubic-bezier(0.2,0.8,0.2,1)_both]"
         >
           {items.map((c, i) => (
             <div
@@ -400,13 +425,13 @@ function ComuneCombobox({
                 e.preventDefault()
                 pick(c)
               }}
-              className="flex cursor-pointer items-center gap-2 rounded-lg px-2.5 py-1.5 text-sm select-none transition-colors duration-150 data-[active]:bg-accent data-[active]:text-accent-foreground"
+              className="flex cursor-pointer items-center gap-2.5 rounded-lg px-2.5 py-2 text-sm select-none transition-colors duration-150 data-[active]:bg-accent data-[active]:text-accent-foreground"
             >
               <MapPin aria-hidden="true" className="size-3.5 text-brand/70" />
               <span className="flex-1 truncate">
                 <Highlight text={c[0]} query={value} />
               </span>
-              <span className="rounded-full bg-muted px-2 py-0.5 font-mono text-[11px] font-semibold text-muted-foreground ring-1 ring-inset ring-border">{c[1]}</span>
+              <span className="rounded-full bg-muted px-2 py-0.5 font-mono text-[11px] font-semibold text-muted-foreground ring-1 ring-inset ring-border dark:bg-input/40">{c[1]}</span>
             </div>
           ))}
         </div>

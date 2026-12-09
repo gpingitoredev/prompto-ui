@@ -1,0 +1,31 @@
+{
+  "name": "collapsible",
+  "title": "Collapsible",
+  "type": "ui",
+  "category": "Layout",
+  "description": "Regione che si espande e si richiude con una transizione d'altezza fluida, chevron che ruota e variante card con rilievo.",
+  "spec": [
+    "API composabile: Collapsible (open, defaultOpen, onOpenChange, disabled, variant \"plain\" | \"card\"), CollapsibleTrigger (asChild), CollapsibleContent (innerClassName), CollapsibleChevron e hook useCollapsibleState()",
+    "Controllato o non controllato; disabled rende il trigger non interattivo e attenuato",
+    "Animazione d'altezza senza misure in JS con grid-rows 0fr → 1fr, più dissolvenza e leggero scorrimento verticale del contenuto (250 ms, easing morbido), disattivata con prefers-reduced-motion",
+    "CollapsibleChevron: cerchio bg-muted che ruota di 180° all'apertura e diventa bg-brand/10 text-brand, si illumina anche al passaggio del mouse sul trigger",
+    "Variante card: superficie rounded-2xl con anello sottile e ombra stratificata che si intensifica da aperta; in dark mode resta solo il filo di luce",
+    "Accessibilità: trigger con aria-expanded e aria-controls, contenuto role=\"region\" con aria-labelledby; da chiuso il contenuto è inert (niente focus né lettura)",
+    "Trigger rounded-[10px] con hover bg-accent/70, pressione active:scale-[0.99] e focus visibile ring-4 ring-brand/25"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "new": true,
+  "en": {
+    "description": "Region that expands and collapses with a smooth height transition, a rotating chevron and a raised card variant.",
+    "spec": [
+      "Composable API: Collapsible (open, defaultOpen, onOpenChange, disabled, variant \"plain\" | \"card\"), CollapsibleTrigger (asChild), CollapsibleContent (innerClassName), CollapsibleChevron and useCollapsibleState() hook",
+      "Controlled or uncontrolled; disabled makes the trigger non-interactive and dimmed",
+      "Height animation without JS measuring using grid-rows 0fr → 1fr, plus fade and slight vertical slide of the content (250 ms, soft easing), disabled with prefers-reduced-motion",
+      "CollapsibleChevron: bg-muted circle that rotates 180° when open and turns bg-brand/10 text-brand, also lit when hovering the trigger",
+      "Card variant: rounded-2xl surface with a thin ring and layered shadow that deepens when open; in dark mode only the light edge remains",
+      "Accessibility: trigger with aria-expanded and aria-controls, content role=\"region\" with aria-labelledby; when closed the content is inert (no focus or reading)",
+      "rounded-[10px] trigger with hover bg-accent/70, active:scale-[0.99] press and visible focus ring-4 ring-brand/25"
+    ]
+  }
+}

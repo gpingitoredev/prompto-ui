@@ -2,20 +2,22 @@
   "name": "alert",
   "title": "Alert",
   "category": "Feedback",
-  "description": "Messaggio in evidenza con titolo e descrizione.",
+  "description": "Messaggio in evidenza con titolo, descrizione e un filo di luce laterale nel colore della variante.",
   "spec": [
     "Sottocomponenti: Alert, AlertTitle, AlertDescription",
-    "role=\"alert\"",
-    "Prop `variant`: default | destructive | success"
+    "role=\"alert\", data-variant sul contenitore",
+    "Prop `variant`: default | destructive | success | warning",
+    "Titolo in font-display, icona 18px allineata, barra laterale colorata come luce"
   ],
   "type": "ui",
   "dependencies": [],
   "en": {
-    "description": "Highlighted message with title and description.",
+    "description": "Highlighted message with title, description and a side light line in the variant color.",
     "spec": [
       "Subcomponents: Alert, AlertTitle, AlertDescription",
-      "role=\"alert\"",
-      "Prop `variant`: default | destructive | success"
+      "role=\"alert\", data-variant on the container",
+      "Prop `variant`: default | destructive | success | warning",
+      "Title in font-display, aligned 18px icon, colored side bar used as light"
     ]
   }
 }

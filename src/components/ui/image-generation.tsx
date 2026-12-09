@@ -109,14 +109,18 @@ function ImageTile({
       aria-busy={generating || undefined}
       data-status={image.status}
       className={cn(
-        "group/img relative m-0 overflow-hidden bg-muted shadow-[0_0_0_1px_var(--border)] dark:bg-input/30",
+        "group/img @container/img relative m-0 overflow-hidden bg-muted shadow-[0_0_0_1px_var(--border),0_1px_2px_rgb(0_0_0/0.05),0_10px_24px_-14px_rgb(0_0_0/0.25)] dark:bg-input/30 dark:shadow-[0_0_0_1px_var(--border)]",
+        "after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:shadow-[inset_0_1px_0_rgb(255_255_255/0.18),inset_0_0_0_1px_rgb(0_0_0/0.04)]",
         large ? "rounded-2xl" : "rounded-xl"
       )}
       style={{ aspectRatio }}
     >
       {image.status !== "error" && (
         <div
-          className="absolute inset-0 transition-[filter,transform,opacity] duration-500 ease-out motion-reduce:transition-none"
+          className={cn(
+            "absolute inset-0 transition-[filter,transform,opacity] duration-500 ease-out motion-reduce:transition-none",
+            done && "motion-safe:group-hover/img:scale-[1.03]"
+          )}
           style={{
             filter: done ? undefined : `blur(${blur}px) saturate(${0.6 + p * 0.4})`,
             transform: done ? undefined : `scale(${1.12 - p * 0.1})`,
@@ -149,22 +153,30 @@ function ImageTile({
               {pct}%
             </span>
           ) : (
-            <span className="rounded-full bg-black/35 px-2.5 py-1 text-[11.5px] font-semibold backdrop-blur-md">{labels.queued}</span>
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-black/35 px-2.5 py-1 text-[11.5px] font-semibold shadow-[inset_0_1px_0_rgb(255_255_255/0.15)] backdrop-blur-md">
+              <span aria-hidden="true" className="size-1.5 rounded-full bg-white/80 motion-safe:animate-pulse" />
+              {labels.queued}
+            </span>
           )}
           {image.status === "generating" && (
-            <span className="absolute inset-x-3 bottom-3 h-1 overflow-hidden rounded-full bg-white/25 backdrop-blur-sm">
-              <span className="block h-full rounded-full bg-white transition-[width] duration-300 ease-out" style={{ width: `${pct}%` }} />
+            <span className="absolute inset-x-3 bottom-3 h-1 overflow-hidden rounded-full bg-white/25 shadow-[inset_0_1px_1px_rgb(0_0_0/0.15)] backdrop-blur-sm">
+              <span
+                className="block h-full rounded-full bg-[linear-gradient(90deg,oklch(0.86_0.09_290),white)] shadow-[0_0_8px_rgb(255_255_255/0.7)] transition-[width] duration-300 ease-out motion-reduce:transition-none"
+                style={{ width: `${pct}%` }}
+              />
             </span>
           )}
         </div>
       )}
 
       {image.status === "error" && (
-        <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-destructive/[0.06] p-3 text-center text-destructive">
-          <AlertTriangle aria-hidden="true" className="size-5" />
-          <span className="text-[12.5px] font-semibold">{labels.error}</span>
+        <div className="absolute inset-0 flex flex-col items-center justify-center gap-1.5 bg-[repeating-linear-gradient(135deg,transparent_0_8px,color-mix(in_oklch,var(--destructive)_6%,transparent)_8px_9px)] p-2 text-center text-destructive @[14rem]/img:gap-2 @[14rem]/img:p-3">
+          <span className="hidden size-9 items-center justify-center rounded-full bg-destructive/10 ring-1 ring-destructive/20 ring-inset @[14rem]/img:flex">
+            <AlertTriangle aria-hidden="true" className="size-4" />
+          </span>
+          <span className="text-[12px] leading-tight font-semibold @[14rem]/img:text-[12.5px]">{labels.error}</span>
           {onVary && (
-            <button type="button" onClick={() => onVary(image)} className="mt-1 inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-lg bg-card px-2.5 text-[12px] font-semibold text-foreground shadow-[0_0_0_1px_var(--border)] outline-none hover:bg-accent focus-visible:ring-4 focus-visible:ring-brand/25">
+            <button type="button" onClick={() => onVary(image)} className="inline-flex h-7 max-w-full shrink-0 cursor-pointer items-center gap-1.5 rounded-[9px] bg-card px-2 text-[11.5px] font-semibold whitespace-nowrap @[14rem]/img:mt-1 @[14rem]/img:px-2.5 @[14rem]/img:text-[12px] text-foreground shadow-[inset_0_1px_0_rgb(255_255_255/0.7),0_0_0_1px_var(--border),0_1px_2px_rgb(0_0_0/0.06)] outline-none transition-[background-color,transform] duration-150 hover:bg-accent focus-visible:ring-4 focus-visible:ring-brand/25 motion-safe:active:scale-[0.97] dark:bg-input/30 dark:shadow-[0_0_0_1px_var(--input),inset_0_1px_0_rgb(255_255_255/0.05)]">
               <Shuffle aria-hidden="true" className="size-3.5" />
               {labels.vary}
             </button>
@@ -253,10 +265,18 @@ export function ImageGeneration({ images, prompt, aspectRatio = "1 / 1", meta = 
         ))}
       </div>
 
-      <div className="flex items-start gap-2.5 rounded-xl bg-muted/50 px-3 py-2.5 shadow-[inset_0_0_0_1px_var(--border)] dark:bg-input/20">
-        <Sparkles aria-hidden="true" className={cn("mt-0.5 size-4 shrink-0", generating ? "text-brand motion-safe:animate-pulse" : "text-muted-foreground")} />
+      <div className="flex items-start gap-3 rounded-2xl bg-muted/50 p-3 shadow-[inset_0_0_0_1px_var(--border)] dark:bg-input/20">
+        <span
+          aria-hidden="true"
+          className={cn(
+            "flex size-8 shrink-0 items-center justify-center rounded-[10px] ring-1 ring-inset transition-colors duration-300",
+            generating ? "bg-brand/10 text-brand ring-brand/20" : "bg-card text-muted-foreground ring-border dark:bg-input/30"
+          )}
+        >
+          <Sparkles className={cn("size-4", generating && "motion-safe:animate-pulse")} />
+        </span>
         <div className="min-w-0 flex-1">
-          <p className="text-[11px] font-semibold tracking-[0.08em] text-muted-foreground uppercase">
+          <p className="text-[10.5px] font-semibold tracking-[0.09em] text-muted-foreground uppercase">
             {l.prompt}
             {generating && <span className="ml-2 tracking-normal normal-case text-brand tabular-nums">· {l.progress(avg)}</span>}
           </p>
@@ -264,7 +284,7 @@ export function ImageGeneration({ images, prompt, aspectRatio = "1 / 1", meta = 
           {meta.length > 0 && (
             <div className="mt-2 flex flex-wrap gap-1">
               {meta.map((m) => (
-                <span key={m} className="inline-flex h-5 items-center rounded-full bg-card px-2 text-[11px] font-medium text-muted-foreground ring-1 ring-border ring-inset dark:bg-white/5">
+                <span key={m} className="inline-flex h-5 items-center rounded-full bg-card px-2 text-[11px] font-medium text-muted-foreground tabular-nums ring-1 ring-border ring-inset dark:bg-white/5">
                   {m}
                 </span>
               ))}
@@ -277,7 +297,7 @@ export function ImageGeneration({ images, prompt, aspectRatio = "1 / 1", meta = 
           title={l.copyPrompt}
           onClick={() => navigator.clipboard?.writeText(prompt).then(() => setCopied(true), () => {})}
           className={cn(
-            "inline-flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-lg text-muted-foreground outline-none transition-colors hover:bg-accent hover:text-foreground focus-visible:ring-4 focus-visible:ring-brand/25",
+            "inline-flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-lg text-muted-foreground outline-none transition-[background-color,color,transform] duration-150 hover:bg-accent hover:text-foreground focus-visible:ring-4 focus-visible:ring-brand/25 motion-safe:active:scale-[0.92]",
             copied && "text-success hover:text-success"
           )}
         >
@@ -298,7 +318,7 @@ export function ImageGeneration({ images, prompt, aspectRatio = "1 / 1", meta = 
               </div>
               <div className="flex items-center gap-3 px-1 pb-1">
                 <div className="min-w-0 flex-1">
-                  <DialogTitle className="truncate text-[15px]">{zoomedLive.alt}</DialogTitle>
+                  <DialogTitle className="truncate font-display text-[15px] font-semibold tracking-[-0.02em]">{zoomedLive.alt}</DialogTitle>
                   <DialogDescription className="line-clamp-1 text-[13px]">{prompt}</DialogDescription>
                 </div>
                 {onVary && (
@@ -308,7 +328,7 @@ export function ImageGeneration({ images, prompt, aspectRatio = "1 / 1", meta = 
                       onVary(zoomedLive)
                       setZoomed(null)
                     }}
-                    className="inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-[10px] bg-card px-3 text-sm font-semibold shadow-[inset_0_0_0_1px_var(--border),0_1px_2px_rgb(0_0_0/0.05)] outline-none transition-[background-color,transform] hover:bg-accent focus-visible:ring-4 focus-visible:ring-brand/25 motion-safe:active:scale-[0.97] dark:bg-input/20"
+                    className="inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-[10px] bg-card px-3 text-sm font-semibold shadow-[inset_0_0_0_1px_var(--border),inset_0_-1px_0_rgb(0_0_0/0.04),0_1px_2px_rgb(0_0_0/0.05)] outline-none transition-[background-color,transform] duration-150 hover:bg-accent focus-visible:ring-4 focus-visible:ring-brand/25 motion-safe:active:scale-[0.97] dark:bg-input/20 dark:shadow-[inset_0_0_0_1px_var(--input),inset_0_1px_0_rgb(255_255_255/0.04)]"
                   >
                     <Shuffle aria-hidden="true" className="size-4" />
                     {l.vary}
@@ -326,7 +346,7 @@ export function ImageGeneration({ images, prompt, aspectRatio = "1 / 1", meta = 
                         a.click()
                       }
                     }}
-                    className="inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-[10px] bg-primary px-3 text-sm font-semibold text-primary-foreground outline-none bg-[linear-gradient(to_bottom,rgb(255_255_255/0.12),transparent)] shadow-[inset_0_1px_0_rgb(255_255_255/0.15),0_1px_2px_rgb(0_0_0/0.2)] transition-[background-color,transform] hover:bg-primary/92 focus-visible:ring-4 focus-visible:ring-brand/25 motion-safe:active:scale-[0.97]"
+                    className="inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-[10px] bg-primary px-3 text-sm font-semibold text-primary-foreground outline-none bg-[linear-gradient(to_bottom,rgb(255_255_255/0.14),transparent_60%)] shadow-[inset_0_1px_0_rgb(255_255_255/0.16),0_1px_2px_rgb(0_0_0/0.18),0_4px_12px_-4px_rgb(0_0_0/0.22)] transition-[background-color,transform] duration-150 hover:bg-primary/92 focus-visible:ring-4 focus-visible:ring-brand/25 motion-safe:active:scale-[0.97] dark:shadow-[inset_0_1px_0_rgb(255_255_255/0.5),0_1px_2px_rgb(0_0_0/0.4)]"
                   >
                     <Download aria-hidden="true" className="size-4" />
                     {l.download}

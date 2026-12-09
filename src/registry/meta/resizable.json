@@ -1,0 +1,31 @@
+{
+  "name": "resizable",
+  "title": "Resizable",
+  "type": "ui",
+  "category": "Layout",
+  "description": "Gruppi di pannelli ridimensionabili in orizzontale o verticale con maniglie trascinabili, limiti, pannelli collassabili, tastiera e gruppi annidati.",
+  "spec": [
+    "API: ResizablePanelGroup (direction horizontal | vertical, onLayout, autoSaveId), ResizablePanel (defaultSize, minSize, maxSize, collapsible, collapsedSize, onResize, onCollapse), ResizableHandle (withHandle, disabled, keyboardStep)",
+    "Trascinamento con Pointer Events e pointer capture (mouse, touch, penna), aggiornamenti in requestAnimationFrame, supporto RTL; i pannelli che si restringono vengono consumati a cascata rispettando i minimi",
+    "Pannelli collassabili che si chiudono a scatto oltre metà del minimo e si riaprono trascinando; da chiusi sono inert e aria-hidden",
+    "Maniglia role=\"separator\" con aria-valuenow/min/max/valuetext e aria-controls; frecce per ridimensionare (Maiusc per passi doppi), Home/End per i limiti, Invio per aprire/chiudere il pannello collassabile",
+    "Doppio clic sulla maniglia ripristina il layout iniziale con transizione morbida; layout ricordato in localStorage con autoSaveId",
+    "Filo di 1px con area di presa ampia: si accende di brand in hover, durante il trascinamento (con bagliore) e al focus; presa opzionale a pillola con tre punti",
+    "Gruppi annidati indipendenti, pannelli condizionali riproporzionati in automatico, transizioni disattivate durante il drag e con prefers-reduced-motion"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "new": true,
+  "en": {
+    "description": "Horizontal or vertical resizable panel groups with draggable handles, limits, collapsible panels, keyboard support and nested groups.",
+    "spec": [
+      "API: ResizablePanelGroup (direction horizontal | vertical, onLayout, autoSaveId), ResizablePanel (defaultSize, minSize, maxSize, collapsible, collapsedSize, onResize, onCollapse), ResizableHandle (withHandle, disabled, keyboardStep)",
+      "Dragging with Pointer Events and pointer capture (mouse, touch, pen), requestAnimationFrame updates, RTL support; shrinking panels are consumed in cascade while respecting their minimums",
+      "Collapsible panels that snap shut past half of their minimum and reopen by dragging; when collapsed they are inert and aria-hidden",
+      "Handle with role=\"separator\", aria-valuenow/min/max/valuetext and aria-controls; arrows to resize (Shift for double steps), Home/End for the limits, Enter to open/close the collapsible panel",
+      "Double-clicking the handle restores the initial layout with a smooth transition; layout persisted in localStorage with autoSaveId",
+      "1px line with a wide grab area: lights up in brand on hover, while dragging (with glow) and on focus; optional pill grip with three dots",
+      "Independent nested groups, conditional panels re-proportioned automatically, transitions disabled while dragging and with prefers-reduced-motion"
+    ]
+  }
+}

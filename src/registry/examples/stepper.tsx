@@ -32,7 +32,7 @@ export default function StepperDemo() {
           <p className="mt-1 text-sm text-muted-foreground">Bastano tre passaggi per iniziare a collaborare.</p>
         </div>
 
-        <Stepper steps={steps} current={current} onStepClick={setCurrent} />
+        <Stepper steps={steps} current={current} onStepClick={setCurrent} aria-label="Configurazione dello spazio" />
 
         <div className="mt-8 min-h-40">
           {current === 0 && (
@@ -43,7 +43,7 @@ export default function StepperDemo() {
               </div>
               <div className="grid gap-2">
                 <Label htmlFor="stp-url">Indirizzo</Label>
-                <div className="flex h-10 items-center rounded-[10px] text-sm bg-muted/55 shadow-[inset_0_0_0_1px_var(--border)] dark:bg-input/25 dark:shadow-[inset_0_0_0_1px_var(--input)]">
+                <div className="flex h-10 items-center overflow-hidden rounded-[10px] text-sm bg-muted/55 shadow-[inset_0_0_0_1px_var(--border)] dark:bg-input/25 dark:shadow-[inset_0_0_0_1px_var(--input)]">
                   <span className="border-r border-border px-3 text-muted-foreground">prompto.app/</span>
                   <input id="stp-url" readOnly value={slug} className="h-full min-w-0 flex-1 bg-transparent px-3 font-mono text-[13px] outline-none" />
                 </div>
@@ -74,17 +74,17 @@ export default function StepperDemo() {
                   )}
                 >
                   <span className="text-sm font-semibold">{p.name}</span>
-                  <span className="text-sm text-muted-foreground">{p.note}</span>
+                  <span className="text-sm text-muted-foreground tabular-nums">{p.note}</span>
                 </button>
               ))}
             </div>
           )}
           {done && (
             <div key="done" className="flex flex-col items-center gap-3 py-4 text-center motion-safe:animate-in">
-              <div className="flex size-12 items-center justify-center rounded-full bg-brand/10 text-brand">
+              <div className="flex size-12 items-center justify-center rounded-full bg-brand/10 text-brand shadow-[inset_0_0_0_1px_color-mix(in_oklch,var(--brand)_25%,transparent),0_8px_24px_-8px_var(--brand)]">
                 <PartyPopper className="size-5" />
               </div>
-              <p className="font-medium">{name} è pronto!</p>
+              <p className="font-display text-lg font-semibold tracking-[-0.02em]">{name} è pronto!</p>
               <p className="text-sm text-muted-foreground">Ti abbiamo inviato un'email con i prossimi passi.</p>
             </div>
           )}

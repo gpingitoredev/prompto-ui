@@ -60,25 +60,56 @@ function BarChart({ json }: { json: string }) {
   )
 }
 
+const hookVersions: ArtifactVersion[] = [
+  {
+    content: `import { useEffect, useState } from "react"
+
+export function useDebounce<T>(value: T, delay = 300) {
+  const [debounced, setDebounced] = useState(value)
+  useEffect(() => {
+    const t = setTimeout(() => setDebounced(value), delay)
+    return () => clearTimeout(t)
+  }, [value, delay])
+  return debounced
+}`,
+    note: "Hook generico",
+  },
+]
+
 export default function ArtifactDemo() {
   return (
-    <div className="flex w-full max-w-md flex-col gap-4">
-      <p className="text-sm text-foreground/80">Ecco la landing page per la torrefazione: ho preparato tre versioni, puoi confrontarle dal pannello.</p>
-      <Artifact
-        title="Landing page Torrefazione Lanza"
-        type="web"
-        language="html"
-        versions={webVersions}
-        description="Pagina singola con intestazione, schede prodotto e abbonamento."
-      />
-      <Artifact
-        title="Vendite primo semestre"
-        type="chart"
-        language="json"
-        versions={chartVersions}
-        renderPreview={(v) => <BarChart json={v.content} />}
-        panelProps={{ defaultWidth: 520 }}
-      />
+    <div className="flex w-full max-w-3xl flex-col gap-4">
+      <div className="max-w-[80%] self-end rounded-2xl rounded-br-md bg-muted px-4 py-2.5 text-sm dark:bg-input/30">
+        Mi prepari la landing per la torrefazione e un grafico delle vendite del semestre?
+      </div>
+      <p className="max-w-prose text-sm leading-relaxed text-foreground/85">
+        Ecco la landing page: ho preparato tre versioni, puoi confrontarle dal pannello. Accanto trovi il grafico con i dati di giugno aggiornati.
+      </p>
+      <div className="grid grid-cols-1 items-start gap-4 md:grid-cols-2">
+        <Artifact
+          title="Landing page Torrefazione Lanza"
+          type="web"
+          language="html"
+          versions={webVersions}
+          description="Pagina singola con intestazione, schede prodotto e abbonamento."
+        />
+        <Artifact
+          title="Vendite primo semestre"
+          type="chart"
+          language="json"
+          versions={chartVersions}
+          renderPreview={(v) => <BarChart json={v.content} />}
+          panelProps={{ defaultWidth: 520 }}
+        />
+        <Artifact
+          title="useDebounce"
+          type="code"
+          language="ts"
+          versions={hookVersions}
+          description="Ritarda l'aggiornamento di un valore finché l'utente smette di digitare."
+          className="md:col-span-2 md:max-w-none"
+        />
+      </div>
     </div>
   )
 }

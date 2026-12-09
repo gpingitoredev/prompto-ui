@@ -112,8 +112,10 @@ export function ContextMeter({
         data-slot="context-meter"
         aria-label={labels.trigger(pct)}
         className={cn(
-          "group/cm inline-flex h-8 cursor-pointer items-center gap-2 rounded-full px-2 text-xs font-semibold text-muted-foreground tabular-nums outline-none select-none",
-          "transition-[background-color,color] duration-150 hover:bg-accent hover:text-foreground focus-visible:ring-4 focus-visible:ring-brand/20 data-[state=open]:bg-accent data-[state=open]:text-foreground",
+          "group/cm inline-flex h-8 shrink-0 cursor-pointer items-center gap-2 whitespace-nowrap rounded-full bg-muted/50 pr-2 pl-2 text-xs font-semibold text-muted-foreground tabular-nums outline-none select-none",
+          "shadow-[inset_0_0_0_1px_var(--border)] dark:bg-input/25",
+          "transition-[background-color,color,box-shadow,transform] duration-150 ease-out hover:bg-muted/80 hover:text-foreground motion-safe:active:scale-[0.97] dark:hover:bg-input/40",
+          "focus-visible:ring-4 focus-visible:ring-brand/20 data-[state=open]:bg-background data-[state=open]:text-foreground data-[state=open]:shadow-[inset_0_0_0_1px_color-mix(in_oklch,var(--brand)_45%,var(--border))] dark:data-[state=open]:bg-input/15",
           className
         )}
         {...props}
@@ -121,7 +123,7 @@ export function ContextMeter({
         {variant === "ring" ? (
           <Ring ratio={ratio} color={tone} />
         ) : (
-          <span aria-hidden className="relative flex h-1.5 w-20 overflow-hidden rounded-full bg-foreground/10">
+          <span aria-hidden className="relative flex h-1.5 w-12 gap-px overflow-hidden rounded-full bg-foreground/10 sm:w-20 shadow-[inset_0_1px_1px_rgb(0_0_0/0.06)]">
             {segments.map((s) => (
               <span key={s.id} className="h-full transition-[width] duration-500 ease-out" style={{ width: `${(s.tokens / max) * 100}%`, background: level === "ok" ? s.color : tone }} />
             ))}
@@ -135,7 +137,15 @@ export function ContextMeter({
           <div className="flex items-start justify-between gap-3">
             <div className="flex flex-col">
               <span className="text-xs font-medium text-muted-foreground">{labels.title}</span>
-              <span className="mt-0.5 font-display text-2xl font-semibold tracking-[-0.03em] tabular-nums">{pct}</span>
+              <span
+                className={cn(
+                  "mt-0.5 font-display text-[28px] leading-none font-semibold tracking-[-0.03em] tabular-nums",
+                  level === "danger" && "text-destructive",
+                  level === "warning" && "text-[color-mix(in_oklch,var(--warning)_70%,var(--foreground))]"
+                )}
+              >
+                {pct}
+              </span>
             </div>
             <span className="mt-1 text-right text-xs text-muted-foreground tabular-nums">
               <span className="font-semibold text-foreground">{labels.formatExact(used)}</span> / {labels.formatExact(max)}
@@ -152,24 +162,30 @@ export function ContextMeter({
             aria-valuenow={used}
             aria-valuetext={`${pct} · ${labels.formatExact(used)} / ${labels.formatExact(max)}`}
             aria-label={labels.title}
-            className="flex h-2.5 gap-[2px] overflow-hidden rounded-full bg-foreground/8"
+            className="flex h-2.5 gap-[2px] overflow-hidden rounded-full bg-foreground/8 shadow-[inset_0_1px_2px_rgb(0_0_0/0.08)] dark:bg-input/40"
           >
             {segments.map((s) =>
-              s.tokens > 0 ? <span key={s.id} className="h-full first:rounded-l-full" style={{ width: `${(s.tokens / max) * 100}%`, background: s.color }} /> : null
+              s.tokens > 0 ? (
+                <span
+                  key={s.id}
+                  className="h-full shadow-[inset_0_1px_0_rgb(255_255_255/0.25)] transition-[width] duration-500 ease-[cubic-bezier(.2,.8,.2,1)] first:rounded-l-full motion-reduce:transition-none"
+                  style={{ width: `${(s.tokens / max) * 100}%`, background: s.color }}
+                />
+              ) : null
             )}
           </div>
 
-          <ul className="flex flex-col gap-1.5 text-[13px]">
+          <ul className="flex flex-col gap-2 text-[13px]">
             {segments.map((s) => (
               <li key={s.id} className="flex items-center gap-2">
-                <span aria-hidden className="size-2.5 shrink-0 rounded-[3px]" style={{ background: s.color }} />
+                <span aria-hidden className="size-2.5 shrink-0 rounded-full shadow-[inset_0_0_0_1px_rgb(0_0_0/0.08),inset_0_1px_0_rgb(255_255_255/0.3)]" style={{ background: s.color }} />
                 <span className="flex-1 text-foreground/85">{s.label}</span>
                 <span className="font-medium tabular-nums">{labels.formatTokens(s.tokens)}</span>
                 <span className="w-10 text-right text-xs text-muted-foreground tabular-nums">{labels.formatPercent(max ? s.tokens / max : 0)}</span>
               </li>
             ))}
-            <li className="flex items-center gap-2 text-muted-foreground">
-              <span aria-hidden className="size-2.5 shrink-0 rounded-[3px] bg-foreground/10" />
+            <li className="flex items-center gap-2 border-t border-dashed border-border/70 pt-2 text-muted-foreground">
+              <span aria-hidden className="size-2.5 shrink-0 rounded-full bg-foreground/10 shadow-[inset_0_0_0_1px_var(--border)]" />
               <span className="flex-1">{labels.free}</span>
               <span className="tabular-nums">{labels.formatTokens(Math.max(0, max - used))}</span>
               <span className="w-10 text-right text-xs tabular-nums">{labels.formatPercent(1 - ratio)}</span>
@@ -179,8 +195,8 @@ export function ContextMeter({
           {level !== "ok" && (
             <p
               className={cn(
-                "flex gap-2 rounded-xl px-3 py-2 text-xs leading-relaxed",
-                level === "danger" ? "bg-destructive/10 text-destructive" : "bg-warning/12 text-[color-mix(in_oklch,var(--warning)_65%,var(--foreground))]"
+                "flex gap-2 rounded-xl px-3 py-2 text-xs leading-relaxed ring-1 ring-inset",
+                level === "danger" ? "bg-destructive/10 text-destructive ring-destructive/20" : "bg-warning/12 text-[color-mix(in_oklch,var(--warning)_65%,var(--foreground))] ring-warning/30"
               )}
             >
               <AlertTriangle aria-hidden className="mt-px size-3.5 shrink-0" />
@@ -192,7 +208,7 @@ export function ContextMeter({
         {cost !== undefined && (
           <div className="flex items-center justify-between gap-3 rounded-b-xl border-t border-border/70 bg-muted/40 px-4 py-3 dark:bg-input/10">
             <span className="flex flex-col">
-              <span className="text-xs font-medium">{labels.cost}</span>
+              <span className="text-xs font-semibold">{labels.cost}</span>
               {pricing && (
                 <span className="text-[11px] text-muted-foreground">
                   {labels.costHint(labels.formatCurrency(pricing.input), pricing.output !== undefined ? labels.formatCurrency(pricing.output) : undefined)}

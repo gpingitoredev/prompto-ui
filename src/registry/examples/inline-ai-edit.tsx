@@ -38,8 +38,20 @@ export default function InlineAiEditDemo() {
     "Gentile cliente,\nvolevamo dirvi che il progetto sarà consegnato entro la fine del mese, un pò prima del previsto. Qual'è il momento migliore per sentirci?\n\nCordiali saluti,\nIl team Prompto"
   )
   return (
-    <div className="w-full max-w-xl">
-      <InlineAiEdit value={value} onValueChange={setValue} onRewrite={rewrite} rows={8} />
+    <div className="w-full max-w-xl overflow-hidden rounded-2xl bg-card shadow-[0_0_0_1px_var(--border),0_1px_2px_rgb(0_0_0/0.04),0_12px_32px_-16px_rgb(0_0_0/0.12)] dark:shadow-[0_0_0_1px_var(--border),inset_0_1px_0_rgb(255_255_255/0.05)]">
+      <div className="flex items-center justify-between gap-3 border-b border-border/70 px-4 py-3">
+        <span className="font-display text-[15px] font-semibold tracking-[-0.02em]">Nuovo messaggio</span>
+        <span className="rounded-full bg-brand/10 px-2 py-0.5 text-[11px] font-semibold text-brand ring-1 ring-brand/20 ring-inset">Bozza</span>
+      </div>
+      <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1.5 border-b border-border/70 px-4 py-2.5 text-[13px]">
+        <dt className="text-muted-foreground">A</dt>
+        <dd className="truncate">amministrazione@studioferri.it</dd>
+        <dt className="text-muted-foreground">Oggetto</dt>
+        <dd className="truncate font-medium">Consegna del progetto Aurora</dd>
+      </dl>
+      <div className="p-3">
+        <InlineAiEdit value={value} onValueChange={setValue} onRewrite={rewrite} rows={8} />
+      </div>
     </div>
   )
 }

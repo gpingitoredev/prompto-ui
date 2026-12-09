@@ -58,7 +58,10 @@ export function Marquee({
       className={cn(
         "group/marquee flex [gap:var(--marquee-gap)]",
         vertical ? "flex-col overflow-hidden" : "flex-row overflow-hidden",
-        reduced && (vertical ? "overflow-y-auto" : "overflow-x-auto"),
+        // Movimento ridotto: niente scorrimento automatico, il contenuto diventa una fascia scorrevole a mano.
+        reduced &&
+          (vertical ? "snap-y overflow-y-auto" : "snap-x overflow-x-auto") +
+            " rounded-xl outline-none [scrollbar-width:thin] focus-visible:ring-4 focus-visible:ring-brand/25",
         className
       )}
       style={
@@ -71,6 +74,7 @@ export function Marquee({
           ...style,
         } as React.CSSProperties
       }
+      tabIndex={reduced ? 0 : undefined}
       {...props}
     >
       <style href="prompto-marquee" precedence="prompto">{CSS}</style>
@@ -86,6 +90,7 @@ export function Marquee({
               (vertical
                 ? "animate-[prompto-marquee-y_var(--marquee-duration)_linear_infinite]"
                 : "animate-[prompto-marquee-x_var(--marquee-duration)_linear_infinite]"),
+            reduced && "*:snap-start",
             reverse && "[animation-direction:reverse]",
             pauseOnHover && "group-hover/marquee:[animation-play-state:paused] group-focus-within/marquee:[animation-play-state:paused]"
           )}

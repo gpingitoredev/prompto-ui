@@ -16,7 +16,7 @@ const euro = new Intl.NumberFormat("it-IT", { style: "currency", currency: "EUR"
 const data = new Intl.DateTimeFormat("it-IT", { day: "2-digit", month: "short", year: "numeric" })
 
 function StatoBadge({ stato }: { stato: Stato }) {
-  if (stato === "pagata") return <Badge variant="success">Pagata</Badge>
+  if (stato === "pagata") return <Badge variant="success" dot>Pagata</Badge>
   if (stato === "scaduta")
     return (
       <Badge variant="destructive" dot>
@@ -33,9 +33,16 @@ function StatoBadge({ stato }: { stato: Stato }) {
 export default function TableDemo() {
   const totale = fatture.reduce((s, f) => s + f.importo, 0)
   return (
-    <div className="w-full max-w-3xl">
+    <div className="w-full max-w-3xl overflow-hidden rounded-2xl bg-card shadow-[0_0_0_1px_var(--border),0_1px_2px_rgb(0_0_0/0.04),0_12px_32px_-16px_rgb(0_0_0/0.12)] dark:shadow-[0_0_0_1px_var(--border),inset_0_1px_0_rgb(255_255_255/0.05)]">
+      <div className="flex items-end justify-between gap-4 px-4 pt-4 pb-3">
+        <div className="grid gap-1">
+          <h3 className="font-display text-[17px] leading-tight font-semibold tracking-[-0.02em]">Fatture recenti</h3>
+          <p className="text-[13px] text-muted-foreground">{fatture.length} documenti · novembre–dicembre 2026</p>
+        </div>
+        <span className="font-display text-xl font-semibold tracking-[-0.02em] tabular-nums">{euro.format(totale)}</span>
+      </div>
       <Table>
-        <TableCaption>Fatture emesse a novembre e dicembre 2026.</TableCaption>
+        <TableCaption className="sr-only">Fatture emesse a novembre e dicembre 2026.</TableCaption>
         <TableHeader>
           <TableRow>
             <TableHead className="w-[120px]">Fattura</TableHead>
@@ -47,10 +54,10 @@ export default function TableDemo() {
           </TableRow>
         </TableHeader>
         <TableBody>
-          {fatture.map((f) => (
-            <TableRow key={f.numero}>
-              <TableCell className="font-mono text-xs font-medium">{f.numero}</TableCell>
-              <TableCell>{f.cliente}</TableCell>
+          {fatture.map((f, i) => (
+            <TableRow key={f.numero} data-state={i === 2 ? "selected" : undefined}>
+              <TableCell className="font-mono text-xs text-muted-foreground">{f.numero}</TableCell>
+              <TableCell className="font-medium">{f.cliente}</TableCell>
               <TableCell className="hidden text-muted-foreground tabular-nums sm:table-cell">{data.format(new Date(f.data))}</TableCell>
               <TableCell>
                 <StatoBadge stato={f.stato} />

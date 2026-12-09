@@ -1,0 +1,33 @@
+{
+  "name": "aspect-ratio",
+  "title": "Aspect Ratio",
+  "type": "ui",
+  "category": "Layout",
+  "description": "Contenitore che mantiene un rapporto fisso (16:9, 4:3, 1:1…) per immagini, video e iframe, con cornice arrotondata e skeleton durante il caricamento.",
+  "spec": [
+    "API: AspectRatio, AspectRatioImage, AspectRatioCaption; prop ratio come numero o stringa \"16/9\" / \"16:9\" (default 16/9), basata sulla proprietà CSS aspect-ratio",
+    "Prop variant: \"frame\" (rounded-2xl con anello e ombra stratificata), \"inset\" (superficie incassata come i campi) o \"plain\"",
+    "Prop loading: skeleton con luccichio diagonale e indicatore centrale sopra il contenuto, aria-busy e role=\"status\" con testo per screen reader",
+    "AspectRatioImage: skeleton finché l'immagine non è caricata, entrata con dissolvenza, de-sfocatura e leggero zoom; gestisce le immagini già in cache",
+    "Stato di errore curato con icona, trama a righe sottili e messaggio; prop fallback per un contenuto personalizzato e zoomOnHover opzionale",
+    "AspectRatioCaption: didascalia in vetro smerigliato ancorata al bordo inferiore",
+    "labels per i testi (aspectRatioLabelsIt) e animazioni disattivate con prefers-reduced-motion"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "new": true,
+  "en": {
+    "description": "Container that keeps a fixed ratio (16:9, 4:3, 1:1…) for images, videos and iframes, with a rounded frame and a skeleton while loading.",
+    "spec": [
+      "API: AspectRatio, AspectRatioImage, AspectRatioCaption; ratio prop as a number or a \"16/9\" / \"16:9\" string (default 16/9), based on the CSS aspect-ratio property",
+      "variant prop: \"frame\" (rounded-2xl with ring and layered shadow), \"inset\" (recessed surface like the fields) or \"plain\"",
+      "loading prop: skeleton with a diagonal shimmer and a central indicator over the content, aria-busy and role=\"status\" with screen reader text",
+      "AspectRatioImage: skeleton until the image has loaded, enters with fade, un-blur and a slight zoom; handles already-cached images",
+      "Polished error state with icon, thin striped texture and message; fallback prop for custom content and optional zoomOnHover",
+      "AspectRatioCaption: frosted-glass caption anchored to the bottom edge",
+      "labels for all strings (aspectRatioLabelsIt) and animations disabled with prefers-reduced-motion"
+    ]
+  }
+}

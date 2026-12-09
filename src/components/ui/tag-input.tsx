@@ -194,10 +194,10 @@ export function TagInput({
         }}
         onAnimationEnd={() => setShaking(false)}
         className={cn(
-          "flex min-h-10 w-full cursor-text flex-wrap items-center gap-1.5 py-1.5 pr-2.5 pl-1.5 rounded-[10px] bg-muted/55 shadow-[inset_0_0_0_1px_var(--border)] transition-[background-color,box-shadow] duration-150 hover:bg-muted/80 dark:bg-input/25 dark:shadow-[inset_0_0_0_1px_var(--input)] dark:hover:bg-input/35",
+          "flex min-h-10 w-full cursor-text flex-wrap items-center gap-1.5 py-1.5 pr-2.5 pl-1.5 rounded-[10px] bg-muted/55 shadow-[inset_0_0_0_1px_var(--border),inset_0_1px_2px_rgb(0_0_0/0.03)] transition-[background-color,box-shadow] duration-150 ease-out hover:bg-muted/80 dark:bg-input/25 dark:shadow-[inset_0_0_0_1px_var(--input)] dark:hover:bg-input/35",
           "focus-within:bg-background focus-within:shadow-[inset_0_0_0_1px_var(--brand),0_0_0_4px_color-mix(in_oklch,var(--brand)_18%,transparent)] dark:focus-within:bg-input/15 dark:focus-within:shadow-[inset_0_0_0_1px_var(--brand),0_0_0_4px_color-mix(in_oklch,var(--brand)_18%,transparent)]",
-          invalid && "shadow-[inset_0_0_0_1px_var(--destructive),0_0_0_4px_color-mix(in_oklch,var(--destructive)_15%,transparent)] dark:shadow-[inset_0_0_0_1px_var(--destructive),0_0_0_4px_color-mix(in_oklch,var(--destructive)_15%,transparent)] focus-within:shadow-[inset_0_0_0_1px_var(--destructive),0_0_0_4px_color-mix(in_oklch,var(--destructive)_15%,transparent)] dark:focus-within:shadow-[inset_0_0_0_1px_var(--destructive),0_0_0_4px_color-mix(in_oklch,var(--destructive)_15%,transparent)]",
-          shaking && "motion-safe:animate-[tag-shake_280ms_ease-in-out]",
+          invalid && "bg-destructive/[0.03] shadow-[inset_0_0_0_1px_var(--destructive),0_0_0_4px_color-mix(in_oklch,var(--destructive)_15%,transparent)] dark:shadow-[inset_0_0_0_1px_var(--destructive),0_0_0_4px_color-mix(in_oklch,var(--destructive)_15%,transparent)] focus-within:shadow-[inset_0_0_0_1px_var(--destructive),0_0_0_4px_color-mix(in_oklch,var(--destructive)_15%,transparent)] dark:focus-within:shadow-[inset_0_0_0_1px_var(--destructive),0_0_0_4px_color-mix(in_oklch,var(--destructive)_15%,transparent)]",
+          shaking && "motion-safe:animate-[prompto-tag-shake_280ms_ease-in-out]",
           disabled && "pointer-events-none cursor-not-allowed opacity-50"
         )}
       >
@@ -208,7 +208,7 @@ export function TagInput({
               <li
                 key={`${t}-${i}`}
                 className={cn(
-                  "inline-flex h-6 max-w-56 items-center gap-1 rounded-full bg-background pr-0.5 pl-2 text-xs font-semibold text-foreground/85 shadow-[0_0_0_1px_var(--border),0_1px_2px_rgb(0_0_0/0.05)] transition-[background-color,box-shadow,color] duration-150 motion-safe:animate-in dark:bg-input/40",
+                  "group/tag inline-flex h-6 max-w-56 items-center gap-1 rounded-full bg-background pr-0.5 pl-2 text-xs font-semibold text-foreground/85 shadow-[0_0_0_1px_var(--border),inset_0_-1px_0_rgb(0_0_0/0.03),0_1px_2px_rgb(0_0_0/0.05)] transition-[background-color,box-shadow,color] duration-150 motion-safe:animate-[prompto-tag-in_220ms_cubic-bezier(0.3,1.4,0.6,1)] dark:bg-input/40 dark:shadow-[0_0_0_1px_var(--input),inset_0_1px_0_rgb(255_255_255/0.05)]",
                   armed && "bg-brand/10 text-brand shadow-[0_0_0_1px_color-mix(in_oklch,var(--brand)_45%,transparent),0_0_0_3px_color-mix(in_oklch,var(--brand)_15%,transparent)] dark:bg-brand/20"
                 )}
               >
@@ -220,7 +220,7 @@ export function TagInput({
                   aria-label={`Rimuovi ${t}`}
                   onPointerDown={(e) => e.preventDefault()}
                   onClick={() => remove(i)}
-                  className="flex size-5 cursor-pointer items-center justify-center rounded-full text-muted-foreground transition-[color,background-color,transform] duration-150 hover:bg-foreground/10 hover:text-foreground motion-safe:active:scale-[0.97]"
+                  className="flex size-5 cursor-pointer items-center justify-center rounded-full text-muted-foreground transition-[color,background-color,transform] duration-150 hover:bg-destructive/10 hover:text-destructive motion-safe:active:scale-[0.9]"
                 >
                   <XIcon className="size-3" />
                 </button>
@@ -264,13 +264,16 @@ export function TagInput({
             setFocused(false)
             setPending(false)
           }}
-          className="h-7 min-w-24 flex-1 bg-transparent px-2 text-base outline-none placeholder:text-muted-foreground read-only:cursor-default md:text-sm"
+          className="h-7 min-w-24 flex-1 bg-transparent px-2 text-base outline-none placeholder:text-muted-foreground/80 selection:bg-brand/25 read-only:cursor-default md:text-sm"
           {...aria}
         />
         {countVisible && maxTags !== undefined && (
           <span
             aria-live="polite"
-            className={cn("ml-auto shrink-0 pl-1 font-mono text-[11px] text-muted-foreground tabular-nums", full && "text-brand")}
+            className={cn(
+              "ml-auto shrink-0 rounded-full px-1.5 py-0.5 text-[11px] font-semibold text-muted-foreground tabular-nums transition-colors duration-150",
+              full && "bg-brand/10 text-brand ring-1 ring-inset ring-brand/20"
+            )}
           >
             {tags.length}/{maxTags}
           </span>
@@ -299,10 +302,10 @@ export function TagInput({
                   add([s])
                   setText("")
                 }}
-                className="flex cursor-pointer items-center gap-2 rounded-lg px-2.5 py-1.5 text-sm transition-colors duration-150 data-[active]:bg-accent data-[active]:text-accent-foreground"
+                className="group/sugg flex cursor-pointer items-center gap-2 rounded-lg px-2.5 py-2 text-sm transition-colors duration-150 data-[active]:bg-accent data-[active]:text-accent-foreground"
               >
-                <HashIcon aria-hidden className="size-3.5 text-brand/70" />
-                <span className="truncate">
+                <HashIcon aria-hidden className="size-3.5 shrink-0 text-brand/70" />
+                <span className="flex-1 truncate">
                   {at >= 0 && fold(s).length === s.length ? (
                     <>
                       {s.slice(0, at)}
@@ -315,6 +318,9 @@ export function TagInput({
                     s
                   )}
                 </span>
+                <span aria-hidden className="text-[11px] font-medium text-muted-foreground opacity-0 transition-opacity duration-150 group-data-[active]/sugg:opacity-100">
+                  Invio ↵
+                </span>
               </li>
             )
           })}
@@ -322,17 +328,17 @@ export function TagInput({
       )}
 
       {(error || hint !== false) && (
-        <div className="mt-1.5 flex min-h-4 items-center text-xs">
+        <div className="mt-2 flex min-h-4 items-center text-xs">
           {error ? (
-            <p id={errorId} role="alert" className="font-medium text-destructive">
+            <p id={errorId} role="alert" className="font-medium text-destructive motion-safe:animate-[prompto-tag-msg_180ms_ease-out]">
               {error}
             </p>
           ) : (
             <p className="text-muted-foreground">
               {hint ?? (
                 <>
-                  Premi <span className="font-semibold text-foreground/80">Invio</span> o{" "}
-                  <span className="font-semibold text-foreground/80">virgola</span> per aggiungere
+                  Premi <kbd className="inline-flex h-[18px] items-center rounded-[5px] bg-background px-1.5 text-[10.5px] font-semibold text-foreground/80 shadow-[inset_0_0_0_1px_var(--border),inset_0_-1px_0_var(--border)] dark:bg-input/40">Invio</kbd> o{" "}
+                  <kbd className="inline-flex h-[18px] items-center rounded-[5px] bg-background px-1.5 text-[10.5px] font-semibold text-foreground/80 shadow-[inset_0_0_0_1px_var(--border),inset_0_-1px_0_var(--border)] dark:bg-input/40">,</kbd> per aggiungere
                 </>
               )}
             </p>
@@ -340,7 +346,7 @@ export function TagInput({
         </div>
       )}
       {name && tags.map((t, i) => <input key={i} type="hidden" name={name} value={t} />)}
-      <style>{`@keyframes tag-shake{0%,100%{transform:none}25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}`}</style>
+      <style href="prompto-tag-input" precedence="prompto">{`@keyframes prompto-tag-shake{0%,100%{transform:none}25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}@keyframes prompto-tag-in{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:none}}@keyframes prompto-tag-msg{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:none}}`}</style>
     </div>
   )
 }

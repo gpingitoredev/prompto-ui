@@ -337,7 +337,7 @@ export function Calendar(props: CalendarProps) {
 
   const navButton = cn(
     buttonVariants({ variant: "ghost", size: "icon-sm" }),
-    "size-8 rounded-lg text-muted-foreground hover:text-foreground disabled:opacity-30"
+    "size-8 rounded-[9px] text-muted-foreground shadow-[inset_0_0_0_1px_var(--border)] hover:text-foreground disabled:opacity-30 disabled:shadow-none dark:shadow-[inset_0_0_0_1px_var(--input)]"
   )
 
   return (
@@ -520,9 +520,9 @@ export function Calendar(props: CalendarProps) {
                                 !sel && !middle && "hover:bg-accent hover:text-accent-foreground dark:hover:bg-accent/70",
                                 middle && "text-foreground hover:bg-brand/15 dark:hover:bg-brand/25",
                                 outside && "text-muted-foreground/45",
-                                isToday && !sel && "font-semibold text-brand ring-1 ring-brand/35 ring-inset",
+                                isToday && !sel && "bg-brand/[0.07] font-semibold text-brand ring-1 ring-brand/35 ring-inset dark:bg-brand/15",
                                 sel &&
-                                  "bg-brand font-semibold text-brand-foreground shadow-[inset_0_1px_0_rgb(255_255_255/0.2),0_6px_16px_-6px_var(--brand)] hover:bg-brand/92",
+                                  "bg-brand bg-[linear-gradient(to_bottom,rgb(255_255_255/0.14),transparent_60%)] font-semibold text-brand-foreground shadow-[inset_0_1px_0_rgb(255_255_255/0.22),0_1px_2px_rgb(0_0_0/0.12),0_6px_16px_-6px_var(--brand)] hover:bg-brand/92",
                                 outside && sel && "bg-brand/15 text-brand shadow-none hover:bg-brand/20",
                                 previewEnd && "bg-brand/10 text-foreground outline-1 -outline-offset-2 outline-brand/70 outline-dashed",
                                 dis &&
@@ -546,7 +546,8 @@ export function Calendar(props: CalendarProps) {
                                 role="tooltip"
                                 aria-hidden
                                 className={cn(
-                                  "pointer-events-none absolute bottom-full left-1/2 z-20 mb-1.5 -translate-x-1/2 translate-y-1 rounded-lg bg-primary px-2.5 py-1 text-xs font-semibold whitespace-nowrap text-primary-foreground opacity-0 shadow-[inset_0_1px_0_rgb(255_255_255/0.12),0_4px_12px_-4px_rgb(0_0_0/0.3)]",
+                                  "pointer-events-none absolute bottom-full left-1/2 z-20 mb-2 -translate-x-1/2 translate-y-1 rounded-lg bg-primary px-2.5 py-1 text-xs font-semibold whitespace-nowrap text-primary-foreground opacity-0 shadow-[inset_0_1px_0_rgb(255_255_255/0.12),0_4px_12px_-4px_rgb(0_0_0/0.3)]",
+                                  "after:absolute after:top-full after:left-1/2 after:-translate-x-1/2 after:border-4 after:border-transparent after:border-t-primary",
                                   "transition-[opacity,translate] duration-150 ease-out motion-reduce:transition-none",
                                   "group-hover/day:translate-y-0 group-hover/day:opacity-100 group-has-[button:focus-visible]/day:translate-y-0 group-has-[button:focus-visible]/day:opacity-100"
                                 )}

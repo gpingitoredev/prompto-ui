@@ -22,6 +22,7 @@ export interface BorderBeamProps extends React.ComponentProps<"div"> {
 /**
  * Raggio di luce che percorre il bordo del contenitore genitore (che deve essere `relative`
  * e avere un border-radius). Puramente decorativo: aria-hidden e senza eventi del puntatore.
+ * Con prefers-reduced-motion il raggio si ferma e resta un bordo violet statico.
  */
 export function BorderBeam({
   size = 80,
@@ -38,32 +39,40 @@ export function BorderBeam({
   return (
     <>
       <style href="prompto-border-beam" precedence="prompto">{CSS}</style>
-      <div
-        aria-hidden="true"
-        data-slot="border-beam"
-        className={cn("pointer-events-none absolute inset-0 rounded-[inherit] border-transparent motion-reduce:hidden", className)}
-        style={{
-          borderWidth,
-          borderStyle: "solid",
-          // Due strati opachi (padding-box e border-box) in esclusione: resta visibile solo l'anello del bordo.
-          maskImage: "linear-gradient(#000 0 0), linear-gradient(#000 0 0)",
-          maskClip: "padding-box, border-box",
-          maskComposite: "exclude",
-          ...style,
-        }}
-        {...props}
-      >
+      {/* Strato di ritaglio: il raggio che gira sul bordo non deve allargare l'area scrollabile della pagina. */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit]">
         <div
-          className="absolute aspect-square"
+          aria-hidden="true"
+          data-slot="border-beam"
+          className={cn("pointer-events-none absolute inset-0 rounded-[inherit] border-transparent", className)}
           style={{
-            width: size,
-            offsetPath: `rect(0 auto auto 0 round ${size}px)`,
-            offsetAnchor: "90% 50%",
-            background: `linear-gradient(to left, ${colorTo}, ${colorFrom} 45%, transparent)`,
-            filter: `drop-shadow(0 0 6px ${colorTo})`,
-            animation: `prompto-border-beam ${duration}s linear ${delay}s infinite${reverse ? " reverse" : ""}`,
+            borderWidth,
+            borderStyle: "solid",
+            // Due strati opachi (padding-box e border-box) in esclusione: resta visibile solo l'anello del bordo.
+            maskImage: "linear-gradient(#000 0 0), linear-gradient(#000 0 0)",
+            maskClip: "padding-box, border-box",
+            maskComposite: "exclude",
+            ...style,
           }}
-        />
+          {...props}
+        >
+          {/* Con movimento ridotto il raggio si ferma: resta un bordo violet tenue e statico. */}
+          <div
+            className="absolute inset-0 hidden motion-reduce:block"
+            style={{ background: `linear-gradient(135deg, ${colorTo}, transparent 40%, transparent 60%, ${colorFrom})`, opacity: 0.55 }}
+          />
+          <div
+            className="absolute aspect-square motion-reduce:hidden"
+            style={{
+              width: size,
+              offsetPath: `rect(0 auto auto 0 round ${size}px)`,
+              offsetAnchor: "90% 50%",
+              background: `linear-gradient(to left, ${colorTo}, ${colorFrom} 45%, transparent)`,
+              filter: `drop-shadow(0 0 6px ${colorTo})`,
+              animation: `prompto-border-beam ${duration}s linear ${delay}s infinite${reverse ? " reverse" : ""}`,
+            }}
+          />
+        </div>
       </div>
     </>
   )

@@ -2,6 +2,8 @@ import * as React from "react"
 import { Check, ChevronDown, CircleAlert, CircleCheck, Search } from "lucide-react"
 import { cn } from "@/lib/utils"
 
+const fieldKeyframes = `@keyframes prompto-field-in{from{opacity:0;transform:translateY(-2px) scale(.96)}to{opacity:1;transform:none}}`
+
 /* ───────────────────────── Paesi ───────────────────────── */
 
 export type Paese = {
@@ -237,11 +239,14 @@ export function InputTelefono({
 
   return (
     <div data-slot="input-telefono" className={cn("grid w-full gap-2", className)}>
+      <style href="prompto-field-in" precedence="prompto">
+        {fieldKeyframes}
+      </style>
       <div
         data-status={status}
         className={cn(
           "relative flex h-10 w-full items-center rounded-[10px] bg-muted/55 shadow-[inset_0_0_0_1px_var(--border)] transition-[background-color,box-shadow] duration-150 hover:bg-muted/80 dark:bg-input/25 dark:shadow-[inset_0_0_0_1px_var(--input)] dark:hover:bg-input/35",
-          "focus-within:bg-background focus-within:shadow-[inset_0_0_0_1px_var(--brand),0_0_0_4px_color-mix(in_oklch,var(--brand)_18%,transparent)] dark:focus-within:bg-input/15 dark:focus-within:shadow-[inset_0_0_0_1px_var(--brand),0_0_0_4px_color-mix(in_oklch,var(--brand)_18%,transparent)]",
+          "focus-within:bg-background focus-within:shadow-[inset_0_0_0_1px_var(--brand),0_0_0_4px_color-mix(in_oklch,var(--brand)_18%,transparent)] dark:focus-within:bg-input/15 dark:focus-within:shadow-[inset_0_0_0_1px_var(--brand),0_0_0_4px_color-mix(in_oklch,var(--brand)_22%,transparent)]",
           "data-[status=valid]:shadow-[inset_0_0_0_1px_color-mix(in_oklch,var(--success)_65%,transparent)] dark:data-[status=valid]:shadow-[inset_0_0_0_1px_color-mix(in_oklch,var(--success)_65%,transparent)] data-[status=valid]:focus-within:shadow-[inset_0_0_0_1px_var(--success),0_0_0_4px_color-mix(in_oklch,var(--success)_16%,transparent)] dark:data-[status=valid]:focus-within:shadow-[inset_0_0_0_1px_var(--success),0_0_0_4px_color-mix(in_oklch,var(--success)_16%,transparent)]",
           "data-[status=error]:shadow-[inset_0_0_0_1px_var(--destructive),0_0_0_4px_color-mix(in_oklch,var(--destructive)_15%,transparent)] dark:data-[status=error]:shadow-[inset_0_0_0_1px_var(--destructive),0_0_0_4px_color-mix(in_oklch,var(--destructive)_15%,transparent)]",
           disabled && "pointer-events-none opacity-50"
@@ -259,7 +264,7 @@ export function InputTelefono({
             requestAnimationFrame(() => inputRef.current?.focus())
           }}
         />
-        <span aria-hidden="true" className="h-5 w-px shrink-0 bg-foreground/10" />
+        <span aria-hidden="true" className="h-5 w-px shrink-0 bg-border dark:bg-input" />
         <input
           ref={inputRef}
           id={inputId}
@@ -276,21 +281,21 @@ export function InputTelefono({
             if (state.national) setTouched(true)
             onBlur?.(e)
           }}
-          className="h-full w-full min-w-0 bg-transparent pr-9 pl-3 text-base tabular-nums outline-none placeholder:text-muted-foreground/60 md:text-sm"
+          className="h-full w-full min-w-0 bg-transparent pr-9 pl-3 text-base font-medium tracking-[0.01em] tabular-nums outline-none placeholder:font-normal placeholder:text-muted-foreground/50 disabled:cursor-not-allowed md:text-sm"
           {...props}
         />
         {status !== "idle" &&
           (status === "valid" ? (
-            <CircleCheck aria-hidden="true" className="pointer-events-none absolute right-3 size-4 text-success motion-safe:animate-in" />
+            <CircleCheck aria-hidden="true" className="pointer-events-none absolute right-3 size-4 text-success motion-safe:animate-[prompto-field-in_180ms_cubic-bezier(0.2,0.8,0.2,1)_both]" />
           ) : (
-            <CircleAlert aria-hidden="true" className="pointer-events-none absolute right-3 size-4 text-destructive motion-safe:animate-in" />
+            <CircleAlert aria-hidden="true" className="pointer-events-none absolute right-3 size-4 text-destructive motion-safe:animate-[prompto-field-in_180ms_cubic-bezier(0.2,0.8,0.2,1)_both]" />
           ))}
       </div>
       {!hideMessage && (
         <p
           id={msgId}
           aria-live="polite"
-          className={cn("min-h-4 text-xs leading-4", status === "error" ? "font-medium text-destructive" : status === "valid" ? "font-medium text-success" : "text-muted-foreground")}
+          className={cn("min-h-4 text-xs leading-4", status === "error" ? "font-medium text-destructive" : status === "valid" ? "font-medium text-[color-mix(in_oklch,var(--success)_80%,var(--foreground))] dark:text-success" : "text-muted-foreground")}
         >
           {message}
         </p>
@@ -368,18 +373,18 @@ function CountryPicker({
           }
         }}
         className={cn(
-          "flex h-full cursor-pointer items-center gap-1.5 rounded-l-[10px] pr-2 pl-3 text-sm font-semibold outline-none transition-colors duration-150",
-          "hover:bg-foreground/[0.04] focus-visible:bg-brand/10 aria-expanded:bg-foreground/[0.04]"
+          "group/trigger flex h-full cursor-pointer items-center gap-1.5 rounded-l-[10px] pr-2 pl-3 text-sm font-semibold outline-none transition-[background-color,box-shadow] duration-150",
+          "hover:bg-foreground/[0.04] focus-visible:bg-brand/10 focus-visible:shadow-[inset_0_0_0_2px_color-mix(in_oklch,var(--brand)_45%,transparent)] aria-expanded:bg-brand/[0.07] disabled:cursor-not-allowed"
         )}
       >
         <span aria-hidden="true" className="text-base leading-none">{flagOf(value.code)}</span>
         <span className="tabular-nums text-foreground">+{value.dial}</span>
-        <ChevronDown aria-hidden="true" className={cn("size-3.5 text-muted-foreground transition-transform duration-200 motion-reduce:transition-none", open && "rotate-180")} />
+        <ChevronDown aria-hidden="true" className={cn("size-3.5 text-muted-foreground transition-[transform,color] duration-200 motion-reduce:transition-none", open && "rotate-180 text-brand")} />
       </button>
 
       {open && (
         <div
-          className="absolute top-[calc(100%+8px)] left-0 z-50 w-64 overflow-hidden rounded-xl bg-popover text-popover-foreground shadow-[0_0_0_1px_var(--border),0_2px_4px_rgb(0_0_0/0.04),0_16px_40px_-12px_rgb(0_0_0/0.2)] dark:shadow-[0_0_0_1px_var(--border),inset_0_1px_0_rgb(255_255_255/0.05),0_16px_40px_-12px_rgb(0_0_0/0.6)] motion-safe:animate-in"
+          className="absolute top-[calc(100%+8px)] left-0 z-50 w-64 overflow-hidden rounded-xl bg-popover text-popover-foreground shadow-[0_0_0_1px_var(--border),0_2px_4px_rgb(0_0_0/0.04),0_16px_40px_-12px_rgb(0_0_0/0.2)] dark:shadow-[0_0_0_1px_var(--border),inset_0_1px_0_rgb(255_255_255/0.05),0_16px_40px_-12px_rgb(0_0_0/0.6)] motion-safe:animate-[prompto-field-in_180ms_cubic-bezier(0.2,0.8,0.2,1)_both]"
           onKeyDown={(e) => {
             if (e.key === "Escape") {
               e.preventDefault()
@@ -440,11 +445,11 @@ function CountryPicker({
                   data-active={i === active || undefined}
                   onPointerMove={() => setActive(i)}
                   onClick={() => onSelect(p)}
-                  className="flex cursor-pointer items-center gap-2.5 rounded-lg px-2.5 py-1.5 text-sm select-none transition-colors duration-150 data-[active]:bg-accent data-[active]:text-accent-foreground aria-selected:font-semibold"
+                  className="flex cursor-pointer items-center gap-2.5 rounded-lg px-2.5 py-2 text-sm select-none transition-colors duration-150 data-[active]:bg-accent data-[active]:text-accent-foreground aria-selected:font-semibold aria-selected:text-brand"
                 >
                   <span aria-hidden="true" className="text-base leading-none">{flagOf(p.code)}</span>
                   <span className="flex-1 truncate">{p.name}</span>
-                  <span className="text-xs text-muted-foreground tabular-nums">+{p.dial}</span>
+                  <span className="font-mono text-[11px] text-muted-foreground tabular-nums">+{p.dial}</span>
                   <Check aria-hidden="true" className={cn("size-4 text-brand", !selected && "invisible")} />
                 </div>
               )

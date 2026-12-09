@@ -15,7 +15,7 @@ function Node({ className, label, children, ref }: React.ComponentProps<"div"> &
       >
         {children}
       </div>
-      <span className="text-[11px] text-muted-foreground">{label}</span>
+      <span className="text-[11px] font-medium text-muted-foreground">{label}</span>
     </div>
   )
 }
@@ -36,13 +36,17 @@ export default function AnimatedBeamDemo() {
 
   return (
     <div className="flex w-full max-w-2xl flex-col gap-6">
-      <div className="text-center">
-        <h3 className="font-display font-semibold tracking-[-0.02em]">Tutti i tuoi strumenti, collegati</h3>
-        <p className="text-sm text-muted-foreground">I dati passano da Prompto e arrivano dove servono, in tempo reale.</p>
+      <div className="flex flex-col items-center gap-2 text-center">
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-brand/10 px-2.5 py-0.5 text-xs font-semibold text-brand ring-1 ring-inset ring-brand/20">
+          <span aria-hidden="true" className="size-1.5 rounded-full bg-current motion-safe:animate-pulse" />
+          Sincronizzazione attiva
+        </span>
+        <h3 className="font-display text-xl font-semibold tracking-[-0.02em]">Tutti i tuoi strumenti, collegati</h3>
+        <p className="max-w-sm text-sm text-muted-foreground">I dati passano da Prompto e arrivano dove servono, in tempo reale.</p>
       </div>
       <div
         ref={container}
-        className="relative flex items-center justify-between gap-6 overflow-hidden rounded-2xl bg-card px-6 py-8 shadow-[0_0_0_1px_var(--border),0_1px_2px_rgb(0_0_0/0.04),0_12px_32px_-16px_rgb(0_0_0/0.12)] dark:shadow-[0_0_0_1px_var(--border),inset_0_1px_0_rgb(255_255_255/0.05)] sm:px-12"
+        className="relative isolate flex items-center justify-between gap-6 overflow-hidden rounded-2xl bg-card bg-[radial-gradient(circle,var(--border)_1px,transparent_1px)] bg-size-[16px_16px] px-6 py-8 shadow-[0_0_0_1px_var(--border),0_1px_2px_rgb(0_0_0/0.04),0_12px_32px_-16px_rgb(0_0_0/0.12)] dark:shadow-[0_0_0_1px_var(--border),inset_0_1px_0_rgb(255_255_255/0.05)] sm:px-12"
       >
         <div className="flex flex-col gap-6">
           {sources.map(({ ref, icon: Icon, label }) => (
@@ -52,9 +56,16 @@ export default function AnimatedBeamDemo() {
           ))}
         </div>
 
-        <Node ref={hub} label="Prompto" className="size-16 border-brand/30 bg-brand text-brand-foreground shadow-[0_10px_30px_-10px_var(--brand)]">
-          <Sparkles className="size-6" />
-        </Node>
+        <div className="relative">
+          <span aria-hidden="true" className="absolute top-8 left-1/2 size-28 -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand/15 blur-2xl" />
+          <Node
+            ref={hub}
+            label="Prompto"
+            className="size-16 bg-brand text-brand-foreground bg-[linear-gradient(to_bottom,rgb(255_255_255/0.22),transparent_60%)] shadow-[inset_0_1px_0_rgb(255_255_255/0.3),0_0_0_6px_color-mix(in_oklch,var(--brand)_12%,transparent),0_12px_30px_-10px_var(--brand)] dark:bg-brand dark:bg-[linear-gradient(to_bottom,rgb(255_255_255/0.18),transparent_60%)] dark:shadow-[inset_0_1px_0_rgb(255_255_255/0.3),0_0_0_6px_color-mix(in_oklch,var(--brand)_18%,transparent),0_12px_30px_-10px_var(--brand)]"
+          >
+            <Sparkles className="size-6" />
+          </Node>
+        </div>
 
         <div className="flex flex-col gap-6">
           {targets.map(({ ref, icon: Icon, label }) => (

@@ -10,6 +10,9 @@ const steps = [
   { title: "Preparo la risposta", text: "Struttura giorno per giorno con costi stimati." },
 ]
 
+const card =
+  "rounded-2xl bg-card p-5 shadow-[0_0_0_1px_var(--border),0_1px_2px_rgb(0_0_0/0.04),0_12px_32px_-16px_rgb(0_0_0/0.12)] dark:shadow-[0_0_0_1px_var(--border),inset_0_1px_0_rgb(255_255_255/0.05)]"
+
 export default function ReasoningDemo() {
   const [run, setRun] = useState(0)
   const [step, setStep] = useState(0)
@@ -23,8 +26,16 @@ export default function ReasoningDemo() {
   const thinking = step < steps.length
 
   return (
-    <div className="flex w-full max-w-xl flex-col gap-8">
-      <div className="grid gap-3">
+    <div className="grid w-full max-w-xl gap-5">
+      <div className={card}>
+        <div className="mb-4 flex items-center justify-between gap-3">
+          <p className="text-sm font-semibold">
+            <span className="text-muted-foreground">Tu · </span>Organizzami 3 giorni a Firenze spendendo poco
+          </p>
+          <Button variant="outline" size="sm" onClick={() => setRun((r) => r + 1)} disabled={thinking}>
+            <RotateCcw /> Ripeti
+          </Button>
+        </div>
         <Reasoning isThinking={thinking}>
           <ReasoningTrigger />
           <ReasoningContent>
@@ -37,18 +48,20 @@ export default function ReasoningDemo() {
             </ReasoningSteps>
           </ReasoningContent>
         </Reasoning>
-        <Button variant="outline" size="sm" className="self-start" onClick={() => setRun((r) => r + 1)} disabled={thinking}>
-          <RotateCcw /> Ripeti
-        </Button>
+        <p className={`mt-3 text-sm leading-relaxed transition-opacity duration-500 ${thinking ? "opacity-0" : "opacity-100"}`} aria-hidden={thinking}>
+          Ecco un itinerario a piedi in tre giorni: Duomo e San Lorenzo il primo, Oltrarno e Boboli il secondo, Uffizi con ingresso prenotato il terzo.
+        </p>
       </div>
 
-      <Reasoning duration={8} defaultOpen>
-        <ReasoningTrigger />
-        <ReasoningContent>
-          Ho verificato che la data richiesta cade di domenica, quando molti musei statali sono gratuiti la prima del mese. Ho quindi suggerito di
-          anticipare la visita agli Uffizi per evitare le code.
-        </ReasoningContent>
-      </Reasoning>
+      <div className={card}>
+        <Reasoning duration={8} defaultOpen>
+          <ReasoningTrigger />
+          <ReasoningContent>
+            Ho verificato che la data richiesta cade la prima domenica del mese, quando molti musei statali sono gratuiti. Ho quindi suggerito di
+            anticipare la visita agli Uffizi all'apertura per evitare le code.
+          </ReasoningContent>
+        </Reasoning>
+      </div>
     </div>
   )
 }

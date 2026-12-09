@@ -70,7 +70,7 @@ export default function SlashCommandMenuDemo() {
         onKeyDown={(e) => menu.current?.handleKeyDown(e)}
         onClick={(e) => sync(e.currentTarget)}
         onBlur={() => setMatch(null)}
-        className="w-full resize-none rounded-2xl border-0 bg-muted/55 px-4 py-3 text-sm shadow-[inset_0_0_0_1px_var(--border)] outline-none transition-[background-color,box-shadow] duration-150 placeholder:text-muted-foreground hover:bg-muted/80 focus-visible:bg-background focus-visible:shadow-[inset_0_0_0_1px_var(--brand),0_0_0_4px_color-mix(in_oklch,var(--brand)_18%,transparent)] dark:bg-input/25"
+        className="w-full resize-none rounded-2xl border-0 bg-muted/55 px-4 py-3 text-[15px] leading-6 shadow-[inset_0_0_0_1px_var(--border)] outline-none transition-[background-color,box-shadow] duration-150 placeholder:text-muted-foreground hover:bg-muted/80 focus-visible:bg-background focus-visible:shadow-[inset_0_0_0_1px_var(--brand),0_0_0_4px_color-mix(in_oklch,var(--brand)_18%,transparent)] dark:bg-input/25 dark:shadow-[inset_0_0_0_1px_var(--input)] dark:hover:bg-input/35 dark:focus-visible:bg-input/15 dark:focus-visible:shadow-[inset_0_0_0_1px_var(--brand),0_0_0_4px_color-mix(in_oklch,var(--brand)_22%,transparent)]"
       />
       <SlashCommandMenu
         ref={menu}
@@ -82,10 +82,28 @@ export default function SlashCommandMenuDemo() {
         onSelect={choose}
         onClose={() => setMatch(null)}
         onActiveIdChange={setActiveId}
+        heading="Comandi rapidi"
       />
-      <p className="px-1 text-xs text-muted-foreground" aria-live="polite">
-        {last ? `Comando inserito: ${last}` : "Prova “/tr” per filtrare · ↑↓ per muoverti · Invio o Tab per scegliere"}
-      </p>
+      <div className="flex flex-wrap items-center gap-1.5 px-1 text-xs text-muted-foreground" aria-live="polite">
+        {last ? (
+          <>
+            Comando inserito:
+            <span className="inline-flex h-6 items-center gap-1 rounded-full bg-brand/10 px-2.5 font-semibold text-brand ring-1 ring-brand/20 ring-inset dark:bg-brand/15">
+              /{commands.find((c) => c.label === last)?.id} · {last}
+            </span>
+          </>
+        ) : (
+          <>
+            Prova
+            {["/tr", "/em", "/tab"].map((t) => (
+              <code key={t} className="rounded-[6px] bg-card px-1.5 py-0.5 font-mono text-[11px] text-foreground shadow-[0_0_0_1px_var(--border)] dark:bg-input/30">
+                {t}
+              </code>
+            ))}
+            per filtrare · frecce per muoverti · Invio o Tab per scegliere
+          </>
+        )}
+      </div>
     </div>
   )
 }

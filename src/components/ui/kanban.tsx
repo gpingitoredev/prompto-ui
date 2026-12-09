@@ -1,5 +1,5 @@
 import * as React from "react"
-import { Plus, X } from "lucide-react"
+import { GripVertical, Plus, X } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { buttonVariants } from "@/components/ui/button"
 
@@ -60,10 +60,16 @@ function moveCard(columns: KanbanColumnData[], id: string, toColumnId: string, t
 }
 
 const priorityStyle = {
-  alta: { label: "Alta", dot: "bg-destructive" },
-  media: { label: "Media", dot: "bg-warning" },
-  bassa: { label: "Bassa", dot: "bg-muted-foreground/50" },
+  alta: { label: "Alta", dot: "bg-destructive", pill: "bg-destructive/10 text-destructive ring-destructive/20 dark:bg-destructive/15" },
+  media: {
+    label: "Media",
+    dot: "bg-warning",
+    pill: "bg-warning/15 text-[color-mix(in_oklch,var(--warning)_60%,var(--foreground))] ring-warning/30 dark:text-warning",
+  },
+  bassa: { label: "Bassa", dot: "bg-muted-foreground/50", pill: "bg-muted text-muted-foreground ring-border dark:bg-input/40" },
 } as const
+
+const keyframes = `@keyframes prompto-kanban-fade{from{opacity:0;transform:scaleX(.6)}to{opacity:1;transform:none}}@keyframes prompto-kanban-in{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}`
 
 function DefaultCard({ card }: { card: KanbanCardData }) {
   return (
@@ -71,19 +77,25 @@ function DefaultCard({ card }: { card: KanbanCardData }) {
       {card.tags && card.tags.length > 0 && (
         <div className="mb-2 flex flex-wrap gap-1">
           {card.tags.map((t) => (
-            <span key={t} className="rounded-full bg-muted px-2 py-0.5 text-[11px] font-semibold text-muted-foreground ring-1 ring-border ring-inset dark:bg-input/40">
+            <span key={t} className="rounded-full bg-brand/[0.07] px-2 py-0.5 text-[11px] font-semibold text-brand/90 ring-1 ring-brand/15 ring-inset dark:bg-brand/15 dark:text-brand">
               {t}
             </span>
           ))}
         </div>
       )}
-      <p className="text-sm leading-snug font-semibold tracking-[-0.01em]">{card.title}</p>
+      <p className="pr-4 text-sm leading-snug font-semibold tracking-[-0.01em]">{card.title}</p>
       {card.description && <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-muted-foreground">{card.description}</p>}
       {(card.priority || card.assignee || card.meta) && (
         <div className="mt-3 flex items-center gap-2 text-xs text-muted-foreground">
           {card.priority && (
-            <span className="inline-flex items-center gap-1.5">
+            <span
+              className={cn(
+                "inline-flex h-5 items-center gap-1.5 rounded-full px-2 text-[11px] font-semibold ring-1 ring-inset",
+                priorityStyle[card.priority].pill
+              )}
+            >
               <span className={cn("size-1.5 rounded-full", priorityStyle[card.priority].dot)} aria-hidden />
+              <span className="sr-only">Priorità </span>
               {priorityStyle[card.priority].label}
             </span>
           )}
@@ -91,7 +103,7 @@ function DefaultCard({ card }: { card: KanbanCardData }) {
           {card.assignee && (
             <span
               title={card.assignee}
-              className="ml-auto flex size-6 items-center justify-center rounded-full bg-brand/10 text-[10px] font-bold text-brand uppercase ring-1 ring-brand/20 ring-inset dark:bg-brand/15"
+              className="ml-auto flex size-6 items-center justify-center rounded-full bg-[radial-gradient(120%_120%_at_20%_0%,color-mix(in_oklch,var(--brand)_26%,transparent),color-mix(in_oklch,var(--brand)_6%,transparent))] font-display text-[10px] font-semibold text-brand uppercase shadow-[0_0_0_2px_var(--card),0_0_0_3px_color-mix(in_oklch,var(--brand)_20%,transparent)]"
             >
               {card.assignee.slice(0, 2)}
             </span>
@@ -234,6 +246,9 @@ export function Kanban({
       className={cn("flex w-full items-start gap-4 overflow-x-auto pb-2", className)}
       {...props}
     >
+      <style href="prompto-kanban" precedence="prompto">
+        {keyframes}
+      </style>
       <p id={instructionsId} className="sr-only">
         Premi Spazio per prendere la card, le frecce per spostarla tra posizioni e colonne, Spazio per rilasciarla, Esc per annullare.
       </p>
@@ -241,11 +256,11 @@ export function Kanban({
         {announcement}
       </div>
 
-      {columns.map((col) => {
+      {columns.map((col, colIndex) => {
         const isTarget = target?.columnId === col.id
         const over = col.limit != null && col.cards.length > col.limit
         let visibleIndex = 0
-        const indicator = <li aria-hidden className="h-0.5 rounded-full bg-brand shadow-[0_0_0_3px_color-mix(in_oklch,var(--brand)_18%,transparent),0_0_12px_var(--brand)] motion-safe:animate-fade" />
+        const indicator = <li aria-hidden className="h-0.5 rounded-full bg-brand shadow-[0_0_0_3px_color-mix(in_oklch,var(--brand)_18%,transparent),0_0_12px_var(--brand)] motion-safe:animate-[prompto-kanban-fade_150ms_ease-out]" />
 
         return (
           <section
@@ -254,8 +269,8 @@ export function Kanban({
             aria-labelledby={`${instructionsId}-${col.id}`}
             data-over={isTarget || undefined}
             className={cn(
-              "flex w-72 shrink-0 flex-col rounded-2xl bg-muted/50 p-2 shadow-[inset_0_0_0_1px_var(--border)] transition-[background-color,box-shadow] duration-150 dark:bg-input/15",
-              "data-over:bg-brand/[0.05] data-over:shadow-[inset_0_0_0_1px_color-mix(in_oklch,var(--brand)_35%,transparent)] dark:data-over:bg-brand/[0.08]"
+              "flex w-72 shrink-0 flex-col rounded-2xl bg-muted/50 p-2 shadow-[inset_0_0_0_1px_var(--border),inset_0_1px_2px_rgb(0_0_0/0.03)] transition-[background-color,box-shadow] duration-200 dark:bg-input/15 dark:shadow-[inset_0_0_0_1px_var(--border)]",
+              "data-over:bg-brand/[0.05] data-over:shadow-[inset_0_0_0_1px_color-mix(in_oklch,var(--brand)_35%,transparent),0_0_0_4px_color-mix(in_oklch,var(--brand)_8%,transparent)] dark:data-over:bg-brand/[0.08] dark:data-over:shadow-[inset_0_0_0_1px_color-mix(in_oklch,var(--brand)_40%,transparent)]"
             )}
             onDragOver={(e) => {
               if (!dragId) return
@@ -271,13 +286,24 @@ export function Kanban({
               handleDrop()
             }}
           >
-            <header className="flex items-center gap-2 px-2 pt-1 pb-3">
+            <header className="flex items-center gap-2 px-2 pt-1.5 pb-3">
+              <span
+                aria-hidden
+                className={cn(
+                  "size-2 rounded-full",
+                  colIndex === columns.length - 1 && columns.length > 1
+                    ? "bg-success shadow-[0_0_0_3px_color-mix(in_oklch,var(--success)_18%,transparent)]"
+                    : colIndex === 0
+                      ? "bg-muted-foreground/40 shadow-[0_0_0_3px_color-mix(in_oklch,var(--muted-foreground)_12%,transparent)]"
+                      : "bg-brand shadow-[0_0_0_3px_color-mix(in_oklch,var(--brand)_18%,transparent)]"
+                )}
+              />
               <h3 id={`${instructionsId}-${col.id}`} className="font-display text-sm font-semibold tracking-[-0.02em]">
                 {col.title}
               </h3>
               <span
                 className={cn(
-                  "rounded-full bg-background px-2 py-0.5 text-xs font-semibold text-muted-foreground tabular-nums ring-1 ring-border ring-inset dark:bg-input/40",
+                  "ml-auto rounded-full bg-background px-2 py-0.5 text-[11px] font-semibold text-muted-foreground tabular-nums ring-1 ring-border ring-inset dark:bg-input/40",
                   over && "bg-warning/15 text-[color-mix(in_oklch,var(--warning)_60%,var(--foreground))] ring-warning/30 dark:bg-warning/15"
                 )}
                 aria-label={`${col.cards.length} card${col.limit != null ? ` su un limite di ${col.limit}` : ""}`}
@@ -324,15 +350,20 @@ export function Kanban({
                         setTarget(null)
                       }}
                       className={cn(
-                        "group/card relative cursor-grab rounded-xl bg-card p-3 text-card-foreground outline-none select-none active:cursor-grabbing",
+                        "group/card relative cursor-grab rounded-xl bg-card p-3.5 text-card-foreground outline-none select-none active:cursor-grabbing",
                         "shadow-[0_0_0_1px_var(--border),0_1px_2px_rgb(0_0_0/0.05)] dark:shadow-[0_0_0_1px_var(--border),inset_0_1px_0_rgb(255_255_255/0.05)]",
-                        "transition-[box-shadow,transform,opacity] duration-150 ease-out hover:shadow-[0_0_0_1px_color-mix(in_oklch,var(--foreground)_15%,var(--border)),0_4px_12px_-4px_rgb(0_0_0/0.12)] motion-reduce:transition-none",
+                        "transition-[box-shadow,transform,opacity] duration-200 ease-[cubic-bezier(0.2,0.8,0.2,1)] hover:shadow-[0_0_0_1px_color-mix(in_oklch,var(--foreground)_14%,var(--border)),0_2px_4px_rgb(0_0_0/0.04),0_10px_24px_-10px_rgb(0_0_0/0.18)] motion-safe:hover:-translate-y-px motion-reduce:transition-none",
+                        "dark:hover:shadow-[0_0_0_1px_color-mix(in_oklch,var(--foreground)_18%,var(--border)),inset_0_1px_0_rgb(255_255_255/0.06)]",
                         "focus-visible:ring-4 focus-visible:ring-brand/25",
                         isDragging && "opacity-40",
                         isGrabbed &&
-                          "shadow-[0_0_0_1px_var(--brand),0_12px_28px_-8px_rgb(0_0_0/0.25)] ring-4 ring-brand/25 motion-safe:-rotate-1 motion-safe:scale-[1.02] focus-visible:ring-brand/25"
+                          "shadow-[0_0_0_1px_var(--brand),0_12px_28px_-8px_rgb(0_0_0/0.25)] ring-4 ring-brand/25 motion-safe:-rotate-1 motion-safe:scale-[1.02] focus-visible:ring-brand/25 dark:shadow-[0_0_0_1px_var(--brand),0_12px_28px_-8px_rgb(0_0_0/0.6)] hover:shadow-[0_0_0_1px_var(--brand),0_12px_28px_-8px_rgb(0_0_0/0.25)] dark:hover:shadow-[0_0_0_1px_var(--brand),0_12px_28px_-8px_rgb(0_0_0/0.6)]"
                       )}
                     >
+                      <GripVertical
+                        aria-hidden
+                        className="absolute top-3 right-2 size-3.5 text-muted-foreground/60 opacity-0 transition-opacity duration-150 group-hover/card:opacity-100 group-focus-visible/card:opacity-100 group-data-grabbed/card:opacity-100 group-data-grabbed/card:text-brand"
+                      />
                       {renderCard ? renderCard(card) : <DefaultCard card={card} />}
                     </li>
                   </React.Fragment>
@@ -340,7 +371,7 @@ export function Kanban({
               })}
               {isTarget && target!.index >= visibleIndex && indicator}
               {col.cards.length === 0 && !isTarget && adding !== col.id && (
-                <li className="flex h-16 items-center justify-center rounded-xl border border-dashed border-border text-xs text-muted-foreground">
+                <li className="flex h-20 items-center justify-center rounded-xl bg-[repeating-linear-gradient(135deg,transparent_0_6px,color-mix(in_oklch,var(--border)_55%,transparent)_6px_7px)] text-xs font-medium text-muted-foreground shadow-[inset_0_0_0_1px_var(--border)]">
                   Trascina qui una card
                 </li>
               )}
@@ -349,7 +380,7 @@ export function Kanban({
             {allowAdd &&
               (adding === col.id ? (
                 <form
-                  className="mt-2 grid gap-2 motion-safe:animate-in"
+                  className="mt-2 grid gap-2 motion-safe:animate-[prompto-kanban-in_160ms_ease-out]"
                   onSubmit={(e) => {
                     e.preventDefault()
                     commitAdd(col.id)
@@ -371,11 +402,12 @@ export function Kanban({
                         setDraft("")
                       }
                     }}
-                    className="w-full resize-none rounded-[10px] border-0 bg-background px-3 py-2 text-sm shadow-[inset_0_0_0_1px_var(--border)] outline-none transition-[background-color,box-shadow] duration-150 placeholder:text-muted-foreground focus-visible:shadow-[inset_0_0_0_1px_var(--brand),0_0_0_4px_color-mix(in_oklch,var(--brand)_18%,transparent)] dark:bg-input/25 dark:shadow-[inset_0_0_0_1px_var(--input)]"
+                    className="w-full resize-none rounded-[10px] border-0 bg-background px-3 py-2 text-sm shadow-[inset_0_0_0_1px_var(--border)] outline-none transition-[background-color,box-shadow] duration-150 placeholder:text-muted-foreground focus-visible:shadow-[inset_0_0_0_1px_var(--brand),0_0_0_4px_color-mix(in_oklch,var(--brand)_18%,transparent)] dark:bg-input/25 dark:shadow-[inset_0_0_0_1px_var(--input)] dark:focus-visible:shadow-[inset_0_0_0_1px_var(--brand),0_0_0_4px_color-mix(in_oklch,var(--brand)_22%,transparent)]"
                   />
                   <div className="flex items-center gap-1.5">
                     <button
                       type="submit"
+                      disabled={!draft.trim()}
                       className={buttonVariants({ size: "sm" })}
                     >
                       Aggiungi

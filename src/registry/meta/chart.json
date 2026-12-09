@@ -1,0 +1,31 @@
+{
+  "name": "chart",
+  "title": "Chart",
+  "type": "ui",
+  "category": "Dati",
+  "description": "Wrapper per Recharts con configurazione delle serie, palette violet, tooltip e legenda nello stile Prompto e numeri formattati in italiano.",
+  "spec": [
+    "ChartContainer con prop config (ChartConfig: serie → { label, color | theme { light, dark }, icon? }) che genera le variabili CSS --color-<serie> e avvolge il grafico in un ResponsiveContainer",
+    "Palette violet predefinita da --chart-1 a --chart-5 (chartColors), assi in muted-foreground, griglia tratteggiata sul colore del bordo, cursore brand tenue",
+    "ChartTooltip + ChartTooltipContent: superficie da popover con blur e ombra stratificata, indicatore dot | line | dashed, nameKey/labelKey, labelFormatter, valueFormatter e riga del totale opzionale (showTotal)",
+    "ChartLegend + ChartLegendContent a pillole; con interactive ogni voce diventa un pulsante aria-pressed che nasconde o mostra la serie, con annuncio aria-live",
+    "Hook useChart() con config, isHidden(key) e toggleSeries(key); serie nascoste controllate (hiddenSeries) o non controllate (defaultHiddenSeries)",
+    "Formattazione it-IT: formatChartNumber (48.290,5, valute, percentuali) e formatChartCompact per gli assi (12,4k, 1,2 Mln)",
+    "ChartHeader opzionale con titolo, valore grande in Montserrat e variazione percentuale a pillola verde o rossa; animazioni disattivate con prefers-reduced-motion"
+  ],
+  "dependencies": ["recharts"],
+  "registryDependencies": [],
+  "new": true,
+  "en": {
+    "description": "Recharts wrapper with series configuration, violet palette, Prompto-style tooltip and legend and Italian-formatted numbers.",
+    "spec": [
+      "ChartContainer with a config prop (ChartConfig: series → { label, color | theme { light, dark }, icon? }) that generates the --color-<series> CSS variables and wraps the chart in a ResponsiveContainer",
+      "Default violet palette from --chart-1 to --chart-5 (chartColors), muted-foreground axes, dashed grid on the border color, soft brand cursor",
+      "ChartTooltip + ChartTooltipContent: popover surface with blur and layered shadow, dot | line | dashed indicator, nameKey/labelKey, labelFormatter, valueFormatter and optional total row (showTotal)",
+      "Pill-shaped ChartLegend + ChartLegendContent; with interactive each entry becomes an aria-pressed button that hides or shows the series, announced via aria-live",
+      "useChart() hook with config, isHidden(key) and toggleSeries(key); hidden series controlled (hiddenSeries) or uncontrolled (defaultHiddenSeries)",
+      "it-IT formatting: formatChartNumber (48.290,5, currencies, percentages) and formatChartCompact for axes (12,4k, 1,2 Mln)",
+      "Optional ChartHeader with title, large Montserrat value and green or red percentage delta pill; animations disabled with prefers-reduced-motion"
+    ]
+  }
+}

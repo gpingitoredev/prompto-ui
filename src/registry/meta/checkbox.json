@@ -2,20 +2,24 @@
   "name": "checkbox",
   "title": "Checkbox",
   "category": "Form",
-  "description": "Casella di controllo basata sull'input nativo, con spunta SVG.",
+  "description": "Casella di controllo basata sull'input nativo, con spunta SVG animata e stato parziale (indeterminate).",
   "spec": [
     "Basata su <input type=\"checkbox\"> nativo (accessibile di default)",
-    "16px, bordo primario, sfondo primario quando selezionata",
-    "Icona di spunta SVG visibile solo quando checked"
+    "18px rounded-[6px], anello interno sottile; selezionata bg-brand con filo di luce e ombra violet",
+    "Prop opzionale indeterminate: mostra un trattino e imposta aria-checked=\"mixed\"",
+    "Spunta SVG con piccolo rimbalzo, pressione tattile scale-[0.9], disattivata con prefers-reduced-motion",
+    "Stato aria-invalid con anello destructive; il contenitore espone data-disabled per attenuare l'etichetta"
   ],
   "type": "ui",
   "dependencies": [],
   "en": {
-    "description": "Checkbox based on the native input, with an SVG checkmark.",
+    "description": "Checkbox based on the native input, with an animated SVG checkmark and partial (indeterminate) state.",
     "spec": [
       "Based on the native <input type=\"checkbox\"> (accessible by default)",
-      "16px, primary border, primary background when checked",
-      "SVG checkmark icon visible only when checked"
+      "18px rounded-[6px], thin inset ring; checked bg-brand with top light line and violet shadow",
+      "Optional indeterminate prop: shows a dash and sets aria-checked=\"mixed\"",
+      "SVG checkmark with a small bounce, tactile press scale-[0.9], disabled with prefers-reduced-motion",
+      "aria-invalid state with destructive ring; the wrapper exposes data-disabled to dim the label"
     ]
   }
 }

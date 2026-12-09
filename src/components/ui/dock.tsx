@@ -130,7 +130,7 @@ export function Dock({
           next?.focus()
         }}
         className={cn(
-          "mx-auto flex w-max items-end gap-2 rounded-[22px] bg-card/75 p-2 backdrop-blur-xl supports-backdrop-filter:bg-card/60 shadow-[0_0_0_1px_var(--border),inset_0_1px_0_rgb(255_255_255/0.5),0_1px_2px_rgb(0_0_0/0.04),0_16px_44px_-14px_rgb(0_0_0/0.28)] dark:shadow-[0_0_0_1px_var(--border),inset_0_1px_0_rgb(255_255_255/0.06)]",
+          "mx-auto flex w-max items-end gap-2 rounded-[24px] bg-card/75 p-2 backdrop-blur-xl supports-backdrop-filter:bg-card/60 shadow-[0_0_0_1px_var(--border),inset_0_1px_0_rgb(255_255_255/0.5),0_1px_2px_rgb(0_0_0/0.04),0_16px_44px_-14px_rgb(0_0_0/0.28)] dark:shadow-[0_0_0_1px_var(--border),inset_0_1px_0_rgb(255_255_255/0.06)]",
           className
         )}
         style={{ height: iconSize + 16 }}
@@ -165,11 +165,12 @@ export function DockItem({ label, active, href, className, children, onClick, ..
         type={href ? undefined : "button"}
         onClick={onClick as React.MouseEventHandler<never>}
         className={cn(
-          "grid aspect-square cursor-pointer place-items-center rounded-full bg-card text-foreground outline-none",
+          "grid aspect-square cursor-pointer place-items-center rounded-[30%] bg-card text-foreground outline-none",
           "bg-[linear-gradient(to_bottom,rgb(255_255_255/0.6),transparent_60%)] shadow-[inset_0_0_0_1px_var(--border),inset_0_1px_0_rgb(255_255_255/0.8),0_1px_2px_rgb(0_0_0/0.06),0_4px_10px_-4px_rgb(0_0_0/0.12)]",
           "dark:bg-input/40 dark:bg-[linear-gradient(to_bottom,rgb(255_255_255/0.06),transparent_60%)] dark:shadow-[inset_0_0_0_1px_var(--input),inset_0_1px_0_rgb(255_255_255/0.08)]",
-          "transition-[background-color,color,transform] duration-150 hover:bg-accent hover:text-brand focus-visible:ring-4 focus-visible:ring-brand/25 motion-safe:active:scale-[0.94]",
-          "aria-[current=page]:text-brand",
+          "transition-[background-color,color,transform,box-shadow] duration-150 ease-out hover:bg-accent hover:text-brand focus-visible:ring-4 focus-visible:ring-brand/25 motion-safe:active:scale-[0.94]",
+          "aria-[current=page]:text-brand aria-[current=page]:shadow-[inset_0_0_0_1px_color-mix(in_oklch,var(--brand)_30%,var(--border)),inset_0_1px_0_rgb(255_255_255/0.8),0_1px_2px_rgb(0_0_0/0.06),0_6px_14px_-6px_color-mix(in_oklch,var(--brand)_45%,transparent)]",
+          "dark:aria-[current=page]:shadow-[inset_0_0_0_1px_color-mix(in_oklch,var(--brand)_40%,var(--input)),inset_0_1px_0_rgb(255_255_255/0.1),0_6px_14px_-6px_color-mix(in_oklch,var(--brand)_60%,transparent)]",
           "[&_svg]:pointer-events-none [&_svg]:size-[45%] [&_svg]:shrink-0",
           className
         )}

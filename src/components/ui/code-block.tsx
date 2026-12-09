@@ -420,14 +420,14 @@ export function CodeBlock({
       data-streaming={streaming ? "" : undefined}
       className={cn(
         "group/code relative flex min-w-0 flex-col overflow-hidden rounded-2xl bg-card text-card-foreground",
-        "shadow-[0_0_0_1px_var(--border),0_1px_2px_rgb(0_0_0/0.04),0_12px_32px_-16px_rgb(0_0_0/0.12)] dark:shadow-[0_0_0_1px_var(--border),inset_0_1px_0_rgb(255_255_255/0.04)]",
+        "shadow-[0_0_0_1px_var(--border),0_1px_2px_rgb(0_0_0/0.04),0_12px_32px_-16px_rgb(0_0_0/0.12)] dark:shadow-[0_0_0_1px_var(--border),inset_0_1px_0_rgb(255_255_255/0.05)]",
         className
       )}
       {...props}
     >
       {!hideHeader && (
-        <div className="flex h-11 shrink-0 items-center gap-2 border-b bg-muted/40 pr-1.5 pl-3.5 dark:bg-white/[0.02]">
-          <span className="flex size-6 shrink-0 items-center justify-center rounded-md bg-card text-muted-foreground shadow-[0_0_0_1px_var(--border),inset_0_1px_0_rgb(255_255_255/0.6)] dark:bg-white/5 dark:shadow-[0_0_0_1px_var(--border)]">
+        <div className="flex h-11 shrink-0 items-center gap-2.5 border-b border-border/70 bg-muted/40 pr-1.5 pl-3 dark:bg-white/[0.02]">
+          <span className="flex size-6 shrink-0 items-center justify-center rounded-[7px] bg-card text-brand shadow-[0_0_0_1px_var(--border),inset_0_1px_0_rgb(255_255_255/0.7),0_1px_2px_rgb(0_0_0/0.05)] dark:bg-white/5 dark:shadow-[0_0_0_1px_var(--border),inset_0_1px_0_rgb(255_255_255/0.06)]">
             <LanguageIcon language={language} className="size-3.5" />
           </span>
           <span className="min-w-0 truncate font-mono text-[12.5px] font-medium text-foreground/90">{name}</span>
@@ -437,8 +437,8 @@ export function CodeBlock({
             </span>
           )}
           {streaming ? (
-            <span className="flex shrink-0 items-center gap-1.5 text-[11.5px] font-medium text-brand">
-              <span aria-hidden="true" className="size-1.5 rounded-full bg-brand motion-safe:animate-pulse" />
+            <span className="flex h-5 shrink-0 items-center gap-1.5 rounded-full bg-brand/10 px-2 text-[11px] font-semibold text-brand ring-1 ring-brand/20 ring-inset">
+              <span aria-hidden="true" className="size-1.5 rounded-full bg-brand shadow-[0_0_6px_var(--brand)] motion-safe:animate-pulse" />
               <span className="hidden sm:inline">{l.streaming}</span>
             </span>
           ) : (
@@ -496,14 +496,14 @@ export function CodeBlock({
                 <span
                   key={i}
                   data-highlighted={hl ? "" : undefined}
-                  className={cn("flex min-h-[22px] pr-4", hl && "bg-brand/[0.07] shadow-[inset_2px_0_0_var(--brand)] dark:bg-brand/[0.12]", !showLineNumbers && "pl-4")}
+                  className={cn("flex min-h-[22px] pr-4", hl && "bg-[linear-gradient(90deg,color-mix(in_oklch,var(--brand)_11%,transparent),color-mix(in_oklch,var(--brand)_4%,transparent))] shadow-[inset_2px_0_0_var(--brand)] dark:bg-[linear-gradient(90deg,color-mix(in_oklch,var(--brand)_18%,transparent),color-mix(in_oklch,var(--brand)_7%,transparent))]", !showLineNumbers && "pl-4")}
                 >
                   {showLineNumbers && (
                     <span
                       aria-hidden="true"
                       className={cn(
                         "sticky left-0 shrink-0 bg-card pr-4 pl-4 text-right text-muted-foreground/55 tabular-nums select-none",
-                        hl && "bg-[color-mix(in_oklch,var(--brand)_7%,var(--card))] text-brand dark:bg-[color-mix(in_oklch,var(--brand)_12%,var(--card))]"
+                        hl && "bg-[color-mix(in_oklch,var(--brand)_11%,var(--card))] font-medium text-brand dark:bg-[color-mix(in_oklch,var(--brand)_18%,var(--card))]"
                       )}
                       style={{ width: `calc(${gutter}ch + 2rem)` }}
                     >
@@ -530,7 +530,7 @@ export function CodeBlock({
       </div>
 
       {collapsible && (
-        <div className={cn("flex justify-center pb-3", expanded ? "border-t pt-2.5" : "-mt-5 relative")}>
+        <div className={cn("flex justify-center pb-3", expanded ? "border-t border-border/70 pt-2.5" : "-mt-5 relative")}>
           <button
             type="button"
             aria-expanded={expanded}

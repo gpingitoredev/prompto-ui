@@ -340,18 +340,19 @@ export function PromptInputAttachments({ className, ...props }: React.ComponentP
           <div
             key={a.id}
             role="listitem"
-            className="group/chip relative flex h-12 max-w-56 items-center gap-2.5 rounded-xl bg-muted/55 py-1.5 pr-3 pl-1.5 shadow-[inset_0_0_0_1px_var(--border)] motion-safe:animate-in dark:bg-input/30"
+            className="group/chip relative flex h-12 max-w-56 items-center gap-2.5 rounded-xl bg-card py-1.5 pr-3 pl-1.5 shadow-[0_0_0_1px_var(--border),0_1px_2px_rgb(0_0_0/0.05),0_4px_12px_-6px_rgb(0_0_0/0.12)] motion-safe:animate-in dark:bg-input/30 dark:shadow-[0_0_0_1px_var(--input),inset_0_1px_0_rgb(255_255_255/0.05)]"
           >
             {a.url ? (
-              <img src={a.url} alt="" className="size-9 shrink-0 rounded-lg object-cover" />
+              <img src={a.url} alt="" className="size-9 shrink-0 rounded-lg object-cover shadow-[0_0_0_1px_var(--border)]" />
             ) : (
-              <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-brand/10 text-brand">
+              <span className="relative flex size-9 shrink-0 items-center justify-center rounded-lg bg-brand/10 text-brand shadow-[inset_0_0_0_1px_color-mix(in_oklch,var(--brand)_22%,transparent)] dark:bg-brand/15">
                 <FileText className="size-4" />
+                <span className="absolute -bottom-1 rounded-[4px] bg-brand px-1 font-mono text-[8px] leading-3 font-semibold text-brand-foreground">{ext.slice(0, 4)}</span>
               </span>
             )}
             <span className="grid min-w-0 leading-tight">
               <span className="truncate text-xs font-semibold">{a.file.name}</span>
-              <span className="text-[11px] text-muted-foreground">
+              <span className="text-[11px] text-muted-foreground tabular-nums">
                 {ext} · {labels.formatBytes(a.file.size)}
               </span>
             </span>
@@ -499,7 +500,7 @@ export function PromptInputModelSelect({
   }
 
   return (
-    <div ref={rootRef} className={cn("relative", className)}>
+    <div ref={rootRef} className={cn("relative min-w-0", className)}>
       <PromptInputButton
         ref={triggerRef}
         aria-haspopup="listbox"
@@ -513,7 +514,7 @@ export function PromptInputModelSelect({
             setOpen(true)
           }
         }}
-        className="font-semibold text-foreground/80"
+        className="max-w-full min-w-0 shrink font-semibold text-foreground/80"
       >
         <span className="truncate">{current?.label}</span>
         <ChevronDown className={cn("opacity-60 transition-transform duration-200", open && "rotate-180")} />
@@ -551,7 +552,7 @@ export function PromptInputModelSelect({
               setOpen(false)
             }
           }}
-          className="absolute bottom-full left-0 z-50 mb-2 w-64 rounded-xl bg-popover p-1.5 text-popover-foreground shadow-[0_0_0_1px_var(--border),0_4px_8px_-2px_rgb(0_0_0/0.06),0_16px_40px_-12px_rgb(0_0_0/0.2)] dark:shadow-[0_0_0_1px_var(--border),inset_0_1px_0_rgb(255_255_255/0.05)] outline-none motion-safe:animate-in"
+          className="absolute bottom-full left-0 z-50 mb-2 w-64 origin-bottom-left rounded-xl bg-popover p-1.5 text-popover-foreground shadow-[0_0_0_1px_var(--border),0_4px_8px_-2px_rgb(0_0_0/0.06),0_16px_40px_-12px_rgb(0_0_0/0.2)] dark:shadow-[0_0_0_1px_var(--border),inset_0_1px_0_rgb(255_255_255/0.05)] outline-none motion-safe:animate-in"
         >
           {models.map((m, i) => {
             const selected = m.value === value
@@ -565,11 +566,12 @@ export function PromptInputModelSelect({
                 onClick={() => choose(i)}
                 className={cn(
                   "flex cursor-pointer items-start gap-2 rounded-lg px-2.5 py-2 text-sm transition-colors duration-150",
-                  i === active && "bg-accent text-accent-foreground"
+                  selected && "bg-brand/[0.06] dark:bg-brand/10",
+                  i === active && (selected ? "bg-brand/10 dark:bg-brand/15" : "bg-accent text-accent-foreground")
                 )}
               >
                 <span className="grid min-w-0 flex-1 gap-0.5">
-                  <span className={cn("font-medium", selected && "font-semibold")}>{m.label}</span>
+                  <span className={cn("font-medium", selected && "font-semibold text-brand")}>{m.label}</span>
                   {m.description && <span className="text-xs text-muted-foreground">{m.description}</span>}
                 </span>
                 <Check className={cn("mt-0.5 size-4 shrink-0 text-brand", !selected && "invisible")} />
@@ -590,19 +592,37 @@ export function PromptInputCounter({ className, ...props }: React.ComponentProps
   const n = value.length
   const over = n > maxLength
   const near = !over && n > maxLength * 0.9
+  const pct = Math.min(1, n / Math.max(1, maxLength))
+  const C = 2 * Math.PI * 6.5
   return (
     <span
       data-slot="prompt-input-counter"
       aria-live="polite"
       className={cn(
-        "px-1 font-mono text-xs tabular-nums text-muted-foreground transition-colors",
+        "inline-flex items-center gap-1.5 px-1 font-mono text-xs tabular-nums text-muted-foreground transition-colors",
         near && "text-warning",
         over && "text-destructive",
         className
       )}
       {...props}
     >
-      {labels.formatNumber(n)}/{labels.formatNumber(maxLength)}
+      <svg viewBox="0 0 16 16" className="size-4 -rotate-90" aria-hidden>
+        <circle cx="8" cy="8" r="6.5" fill="none" strokeWidth="2" className="stroke-foreground/10" />
+        <circle
+          cx="8"
+          cy="8"
+          r="6.5"
+          fill="none"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeDasharray={C}
+          strokeDashoffset={C * (1 - pct)}
+          className={cn("transition-[stroke-dashoffset,stroke] duration-200 ease-out", over ? "stroke-destructive" : near ? "stroke-warning" : "stroke-brand")}
+        />
+      </svg>
+      <span>
+        {labels.formatNumber(n)}/{labels.formatNumber(maxLength)}
+      </span>
       {over && <span className="sr-only"> — {labels.limitExceeded}</span>}
     </span>
   )
@@ -628,6 +648,18 @@ export function PromptInputSubmit({ className, ...props }: React.ComponentProps<
       )}
       {...props}
     >
+      <style href="prompto-prompt-input" precedence="prompto">
+        {`@keyframes prompto-pi-spin{to{transform:rotate(360deg)}}`}
+      </style>
+      {generating && (
+        <svg
+          viewBox="0 0 36 36"
+          aria-hidden
+          className="pointer-events-none absolute -inset-1 size-[calc(100%+0.5rem)] motion-safe:[animation:prompto-pi-spin_1.1s_linear_infinite]"
+        >
+          <circle cx="18" cy="18" r="16.5" fill="none" strokeWidth="1.5" strokeLinecap="round" strokeDasharray="26 80" className="stroke-brand/70" />
+        </svg>
+      )}
       {generating ? (
         <Square className="size-3 fill-current" />
       ) : (

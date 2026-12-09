@@ -1,5 +1,5 @@
 import * as React from "react"
-import { ArrowDown, ArrowUp, ChevronsUpDown, Check, ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight, Search, Settings2, X } from "lucide-react"
+import { ArrowDown, ArrowUp, ChevronsUpDown, Check, ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight, Search, SearchX, Settings2, X } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import { Checkbox } from "@/components/ui/checkbox"
@@ -152,6 +152,10 @@ export function DataTable<T>({
 
   return (
     <div data-slot="data-table" className={cn("flex w-full flex-col gap-4", className)} {...props}>
+      <style href="prompto-data-table" precedence="prompto">{`
+@keyframes prompto-dt-menu { from { opacity: 0; transform: translateY(-4px) scale(.98) } to { opacity: 1; transform: none } }
+@keyframes prompto-dt-chip { from { opacity: 0; transform: translateX(-4px) } to { opacity: 1; transform: none } }
+`}</style>
       <div className="flex flex-wrap items-center gap-2">
         <div className="relative w-full sm:max-w-xs">
           <label htmlFor={searchId} className="sr-only">
@@ -202,7 +206,7 @@ export function DataTable<T>({
 
       <div className="overflow-hidden rounded-2xl bg-card shadow-[0_0_0_1px_var(--border),0_1px_2px_rgb(0_0_0/0.04),0_12px_32px_-16px_rgb(0_0_0/0.12)] dark:shadow-[0_0_0_1px_var(--border),inset_0_1px_0_rgb(255_255_255/0.05)]">
         <Table aria-label={label}>
-          <TableHeader className="bg-muted/40 dark:bg-input/15">
+          <TableHeader className="bg-muted/45 dark:bg-input/15">
             <TableRow className="hover:bg-transparent">
               {selectable && (
                 <TableHead className="w-10 pl-4">
@@ -229,7 +233,12 @@ export function DataTable<T>({
                         variant="ghost"
                         size="sm"
                         onClick={() => toggleSort(col.id)}
-                        className={cn("h-8 gap-1.5 px-2 text-xs font-semibold text-muted-foreground data-[active=true]:text-foreground data-[active=true]:[&_svg]:text-brand", align === "right" ? "-mr-2" : "-ml-2", align === "right" && "flex-row-reverse")}
+                        className={cn(
+                          "h-7 gap-1.5 rounded-[8px] px-2 text-[11px] font-semibold tracking-[0.06em] text-muted-foreground uppercase motion-safe:active:scale-[0.97]",
+                          "data-[active=true]:text-foreground data-[active=true]:[&_svg]:text-brand",
+                          align === "right" ? "-mr-2" : "-ml-2",
+                          align === "right" && "flex-row-reverse"
+                        )}
                         data-active={active !== null}
                       >
                         {col.header}
@@ -280,8 +289,32 @@ export function DataTable<T>({
               })
             ) : (
               <TableRow className="hover:bg-transparent">
-                <TableCell colSpan={colSpan} className="h-32 text-center whitespace-normal text-muted-foreground">
-                  {emptyState ?? (query ? `Nessun risultato per “${query}”.` : "Nessun dato da mostrare.")}
+                <TableCell colSpan={colSpan} className="h-44 text-center whitespace-normal text-muted-foreground">
+                  {emptyState ?? (
+                    <div className="flex flex-col items-center gap-3">
+                      <span className="flex size-10 items-center justify-center rounded-xl bg-muted/70 text-muted-foreground shadow-[inset_0_0_0_1px_var(--border)] dark:bg-input/30">
+                        <SearchX className="size-[18px]" aria-hidden="true" />
+                      </span>
+                      <div className="grid gap-1">
+                        <p className="font-display text-sm font-semibold tracking-[-0.01em] text-foreground">
+                          {query ? "Nessun risultato" : "Nessun dato da mostrare"}
+                        </p>
+                        {query && <p className="text-[13px]">Nessuna riga corrisponde a “{query}”.</p>}
+                      </div>
+                      {query && (
+                        <Button
+                          variant="outline"
+                          size="sm"
+                          onClick={() => {
+                            setQuery("")
+                            setPage(0)
+                          }}
+                        >
+                          Cancella ricerca
+                        </Button>
+                      )}
+                    </div>
+                  )}
                 </TableCell>
               </TableRow>
             )}
@@ -290,11 +323,22 @@ export function DataTable<T>({
       </div>
 
       <div className="flex flex-col-reverse gap-3 text-sm sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-muted-foreground tabular-nums" aria-live="polite">
-          {selectable
-            ? `${nf.format(selected.size)} di ${nf.format(sorted.length)} ${sorted.length === 1 ? "riga selezionata" : "righe selezionate"}`
-            : `${nf.format(sorted.length)} ${sorted.length === 1 ? "risultato" : "risultati"}`}
-        </p>
+        <div className="flex min-h-7 items-center gap-2">
+          <p className="text-muted-foreground tabular-nums" aria-live="polite">
+            {selectable
+              ? `${nf.format(selected.size)} di ${nf.format(sorted.length)} ${sorted.length === 1 ? "riga selezionata" : "righe selezionate"}`
+              : `${nf.format(sorted.length)} ${sorted.length === 1 ? "risultato" : "risultati"}`}
+          </p>
+          {selectable && selected.size > 0 && (
+            <button
+              type="button"
+              onClick={() => setSelected(new Set())}
+              className="inline-flex h-6 cursor-pointer items-center gap-1 rounded-full bg-brand/10 px-2.5 text-xs font-semibold text-brand ring-1 ring-brand/20 ring-inset outline-none transition-[background-color,transform] duration-150 hover:bg-brand/15 focus-visible:ring-4 focus-visible:ring-brand/25 motion-safe:animate-[prompto-dt-chip_200ms_ease-out] motion-safe:active:scale-[0.97] dark:bg-brand/15"
+            >
+              <X className="size-3" aria-hidden="true" /> Deseleziona
+            </button>
+          )}
+        </div>
         <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
           <div className="flex items-center gap-2">
             <label htmlFor={`${searchId}-size`} className="font-medium">
@@ -423,9 +467,9 @@ function ColumnMenu<T>({ columns, hidden, onToggle }: { columns: DataTableColumn
           id={menuId}
           role="menu"
           aria-label="Colonne visibili"
-          className="absolute top-full right-0 z-50 mt-1.5 min-w-44 animate-in rounded-xl bg-popover p-1.5 text-popover-foreground shadow-[0_0_0_1px_var(--border),0_2px_4px_rgb(0_0_0/0.04),0_12px_32px_-12px_rgb(0_0_0/0.18)] dark:shadow-[0_0_0_1px_var(--border),inset_0_1px_0_rgb(255_255_255/0.05),0_12px_32px_-12px_rgb(0_0_0/0.5)]"
+          className="absolute top-full right-0 z-50 mt-1.5 min-w-44 origin-top-right rounded-xl motion-safe:animate-[prompto-dt-menu_160ms_cubic-bezier(0.2,0.8,0.2,1)] bg-popover p-1.5 text-popover-foreground shadow-[0_0_0_1px_var(--border),0_2px_4px_rgb(0_0_0/0.04),0_12px_32px_-12px_rgb(0_0_0/0.18)] dark:shadow-[0_0_0_1px_var(--border),inset_0_1px_0_rgb(255_255_255/0.05),0_12px_32px_-12px_rgb(0_0_0/0.5)]"
         >
-          <p className="px-2 pt-1.5 pb-1 text-xs font-semibold text-muted-foreground">Mostra colonne</p>
+          <p className="px-2 pt-1.5 pb-1 text-[11px] font-semibold tracking-[0.06em] text-muted-foreground uppercase">Mostra colonne</p>
           <div className="-mx-1.5 my-1.5 h-px bg-border/70" role="none" />
           {items.map((c) => {
             const checked = !hidden.has(c.id)
@@ -440,7 +484,7 @@ function ColumnMenu<T>({ columns, hidden, onToggle }: { columns: DataTableColumn
                 className="relative flex w-full cursor-pointer items-center gap-2 rounded-lg py-1.5 pr-2 pl-8 text-left text-sm outline-none transition-colors duration-150 select-none hover:bg-accent hover:text-accent-foreground focus-visible:bg-accent focus-visible:text-accent-foreground"
               >
                 <span className="absolute left-2 flex size-4 items-center justify-center" aria-hidden="true">
-                  {checked && <Check className="size-4 text-brand" />}
+                  <Check className={cn("size-4 text-brand transition-[opacity,transform] duration-150 motion-reduce:transition-none", checked ? "scale-100 opacity-100" : "scale-75 opacity-0")} />
                 </span>
                 {c.label ?? (typeof c.header === "string" ? c.header : c.id)}
               </button>

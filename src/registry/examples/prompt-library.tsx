@@ -1,5 +1,5 @@
 import { useState } from "react"
-import { BarChart3, Code2, FileSearch, Mail, Megaphone, PenLine, Presentation, Scale } from "lucide-react"
+import { BarChart3, Code2, FileSearch, Mail, Megaphone, PenLine, Presentation, Scale, Send } from "lucide-react"
 import { PromptLibrary, type PromptCategory, type PromptTemplate } from "@/components/ui/prompt-library"
 
 const categories: PromptCategory[] = [
@@ -44,6 +44,7 @@ const templates: PromptTemplate[] = [
   {
     id: "analisi-vendite",
     title: "Analisi delle vendite",
+    description: "Trend e azioni consigliate",
     category: "analisi",
     icon: <FileSearch />,
     prompt: "Analizza le vendite di {{periodo}} e individua i tre prodotti con la crescita maggiore. Suggerisci due azioni concrete.",
@@ -54,7 +55,9 @@ const templates: PromptTemplate[] = [
     title: "Scaletta per una presentazione",
     category: "scrittura",
     icon: <Presentation />,
+    description: "Struttura chiara in slide",
     prompt: "Prepara la scaletta di una presentazione di {{minuti}} minuti su {{argomento}} per un pubblico di {{pubblico}}.",
+    variables: { minuti: { label: "Durata (minuti)", options: ["10", "20", "45"] }, argomento: { label: "Argomento" }, pubblico: { label: "Pubblico", placeholder: "es. investitori" } },
   },
   {
     id: "code-review",
@@ -70,14 +73,19 @@ const templates: PromptTemplate[] = [
 export default function PromptLibraryDemo() {
   const [sent, setSent] = useState<string | null>(null)
   return (
-    <div className="flex w-full max-w-4xl flex-col gap-4">
+    <div className="flex w-full min-w-0 max-w-4xl flex-col gap-4">
       <PromptLibrary templates={templates} categories={categories} onUse={(p) => setSent(p)} />
-      {sent && (
-        <div className="rounded-2xl bg-brand/5 p-4 text-sm leading-relaxed whitespace-pre-wrap shadow-[inset_0_0_0_1px_color-mix(in_oklch,var(--brand)_20%,transparent)]" aria-live="polite">
-          <span className="mb-1 block text-xs font-semibold text-brand">Prompt inviato</span>
-          {sent}
-        </div>
-      )}
+      <div aria-live="polite">
+        {sent && (
+          <div className="relative overflow-hidden rounded-2xl bg-brand/[0.05] p-4 text-sm leading-relaxed whitespace-pre-wrap shadow-[inset_0_0_0_1px_color-mix(in_oklch,var(--brand)_22%,transparent)] motion-safe:animate-in dark:bg-brand/10">
+            <span className="mb-1.5 flex items-center gap-1.5 text-xs font-semibold text-brand">
+              <Send aria-hidden className="size-3.5" />
+              Prompt inviato alla chat
+            </span>
+            {sent}
+          </div>
+        )}
+      </div>
     </div>
   )
 }

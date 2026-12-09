@@ -15,6 +15,8 @@ function useReducedMotion() {
 }
 
 /** Easing morbido in uscita (expo): parte veloce e rallenta con eleganza verso il valore finale. */
+const CSS = `@keyframes prompto-ticker-settle{0%{text-shadow:0 0 0 transparent}35%{text-shadow:0 0 18px color-mix(in oklch,var(--brand) 55%,transparent)}100%{text-shadow:0 0 0 transparent}}`
+
 const easeOutExpo = (t: number) => (t >= 1 ? 1 : 1 - Math.pow(2, -10 * t))
 
 export type NumberTickerFormat = "number" | "currency" | "percent"
@@ -42,6 +44,8 @@ export interface NumberTickerProps extends Omit<React.ComponentProps<"span">, "c
   suffix?: string
   /** Se false, riparte ogni volta che rientra in vista (default true). */
   once?: boolean
+  /** A fine conteggio il numero emette un breve bagliore violet (default false). */
+  glow?: boolean
 }
 
 export function NumberTicker({
@@ -57,10 +61,12 @@ export function NumberTicker({
   prefix = "",
   suffix = "",
   once = true,
+  glow = false,
   className,
   ...props
 }: NumberTickerProps) {
   const ref = React.useRef<HTMLSpanElement>(null)
+  const root = React.useRef<HTMLSpanElement>(null)
   const current = React.useRef(from)
   const [inView, setInView] = React.useState(false)
   const reduced = useReducedMotion()
@@ -87,6 +93,7 @@ export function NumberTicker({
           if (once) io.disconnect()
         } else if (!once) {
           setInView(false)
+          root.current?.removeAttribute("data-settled")
           current.current = from
           el.textContent = render(from)
         }
@@ -106,6 +113,7 @@ export function NumberTicker({
       return
     }
     const start = current.current
+    root.current?.removeAttribute("data-settled")
     let raf = 0
     let t0 = 0
     const tick = (now: number) => {
@@ -115,13 +123,24 @@ export function NumberTicker({
       current.current = n
       el.textContent = render(n)
       if (p < 1) raf = requestAnimationFrame(tick)
+      else root.current?.setAttribute("data-settled", "")
     }
     raf = requestAnimationFrame(tick)
     return () => cancelAnimationFrame(raf)
   }, [inView, value, duration, delay, reduced, render])
 
   return (
-    <span data-slot="number-ticker" className={cn("inline-block tabular-nums tracking-tight", className)} {...props}>
+    <span
+      ref={root}
+      data-slot="number-ticker"
+      className={cn(
+        "inline-block tabular-nums tracking-tight",
+        glow && "motion-safe:data-settled:animate-[prompto-ticker-settle_1.1s_ease-out]",
+        className
+      )}
+      {...props}
+    >
+      {glow && <style href="prompto-number-ticker" precedence="prompto">{CSS}</style>}
       <span ref={ref} aria-hidden="true">
         {render(from)}
       </span>

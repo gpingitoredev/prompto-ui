@@ -183,10 +183,10 @@ export function PromptLibrary({ templates, categories: categoriesProp, onUse, hi
   }
 
   return (
-    <div ref={rootRef} data-slot="prompt-library" className={cn("flex w-full flex-col gap-4", className)} {...props}>
+    <div ref={rootRef} data-slot="prompt-library" className={cn("flex w-full min-w-0 flex-col gap-4", className)} {...props}>
       {!open ? (
-        <div className="flex flex-col gap-4 motion-safe:animate-fade">
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+        <div className="flex min-w-0 flex-col gap-4 motion-safe:animate-fade">
+          <div className="flex min-w-0 flex-col gap-3 sm:flex-row sm:items-center">
             {!hideSearch && (
               <label className="relative flex-1 sm:max-w-64">
                 <span className="sr-only">{labels.search}</span>
@@ -196,11 +196,11 @@ export function PromptLibrary({ templates, categories: categoriesProp, onUse, hi
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   placeholder={labels.searchPlaceholder}
-                  className="h-9 w-full rounded-[10px] border-0 bg-muted/55 pr-3 pl-9 text-sm shadow-[inset_0_0_0_1px_var(--border)] outline-none transition-[background-color,box-shadow] duration-150 placeholder:text-muted-foreground hover:bg-muted/80 focus-visible:bg-background focus-visible:shadow-[inset_0_0_0_1px_var(--brand),0_0_0_4px_color-mix(in_oklch,var(--brand)_18%,transparent)] dark:bg-input/25"
+                  className="h-9 w-full rounded-[10px] border-0 bg-muted/55 pr-3 pl-9 text-sm shadow-[inset_0_0_0_1px_var(--border)] outline-none transition-[background-color,box-shadow] duration-150 placeholder:text-muted-foreground hover:bg-muted/80 focus-visible:bg-background focus-visible:shadow-[inset_0_0_0_1px_var(--brand),0_0_0_4px_color-mix(in_oklch,var(--brand)_18%,transparent)] dark:bg-input/25 dark:shadow-[inset_0_0_0_1px_var(--input)] dark:hover:bg-input/35 dark:focus-visible:bg-input/15 dark:focus-visible:shadow-[inset_0_0_0_1px_var(--brand),0_0_0_4px_color-mix(in_oklch,var(--brand)_22%,transparent)]"
                 />
               </label>
             )}
-            <div ref={tabsRef} role="tablist" aria-label={labels.categories} onKeyDown={onTabKey} className="-mx-1 flex gap-1 overflow-x-auto px-1 py-1 [scrollbar-width:none] sm:order-first sm:flex-1">
+            <div ref={tabsRef} role="tablist" aria-label={labels.categories} onKeyDown={onTabKey} className="-mx-1 flex min-w-0 gap-1 overflow-x-auto px-1 py-1 [scrollbar-width:none] sm:order-first sm:flex-1">
               {tabs.map((t) => {
                 const on = t.id === tab
                 return (
@@ -215,9 +215,9 @@ export function PromptLibrary({ templates, categories: categoriesProp, onUse, hi
                     onClick={() => setTab(t.id)}
                     className={cn(
                       "inline-flex h-8 shrink-0 cursor-pointer items-center gap-1.5 rounded-full px-3 text-[13px] font-medium outline-none select-none [&_svg]:size-3.5",
-                      "transition-[background-color,color,box-shadow] duration-150 focus-visible:ring-4 focus-visible:ring-brand/20",
+                      "transition-[background-color,color,box-shadow,transform] duration-150 ease-out focus-visible:ring-4 focus-visible:ring-brand/25 motion-safe:active:scale-[0.97]",
                       on
-                        ? "bg-primary text-primary-foreground shadow-[inset_0_1px_0_rgb(255_255_255/0.16),0_1px_2px_rgb(0_0_0/0.18)]"
+                        ? "bg-primary bg-[linear-gradient(to_bottom,rgb(255_255_255/0.14),transparent_60%)] text-primary-foreground shadow-[inset_0_1px_0_rgb(255_255_255/0.16),0_1px_2px_rgb(0_0_0/0.18),0_4px_12px_-4px_rgb(0_0_0/0.22)] dark:shadow-[inset_0_1px_0_rgb(255_255_255/0.5),0_1px_2px_rgb(0_0_0/0.4)]"
                         : "text-muted-foreground hover:bg-accent hover:text-foreground"
                     )}
                   >
@@ -235,17 +235,19 @@ export function PromptLibrary({ templates, categories: categoriesProp, onUse, hi
               {labels.results(visible.length)}
             </span>
             {visible.length === 0 ? (
-              <div className="flex flex-col items-center gap-2 rounded-2xl border border-dashed border-border px-6 py-12 text-center text-sm text-muted-foreground">
-                <Search aria-hidden className="size-5 opacity-60" />
-                {labels.empty}
+              <div className="flex flex-col items-center gap-3 rounded-2xl bg-muted/35 px-6 py-12 text-center text-sm text-muted-foreground shadow-[inset_0_0_0_1px_var(--border)] dark:bg-input/10">
+                <span aria-hidden className="flex size-10 items-center justify-center rounded-xl bg-card text-muted-foreground shadow-[0_0_0_1px_var(--border),0_1px_2px_rgb(0_0_0/0.05),0_8px_20px_-10px_rgb(0_0_0/0.18)] dark:bg-input/30 dark:shadow-[inset_0_1px_0_rgb(255_255_255/0.06)]">
+                  <Search className="size-[18px]" />
+                </span>
+                <span className="max-w-xs leading-relaxed">{labels.empty}</span>
               </div>
             ) : (
-              <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
                 {visible.map((t, i) => {
                   const n = parsePromptVariables(t.prompt).length
                   const cat = categories.find((c) => c.id === t.category)
                   return (
-                    <li key={t.id} className="motion-safe:animate-in" style={{ animationDelay: `${Math.min(i, 8) * 30}ms`, animationFillMode: "both" }}>
+                    <li key={t.id} className="min-w-0 motion-safe:animate-in" style={{ animationDelay: `${Math.min(i, 8) * 30}ms`, animationFillMode: "both" }}>
                       <button
                         type="button"
                         data-pl-card={t.id}
@@ -268,16 +270,27 @@ export function PromptLibrary({ templates, categories: categoriesProp, onUse, hi
                           </span>
                           <span className="flex min-w-0 flex-col">
                             <span className="font-display text-sm leading-snug font-semibold tracking-[-0.02em]">{t.title}</span>
-                            {cat && <span className="text-xs text-muted-foreground">{cat.label}</span>}
+                            {t.description ? (
+                              <span className="line-clamp-1 text-xs text-muted-foreground">{t.description}</span>
+                            ) : (
+                              cat && <span className="text-xs text-muted-foreground">{cat.label}</span>
+                            )}
                           </span>
                         </span>
                         <span className="line-clamp-3 text-[13px] leading-relaxed text-muted-foreground">
                           <Highlighted prompt={t.prompt} variables={t.variables} />
                         </span>
                         <span className="mt-auto flex items-center justify-between pt-1 text-xs text-muted-foreground">
-                          <span className="inline-flex items-center gap-1">
-                            <Braces aria-hidden className="size-3.5" />
-                            {labels.variables(n)}
+                          <span className="inline-flex items-center gap-2">
+                            {cat && t.description && (
+                              <span className="inline-flex h-5 items-center rounded-full bg-muted px-2 text-[11px] font-medium text-foreground/70 ring-1 ring-border ring-inset dark:bg-input/30">
+                                {cat.label}
+                              </span>
+                            )}
+                            <span className="inline-flex items-center gap-1 tabular-nums">
+                              <Braces aria-hidden className="size-3.5" />
+                              {labels.variables(n)}
+                            </span>
                           </span>
                           <ArrowRight
                             aria-hidden
@@ -312,21 +325,21 @@ export function PromptLibrary({ templates, categories: categoriesProp, onUse, hi
             <button
               type="button"
               onClick={() => setOpenId(null)}
-              className="-ml-2 inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-[9px] px-2 text-[13px] font-semibold text-muted-foreground outline-none hover:bg-accent hover:text-foreground focus-visible:ring-4 focus-visible:ring-brand/20"
+              className="group/back -ml-2 inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-[9px] px-2 text-[13px] font-semibold text-muted-foreground outline-none transition-[background-color,color,transform] duration-150 hover:bg-accent hover:text-foreground focus-visible:ring-4 focus-visible:ring-brand/25 motion-safe:active:scale-[0.97]"
             >
-              <ArrowLeft aria-hidden className="size-4" />
+              <ArrowLeft aria-hidden className="size-4 transition-transform duration-200 motion-safe:group-hover/back:-translate-x-0.5" />
               {labels.back}
             </button>
           </div>
           <div className="flex items-start gap-3">
-            <span aria-hidden className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-brand/10 text-brand dark:bg-brand/20 [&_svg]:size-5">
+            <span aria-hidden className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-brand text-brand-foreground bg-[linear-gradient(to_bottom,rgb(255_255_255/0.18),transparent_60%)] shadow-[inset_0_1px_0_rgb(255_255_255/0.22),0_1px_2px_rgb(0_0_0/0.15),0_8px_24px_-10px_var(--brand)] [&_svg]:size-5">
               {open.icon ?? <Sparkles />}
             </span>
             <div className="flex min-w-0 flex-col">
               <h3 id={`${id}-title`} className="font-display text-lg leading-tight font-semibold tracking-[-0.02em]">
                 {open.title}
               </h3>
-              {open.description && <p className="text-sm text-muted-foreground">{open.description}</p>}
+              {open.description && <p className="mt-0.5 text-sm text-muted-foreground">{open.description}</p>}
             </div>
           </div>
 
@@ -343,7 +356,7 @@ export function PromptLibrary({ templates, categories: categoriesProp, onUse, hi
                     placeholder: meta?.placeholder,
                     onChange: (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => setValues((s) => ({ ...s, [v]: e.target.value })),
                     className:
-                      "w-full rounded-[10px] border-0 bg-muted/55 px-3 text-sm shadow-[inset_0_0_0_1px_var(--border)] outline-none transition-[background-color,box-shadow] duration-150 placeholder:text-muted-foreground hover:bg-muted/80 focus-visible:bg-background focus-visible:shadow-[inset_0_0_0_1px_var(--brand),0_0_0_4px_color-mix(in_oklch,var(--brand)_18%,transparent)] dark:bg-input/25",
+                      "w-full rounded-[10px] border-0 bg-muted/55 px-3 text-sm shadow-[inset_0_0_0_1px_var(--border)] outline-none transition-[background-color,box-shadow] duration-150 placeholder:text-muted-foreground hover:bg-muted/80 focus-visible:bg-background focus-visible:shadow-[inset_0_0_0_1px_var(--brand),0_0_0_4px_color-mix(in_oklch,var(--brand)_18%,transparent)] dark:bg-input/25 dark:shadow-[inset_0_0_0_1px_var(--input)] dark:hover:bg-input/35 dark:focus-visible:bg-input/15 dark:focus-visible:shadow-[inset_0_0_0_1px_var(--brand),0_0_0_4px_color-mix(in_oklch,var(--brand)_22%,transparent)]",
                   }
                   return (
                     <div key={v} className="flex flex-col gap-1.5">
@@ -367,8 +380,8 @@ export function PromptLibrary({ templates, categories: categoriesProp, onUse, hi
                                 aria-pressed={on}
                                 onClick={() => setValues((s) => ({ ...s, [v]: o }))}
                                 className={cn(
-                                  "inline-flex h-6 cursor-pointer items-center rounded-full px-2.5 text-xs font-medium outline-none transition-colors duration-150 focus-visible:ring-4 focus-visible:ring-brand/20",
-                                  on ? "bg-brand/10 text-brand shadow-[inset_0_0_0_1px_color-mix(in_oklch,var(--brand)_30%,transparent)]" : "text-muted-foreground shadow-[inset_0_0_0_1px_var(--border)] hover:bg-accent hover:text-foreground"
+                                  "inline-flex h-6 cursor-pointer items-center rounded-full px-2.5 text-xs font-medium outline-none transition-[background-color,color,box-shadow,transform] duration-150 focus-visible:ring-4 focus-visible:ring-brand/25 motion-safe:active:scale-95",
+                                  on ? "bg-brand/10 text-brand shadow-[inset_0_0_0_1px_color-mix(in_oklch,var(--brand)_30%,transparent)] dark:bg-brand/20" : "text-muted-foreground shadow-[inset_0_0_0_1px_var(--border)] hover:bg-accent hover:text-foreground"
                                 )}
                               >
                                 {o}
@@ -384,7 +397,20 @@ export function PromptLibrary({ templates, categories: categoriesProp, onUse, hi
             )}
 
             <div className="flex flex-col gap-2">
-              <span className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">{labels.preview}</span>
+              <span className="flex items-center justify-between gap-2 text-xs font-semibold tracking-wide text-muted-foreground uppercase">
+                {labels.preview}
+                {vars.length > 0 && (
+                  <span className="inline-flex items-center gap-2 font-mono text-[11px] font-medium tracking-normal normal-case tabular-nums" aria-hidden>
+                    {vars.length - missing}/{vars.length}
+                    <span className="h-1 w-14 overflow-hidden rounded-full bg-foreground/10">
+                      <span
+                        className="block h-full rounded-full bg-brand transition-[width] duration-300 ease-[cubic-bezier(.2,.8,.2,1)]"
+                        style={{ width: `${((vars.length - missing) / vars.length) * 100}%` }}
+                      />
+                    </span>
+                  </span>
+                )}
+              </span>
               <div
                 aria-live="polite"
                 className="flex-1 rounded-2xl bg-muted/40 p-4 text-sm leading-relaxed whitespace-pre-wrap shadow-[inset_0_0_0_1px_var(--border)] dark:bg-input/15"

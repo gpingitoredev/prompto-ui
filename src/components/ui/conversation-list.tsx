@@ -176,7 +176,7 @@ function ConversationItem({
               onCancelRename()
             }
           }}
-          className="h-9 w-full rounded-[10px] bg-background px-2.5 text-sm outline-none shadow-[inset_0_0_0_1px_var(--brand),0_0_0_4px_color-mix(in_oklch,var(--brand)_18%,transparent)]"
+          className="h-9 w-full rounded-[10px] bg-background px-2.5 text-sm outline-none shadow-[inset_0_0_0_1px_var(--brand),0_0_0_4px_color-mix(in_oklch,var(--brand)_18%,transparent)] selection:bg-brand/25 dark:bg-input/20 dark:shadow-[inset_0_0_0_1px_var(--brand),0_0_0_4px_color-mix(in_oklch,var(--brand)_24%,transparent)]"
         />
       </li>
     )
@@ -191,7 +191,7 @@ function ConversationItem({
         onClick={() => onSelect?.(conversation.id)}
         onDoubleClick={onStartRename}
         className={cn(
-          "flex h-9 w-full cursor-pointer items-center gap-2 rounded-[10px] pr-9 pl-2.5 text-left text-sm outline-none transition-[background-color,color,box-shadow] duration-150",
+          "flex h-9 w-full cursor-pointer items-center gap-2 rounded-[10px] pr-9 pl-2.5 text-left text-sm outline-none transition-[background-color,color,box-shadow,transform] duration-150 ease-out motion-safe:active:scale-[0.985]",
           "text-foreground/80 hover:bg-accent hover:text-foreground focus-visible:ring-4 focus-visible:ring-brand/25",
           active &&
             "bg-brand/10 font-semibold text-foreground shadow-[inset_0_0_0_1px_color-mix(in_oklch,var(--brand)_18%,transparent)] hover:bg-brand/[0.13] dark:bg-brand/15"
@@ -208,7 +208,7 @@ function ConversationItem({
           aria-label={labels.actions(conversation.title)}
           className={cn(
             "absolute top-1/2 right-1 inline-flex size-7 -translate-y-1/2 cursor-pointer items-center justify-center rounded-lg text-muted-foreground outline-none transition-[opacity,background-color,color] duration-150",
-            "hover:bg-background/80 hover:text-foreground focus-visible:opacity-100 focus-visible:ring-4 focus-visible:ring-brand/25 data-[state=open]:bg-background/80 data-[state=open]:text-foreground data-[state=open]:opacity-100",
+            "hover:bg-background hover:text-foreground hover:shadow-[0_0_0_1px_var(--border),0_1px_2px_rgb(0_0_0/0.06)] focus-visible:opacity-100 focus-visible:ring-4 focus-visible:ring-brand/25 data-[state=open]:bg-background data-[state=open]:text-foreground data-[state=open]:opacity-100 data-[state=open]:shadow-[0_0_0_1px_var(--border),0_1px_2px_rgb(0_0_0/0.06)] dark:hover:bg-input/40 dark:data-[state=open]:bg-input/40",
             active ? "opacity-100" : "opacity-0 group-hover/conv:opacity-100 [@media(hover:none)]:opacity-100"
           )}
         >
@@ -327,9 +327,15 @@ export function ConversationList({
             <button
               type="button"
               onClick={onNewChat}
-              className="flex h-9 w-full cursor-pointer items-center gap-2 rounded-[10px] px-2.5 text-sm font-semibold text-foreground outline-none transition-[background-color,transform] duration-150 hover:bg-accent focus-visible:ring-4 focus-visible:ring-brand/25 motion-safe:active:scale-[0.98]"
+              className={cn(
+                "group/new flex h-10 w-full cursor-pointer items-center gap-2.5 rounded-[11px] bg-card pr-2.5 pl-1.5 text-sm font-semibold text-foreground outline-none",
+                "shadow-[inset_0_1px_0_rgb(255_255_255/0.7),0_0_0_1px_var(--border),0_1px_2px_rgb(0_0_0/0.05),0_4px_12px_-6px_rgb(0_0_0/0.12)] dark:bg-input/25 dark:shadow-[0_0_0_1px_var(--input),inset_0_1px_0_rgb(255_255_255/0.05)]",
+                "transition-[background-color,transform,box-shadow] duration-150 ease-out hover:bg-accent focus-visible:ring-4 focus-visible:ring-brand/25 motion-safe:active:scale-[0.98] dark:hover:bg-input/40"
+              )}
             >
-              <SquarePen aria-hidden="true" className="size-4 text-muted-foreground" />
+              <span className="flex size-7 items-center justify-center rounded-lg bg-brand/10 text-brand ring-1 ring-brand/20 ring-inset transition-colors duration-150 group-hover/new:bg-brand group-hover/new:text-brand-foreground">
+                <SquarePen aria-hidden="true" className="size-3.5" />
+              </span>
               {l.newChat}
             </button>
           )}
@@ -357,8 +363,9 @@ export function ConversationList({
                 aria-controls={`${id}-list`}
                 className={cn(
                   "h-9 w-full rounded-[10px] border border-transparent bg-muted/50 pr-8 pl-8.5 text-sm outline-none placeholder:text-muted-foreground [&::-webkit-search-cancel-button]:hidden",
-                  "shadow-[inset_0_0_0_1px_var(--border)] transition-[background-color,box-shadow] duration-150 hover:bg-muted/70",
-                  "focus-visible:bg-background focus-visible:shadow-[inset_0_0_0_1px_var(--brand),0_0_0_4px_color-mix(in_oklch,var(--brand)_18%,transparent)]"
+                  "shadow-[inset_0_0_0_1px_var(--border)] transition-[background-color,box-shadow] duration-150 hover:bg-muted/70 dark:bg-input/25 dark:shadow-[inset_0_0_0_1px_var(--input)] dark:hover:bg-input/35",
+                  "focus-visible:bg-background focus-visible:shadow-[inset_0_0_0_1px_var(--brand),0_0_0_4px_color-mix(in_oklch,var(--brand)_18%,transparent)]",
+                  "dark:focus-visible:bg-input/15 dark:focus-visible:shadow-[inset_0_0_0_1px_var(--brand),0_0_0_4px_color-mix(in_oklch,var(--brand)_22%,transparent)]"
                 )}
               />
               {query && (
@@ -366,7 +373,7 @@ export function ConversationList({
                   type="button"
                   aria-label={l.clearSearch}
                   onClick={() => setQuery("")}
-                  className="absolute top-1/2 right-1.5 inline-flex size-6 -translate-y-1/2 cursor-pointer items-center justify-center rounded-md text-muted-foreground outline-none hover:bg-accent hover:text-foreground focus-visible:ring-4 focus-visible:ring-brand/25"
+                  className="absolute top-1/2 right-1.5 inline-flex size-6 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full text-muted-foreground outline-none transition-[background-color,color,transform] duration-150 hover:bg-accent hover:text-foreground focus-visible:ring-4 focus-visible:ring-brand/25 motion-safe:active:scale-90"
                 >
                   <X aria-hidden="true" className="size-3.5" />
                 </button>
@@ -378,11 +385,16 @@ export function ConversationList({
 
       <div ref={listRef} id={`${id}-list`} onKeyDown={onKeyDown} className="-mx-1 min-h-0 flex-1 overflow-y-auto px-1 pb-1 [scrollbar-width:thin]">
         {groups.length === 0 ? (
-          <p className="px-2.5 py-6 text-center text-[13px] text-muted-foreground">{query ? l.noResults(query.trim()) : l.empty}</p>
+          <div className="flex flex-col items-center gap-2.5 px-3 py-8 text-center">
+            <span aria-hidden="true" className="flex size-10 items-center justify-center rounded-full bg-muted text-muted-foreground shadow-[inset_0_0_0_1px_var(--border)] dark:bg-input/30">
+              {query ? <Search className="size-4" /> : <SquarePen className="size-4" />}
+            </span>
+            <p className="text-[13px] leading-5 text-muted-foreground">{query ? l.noResults(query.trim()) : l.empty}</p>
+          </div>
         ) : (
           groups.map(({ group, items }) => (
-            <section key={group} aria-labelledby={`${id}-${group}`} className="mt-3 first:mt-1">
-              <h3 id={`${id}-${group}`} className="flex items-center gap-1.5 px-2.5 pb-1 text-[11px] font-semibold tracking-[0.08em] text-muted-foreground uppercase">
+            <section key={group} aria-labelledby={`${id}-${group}`} className="mt-4 first:mt-1.5">
+              <h3 id={`${id}-${group}`} className="flex items-center gap-1.5 px-2.5 pb-1.5 text-[10.5px] font-semibold tracking-[0.09em] text-muted-foreground/80 uppercase">
                 {group === "pinned" && <Pin aria-hidden="true" className="size-3 -rotate-45" />}
                 {l.groups[group]}
               </h3>

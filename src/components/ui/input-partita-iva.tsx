@@ -2,6 +2,8 @@ import * as React from "react"
 import { CircleAlert, CircleCheck } from "lucide-react"
 import { cn } from "@/lib/utils"
 
+const fieldKeyframes = `@keyframes prompto-field-in{from{opacity:0;transform:translateY(-2px) scale(.96)}to{opacity:1;transform:none}}`
+
 /* ───────────────────────── Algoritmo (DPR 633/72, art. 35) ───────────────────────── */
 
 /** Rimuove l'eventuale prefisso "IT", spazi e caratteri non numerici; massimo 11 cifre */
@@ -113,11 +115,14 @@ export function InputPartitaIva({
 
   return (
     <div data-slot="input-partita-iva" className={cn("grid w-full gap-2", className)}>
+      <style href="prompto-field-in" precedence="prompto">
+        {fieldKeyframes}
+      </style>
       <div
         data-status={status}
         className={cn(
-          "relative flex h-10 w-full items-center rounded-[10px] bg-muted/55 shadow-[inset_0_0_0_1px_var(--border)] transition-[background-color,box-shadow] duration-150 hover:bg-muted/80 dark:bg-input/25 dark:shadow-[inset_0_0_0_1px_var(--input)] dark:hover:bg-input/35",
-          "focus-within:bg-background focus-within:shadow-[inset_0_0_0_1px_var(--brand),0_0_0_4px_color-mix(in_oklch,var(--brand)_18%,transparent)] dark:focus-within:bg-input/15 dark:focus-within:shadow-[inset_0_0_0_1px_var(--brand),0_0_0_4px_color-mix(in_oklch,var(--brand)_18%,transparent)]",
+          "group/piva relative flex h-10 w-full items-center rounded-[10px] bg-muted/55 shadow-[inset_0_0_0_1px_var(--border)] transition-[background-color,box-shadow] duration-150 hover:bg-muted/80 dark:bg-input/25 dark:shadow-[inset_0_0_0_1px_var(--input)] dark:hover:bg-input/35",
+          "focus-within:bg-background focus-within:shadow-[inset_0_0_0_1px_var(--brand),0_0_0_4px_color-mix(in_oklch,var(--brand)_18%,transparent)] dark:focus-within:bg-input/15 dark:focus-within:shadow-[inset_0_0_0_1px_var(--brand),0_0_0_4px_color-mix(in_oklch,var(--brand)_22%,transparent)]",
           "data-[status=valid]:shadow-[inset_0_0_0_1px_color-mix(in_oklch,var(--success)_65%,transparent)] dark:data-[status=valid]:shadow-[inset_0_0_0_1px_color-mix(in_oklch,var(--success)_65%,transparent)] data-[status=valid]:focus-within:shadow-[inset_0_0_0_1px_var(--success),0_0_0_4px_color-mix(in_oklch,var(--success)_16%,transparent)] dark:data-[status=valid]:focus-within:shadow-[inset_0_0_0_1px_var(--success),0_0_0_4px_color-mix(in_oklch,var(--success)_16%,transparent)]",
           "data-[status=error]:shadow-[inset_0_0_0_1px_var(--destructive),0_0_0_4px_color-mix(in_oklch,var(--destructive)_15%,transparent)] dark:data-[status=error]:shadow-[inset_0_0_0_1px_var(--destructive),0_0_0_4px_color-mix(in_oklch,var(--destructive)_15%,transparent)]",
           disabled && "pointer-events-none opacity-50"
@@ -126,7 +131,7 @@ export function InputPartitaIva({
         {showPrefix && (
           <span
             aria-hidden="true"
-            className="ml-1.5 flex h-6 shrink-0 select-none items-center rounded-full bg-brand/10 px-2 font-mono text-[11px] font-semibold tracking-wider text-brand ring-1 ring-inset ring-brand/20 dark:bg-brand/15"
+            className="ml-1.5 flex h-7 shrink-0 select-none items-center rounded-[7px] bg-background px-2 font-mono text-[11px] font-semibold tracking-wider text-foreground/70 shadow-[0_0_0_1px_var(--border),0_1px_2px_rgb(0_0_0/0.05)] transition-colors duration-150 group-focus-within/piva:text-brand dark:bg-input/40 dark:shadow-[0_0_0_1px_var(--input),inset_0_1px_0_rgb(255_255_255/0.05)]"
           >
             IT
           </span>
@@ -149,16 +154,17 @@ export function InputPartitaIva({
             onBlur?.(e)
           }}
           className={cn(
-            "h-full w-full min-w-0 bg-transparent pr-9 font-mono text-base tracking-[0.08em] tabular-nums outline-none placeholder:text-muted-foreground/60 md:text-sm",
+            "h-full w-full min-w-0 bg-transparent pr-9 font-mono text-base tracking-[0.08em] tabular-nums outline-none placeholder:text-muted-foreground/50 disabled:cursor-not-allowed md:text-sm",
             showPrefix ? "pl-2" : "pl-3.5"
           )}
           {...props}
         />
+        {status === "idle" && current.length > 0 && <ProgressRing value={current.length / 11} />}
         {status !== "idle" &&
           (status === "valid" ? (
-            <CircleCheck aria-hidden="true" className="pointer-events-none absolute right-2.5 size-4 text-success motion-safe:animate-in" />
+            <CircleCheck aria-hidden="true" className="pointer-events-none absolute right-2.5 size-4 text-success motion-safe:animate-[prompto-field-in_180ms_cubic-bezier(0.2,0.8,0.2,1)_both]" />
           ) : (
-            <CircleAlert aria-hidden="true" className="pointer-events-none absolute right-2.5 size-4 text-destructive motion-safe:animate-in" />
+            <CircleAlert aria-hidden="true" className="pointer-events-none absolute right-2.5 size-4 text-destructive motion-safe:animate-[prompto-field-in_180ms_cubic-bezier(0.2,0.8,0.2,1)_both]" />
           ))}
       </div>
       {!hideMessage && (
@@ -167,12 +173,34 @@ export function InputPartitaIva({
           aria-live="polite"
           className={cn(
             "min-h-4 text-xs leading-4",
-            status === "error" ? "font-medium text-destructive" : status === "valid" ? "font-medium text-success" : "text-muted-foreground tabular-nums"
+            status === "error" ? "font-medium text-destructive" : status === "valid" ? "font-medium text-[color-mix(in_oklch,var(--success)_80%,var(--foreground))] dark:text-success" : "text-muted-foreground tabular-nums"
           )}
         >
           {message}
         </p>
       )}
     </div>
+  )
+}
+
+/** Piccolo anello di avanzamento (cifre inserite su 11) */
+function ProgressRing({ value }: { value: number }) {
+  const r = 6
+  const c = 2 * Math.PI * r
+  return (
+    <svg aria-hidden="true" viewBox="0 0 16 16" className="pointer-events-none absolute right-2.5 size-4 -rotate-90">
+      <circle cx="8" cy="8" r={r} fill="none" strokeWidth="2" className="stroke-border" />
+      <circle
+        cx="8"
+        cy="8"
+        r={r}
+        fill="none"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeDasharray={c}
+        strokeDashoffset={c * (1 - value)}
+        className="stroke-brand transition-[stroke-dashoffset] duration-200 ease-out motion-reduce:transition-none"
+      />
+    </svg>
   )
 }

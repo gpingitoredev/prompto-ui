@@ -1,5 +1,5 @@
 import * as React from "react"
-import { ArrowUpRight, ChevronLeft, ChevronRight, Globe, Search } from "lucide-react"
+import { ArrowUpRight, ChevronDown, ChevronLeft, ChevronRight, Globe, Search } from "lucide-react"
 import { cn } from "@/lib/utils"
 
 /* ───────────────── Tipi e testi ───────────────── */
@@ -114,8 +114,8 @@ function ResultCard({
       onClick={(e) => onResultClick?.(result, e)}
       className={cn(
         "group/result relative flex min-w-0 flex-col gap-1.5 rounded-xl bg-card p-3 text-left outline-none",
-        "shadow-[0_0_0_1px_var(--border),0_1px_2px_rgb(0_0_0/0.04)] dark:shadow-[0_0_0_1px_var(--border),inset_0_1px_0_rgb(255_255_255/0.04)]",
-        "transition-[box-shadow,transform,background-color] duration-200 ease-out hover:shadow-[0_0_0_1px_color-mix(in_oklch,var(--brand)_35%,var(--border)),0_8px_24px_-12px_rgb(0_0_0/0.18)] motion-safe:hover:-translate-y-px",
+        "shadow-[0_0_0_1px_var(--border),0_1px_2px_rgb(0_0_0/0.04),0_8px_20px_-14px_rgb(0_0_0/0.14)] dark:shadow-[0_0_0_1px_var(--border),inset_0_1px_0_rgb(255_255_255/0.04)]",
+        "transition-[box-shadow,transform,background-color] duration-200 ease-out hover:shadow-[0_0_0_1px_color-mix(in_oklch,var(--brand)_35%,var(--border)),0_2px_4px_rgb(0_0_0/0.04),0_12px_28px_-14px_color-mix(in_oklch,var(--brand)_40%,transparent)] motion-safe:hover:-translate-y-px motion-safe:active:scale-[0.99]",
         "focus-visible:shadow-[0_0_0_1.5px_var(--brand),0_0_0_5px_color-mix(in_oklch,var(--brand)_18%,transparent)]",
         "motion-safe:animate-[prompto-web-in_320ms_cubic-bezier(.2,.8,.2,1)_both]",
         layout === "carousel" ? "w-[248px] shrink-0 snap-start" : "w-full"
@@ -135,10 +135,10 @@ function ResultCard({
         )}
         <ArrowUpRight
           aria-hidden="true"
-          className="ml-auto size-3.5 shrink-0 opacity-0 transition-[opacity,transform] duration-200 group-hover/result:opacity-100 group-focus-visible/result:opacity-100 motion-safe:group-hover/result:translate-x-px motion-safe:group-hover/result:-translate-y-px"
+          className="ml-auto size-3.5 shrink-0 text-brand opacity-0 transition-[opacity,transform] duration-200 group-hover/result:opacity-100 group-focus-visible/result:opacity-100 motion-safe:group-hover/result:translate-x-px motion-safe:group-hover/result:-translate-y-px"
         />
       </span>
-      <span className={cn("text-[13.5px] leading-5 font-semibold text-foreground transition-colors group-hover/result:text-brand", layout === "carousel" ? "line-clamp-2" : "line-clamp-1")}>
+      <span className={cn("text-[13.5px] leading-5 font-semibold tracking-[-0.01em] text-foreground transition-colors group-hover/result:text-brand", layout === "carousel" ? "line-clamp-2" : "line-clamp-1")}>
         {result.title}
         <span className="sr-only"> {labels.external}</span>
       </span>
@@ -152,11 +152,14 @@ function SkeletonCard({ layout, index }: { layout: "list" | "carousel"; index: n
     <div
       aria-hidden="true"
       className={cn(
-        "flex flex-col gap-2.5 rounded-xl bg-card p-3 shadow-[0_0_0_1px_var(--border)]",
+        "relative flex flex-col gap-2.5 overflow-hidden rounded-xl bg-card p-3 shadow-[0_0_0_1px_var(--border)] dark:shadow-[0_0_0_1px_var(--border),inset_0_1px_0_rgb(255_255_255/0.04)]",
         layout === "carousel" && "w-[248px] shrink-0"
       )}
-      style={{ animationDelay: `${index * 120}ms` }}
     >
+      <span
+        className="pointer-events-none absolute inset-0 -translate-x-full bg-[linear-gradient(100deg,transparent_20%,color-mix(in_oklch,var(--brand)_7%,transparent)_50%,transparent_80%)] motion-safe:animate-[prompto-web-sweep_1.6s_ease-in-out_infinite] motion-reduce:hidden"
+        style={{ animationDelay: `${index * 140}ms` }}
+      />
       <div className="flex items-center gap-1.5">
         <div className="size-4 rounded-[5px] bg-muted motion-safe:animate-pulse dark:bg-input/40" />
         <div className="h-2.5 w-24 rounded-full bg-muted motion-safe:animate-pulse dark:bg-input/40" />
@@ -236,23 +239,25 @@ export function WebResults({
       <header className="flex min-h-7 items-center gap-2">
         <span
           className={cn(
-            "relative flex size-6 shrink-0 items-center justify-center rounded-lg ring-1 ring-inset",
-            searching ? "bg-brand/10 text-brand ring-brand/20" : "bg-muted text-muted-foreground ring-border"
+            "relative flex size-7 shrink-0 items-center justify-center rounded-[8px] transition-[background-color,color,box-shadow] duration-300",
+            searching
+              ? "bg-brand/10 text-brand shadow-[inset_0_0_0_1px_color-mix(in_oklch,var(--brand)_28%,transparent),0_6px_16px_-10px_var(--brand)] dark:bg-brand/20"
+              : "bg-card text-foreground/70 shadow-[0_0_0_1px_var(--border),0_1px_2px_rgb(0_0_0/0.06)] dark:bg-input/30 dark:shadow-[inset_0_1px_0_rgb(255_255_255/0.06)]"
           )}
         >
           {searching ? <Search aria-hidden="true" className="size-3.5 motion-safe:animate-[prompto-web-search_1.6s_ease-in-out_infinite]" /> : <Globe aria-hidden="true" className="size-3.5" />}
         </span>
-        <h3 id={titleId} className="min-w-0 truncate text-[13px] font-semibold">
+        <h3 id={titleId} className="min-w-0 truncate font-display text-[13.5px] font-semibold tracking-[-0.02em]">
           {searching ? (
             <span className="bg-[linear-gradient(90deg,var(--muted-foreground)_0%,var(--muted-foreground)_35%,var(--foreground)_50%,var(--muted-foreground)_65%,var(--muted-foreground)_100%)] bg-[length:250%_100%] bg-clip-text text-transparent motion-safe:animate-[prompto-web-shimmer_2.2s_linear_infinite] motion-reduce:bg-none motion-reduce:text-muted-foreground">
               {l.searching}…
             </span>
           ) : (
-            <span className="text-foreground/85">{l.summary(results.length, queries.length)}</span>
+            <span className="text-foreground/90 tabular-nums">{l.summary(results.length, queries.length)}</span>
           )}
         </h3>
         {layout === "carousel" && !searching && results.length > 1 && (
-          <div className="ml-auto flex gap-0.5">
+          <div className="ml-auto flex gap-1">
             {([-1, 1] as const).map((d) => {
               const Icon = d === -1 ? ChevronLeft : ChevronRight
               return (
@@ -262,7 +267,7 @@ export function WebResults({
                   aria-label={d === -1 ? l.previous : l.next}
                   disabled={d === -1 ? edges.start : edges.end}
                   onClick={() => scroll(d)}
-                  className="inline-flex size-7 cursor-pointer items-center justify-center rounded-lg text-muted-foreground outline-none transition-[background-color,color,opacity,transform] duration-150 hover:bg-accent hover:text-foreground focus-visible:ring-4 focus-visible:ring-brand/25 disabled:pointer-events-none disabled:opacity-35 motion-safe:active:scale-[0.92]"
+                  className="inline-flex size-7 cursor-pointer items-center justify-center rounded-full bg-card text-muted-foreground shadow-[0_0_0_1px_var(--border),0_1px_2px_rgb(0_0_0/0.05)] outline-none transition-[background-color,color,opacity,transform] duration-150 hover:bg-accent hover:text-foreground focus-visible:ring-4 focus-visible:ring-brand/25 disabled:pointer-events-none disabled:opacity-35 motion-safe:active:scale-[0.92] dark:bg-input/30 dark:shadow-[inset_0_1px_0_rgb(255_255_255/0.06)]"
                 >
                   <Icon aria-hidden="true" className="size-4" />
                 </button>
@@ -328,9 +333,10 @@ export function WebResults({
               type="button"
               aria-expanded={showAll}
               onClick={() => setShowAll((v) => !v)}
-              className="inline-flex h-8 w-fit cursor-pointer items-center gap-1.5 rounded-full px-3 text-[12.5px] font-semibold text-muted-foreground outline-none transition-colors hover:bg-accent hover:text-foreground focus-visible:ring-4 focus-visible:ring-brand/25"
+              className="inline-flex h-8 w-fit cursor-pointer items-center gap-1.5 rounded-full bg-card px-3.5 text-[12.5px] font-semibold text-foreground/80 shadow-[0_0_0_1px_var(--border),inset_0_-1px_0_rgb(0_0_0/0.04),0_1px_2px_rgb(0_0_0/0.05)] outline-none transition-[background-color,color,transform] duration-150 hover:bg-accent hover:text-foreground focus-visible:ring-4 focus-visible:ring-brand/25 motion-safe:active:scale-[0.97] dark:bg-input/25 dark:shadow-[0_0_0_1px_var(--input),inset_0_1px_0_rgb(255_255_255/0.05)]"
             >
               {showAll ? l.showLess : l.showMore(hiddenCount)}
+              <ChevronDown aria-hidden="true" className={cn("size-3.5 transition-transform duration-200", showAll && "rotate-180")} />
             </button>
           )}
         </>
@@ -339,7 +345,7 @@ export function WebResults({
       <span className="sr-only" role="status" aria-live="polite">
         {searching ? l.searching : l.announce(results.length)}
       </span>
-      <style href="prompto-web-results" precedence="prompto">{`@keyframes prompto-web-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}@keyframes prompto-web-chip{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:none}}@keyframes prompto-web-shimmer{from{background-position:100% 0}to{background-position:-150% 0}}@keyframes prompto-web-search{0%,100%{transform:translate(0,0)}25%{transform:translate(1.5px,-1px)}50%{transform:translate(0,-1.5px)}75%{transform:translate(-1.5px,-.5px)}}`}</style>
+      <style href="prompto-web-results" precedence="prompto">{`@keyframes prompto-web-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}@keyframes prompto-web-chip{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:none}}@keyframes prompto-web-shimmer{from{background-position:100% 0}to{background-position:-150% 0}}@keyframes prompto-web-sweep{from{transform:translateX(-100%)}to{transform:translateX(100%)}}@keyframes prompto-web-search{0%,100%{transform:translate(0,0)}25%{transform:translate(1.5px,-1px)}50%{transform:translate(0,-1.5px)}75%{transform:translate(-1.5px,-.5px)}}`}</style>
     </section>
   )
 }

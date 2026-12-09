@@ -16,6 +16,10 @@ Alcune note:
 - Il simbolo **€** viene posizionato dopo l'importo, come previsto in Italia
 - Per importi interi puoi aggiungere \`minimumFractionDigits: 0\``
 
+const short = `Aggiungi \`maximumFractionDigits: 0\` alle opzioni di **Intl.NumberFormat**:
+
+> \`formatEuro(1250)\` diventa *1.250 €* invece di *1.250,00 €*.`
+
 export default function ChatMessageDemo() {
   return (
     <div className="flex w-full max-w-2xl flex-col gap-8">
@@ -26,6 +30,15 @@ export default function ChatMessageDemo() {
       <ChatMessage from="assistant" name="Prompto" time="14:32" avatar={<PromptoMark />}>
         <ChatMessageContent markdown={answer} />
         <ChatMessageActions content={answer} onRegenerate={() => {}} />
+      </ChatMessage>
+
+      <ChatMessage from="user" name="Giulia" time="14:34" avatar={<span>GR</span>}>
+        <ChatMessageContent>Perfetto, e se volessi mostrarlo senza decimali?</ChatMessageContent>
+      </ChatMessage>
+
+      <ChatMessage from="assistant" name="Prompto" time="14:34" avatar={<PromptoMark />}>
+        <ChatMessageContent markdown={short} />
+        <ChatMessageActions content={short} onRegenerate={() => {}} feedback="up" alwaysVisible />
       </ChatMessage>
 
       <ChatMessage from="assistant" name="Prompto" avatar={<PromptoMark />}>

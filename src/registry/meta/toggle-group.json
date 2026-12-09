@@ -3,7 +3,7 @@
   "title": "Toggle Group",
   "type": "ui",
   "category": "Azioni",
-  "description": "Gruppo di toggle a scelta singola o multipla, uniti in un'unica barra o separati.",
+  "description": "Gruppo di toggle a scelta singola o multipla: barra unita, elementi separati o controllo a segmenti.",
   "spec": [
     "Sottocomponenti: ToggleGroup, ToggleGroupItem",
     "ToggleGroup: type single | multiple; value/defaultValue (string per single, string[] per multiple), onValueChange",
@@ -19,7 +19,7 @@
   ],
   "new": true,
   "en": {
-    "description": "Group of single- or multiple-choice toggles, joined in a single bar or separated.",
+    "description": "Group of single- or multiple-choice toggles: joined bar, separate items or segmented control.",
     "spec": [
       "Subcomponents: ToggleGroup, ToggleGroupItem",
       "ToggleGroup: type single | multiple; value/defaultValue (string for single, string[] for multiple), onValueChange",

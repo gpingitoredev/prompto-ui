@@ -40,20 +40,38 @@ const cercaPersone = (q: string) =>
       resolve(
         persone
           .filter((p) => p.toLowerCase().includes(n))
-          .map((p) => ({ value: p.toLowerCase().replace(/\s/g, "-"), label: p, description: `${p.split(" ")[0].toLowerCase()}@esempio.it` }))
+          .map((p) => ({
+            value: p.toLowerCase().replace(/\s/g, "-"),
+            label: p,
+            description: `${p.split(" ")[0].toLowerCase()}@studio.it`,
+            icon: <Iniziali nome={p} />,
+          }))
       )
     }, 700)
   )
+
+function Iniziali({ nome }: { nome: string }) {
+  const [n, c] = nome.split(" ")
+  return (
+    <span className="grid size-6 place-items-center rounded-full bg-brand/10 text-[10px] font-bold text-brand ring-1 ring-inset ring-brand/20">
+      {n[0]}
+      {c?.[0]}
+    </span>
+  )
+}
 
 export default function ComboboxDemo() {
   const [sede, setSede] = useState<string | null>("bologna")
   const [skill, setSkill] = useState<string[]>(["react", "figma"])
 
   return (
-    <div className="grid w-full max-w-sm gap-6">
+    <div className="grid w-full max-w-sm gap-7">
       <div className="grid gap-2">
         <Label htmlFor="cb-sede">Sede di lavoro</Label>
-        <Combobox id="cb-sede" options={citta} value={sede} onValueChange={setSede} placeholder="Cerca una città…" />
+        <Combobox id="cb-sede" options={citta} value={sede} onValueChange={setSede} placeholder="Cerca una città…" aria-describedby="cb-sede-hint" />
+        <p id="cb-sede-hint" className="text-[13px] text-muted-foreground">
+          Prova a scrivere «bol» o «sicilia»: la ricerca ignora gli accenti.
+        </p>
       </div>
 
       <div className="grid gap-2">
@@ -67,13 +85,23 @@ export default function ComboboxDemo() {
           onValueChange={setSkill}
           placeholder="Aggiungi competenze…"
           emptyMessage="Nessuna competenza trovata"
+          aria-describedby="cb-skill-hint"
         />
-        <p className="text-xs text-muted-foreground">Digita una voce che non esiste per crearla.</p>
+        <p id="cb-skill-hint" className="text-[13px] text-muted-foreground">
+          {skill.length} selezionate · digita una voce che non esiste per crearla.
+        </p>
       </div>
 
       <div className="grid gap-2">
         <Label htmlFor="cb-persona">Assegna a</Label>
         <Combobox id="cb-persona" loadOptions={cercaPersone} placeholder="Cerca un collega…" emptyMessage="Nessun collega trovato" />
+      </div>
+
+      <div className="grid gap-2">
+        <Label htmlFor="cb-reparto" className="opacity-50">
+          Reparto
+        </Label>
+        <Combobox id="cb-reparto" options={[{ value: "design", label: "Design" }]} defaultValue="design" disabled />
       </div>
     </div>
   )

@@ -29,21 +29,56 @@ function generate(): ContributionDay[] {
   return out
 }
 
+const dateFmt = new Intl.DateTimeFormat("it-IT", { weekday: "long", day: "numeric", month: "long" })
+
 export default function ContributionHeatmapDemo() {
   const data = useMemo(generate, [])
   const [picked, setPicked] = useState<ContributionDay | null>(null)
+
+  const stats = useMemo(() => {
+    const chrono = [...data].reverse()
+    let best = 0
+    let run = 0
+    for (const d of chrono) {
+      run = d.count > 0 ? run + 1 : 0
+      best = Math.max(best, run)
+    }
+    let current = 0
+    for (const d of data) {
+      if (d.count > 0) current++
+      else break
+    }
+    return { active: data.filter((d) => d.count > 0).length, best, current }
+  }, [data])
+
+  const pickedDate = picked ? new Date(`${picked.date}T00:00:00`) : null
+
   return (
-    <div className="w-full max-w-[880px] rounded-2xl bg-card p-6 shadow-[0_0_0_1px_var(--border),0_1px_2px_rgb(0_0_0/0.04),0_12px_32px_-16px_rgb(0_0_0/0.12)] dark:shadow-[0_0_0_1px_var(--border),inset_0_1px_0_rgb(255_255_255/0.05)]">
+    <div className="w-full min-w-0 max-w-[880px] rounded-2xl bg-card p-5 sm:p-6 shadow-[0_0_0_1px_var(--border),0_1px_2px_rgb(0_0_0/0.04),0_12px_32px_-16px_rgb(0_0_0/0.12)] dark:shadow-[0_0_0_1px_var(--border),inset_0_1px_0_rgb(255_255_255/0.05)]">
       <ContributionHeatmap data={data} onDayClick={setPicked} />
-      <p className="mt-4 border-t pt-4 text-xs text-muted-foreground" aria-live="polite">
-        {picked ? (
-          <>
-            Hai selezionato il <span className="font-mono text-foreground">{picked.date}</span>: {picked.count} contributi.
-          </>
-        ) : (
-          "Passa sopra un giorno o usa le frecce per vedere i dettagli."
-        )}
-      </p>
+      <div className="mt-5 grid gap-4 border-t border-border/70 pt-5 sm:grid-cols-[repeat(3,auto)_1fr] sm:items-center sm:gap-8">
+        {[
+          ["Giorni attivi", stats.active],
+          ["Serie attuale", `${stats.current} gg`],
+          ["Serie più lunga", `${stats.best} gg`],
+        ].map(([label, value]) => (
+          <div key={label} className="grid gap-0.5">
+            <span className="text-[11px] font-semibold tracking-[0.06em] text-muted-foreground uppercase">{label}</span>
+            <span className="font-display text-lg font-semibold tracking-[-0.02em] tabular-nums">{value}</span>
+          </div>
+        ))}
+        <p className="text-xs text-muted-foreground sm:text-right" aria-live="polite">
+          {picked && pickedDate ? (
+            <>
+              <span className="font-semibold text-foreground first-letter:uppercase">{dateFmt.format(pickedDate)}</span>
+              <span className="mx-1.5 text-border">·</span>
+              <span className="tabular-nums">{picked.count === 1 ? "1 contributo" : `${picked.count} contributi`}</span>
+            </>
+          ) : (
+            "Clicca un giorno o usa le frecce per esplorare."
+          )}
+        </p>
+      </div>
     </div>
   )
 }

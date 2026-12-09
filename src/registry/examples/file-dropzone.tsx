@@ -63,8 +63,23 @@ export default function FileDropzoneDemo() {
     start(id)
   }
 
+  const caricati = uploads.filter((u) => u.status === "done").length
+  const inCorso = uploads.filter((u) => u.status === "uploading").length
+
   return (
     <div className="flex w-full max-w-md flex-col gap-4">
+      <div className="flex items-end justify-between gap-3">
+        <div className="grid gap-1">
+          <p className="font-display text-[17px] font-semibold tracking-[-0.02em]">Allegati del progetto</p>
+          <p className="text-[13px] text-muted-foreground">Condivisi con tutto il team di Studio Bianchi.</p>
+        </div>
+        <span
+          aria-live="polite"
+          className="shrink-0 rounded-full bg-brand/10 px-2.5 py-1 text-xs font-semibold tabular-nums text-brand ring-1 ring-inset ring-brand/20"
+        >
+          {inCorso > 0 ? `${inCorso} in caricamento` : `${caricati} di ${uploads.length} caricati`}
+        </span>
+      </div>
       <FileDropzone
         accept="image/*,.pdf,.zip,video/*"
         maxSize={10 * 1024 * 1024}

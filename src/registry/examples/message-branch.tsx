@@ -1,5 +1,6 @@
 import { useState } from "react"
 import { RefreshCw } from "lucide-react"
+import { ChatTypingIndicator } from "@/components/ui/chat-message"
 import { EditableMessage, MessageBranch } from "@/components/ui/message-branch"
 
 function PromptoMark({ className }: { className?: string }) {
@@ -60,15 +61,13 @@ export default function MessageBranchDemo() {
         branch={{ index: turnIndex, total: turns.length, onIndexChange: setTurnIndex }}
       />
       <div className="flex gap-3">
-        <span className="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-full bg-card text-foreground shadow-[0_0_0_1px_var(--border),0_1px_2px_rgb(0_0_0/0.06)]">
+        <span className="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-full bg-foreground bg-[linear-gradient(to_bottom,rgb(255_255_255/0.14),transparent_60%)] text-background shadow-[inset_0_1px_0_rgb(255_255_255/0.18),0_0_0_4px_color-mix(in_oklch,var(--brand)_14%,transparent)]">
           <PromptoMark className="size-4" />
         </span>
         <div className="min-w-0 flex-1">
           {loading || turn.answers.length === 0 ? (
-            <div className="flex h-12 items-center gap-1" role="status" aria-label="Sto scrivendo una nuova risposta">
-              {[0, 1, 2].map((i) => (
-                <span key={i} className="size-1.5 rounded-full bg-muted-foreground/60 motion-safe:animate-bounce" style={{ animationDelay: `${i * 120}ms` }} />
-              ))}
+            <div className="flex h-12 items-center">
+              <ChatTypingIndicator label="Sto scrivendo una nuova risposta" />
             </div>
           ) : (
             <MessageBranch
@@ -86,7 +85,7 @@ export default function MessageBranchDemo() {
                   onClick={regenerate}
                   aria-label="Rigenera risposta"
                   title="Rigenera risposta"
-                  className="inline-flex size-7 cursor-pointer items-center justify-center rounded-lg text-muted-foreground outline-none transition-colors hover:bg-accent hover:text-foreground focus-visible:ring-4 focus-visible:ring-brand/25"
+                  className="inline-flex size-7 cursor-pointer items-center justify-center rounded-lg text-muted-foreground outline-none transition-[background-color,color,transform] duration-150 hover:bg-accent hover:text-foreground focus-visible:ring-4 focus-visible:ring-brand/25 motion-safe:active:scale-[0.92]"
                 >
                   <RefreshCw className="size-3.5" aria-hidden="true" />
                 </button>
@@ -95,7 +94,7 @@ export default function MessageBranchDemo() {
           )}
         </div>
       </div>
-      <p className="text-xs text-muted-foreground">
+      <p className="rounded-xl bg-muted/40 px-3.5 py-2.5 text-xs leading-relaxed text-muted-foreground shadow-[inset_0_0_0_1px_var(--border)] dark:bg-input/15">
         Premi la matita sul messaggio per modificarlo: l'invio crea un nuovo ramo. Anche rigenerando la risposta si aggiungono versioni.
       </p>
     </div>

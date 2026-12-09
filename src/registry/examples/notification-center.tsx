@@ -1,5 +1,5 @@
 import { useState } from "react"
-import { Rocket, ShieldCheck } from "lucide-react"
+import { Plus, Rocket, ShieldCheck } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { NotificationCenter } from "@/components/ui/notification-center"
 import type { NotificationItem } from "@/components/ui/notification-center"
@@ -12,14 +12,14 @@ function initialNotifications(): NotificationItem[] {
     {
       id: "1",
       initials: "GR",
-      title: <><strong className="font-medium">Giulia Rossi</strong> ha commentato “Nuova landing page”</>,
+      title: <><strong className="font-semibold">Giulia Rossi</strong> ha commentato “Nuova landing page”</>,
       description: "Ottimo lavoro! Riduciamo un po' lo spazio sopra il titolo?",
       time: now - 3 * min,
     },
     {
       id: "2",
       initials: "MC",
-      title: <><strong className="font-medium">Marco Conti</strong> ti ha invitato nel progetto <strong className="font-medium">Aurora</strong></>,
+      title: <><strong className="font-semibold">Marco Conti</strong> ti ha invitato nel progetto <strong className="font-semibold">Aurora</strong></>,
       time: now - 47 * min,
       action: (
         <>
@@ -31,7 +31,7 @@ function initialNotifications(): NotificationItem[] {
     {
       id: "3",
       icon: <Rocket />,
-      title: <>Il deploy di <strong className="font-medium">prompto-web</strong> è online</>,
+      title: <>Il deploy di <strong className="font-semibold">prompto-web</strong> è online</>,
       description: "Produzione · commit a3f9c21",
       time: now - 5 * 60 * min,
       read: true,
@@ -47,7 +47,7 @@ function initialNotifications(): NotificationItem[] {
     {
       id: "5",
       initials: "LB",
-      title: <><strong className="font-medium">Luca Bianchi</strong> ha completato “Revisione testi”</>,
+      title: <><strong className="font-semibold">Luca Bianchi</strong> ha completato “Revisione testi”</>,
       time: now - 4 * 24 * 60 * min,
       read: true,
     },
@@ -62,7 +62,7 @@ export default function NotificationCenterDemo() {
       {
         id: crypto.randomUUID(),
         initials: "SF",
-        title: <><strong className="font-medium">Sara Ferri</strong> ti ha menzionato in “Roadmap 2027”</>,
+        title: <><strong className="font-semibold">Sara Ferri</strong> ti ha menzionato in “Roadmap 2027”</>,
         description: "@tu puoi dare un'occhiata alle stime del Q1?",
         time: Date.now(),
       },
@@ -71,12 +71,15 @@ export default function NotificationCenterDemo() {
 
   return (
     <div className="flex w-full max-w-lg items-center justify-between rounded-2xl bg-card px-4 py-3 shadow-[0_0_0_1px_var(--border),0_1px_2px_rgb(0_0_0/0.04),0_12px_32px_-16px_rgb(0_0_0/0.12)] dark:shadow-[0_0_0_1px_var(--border),inset_0_1px_0_rgb(255_255_255/0.05)]">
-      <div className="flex items-center gap-2.5">
-        <div className="flex size-8 items-center justify-center rounded-[10px] bg-brand font-display text-sm font-bold text-brand-foreground shadow-[inset_0_1px_0_rgb(255_255_255/0.22),0_4px_12px_-4px_var(--brand)]">P</div>
-        <span className="text-sm font-medium">Prompto</span>
+      <div className="flex min-w-0 items-center gap-2.5">
+        <div className="flex size-8 shrink-0 items-center justify-center rounded-[10px] bg-brand bg-[linear-gradient(to_bottom,rgb(255_255_255/0.18),transparent)] font-display text-sm font-bold text-brand-foreground shadow-[inset_0_1px_0_rgb(255_255_255/0.22),0_4px_12px_-4px_var(--brand)]">P</div>
+        <div className="grid leading-tight">
+          <span className="truncate font-display text-sm font-semibold tracking-[-0.02em]">Studio Aurora</span>
+          <span className="text-xs text-muted-foreground">Piano Team</span>
+        </div>
       </div>
-      <div className="flex items-center gap-2">
-        <Button variant="ghost" size="sm" onClick={addOne}>Simula notifica</Button>
+      <div className="flex shrink-0 items-center gap-2">
+        <Button variant="ghost" size="sm" onClick={addOne}><Plus />Simula<span className="max-sm:sr-only"> notifica</span></Button>
         <NotificationCenter
           notifications={items}
           onMarkRead={(id) => setItems((list) => list.map((n) => (n.id === id ? { ...n, read: true } : n)))}

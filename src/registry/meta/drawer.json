@@ -1,0 +1,33 @@
+{
+  "name": "drawer",
+  "title": "Drawer",
+  "type": "ui",
+  "category": "Overlay",
+  "description": "Pannello inferiore per mobile con maniglia, swipe per chiudere basato sulla velocità, altezze di aggancio e finestra centrata su desktop.",
+  "spec": [
+    "API: Drawer (open, defaultOpen, onOpenChange, snapPoints, activeSnapPoint, defaultSnapPoint, onSnapPointChange, dismissible, desktop \"dialog\" | \"drawer\", labels), DrawerTrigger, DrawerContent, DrawerHandle, DrawerHeader, DrawerTitle, DrawerDescription, DrawerBody, DrawerFooter, DrawerClose",
+    "Trascinamento con Pointer Events: posizione aggiornata direttamente sul DOM, elastico oltre i limiti, overlay che sfuma in proporzione; al rilascio la velocità proiettata sceglie lo snap point o chiude con uno swipe deciso",
+    "snapPoints come frazioni della finestra (es. [0.42, 0.88]); DrawerBody scorre in modo nativo su touch mentre maniglia, intestazione e piè di pagina trascinano il pannello",
+    "Maniglia focalizzabile: frecce su/giù per cambiare altezza, Invio per passare allo snap successivo, Esc per chiudere; annuncio aria-live dell'altezza",
+    "Da 768px in su diventa una finestra centrata (desktop=\"dialog\") con scala e dissolvenza, oppure resta un pannello inferiore centrato (desktop=\"drawer\")",
+    "Portale su document.body, role=\"dialog\", aria-modal, focus trap, ritorno del focus al trigger, blocco dello scroll della pagina, safe-area in basso",
+    "Bordo superiore con filo di luce, angoli da 22px, easing cubic-bezier(0.32,0.72,0,1); animazioni disattivate con prefers-reduced-motion"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "new": true,
+  "en": {
+    "description": "Mobile bottom sheet with drag handle, velocity-based swipe to dismiss, snap points and a centered dialog on desktop.",
+    "spec": [
+      "API: Drawer (open, defaultOpen, onOpenChange, snapPoints, activeSnapPoint, defaultSnapPoint, onSnapPointChange, dismissible, desktop \"dialog\" | \"drawer\", labels), DrawerTrigger, DrawerContent, DrawerHandle, DrawerHeader, DrawerTitle, DrawerDescription, DrawerBody, DrawerFooter, DrawerClose",
+      "Pointer Events dragging: position written straight to the DOM, rubber band past the limits, overlay fading proportionally; on release the projected velocity picks the snap point or dismisses with a firm swipe",
+      "snapPoints as viewport fractions (e.g. [0.42, 0.88]); DrawerBody scrolls natively on touch while the handle, header and footer drag the panel",
+      "Focusable handle: up/down arrows to change height, Enter to move to the next snap point, Esc to close; aria-live announcement of the height",
+      "From 768px up it becomes a centered dialog (desktop=\"dialog\") with scale and fade, or stays a centered bottom panel (desktop=\"drawer\")",
+      "Portal on document.body, role=\"dialog\", aria-modal, focus trap, focus returned to the trigger, page scroll lock, bottom safe area",
+      "Top edge with a line of light, 22px corners, cubic-bezier(0.32,0.72,0,1) easing; animations disabled with prefers-reduced-motion"
+    ]
+  }
+}

@@ -11,20 +11,32 @@ export default function TagInputDemo() {
   const [tag, setTag] = useState(["Design", "Accessibilità"])
 
   return (
-    <div className="grid w-full max-w-sm gap-6">
+    <div className="grid w-full max-w-md gap-7">
       <div className="grid gap-2">
-        <Label htmlFor="ti-argomenti">Argomenti del progetto</Label>
+        <div className="flex items-baseline justify-between gap-3">
+          <Label htmlFor="ti-argomenti">Argomenti del progetto</Label>
+          <span className="text-xs text-muted-foreground">Fino a 5</span>
+        </div>
         <TagInput id="ti-argomenti" value={tag} onValueChange={setTag} suggestions={suggerimenti} maxTags={5} />
       </div>
+
       <div className="grid gap-2">
-        <Label htmlFor="ti-email">Invita per email</Label>
+        <Label htmlFor="ti-email">Invita il team per email</Label>
         <TagInput
           id="ti-email"
-          placeholder="nome@esempio.it"
+          defaultValue={["giulia@studio.it"]}
+          placeholder="nome@azienda.it"
           transform={(t) => t.trim().toLowerCase()}
           validate={(t) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(t) || "Inserisci un indirizzo email valido"}
-          hint="Incolla più indirizzi separati da virgola"
+          hint="Puoi incollare più indirizzi separati da virgola."
         />
+      </div>
+
+      <div className="grid gap-2">
+        <Label htmlFor="ti-bloccato" className="opacity-50">
+          Etichette di sistema
+        </Label>
+        <TagInput id="ti-bloccato" defaultValue={["Fatture", "Clienti"]} disabled hint={false} />
       </div>
     </div>
   )

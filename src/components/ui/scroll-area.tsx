@@ -10,7 +10,11 @@ export interface ScrollAreaProps extends React.ComponentProps<"div"> {
   viewportClassName?: string
   /** Ref al viewport (l'elemento che scorre davvero). */
   viewportRef?: React.Ref<HTMLDivElement>
+  /** Sfuma i bordi quando c'è altro contenuto da scorrere in quella direzione. */
+  fade?: boolean
 }
+
+const FADE = 24
 
 const MIN_THUMB = 24
 
@@ -20,6 +24,7 @@ export function ScrollArea({
   orientation = "vertical",
   viewportClassName,
   viewportRef,
+  fade = false,
   ...props
 }: ScrollAreaProps) {
   const viewport = React.useRef<HTMLDivElement | null>(null)
@@ -40,6 +45,13 @@ export function ScrollArea({
     const v = showV && scrollHeight > clientHeight + 1
     const h = showH && scrollWidth > clientWidth + 1
     setOverflow((prev) => (prev.v === v && prev.h === h ? prev : { v, h }))
+    if (fade) {
+      const fadeV = orientation !== "horizontal"
+      const start = fadeV ? scrollTop : scrollLeft
+      const range = fadeV ? scrollHeight - clientHeight : scrollWidth - clientWidth
+      el.style.setProperty("--sa-fade-start", `${Math.min(Math.max(start, 0), FADE)}px`)
+      el.style.setProperty("--sa-fade-end", `${Math.min(Math.max(range - start, 0), FADE)}px`)
+    }
     if (vThumb.current && v) {
       const track = vThumb.current.parentElement!.clientHeight
       const size = Math.max((clientHeight / scrollHeight) * track, MIN_THUMB)
@@ -54,7 +66,7 @@ export function ScrollArea({
       hThumb.current.style.width = `${size}px`
       hThumb.current.style.transform = `translate3d(${pos}px, 0, 0)`
     }
-  }, [showV, showH])
+  }, [showV, showH, fade, orientation])
 
   React.useLayoutEffect(() => {
     update()
@@ -128,9 +140,9 @@ export function ScrollArea({
   }
 
   const barBase =
-    "absolute z-10 flex touch-none p-[2px] opacity-0 transition-opacity duration-200 motion-reduce:transition-none select-none group-hover/scroll-area:opacity-100 group-focus-within/scroll-area:opacity-100 data-[scrolling]:opacity-100"
+    "group/bar absolute z-10 flex touch-none justify-center rounded-full p-[2px] opacity-0 transition-[opacity,background-color] duration-200 ease-out motion-reduce:transition-none select-none hover:bg-muted/70 dark:hover:bg-input/30 group-hover/scroll-area:opacity-100 group-focus-within/scroll-area:opacity-100 data-[scrolling]:opacity-100"
   const thumbBase =
-    "relative rounded-full bg-muted-foreground/25 transition-colors duration-150 hover:bg-muted-foreground/45 data-[dragging]:bg-brand/70 dark:bg-muted-foreground/30 dark:hover:bg-muted-foreground/50 before:absolute before:top-1/2 before:left-1/2 before:size-full before:min-h-6 before:min-w-6 before:-translate-1/2"
+    "relative rounded-full bg-muted-foreground/30 transition-[background-color,width,height] duration-150 ease-out motion-reduce:transition-none group-hover/bar:bg-muted-foreground/50 data-[dragging]:!bg-brand/80 dark:bg-muted-foreground/35 dark:group-hover/bar:bg-muted-foreground/55 before:absolute before:top-1/2 before:left-1/2 before:size-full before:min-h-6 before:min-w-6 before:-translate-1/2"
 
   return (
     <div data-slot="scroll-area" className={cn("group/scroll-area relative overflow-hidden", className)} {...props}>
@@ -144,6 +156,10 @@ export function ScrollArea({
           "focus-visible:ring-4 focus-visible:ring-brand/25",
           showV ? "overflow-y-auto" : "overflow-y-hidden",
           showH ? "overflow-x-auto" : "overflow-x-hidden",
+          fade &&
+            (orientation === "horizontal"
+              ? "[mask-image:linear-gradient(to_right,transparent,#000_var(--sa-fade-start,0px),#000_calc(100%-var(--sa-fade-end,0px)),transparent)]"
+              : "[mask-image:linear-gradient(to_bottom,transparent,#000_var(--sa-fade-start,0px),#000_calc(100%-var(--sa-fade-end,0px)),transparent)]"),
           viewportClassName
         )}
       >
@@ -159,9 +175,9 @@ export function ScrollArea({
           data-scrolling={scrolling || undefined}
           aria-hidden="true"
           onPointerDown={jump("v")}
-          className={cn(barBase, "top-0 right-0 h-full w-2.5 border-l border-l-transparent", overflow.h && "h-[calc(100%-0.625rem)]")}
+          className={cn(barBase, "top-0.5 right-0.5 h-[calc(100%-4px)] w-2.5", overflow.h && "h-[calc(100%-0.875rem)]")}
         >
-          <div ref={vThumb} data-slot="scroll-area-thumb" onPointerDown={startDrag("v")} className={cn(thumbBase, "w-full")} />
+          <div ref={vThumb} data-slot="scroll-area-thumb" onPointerDown={startDrag("v")} className={cn(thumbBase, "w-1 group-hover/bar:w-full data-[dragging]:w-full")} />
         </div>
       )}
       {overflow.h && (
@@ -171,9 +187,9 @@ export function ScrollArea({
           data-scrolling={scrolling || undefined}
           aria-hidden="true"
           onPointerDown={jump("h")}
-          className={cn(barBase, "bottom-0 left-0 h-2.5 w-full flex-col border-t border-t-transparent", overflow.v && "w-[calc(100%-0.625rem)]")}
+          className={cn(barBase, "bottom-0.5 left-0.5 h-2.5 w-[calc(100%-4px)] flex-col", overflow.v && "w-[calc(100%-0.875rem)]")}
         >
-          <div ref={hThumb} data-slot="scroll-area-thumb" onPointerDown={startDrag("h")} className={cn(thumbBase, "h-full")} />
+          <div ref={hThumb} data-slot="scroll-area-thumb" onPointerDown={startDrag("h")} className={cn(thumbBase, "h-1 group-hover/bar:h-full data-[dragging]:h-full")} />
         </div>
       )}
     </div>

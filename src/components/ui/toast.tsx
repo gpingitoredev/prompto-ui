@@ -113,6 +113,8 @@ export const toast = Object.assign((title: React.ReactNode, opts?: ToastOptions)
 
 /* ───────────────────────── Toaster ───────────────────────── */
 
+const CSS = `@keyframes prompto-toast-timer{from{transform:scaleX(1)}to{transform:scaleX(0)}}`
+
 const GAP = 12
 const PEEK = 10
 
@@ -166,6 +168,7 @@ export function Toaster({ visibleToasts = 3, duration = 4000, expand = false, cl
 
   return createPortal(
     <section aria-label="Notifiche" aria-live="polite" data-slot="toaster">
+      <style href="prompto-toast" precedence="prompto">{CSS}</style>
       <ol
         data-expanded={expanded ? "" : undefined}
         onMouseEnter={() => setHovered(true)}
@@ -306,7 +309,7 @@ function ToastItem({ toast: t, index, expanded, offset, frontHeight, visibleToas
       style={{ ...style, zIndex: 100 - Math.max(index, 0) }}
       className={cn(
         "group/toast absolute right-0 bottom-0 w-full origin-bottom overflow-hidden rounded-2xl bg-popover text-popover-foreground",
-        "shadow-[0_0_0_1px_var(--border),0_2px_4px_rgb(0_0_0/0.04),0_12px_32px_-12px_rgb(0_0_0/0.2)] dark:shadow-[0_0_0_1px_var(--border),inset_0_1px_0_rgb(255_255_255/0.05),0_12px_32px_-12px_rgb(0_0_0/0.5)]",
+        "shadow-[0_0_0_1px_var(--border),inset_0_1px_0_rgb(255_255_255/0.9),0_2px_4px_rgb(0_0_0/0.04),0_12px_32px_-12px_rgb(0_0_0/0.2)] dark:shadow-[0_0_0_1px_var(--border),inset_0_1px_0_rgb(255_255_255/0.05),0_12px_32px_-12px_rgb(0_0_0/0.5)]",
         "transition-[translate,scale,opacity,height] duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:transition-none",
         (hiddenInStack || t.dismissed) && "pointer-events-none"
       )}
@@ -322,18 +325,18 @@ function ToastItem({ toast: t, index, expanded, offset, frontHeight, visibleToas
         {t.variant !== "default" && (
           <span
             className={cn(
-              "flex size-7 shrink-0 items-center justify-center rounded-lg [&_svg]:size-4",
-              t.variant === "success" && "bg-success/10",
-              t.variant === "error" && "bg-destructive/10",
-              t.variant === "warning" && "bg-warning/15",
-              (t.variant === "info" || t.variant === "loading") && "bg-brand/10"
+              "flex size-8 shrink-0 items-center justify-center rounded-[10px] ring-1 ring-inset [&_svg]:size-4",
+              t.variant === "success" && "bg-success/10 ring-success/20",
+              t.variant === "error" && "bg-destructive/10 ring-destructive/20",
+              t.variant === "warning" && "bg-warning/15 ring-warning/30",
+              (t.variant === "info" || t.variant === "loading") && "bg-brand/10 ring-brand/20"
             )}
             aria-hidden="true"
           >
             {icons[t.variant]}
           </span>
         )}
-        <div className="flex min-w-0 flex-1 flex-col gap-0.5 py-px">
+        <div className="flex min-w-0 flex-1 flex-col gap-0.5 py-[3px]">
           <div className="text-sm leading-5 font-semibold tracking-[-0.01em]">{t.title}</div>
           {t.description && <div className="text-sm leading-5 text-muted-foreground">{t.description}</div>}
         </div>
@@ -350,6 +353,19 @@ function ToastItem({ toast: t, index, expanded, offset, frontHeight, visibleToas
           </button>
         )}
       </div>
+      {/* Filo di tempo rimanente: si ferma insieme al timer (hover, focus, scheda nascosta) */}
+      {Number.isFinite(duration) && !t.dismissed && (
+        <span
+          key={t.version}
+          aria-hidden="true"
+          className={cn(
+            "pointer-events-none absolute inset-x-0 bottom-0 h-[2px] origin-left opacity-60 motion-reduce:hidden",
+            t.variant === "success" ? "bg-success" : t.variant === "error" ? "bg-destructive" : t.variant === "warning" ? "bg-warning" : "bg-brand",
+            !contentVisible && "invisible"
+          )}
+          style={{ animation: `prompto-toast-timer ${duration}ms linear forwards`, animationPlayState: paused ? "paused" : "running" }}
+        />
+      )}
       {t.dismissible !== false && (
         <button
           type="button"

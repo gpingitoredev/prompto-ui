@@ -46,6 +46,8 @@ export function BentoCard({
         "shadow-[0_0_0_1px_var(--border),0_1px_2px_rgb(0_0_0/0.04),0_12px_32px_-16px_rgb(0_0_0/0.12)] dark:shadow-[0_0_0_1px_var(--border),inset_0_1px_0_rgb(255_255_255/0.05)]",
         "transition-shadow duration-300 hover:shadow-[0_0_0_1px_color-mix(in_oklch,var(--brand)_25%,var(--border)),0_2px_4px_rgb(0_0_0/0.04),0_20px_44px_-18px_rgb(0_0_0/0.2)] dark:hover:shadow-[0_0_0_1px_color-mix(in_oklch,var(--brand)_35%,var(--border)),inset_0_1px_0_rgb(255_255_255/0.07)]",
         "has-[a:focus-visible]:ring-4 has-[a:focus-visible]:ring-brand/25",
+        // filo di luce sul bordo superiore
+        "before:pointer-events-none before:absolute before:inset-x-6 before:top-0 before:z-20 before:h-px before:bg-[linear-gradient(to_right,transparent,rgb(255_255_255/0.9),transparent)] dark:before:bg-[linear-gradient(to_right,transparent,rgb(255_255_255/0.14),transparent)]",
         className
       )}
       {...props}
@@ -67,7 +69,7 @@ export function BentoCard({
         )}
       >
         {Icon && (
-          <Icon className="mb-3 size-10 origin-left rounded-xl bg-card p-2.5 text-foreground shadow-[inset_0_0_0_1px_var(--border),inset_0_-1px_0_rgb(0_0_0/0.04),0_1px_2px_rgb(0_0_0/0.06)] transition-[transform,color,background-color] duration-300 group-hover/bento:bg-brand/10 group-hover/bento:text-brand motion-safe:group-hover/bento:scale-90 dark:bg-input/30 dark:shadow-[inset_0_0_0_1px_var(--input),inset_0_1px_0_rgb(255_255_255/0.05)]" />
+          <Icon className="mb-3 size-10 origin-left rounded-xl bg-card bg-[linear-gradient(to_bottom,rgb(255_255_255/0.7),transparent)] p-2.5 text-foreground shadow-[inset_0_0_0_1px_var(--border),inset_0_-1px_0_rgb(0_0_0/0.04),0_1px_2px_rgb(0_0_0/0.06),0_6px_14px_-8px_rgb(0_0_0/0.18)] transition-[transform,color,background-color,box-shadow] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/bento:bg-brand/10 group-hover/bento:text-brand group-hover/bento:shadow-[inset_0_0_0_1px_color-mix(in_oklch,var(--brand)_25%,transparent),0_6px_16px_-8px_var(--brand)] motion-safe:group-hover/bento:scale-90 dark:bg-input/30 dark:bg-none dark:shadow-[inset_0_0_0_1px_var(--input),inset_0_1px_0_rgb(255_255_255/0.06)] dark:group-hover/bento:bg-brand/15" />
         )}
         <h3 id={`${id}-title`} className="font-display text-lg font-semibold tracking-[-0.02em]">{name}</h3>
         <p id={`${id}-desc`} className="max-w-sm text-sm leading-relaxed text-muted-foreground">{description}</p>
@@ -90,7 +92,7 @@ export function BentoCard({
 
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 transition-colors duration-300 group-hover/bento:bg-brand/[0.02]"
+        className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover/bento:opacity-100 group-has-[a:focus-visible]/bento:opacity-100 bg-[radial-gradient(120%_70%_at_50%_0%,color-mix(in_oklch,var(--brand)_9%,transparent),transparent_70%)]"
       />
       {href && (
         <a

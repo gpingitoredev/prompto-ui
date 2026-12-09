@@ -1,0 +1,33 @@
+{
+  "name": "menubar",
+  "title": "Menubar",
+  "type": "ui",
+  "category": "Navigazione",
+  "description": "Barra dei menu da applicazione desktop (File, Modifica, Vista…) con sotto-menu, scorciatoie, voci a spunta e a scelta singola e navigazione completa da tastiera.",
+  "spec": [
+    "API: Menubar (value, defaultValue, onValueChange), MenubarMenu (value), MenubarTrigger, MenubarContent (align, sideOffset), MenubarItem (onSelect, disabled, inset, variant=\"destructive\"), MenubarCheckboxItem, MenubarRadioGroup, MenubarRadioItem, MenubarLabel, MenubarGroup, MenubarSeparator, MenubarShortcut, MenubarSub, MenubarSubTrigger, MenubarSubContent",
+    "Barra rounded-xl bg-card con anello e ombra morbida; trigger rounded-lg, menu aperto evidenziato in luce violet (bg-brand/10 text-brand), pressione active:scale-[0.97]",
+    "Tabindex mobile: un solo trigger nel ciclo Tab; frecce sinistra/destra, Home/End tra i trigger; Freccia giù, Invio o Spazio aprono sulla prima voce, Freccia su sull'ultima",
+    "Con un menu aperto: frecce sinistra/destra passano al menu adiacente mantenendolo aperto, il passaggio del mouse su un altro trigger cambia menu come nelle app desktop; Esc e Tab chiudono riportando il focus al trigger",
+    "Sotto-menu in portale con apertura al passaggio (ritardo breve e tempo di grazia), Freccia destra/Invio per entrare, Freccia sinistra/Esc per uscire; chevron che si illumina di violet",
+    "Voci con icone, scorciatoie kbd, spunte e pallini radio violet animati, variante destructive, typeahead digitando le iniziali; posizionamento con ribaltamento e contenimento nel viewport",
+    "ARIA: role=\"menubar\" con trigger role=\"menuitem\", aria-haspopup, aria-expanded e aria-controls; pannelli role=\"menu\" con aria-labelledby; clic esterno, resize e perdita di focus della finestra chiudono"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "new": true,
+  "en": {
+    "description": "Desktop-app menu bar (File, Edit, View…) with sub-menus, shortcuts, checkbox and single-choice items and full keyboard navigation.",
+    "spec": [
+      "API: Menubar (value, defaultValue, onValueChange), MenubarMenu (value), MenubarTrigger, MenubarContent (align, sideOffset), MenubarItem (onSelect, disabled, inset, variant=\"destructive\"), MenubarCheckboxItem, MenubarRadioGroup, MenubarRadioItem, MenubarLabel, MenubarGroup, MenubarSeparator, MenubarShortcut, MenubarSub, MenubarSubTrigger, MenubarSubContent",
+      "rounded-xl bg-card bar with ring and soft shadow; rounded-lg triggers, the open menu is highlighted in violet light (bg-brand/10 text-brand), active:scale-[0.97] press",
+      "Roving tabindex: a single trigger in the Tab sequence; Left/Right arrows, Home/End between triggers; Down arrow, Enter or Space open on the first item, Up arrow on the last",
+      "With a menu open: Left/Right arrows move to the adjacent menu keeping it open, hovering another trigger switches menu like desktop apps; Esc and Tab close and return focus to the trigger",
+      "Portaled sub-menus opening on hover (short delay and grace period), Right arrow/Enter to enter, Left arrow/Esc to leave; chevron lights up in violet",
+      "Items with icons, kbd shortcuts, animated violet checks and radio dots, destructive variant, typeahead by initials; positioning with flipping and viewport containment",
+      "ARIA: role=\"menubar\" with role=\"menuitem\" triggers, aria-haspopup, aria-expanded and aria-controls; role=\"menu\" panels with aria-labelledby; outside click, resize and window blur close"
+    ]
+  }
+}

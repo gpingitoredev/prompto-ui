@@ -1,4 +1,4 @@
-import { Slash } from "lucide-react"
+import { FileText, Folder, House, Slash } from "lucide-react"
 import {
   Breadcrumb,
   BreadcrumbEllipsis,
@@ -8,6 +8,7 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb"
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
 
 export default function BreadcrumbDemo() {
   return (
@@ -15,17 +16,23 @@ export default function BreadcrumbDemo() {
       <Breadcrumb>
         <BreadcrumbList>
           <BreadcrumbItem>
-            <BreadcrumbLink href="#">Home</BreadcrumbLink>
+            <BreadcrumbLink href="#"><House aria-hidden="true" />Home</BreadcrumbLink>
           </BreadcrumbItem>
           <BreadcrumbSeparator />
           <BreadcrumbItem>
-            <button
-              type="button"
-              aria-label="Mostra percorso completo"
-              className="cursor-pointer rounded-lg outline-none transition-colors duration-150 hover:bg-accent focus-visible:ring-4 focus-visible:ring-brand/25"
-            >
-              <BreadcrumbEllipsis className="size-6" />
-            </button>
+            <DropdownMenu>
+              <DropdownMenuTrigger
+                aria-label="Mostra percorso completo"
+                className="cursor-pointer rounded-lg outline-none transition-[background-color,color,transform] duration-150 hover:bg-accent hover:text-foreground focus-visible:ring-4 focus-visible:ring-brand/25 motion-safe:active:scale-[0.94] data-[state=open]:bg-accent data-[state=open]:text-foreground"
+              >
+                <BreadcrumbEllipsis />
+              </DropdownMenuTrigger>
+              <DropdownMenuContent className="w-48">
+                <DropdownMenuItem><Folder />Documentazione</DropdownMenuItem>
+                <DropdownMenuItem><Folder />Guide</DropdownMenuItem>
+                <DropdownMenuItem><Folder />Navigazione</DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
           </BreadcrumbItem>
           <BreadcrumbSeparator />
           <BreadcrumbItem>
@@ -38,7 +45,27 @@ export default function BreadcrumbDemo() {
         </BreadcrumbList>
       </Breadcrumb>
 
-      <Breadcrumb>
+      <Breadcrumb aria-label="Percorso del file">
+        <BreadcrumbList variant="pill">
+          <BreadcrumbItem>
+            <BreadcrumbLink href="#" aria-label="Area di lavoro"><House /></BreadcrumbLink>
+          </BreadcrumbItem>
+          <BreadcrumbSeparator />
+          <BreadcrumbItem>
+            <BreadcrumbLink href="#">Clienti</BreadcrumbLink>
+          </BreadcrumbItem>
+          <BreadcrumbSeparator />
+          <BreadcrumbItem>
+            <BreadcrumbLink href="#">Studio Aurora</BreadcrumbLink>
+          </BreadcrumbItem>
+          <BreadcrumbSeparator />
+          <BreadcrumbItem>
+            <BreadcrumbPage><FileText aria-hidden="true" />Preventivo 2026.pdf</BreadcrumbPage>
+          </BreadcrumbItem>
+        </BreadcrumbList>
+      </Breadcrumb>
+
+      <Breadcrumb aria-label="Categorie del negozio">
         <BreadcrumbList>
           <BreadcrumbItem>
             <BreadcrumbLink href="#">Negozio</BreadcrumbLink>

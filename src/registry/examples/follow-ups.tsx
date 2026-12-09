@@ -1,5 +1,5 @@
 import { useState } from "react"
-import { RotateCcw } from "lucide-react"
+import { Calculator, FileDown, RotateCcw, Table2 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { FollowUps } from "@/components/ui/follow-ups"
 
@@ -21,11 +21,22 @@ export default function FollowUpsDemo() {
         redditività al fatturato, senza dedurre le spese effettive.
       </div>
       <FollowUps key={round} items={questions} onSelect={(q) => setAsked(q.label)} />
+      <FollowUps
+        key={`chips-${round}`}
+        variant="chips"
+        labels={{ title: "Prova anche" }}
+        items={[
+          { id: "pdf", label: "Esporta in PDF", icon: <FileDown /> },
+          { id: "tab", label: "Crea una tabella di confronto", icon: <Table2 /> },
+          { id: "sim", label: "Simula 3 scenari", icon: <Calculator /> },
+        ]}
+        onSelect={(q) => setAsked(q.label)}
+      />
       <div className="flex items-center justify-between gap-3 border-t border-border/70 pt-3">
-        <p className="min-w-0 truncate text-xs text-muted-foreground" aria-live="polite">
+        <p className="min-w-0 text-xs text-pretty text-muted-foreground sm:truncate" aria-live="polite">
           {asked ? `Domanda inviata: “${asked}”` : "Scegli una domanda per continuare la conversazione."}
         </p>
-        <Button variant="ghost" size="sm" onClick={() => setRound((r) => r + 1)}>
+        <Button variant="ghost" size="sm" className="shrink-0" onClick={() => setRound((r) => r + 1)}>
           <RotateCcw />
           Rivedi animazione
         </Button>

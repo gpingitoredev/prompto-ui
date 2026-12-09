@@ -44,6 +44,7 @@ export default function AiComposerDemo() {
     <div className="flex w-full max-w-3xl flex-col gap-10 py-4">
       {/* Floating */}
       <div className="flex flex-col gap-3">
+        <Caption title="Floating" hint="Campo principale, con strumenti e modello" />
         <AiComposer
           variant="floating"
           status={status}
@@ -64,18 +65,43 @@ export default function AiComposerDemo() {
       </div>
 
       {/* Docked */}
-      <div className="overflow-hidden rounded-2xl bg-card shadow-[0_0_0_1px_var(--border),0_12px_32px_-16px_rgb(0_0_0/0.12)]">
-        <div className="flex flex-col gap-3 p-5 text-sm">
-          <div className="max-w-[80%] self-end rounded-2xl rounded-br-md bg-muted px-4 py-2.5 dark:bg-input/30">Puoi preparare la scaletta della riunione di lunedì?</div>
-          <div className="max-w-[85%] leading-relaxed text-foreground/90">
-            Certo! Ecco una proposta in quattro punti: aggiornamento sul Q3, roadmap del prodotto, budget 2026 e prossimi passi.
+      <div className="flex flex-col gap-3">
+        <Caption title="Docked" hint="Ancorato in fondo a una conversazione" />
+        <div className="overflow-hidden rounded-2xl bg-card shadow-[0_0_0_1px_var(--border),0_1px_2px_rgb(0_0_0/0.04),0_12px_32px_-16px_rgb(0_0_0/0.12)] dark:shadow-[0_0_0_1px_var(--border),inset_0_1px_0_rgb(255_255_255/0.05)]">
+          <div className="flex items-center gap-2.5 border-b border-border/70 px-5 py-3">
+            <span className="flex size-7 shrink-0 items-center justify-center rounded-[9px] bg-brand/10 text-brand ring-1 ring-brand/20 ring-inset">
+              <PromptoMark className="size-3.5" />
+            </span>
+            <span className="min-w-0 font-display text-sm font-semibold tracking-[-0.02em]">Scaletta riunione di lunedì</span>
+            <span className="ml-auto shrink-0 rounded-full whitespace-nowrap bg-muted px-2 py-0.5 text-[11px] font-medium text-muted-foreground ring-1 ring-border ring-inset">Prompto Pro</span>
           </div>
+          <div className="flex flex-col gap-3 p-5 text-sm">
+            <div className="max-w-[80%] self-end rounded-2xl rounded-br-md bg-muted px-4 py-2.5 dark:bg-input/30">Puoi preparare la scaletta della riunione di lunedì?</div>
+            <div className="max-w-[85%] leading-relaxed text-foreground/90">
+              Certo! Ecco una proposta in quattro punti: aggiornamento sul Q3, roadmap del prodotto, budget 2026 e prossimi passi.
+            </div>
+          </div>
+          <AiComposer variant="docked" commands={commands} mentions={mentions} models={models} onSubmit={() => {}} />
         </div>
-        <AiComposer variant="docked" commands={commands} mentions={mentions} models={models} onSubmit={() => {}} />
       </div>
 
       {/* Compact */}
-      <AiComposer variant="compact" mentions={mentions} className="max-w-md self-center" onSubmit={() => {}} />
+      <div className="flex flex-col gap-3">
+        <Caption title="Compact" hint="Per commenti, sidebar e risposte rapide" />
+        <div className="grid gap-4 sm:grid-cols-2">
+          <AiComposer variant="compact" mentions={mentions} onSubmit={() => {}} />
+          <AiComposer variant="compact" disabled onSubmit={() => {}} />
+        </div>
+      </div>
+    </div>
+  )
+}
+
+function Caption({ title, hint }: { title: string; hint: string }) {
+  return (
+    <div className="flex items-baseline gap-2 px-1">
+      <span className="font-display text-[13px] font-semibold tracking-[-0.02em]">{title}</span>
+      <span className="text-xs text-muted-foreground">{hint}</span>
     </div>
   )
 }

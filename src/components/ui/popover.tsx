@@ -236,6 +236,15 @@ export interface PopoverContentProps extends React.ComponentProps<"div"> {
   alignOffset?: number
   /** Margine minimo dai bordi del viewport in px. Default: 8. */
   collisionPadding?: number
+  /** Mostra una freccia che punta al trigger. Default: false. */
+  showArrow?: boolean
+}
+
+const arrowSide: Record<FloatingSide, string> = {
+  bottom: "-top-[5px] shadow-[-1px_-1px_0_0_var(--border)]",
+  top: "-bottom-[5px] shadow-[1px_1px_0_0_var(--border)]",
+  right: "-left-[5px] shadow-[-1px_1px_0_0_var(--border)]",
+  left: "-right-[5px] shadow-[1px_-1px_0_0_var(--border)]",
 }
 
 export function PopoverContent({
@@ -245,9 +254,11 @@ export function PopoverContent({
   sideOffset = 6,
   alignOffset = 0,
   collisionPadding = 8,
+  showArrow = false,
   onKeyDown,
   style,
   ref,
+  children,
   ...props
 }: PopoverContentProps) {
   const ctx = usePopover()
@@ -306,16 +317,26 @@ export function PopoverContent({
         setOpen(false)
       }}
       className={cn(
-        "z-50 w-72 max-w-[calc(100vw-1rem)] rounded-xl bg-popover p-4 text-sm text-popover-foreground outline-none",
-        "shadow-[0_0_0_1px_var(--border),0_2px_4px_rgb(0_0_0/0.04),0_12px_32px_-12px_rgb(0_0_0/0.18)] dark:shadow-[0_0_0_1px_var(--border),inset_0_1px_0_rgb(255_255_255/0.05),0_12px_32px_-12px_rgb(0_0_0/0.5)]",
-        "transition-[opacity,scale,translate] duration-150 ease-out motion-reduce:transition-none",
-        "data-[state=closed]:pointer-events-none data-[state=closed]:scale-95 data-[state=closed]:opacity-0",
+        "z-50 w-72 max-w-[calc(100vw-1rem)] rounded-2xl bg-popover p-4 text-sm text-popover-foreground outline-none",
+        "shadow-[0_0_0_1px_var(--border),0_2px_4px_rgb(0_0_0/0.04),0_16px_40px_-12px_rgb(0_0_0/0.2)] dark:shadow-[0_0_0_1px_var(--border),inset_0_1px_0_rgb(255_255_255/0.06),0_16px_40px_-12px_rgb(0_0_0/0.6)]",
+        "transition-[opacity,scale,translate] duration-150 ease-[cubic-bezier(0.2,0.8,0.2,1)] motion-reduce:transition-none",
+        "data-[state=closed]:pointer-events-none data-[state=closed]:scale-[0.96] data-[state=closed]:opacity-0",
         "data-[state=closed]:data-[side=bottom]:-translate-y-1 data-[state=closed]:data-[side=top]:translate-y-1",
         "data-[state=closed]:data-[side=left]:translate-x-1 data-[state=closed]:data-[side=right]:-translate-x-1",
         className
       )}
       {...props}
-    />,
+    >
+      {showArrow && (
+        <span
+          aria-hidden="true"
+          data-slot="popover-arrow"
+          style={floating.side === "top" || floating.side === "bottom" ? { left: floating.arrow - 5 } : { top: floating.arrow - 5 }}
+          className={cn("pointer-events-none absolute size-2.5 rotate-45 rounded-[2px] bg-popover", arrowSide[floating.side])}
+        />
+      )}
+      {children}
+    </div>,
     document.body
   )
 }
@@ -325,11 +346,11 @@ export function PopoverHeader({ className, ...props }: React.ComponentProps<"div
 }
 
 export function PopoverTitle({ className, ...props }: React.ComponentProps<"h3">) {
-  return <h3 data-slot="popover-title" className={cn("font-display leading-tight font-semibold tracking-[-0.02em]", className)} {...props} />
+  return <h3 data-slot="popover-title" className={cn("font-display text-[15px] leading-tight font-semibold tracking-[-0.02em]", className)} {...props} />
 }
 
 export function PopoverDescription({ className, ...props }: React.ComponentProps<"p">) {
-  return <p data-slot="popover-description" className={cn("text-sm leading-relaxed text-muted-foreground", className)} {...props} />
+  return <p data-slot="popover-description" className={cn("text-[13px] leading-relaxed text-pretty text-muted-foreground", className)} {...props} />
 }
 
 export interface PopoverCloseProps extends React.ComponentProps<"button"> {

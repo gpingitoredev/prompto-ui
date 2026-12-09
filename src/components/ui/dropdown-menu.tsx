@@ -288,15 +288,17 @@ export function DropdownMenuContent({
   const floating = useFloating(mounted, triggerRef, contentRef, { side, align, sideOffset, alignOffset, collisionPadding })
   const search = React.useRef({ value: "", timer: 0 })
 
-  // Focus iniziale: primo/ultimo elemento (da tastiera) o il menu stesso (da mouse)
+  // Focus iniziale: primo/ultimo elemento (da tastiera) o il menu stesso (da mouse).
+  // Si aspetta il primo posizionamento: finché il menu è visibility:hidden, focus() non ha effetto.
+  const positioned = floating.style.visibility !== "hidden"
   React.useEffect(() => {
-    if (!open) return
+    if (!open || !positioned) return
     const menu = contentRef.current
     if (!menu) return
     const items = getItems(menu)
     const target = initialFocus.current === "first" ? items[0] : initialFocus.current === "last" ? items.at(-1) : undefined
     ;(target ?? menu).focus({ preventScroll: true })
-  }, [open, initialFocus])
+  }, [open, positioned, initialFocus])
 
   React.useEffect(() => {
     if (!open) return
@@ -367,6 +369,7 @@ export function DropdownMenuContent({
     match?.focus()
   }
 
+  const { children, ...rest } = props
   return createPortal(
     <div
       ref={composeRefs(ref, contentRef)}
@@ -385,24 +388,31 @@ export function DropdownMenuContent({
         if (e.currentTarget.contains(document.activeElement)) e.currentTarget.focus({ preventScroll: true })
       }}
       className={cn(
-        "z-50 max-h-(--available-height) min-w-[max(8rem,var(--anchor-width))] overflow-x-hidden overflow-y-auto rounded-xl bg-popover p-1.5 text-popover-foreground outline-none",
-        "shadow-[0_0_0_1px_var(--border),0_2px_4px_rgb(0_0_0/0.04),0_12px_32px_-12px_rgb(0_0_0/0.18)] dark:shadow-[0_0_0_1px_var(--border),inset_0_1px_0_rgb(255_255_255/0.05),0_12px_32px_-12px_rgb(0_0_0/0.5)]",
-        "transition-[opacity,scale,translate] duration-150 ease-out motion-reduce:transition-none",
-        "data-[state=closed]:pointer-events-none data-[state=closed]:scale-95 data-[state=closed]:opacity-0",
+        "z-50 max-h-(--available-height) min-w-[max(9rem,var(--anchor-width))] overflow-x-hidden overflow-y-auto rounded-xl bg-popover p-1.5 text-popover-foreground outline-none",
+        "shadow-[0_0_0_1px_var(--border),0_2px_4px_rgb(0_0_0/0.04),0_16px_40px_-12px_rgb(0_0_0/0.2)] dark:shadow-[0_0_0_1px_var(--border),inset_0_1px_0_rgb(255_255_255/0.06),0_16px_40px_-12px_rgb(0_0_0/0.6)]",
+        "transition-[opacity,scale,translate] duration-150 ease-[cubic-bezier(0.2,0.8,0.2,1)] motion-reduce:transition-none",
+        "data-[state=closed]:pointer-events-none data-[state=closed]:scale-[0.96] data-[state=closed]:opacity-0",
         "data-[state=closed]:data-[side=bottom]:-translate-y-1 data-[state=closed]:data-[side=top]:translate-y-1",
         "data-[state=closed]:data-[side=left]:translate-x-1 data-[state=closed]:data-[side=right]:-translate-x-1",
         className
       )}
-      {...props}
-    />,
+      {...rest}
+    >
+      {menuKeyframes}
+      {children}
+    </div>,
     document.body
   )
 }
 
+const menuKeyframes = (
+  <style href="prompto-dropdown-menu" precedence="prompto">{`@keyframes prompto-menu-pop{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:none}}`}</style>
+)
+
 const itemClass = cn(
-  "relative flex cursor-default items-center gap-2 rounded-lg px-2 py-1.5 text-sm outline-none select-none transition-colors duration-150",
-  "focus:bg-accent focus:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50 data-[inset]:pl-8",
-  "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 [&_svg:not([class*='text-'])]:text-muted-foreground"
+  "relative flex min-h-8 cursor-default items-center gap-2.5 rounded-lg px-2 py-1.5 text-sm font-medium text-foreground/90 outline-none select-none transition-colors duration-100",
+  "focus:bg-accent focus:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-45 data-[inset]:pl-8",
+  "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg]:transition-colors [&_svg:not([class*='size-'])]:size-4 [&_svg:not([class*='text-'])]:text-muted-foreground focus:[&_svg:not([class*='text-'])]:text-foreground"
 )
 
 type ItemBaseProps = Omit<React.ComponentProps<"div">, "onSelect"> & {
@@ -522,8 +532,16 @@ export function DropdownMenuCheckboxItem({
       {...handlers}
       {...props}
     >
-      <span className="pointer-events-none absolute left-2 flex size-4 items-center justify-center">
-        {checked && <CheckIcon className="size-4 text-brand" aria-hidden="true" />}
+      <span
+        aria-hidden="true"
+        className={cn(
+          "pointer-events-none absolute left-2 flex size-4 items-center justify-center rounded-[5px] transition-[background-color,box-shadow] duration-150",
+          checked
+            ? "bg-brand text-brand-foreground shadow-[inset_0_1px_0_rgb(255_255_255/0.2),0_2px_6px_-2px_var(--brand)]"
+            : "bg-muted/60 shadow-[inset_0_0_0_1px_var(--border)] dark:bg-input/30"
+        )}
+      >
+        {checked && <CheckIcon className="size-3! text-brand-foreground! motion-safe:animate-[prompto-menu-pop_200ms_cubic-bezier(0.3,1.5,0.6,1)]" strokeWidth={3} />}
       </span>
       {children}
     </div>
@@ -580,8 +598,16 @@ export function DropdownMenuRadioItem({
       {...handlers}
       {...props}
     >
-      <span className="pointer-events-none absolute left-2 flex size-4 items-center justify-center">
-        {checked && <span className="size-2 rounded-full bg-brand" aria-hidden="true" />}
+      <span
+        aria-hidden="true"
+        className={cn(
+          "pointer-events-none absolute left-2 flex size-4 items-center justify-center rounded-full transition-[background-color,box-shadow] duration-150",
+          checked
+            ? "bg-brand/12 shadow-[inset_0_0_0_1.5px_var(--brand)]"
+            : "bg-muted/60 shadow-[inset_0_0_0_1px_var(--border)] dark:bg-input/30"
+        )}
+      >
+        {checked && <span className="size-1.5 rounded-full bg-brand shadow-[0_0_6px_var(--brand)] motion-safe:animate-[prompto-menu-pop_200ms_cubic-bezier(0.3,1.5,0.6,1)]" />}
       </span>
       {children}
     </div>
@@ -593,7 +619,7 @@ export function DropdownMenuLabel({ className, inset, ...props }: React.Componen
     <div
       data-slot="dropdown-menu-label"
       data-inset={inset ? "" : undefined}
-      className={cn("px-2 pt-2 pb-1 text-xs font-semibold text-muted-foreground data-[inset]:pl-8", className)}
+      className={cn("px-2 pt-2 pb-1 text-[11px] font-semibold tracking-[0.06em] text-muted-foreground/80 uppercase data-[inset]:pl-8", className)}
       {...props}
     />
   )
@@ -604,7 +630,7 @@ export function DropdownMenuGroup(props: React.ComponentProps<"div">) {
 }
 
 export function DropdownMenuSeparator({ className, ...props }: React.ComponentProps<"div">) {
-  return <div role="separator" data-slot="dropdown-menu-separator" className={cn("-mx-1.5 my-1.5 h-px bg-border/70", className)} {...props} />
+  return <div role="separator" data-slot="dropdown-menu-separator" className={cn("-mx-1.5 my-1.5 h-px bg-border/60", className)} {...props} />
 }
 
 /** Scorciatoia da tastiera mostrata a destra della voce, es. <DropdownMenuShortcut>⌘K</DropdownMenuShortcut>. */
@@ -612,7 +638,11 @@ export function DropdownMenuShortcut({ className, ...props }: React.ComponentPro
   return (
     <kbd
       data-slot="dropdown-menu-shortcut"
-      className={cn("ml-auto pl-4 font-sans text-xs font-medium tracking-widest text-muted-foreground/80", className)}
+      className={cn(
+        "ml-auto inline-flex h-5 min-w-5 items-center justify-center rounded-md bg-muted/70 px-1.5 font-sans text-[11px] font-semibold tracking-wider text-muted-foreground shadow-[inset_0_0_0_1px_var(--border),inset_0_-1px_0_var(--border)]",
+        "in-data-[variant=destructive]:bg-destructive/10 in-data-[variant=destructive]:text-destructive/80 in-data-[variant=destructive]:shadow-[inset_0_0_0_1px_color-mix(in_oklch,var(--destructive)_20%,transparent)] dark:bg-input/40",
+        className
+      )}
       {...props}
     />
   )

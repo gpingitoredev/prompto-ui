@@ -88,7 +88,7 @@ export function CopyButton({
       className={buttonVariants({
         variant,
         size: size ?? (iconOnly ? "icon-sm" : "sm"),
-        className: cn("relative", className),
+        className: cn("relative data-copied:ring-4 data-copied:ring-brand/15 dark:data-copied:ring-brand/25", className),
       })}
       {...props}
     >
@@ -108,14 +108,21 @@ export function CopyButton({
           strokeWidth={2.5}
         />
       </span>
-      {children && <span>{children}</span>}
+      {children && (
+        <span className="inline-grid">
+          <span className={cn("col-start-1 row-start-1 transition-opacity duration-150 motion-reduce:transition-none", copied && "opacity-0")}>{children}</span>
+          <span aria-hidden className={cn("col-start-1 row-start-1 text-center transition-opacity duration-150 motion-reduce:transition-none", !copied && "opacity-0")}>
+            {copiedLabel.replace(/!$/, "")}
+          </span>
+        </span>
+      )}
 
-      {bubble && (
+      {bubble && showBubble && (
         <span
           aria-hidden
           className={cn(
             "pointer-events-none absolute bottom-full left-1/2 z-20 mb-2 -translate-x-1/2 rounded-lg bg-primary px-2.5 py-1 text-xs font-semibold whitespace-nowrap text-primary-foreground shadow-[inset_0_1px_0_rgb(255_255_255/0.12),0_1px_2px_rgb(0_0_0/0.18),0_6px_16px_-6px_rgb(0_0_0/0.3)] transition-[opacity,translate] duration-150 ease-out motion-reduce:transition-none dark:shadow-[inset_0_1px_0_rgb(255_255_255/0.5),0_6px_16px_-6px_rgb(0_0_0/0.5)]",
-            showBubble ? "translate-y-0 opacity-100" : "translate-y-1 opacity-0",
+            "translate-y-0 opacity-100 starting:translate-y-1 starting:opacity-0",
             "after:absolute after:top-full after:left-1/2 after:-translate-x-1/2 after:border-4 after:border-transparent after:border-t-primary"
           )}
         >

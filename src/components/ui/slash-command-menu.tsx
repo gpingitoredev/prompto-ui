@@ -1,6 +1,6 @@
 import * as React from "react"
 import { createPortal } from "react-dom"
-import { Check, CornerDownLeft } from "lucide-react"
+import { Check, CornerDownLeft, SearchX } from "lucide-react"
 import { cn } from "@/lib/utils"
 
 /* ───────────────── Tipi ───────────────── */
@@ -312,13 +312,27 @@ export function SlashCommandMenu({
       onPointerDown={(e) => e.preventDefault() /* il focus resta nel campo */}
       {...props}
     >
-      {heading && <div className="px-3 pt-2.5 pb-1 text-[11px] font-semibold tracking-wide text-muted-foreground uppercase">{heading}</div>}
+      {heading && (
+        <div className="flex items-center justify-between px-3 pt-2.5 pb-1">
+          <span className="font-display text-[13px] font-semibold tracking-[-0.02em]">{heading}</span>
+          <span className="rounded-full bg-muted px-1.5 text-[10px] leading-4 font-semibold text-muted-foreground tabular-nums ring-1 ring-border ring-inset dark:bg-input/30">
+            {enabled.length}
+          </span>
+        </div>
+      )}
       <div id={listId} role="listbox" aria-label={labels.list} className="max-h-72 overflow-y-auto overscroll-contain p-1.5">
-        {filtered.length === 0 && <div className="px-3 py-6 text-center text-sm text-muted-foreground">{labels.empty(query)}</div>}
+        {filtered.length === 0 && (
+          <div className="flex flex-col items-center gap-2 px-3 py-6 text-center text-sm text-muted-foreground">
+            <span aria-hidden className="flex size-9 items-center justify-center rounded-[10px] bg-muted/70 shadow-[inset_0_0_0_1px_var(--border)] dark:bg-input/30">
+              <SearchX className="size-4" />
+            </span>
+            {labels.empty(query)}
+          </div>
+        )}
         {groups.map((g, gi) => (
           <div key={g.name ?? `g${gi}`} role={g.name ? "group" : undefined} aria-labelledby={g.name ? `${listId}-g${gi}` : undefined} className={cn(gi > 0 && "mt-1 border-t border-border/70 pt-1")}>
             {g.name && (
-              <div id={`${listId}-g${gi}`} className="px-2.5 pt-1.5 pb-1 text-[11px] font-semibold text-muted-foreground">
+              <div id={`${listId}-g${gi}`} className="px-2.5 pt-1.5 pb-1 text-[11px] font-semibold tracking-[0.02em] text-muted-foreground">
                 {g.name}
               </div>
             )}
@@ -341,6 +355,7 @@ export function SlashCommandMenu({
                   className={cn(
                     "group/opt relative flex cursor-pointer items-center gap-3 rounded-lg px-2.5 py-2 text-sm outline-none select-none",
                     "transition-colors duration-100 data-[active]:bg-accent",
+                    "before:absolute before:top-2 before:bottom-2 before:left-0 before:w-[3px] before:scale-y-0 before:rounded-full before:bg-brand before:transition-transform before:duration-150 data-[active]:before:scale-y-100 motion-reduce:before:transition-none",
                     c.disabled && "cursor-not-allowed opacity-45"
                   )}
                 >
@@ -350,7 +365,7 @@ export function SlashCommandMenu({
                       className={cn(
                         "flex size-8 shrink-0 items-center justify-center rounded-[9px] bg-background text-muted-foreground [&_svg]:size-4",
                         "shadow-[inset_0_0_0_1px_var(--border),0_1px_2px_rgb(0_0_0/0.04)] dark:bg-input/30",
-                        "transition-colors group-data-[active]/opt:text-brand group-data-[active]/opt:shadow-[inset_0_0_0_1px_color-mix(in_oklch,var(--brand)_35%,transparent)]",
+                        "transition-[background-color,color,box-shadow] duration-150 group-data-[active]/opt:bg-brand/10 group-data-[active]/opt:text-brand group-data-[active]/opt:shadow-[inset_0_0_0_1px_color-mix(in_oklch,var(--brand)_35%,transparent)] dark:group-data-[active]/opt:bg-brand/20",
                         "[&:has(>[data-slot=avatar])]:bg-transparent [&:has(>[data-slot=avatar])]:shadow-none"
                       )}
                     >
@@ -358,7 +373,9 @@ export function SlashCommandMenu({
                     </span>
                   )}
                   <span className="flex min-w-0 flex-1 flex-col">
-                    <span className="truncate font-medium">{c.label}</span>
+                    <span className="truncate font-medium">
+                      <HighlightMatch text={c.label} query={query} />
+                    </span>
                     {c.description && <span className="truncate text-xs text-muted-foreground">{c.description}</span>}
                   </span>
                   {isSelected && <Check aria-hidden className="size-4 shrink-0 text-brand" />}
@@ -399,6 +416,19 @@ export function SlashCommandMenu({
       </span>
     </div>,
     document.body
+  )
+}
+
+function HighlightMatch({ text, query }: { text: string; query: string }) {
+  const q = query.trim().toLowerCase()
+  const i = q ? text.toLowerCase().indexOf(q) : -1
+  if (i < 0) return <>{text}</>
+  return (
+    <>
+      {text.slice(0, i)}
+      <span className="font-semibold text-brand">{text.slice(i, i + q.length)}</span>
+      {text.slice(i + q.length)}
+    </>
   )
 }
 

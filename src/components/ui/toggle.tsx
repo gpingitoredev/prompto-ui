@@ -19,9 +19,10 @@ export type ToggleSize = keyof typeof sizes
 export function toggleVariants({ variant = "default", size = "default", className }: { variant?: ToggleVariant; size?: ToggleSize; className?: string } = {}) {
   return cn(
     "inline-flex cursor-pointer select-none items-center justify-center gap-2 whitespace-nowrap text-sm font-semibold text-foreground/80 outline-none",
-    "transition-[color,box-shadow,background-color,transform] duration-150 ease-out motion-safe:active:scale-[0.97]",
+    "transition-[color,box-shadow,background-color,transform] duration-150 ease-[cubic-bezier(0.2,0.8,0.2,1)] motion-safe:active:scale-[0.97]",
     "hover:bg-muted/70 hover:text-foreground disabled:pointer-events-none disabled:opacity-50",
-    "data-[state=on]:bg-brand/10 data-[state=on]:text-brand data-[state=on]:shadow-[inset_0_0_0_1px_color-mix(in_oklch,var(--brand)_25%,transparent)] dark:data-[state=on]:bg-brand/15",
+    "data-[state=on]:bg-brand/10 data-[state=on]:text-brand data-[state=on]:shadow-[inset_0_0_0_1px_color-mix(in_oklch,var(--brand)_25%,transparent),inset_0_1px_2px_color-mix(in_oklch,var(--brand)_12%,transparent)] data-[state=on]:hover:bg-brand/15 dark:data-[state=on]:bg-brand/15 dark:data-[state=on]:hover:bg-brand/20",
+    "[&_svg]:transition-transform [&_svg]:duration-200 motion-safe:data-[state=on]:[&_svg]:scale-[1.08] motion-reduce:[&_svg]:transition-none",
     "focus-visible:ring-4 focus-visible:ring-brand/25",
     "aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40",
     "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",

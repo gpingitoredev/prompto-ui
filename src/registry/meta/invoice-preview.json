@@ -1,0 +1,35 @@
+{
+  "name": "invoice-preview",
+  "title": "Invoice Preview",
+  "type": "ui",
+  "category": "Italia",
+  "description": "Anteprima di una fattura elettronica italiana con cedente e cessionario, righe, riepilogo IVA per aliquota, rivalsa, ritenuta d'acconto, bollo, netto a pagare, IBAN copiabile e stampa A4.",
+  "spec": [
+    "Props: number, date, dueDate?, documentType (default TD01), seller e buyer (InvoiceParty con P.IVA, C.F., indirizzo, codice SDI, PEC), lines, socialSecurity?, withholding?, stamp (true | importo | 'auto'), payment?, notes?, status?, logo?, printable, onPrint?, labels",
+    "Calcolo esportato computeInvoiceTotals: imponibile delle righe scontate, contributo cassa soggetto a IVA, riepilogo IVA per aliquota e natura (N2.2, N4…), ritenuta d'acconto su base percentuale, bollo automatico da 2 € oltre 77,47 € di operazioni esenti, totale documento e netto a pagare",
+    "Importi formattati con Intl it-IT (1.234,56 €) e cifre tabulari; aliquote mostrate come pillole mono, colonna sconto solo se presente",
+    "Intestazione con monogramma brand in rilievo, titolo Montserrat, numero in mono, stato a pillola (bozza, emessa, pagata, scaduta) e scadenza in rosso se scaduta",
+    "Box del netto a pagare con alone brand, riquadro pagamento con IBAN raggruppato a 4 caratteri e pulsante copia annunciato con aria-live",
+    "Pulsante Stampa che stampa solo la fattura in formato A4 (gli altri elementi della pagina vengono nascosti) e sparisce in stampa",
+    "Semantica completa: article etichettato, tabelle con caption e intestazioni scope, address e liste di definizione; tabella righe scorrevole su mobile"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "button"
+  ],
+  "new": true,
+  "en": {
+    "description": "Preview of an Italian electronic invoice with seller and buyer, line items, VAT summary by rate, social security contribution, withholding tax, stamp duty, amount due, copyable IBAN and A4 printing.",
+    "spec": [
+      "Props: number, date, dueDate?, documentType (default TD01), seller and buyer (InvoiceParty with VAT number, tax code, address, SDI code, PEC), lines, socialSecurity?, withholding?, stamp (true | amount | 'auto'), payment?, notes?, status?, logo?, printable, onPrint?, labels",
+      "Exported computeInvoiceTotals: taxable amount of discounted lines, social security contribution subject to VAT, VAT summary by rate and nature (N2.2, N4…), withholding tax on a percentage base, automatic €2 stamp duty above €77.47 of exempt operations, document total and amount due",
+      "Amounts formatted with Intl it-IT (1.234,56 €) and tabular figures; VAT rates shown as mono pills, discount column only when used",
+      "Header with raised brand monogram, Montserrat title, mono number, status pill (draft, issued, paid, overdue) and due date in red when overdue",
+      "Amount-due box with brand halo, payment panel with IBAN grouped in 4-character blocks and a copy button announced with aria-live",
+      "Print button that prints only the invoice in A4 (the rest of the page is hidden) and disappears when printed",
+      "Full semantics: labelled article, tables with caption and scoped headers, address and description lists; line table scrolls horizontally on mobile"
+    ]
+  }
+}

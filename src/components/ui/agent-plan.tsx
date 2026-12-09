@@ -61,7 +61,7 @@ function StatusIcon({ status, animate, small }: { status: PlanStepStatus; animat
   const size = small ? "size-4" : "size-5"
   if (status === "running")
     return (
-      <span className={cn("relative flex shrink-0 items-center justify-center", size)} aria-hidden="true">
+      <span className={cn("relative flex shrink-0 items-center justify-center rounded-full bg-card shadow-[0_0_0_4px_color-mix(in_oklch,var(--brand)_12%,transparent)]", size)} aria-hidden="true">
         <svg viewBox="0 0 20 20" className="absolute inset-0 size-full motion-safe:animate-spin motion-reduce:animate-[spin_2s_linear_infinite]">
           <circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" strokeWidth="2" className="text-brand/20" />
           <path d="M10 2a8 8 0 0 1 8 8" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" className="text-brand" />
@@ -105,7 +105,7 @@ function StatusIcon({ status, animate, small }: { status: PlanStepStatus; animat
         <span className="h-[1.5px] w-2 rounded-full bg-muted-foreground/70" />
       </span>
     )
-  return <span aria-hidden="true" className={cn("shrink-0 rounded-full border-[1.5px] border-dashed border-muted-foreground/45", size)} />
+  return <span aria-hidden="true" className={cn("shrink-0 rounded-full border-[1.5px] border-dashed border-muted-foreground/40 bg-card", size)} />
 }
 
 /* ───────────────── Tempo che scorre ───────────────── */
@@ -143,14 +143,14 @@ function PlanStepItem({ step, now, labels, depth, isLast }: { step: PlanStep; no
           className={cn(
             "absolute top-6 bottom-0 w-px transition-colors duration-300",
             small ? "left-[7.5px] top-5" : "left-[9.5px]",
-            step.status === "done" ? "bg-success/40" : "bg-border"
+            step.status === "done" ? "bg-[linear-gradient(to_bottom,color-mix(in_oklch,var(--success)_55%,transparent),color-mix(in_oklch,var(--success)_20%,transparent))]" : step.status === "running" ? "bg-[linear-gradient(to_bottom,color-mix(in_oklch,var(--brand)_45%,transparent),var(--border))]" : "bg-border"
           )}
         />
       )}
       <div className={cn("relative z-[1] pt-0.5", small && "pt-[3px]")}>
         <StatusIcon status={step.status} animate={animate} small={small} />
       </div>
-      <div className={cn("min-w-0", isLast ? "pb-0" : small ? "pb-2" : "pb-3.5")}>
+      <div className={cn("min-w-0", isLast ? "pb-0" : small ? "pb-2" : "pb-4")}>
         <div className="flex items-baseline gap-2">
           <span
             className={cn(
@@ -170,7 +170,12 @@ function PlanStepItem({ step, now, labels, depth, isLast }: { step: PlanStep; no
             <span className="shrink-0 rounded-full bg-muted px-2 py-px text-[10.5px] font-semibold text-muted-foreground ring-1 ring-border ring-inset">{labels.status.skipped}</span>
           )}
           {time !== undefined && (
-            <span className={cn("shrink-0 font-mono text-[11.5px] tabular-nums", step.status === "running" ? "text-brand" : "text-muted-foreground")}>
+            <span
+              className={cn(
+                "shrink-0 font-mono text-[11px] tabular-nums",
+                step.status === "running" ? "rounded-full bg-brand/10 px-1.5 py-px text-brand ring-1 ring-brand/20 ring-inset" : "text-muted-foreground/80"
+              )}
+            >
               {labels.duration(time)}
             </span>
           )}
@@ -295,20 +300,30 @@ export function AgentPlan({
       >
         <span
           className={cn(
-            "flex size-8 shrink-0 items-center justify-center rounded-[10px] ring-1 ring-inset transition-colors duration-300",
+            "relative flex size-9 shrink-0 items-center justify-center rounded-[11px] ring-1 ring-inset transition-colors duration-300 shadow-[inset_0_1px_0_rgb(255_255_255/0.5),0_1px_2px_rgb(0_0_0/0.05)] dark:shadow-[inset_0_1px_0_rgb(255_255_255/0.08)]",
             failed ? "bg-destructive/10 text-destructive ring-destructive/20" : finished ? "bg-success/10 text-success ring-success/20" : "bg-brand/10 text-brand ring-brand/20"
           )}
         >
           <ListChecks aria-hidden="true" className="size-4" />
         </span>
         <span className="min-w-0 flex-1">
-          <span className="block truncate font-display text-sm font-semibold tracking-[-0.02em]">{title ?? l.title}</span>
-          <span className="block truncate text-xs text-muted-foreground">
+          <span className="line-clamp-2 font-display text-[15px] leading-tight font-semibold tracking-[-0.02em]">{title ?? l.title}</span>
+          <span className="mt-0.5 block truncate text-xs text-muted-foreground">
             {finished && !failed ? l.finished(totalMs) : current && !open ? current.title : l.progress(completed, total)}
           </span>
         </span>
-        <span className="shrink-0 font-display text-[13px] font-semibold text-foreground/80 tabular-nums">{pct}%</span>
-        <ChevronDown aria-hidden="true" className={cn("size-4 shrink-0 text-muted-foreground transition-transform duration-200 motion-reduce:transition-none", open && "rotate-180")} />
+        <span
+          className={cn(
+            "shrink-0 font-display text-[15px] font-semibold tracking-[-0.02em] tabular-nums transition-colors duration-300",
+            failed ? "text-destructive" : finished ? "text-success" : "text-foreground"
+          )}
+        >
+          {pct}
+          <span className="ml-px text-[11px] text-muted-foreground">%</span>
+        </span>
+        <span className="flex size-7 shrink-0 items-center justify-center rounded-lg text-muted-foreground transition-colors duration-150 group-hover/plan:bg-muted group-hover/plan:text-foreground">
+          <ChevronDown aria-hidden="true" className={cn("size-4 transition-transform duration-200 ease-[cubic-bezier(.2,.8,.2,1)] motion-reduce:transition-none", open && "rotate-180")} />
+        </span>
       </button>
 
       <div className="px-4 pb-1">
@@ -319,12 +334,12 @@ export function AgentPlan({
           aria-valuemax={total}
           aria-valuenow={completed}
           aria-valuetext={l.progress(completed, total)}
-          className="h-1.5 overflow-hidden rounded-full bg-muted shadow-[inset_0_0_0_1px_var(--border)]"
+          className="h-1.5 overflow-hidden rounded-full bg-muted shadow-[inset_0_1px_2px_rgb(0_0_0/0.06)] dark:bg-input/40"
         >
           <div
             className={cn(
               "relative h-full rounded-full transition-[width,background-color] duration-500 ease-[cubic-bezier(.2,.8,.2,1)] motion-reduce:transition-none",
-              failed ? "bg-destructive" : finished ? "bg-success" : "bg-brand"
+              failed ? "bg-destructive" : finished ? "bg-success" : "bg-brand shadow-[0_0_10px_-1px_var(--brand)]"
             )}
             style={{ width: `${pct}%` }}
           >
@@ -341,7 +356,7 @@ export function AgentPlan({
         className={cn("grid transition-[grid-template-rows,opacity] duration-250 ease-[cubic-bezier(.2,.8,.2,1)] motion-reduce:transition-none", open ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0")}
       >
         <div className="overflow-hidden">
-          <ol className="px-4 pt-3 pb-4">
+          <ol className="mx-4 mt-3 mb-4 border-t border-dashed border-border/70 pt-4">
             {steps.map((s, i) => (
               <PlanStepItem key={s.id} step={s} now={now} labels={l} depth={0} isLast={i === steps.length - 1} />
             ))}

@@ -29,7 +29,7 @@ export default function PromptInputDemo() {
 
   return (
     <div className="flex w-full max-w-2xl flex-col gap-8">
-      <div className="grid gap-2">
+      <div className="grid grid-cols-1 gap-2">
         <PromptInput
           status={status}
           maxLength={2000}
@@ -42,8 +42,8 @@ export default function PromptInputDemo() {
         >
           <PromptInputAttachments />
           <PromptInputTextarea placeholder="Chiedi a Prompto di scrivere, analizzare o pianificare…" />
-          <PromptInputToolbar>
-            <PromptInputTools>
+          <PromptInputToolbar className="max-sm:gap-1">
+            <PromptInputTools className="max-sm:gap-0.5">
               <PromptInputAttachButton />
               <PromptInputButton aria-pressed={web} onClick={() => setWeb(!web)}>
                 <Globe />
@@ -51,27 +51,51 @@ export default function PromptInputDemo() {
               </PromptInputButton>
               <PromptInputModelSelect models={models} value={model} onValueChange={setModel} />
             </PromptInputTools>
-            <PromptInputTools>
-              <PromptInputCounter />
+            <PromptInputTools className="shrink-0 max-sm:gap-0.5">
+              <PromptInputCounter className="max-sm:[&>span:not(.sr-only)]:sr-only" />
               <PromptInputMicButton />
               <PromptInputSubmit />
             </PromptInputTools>
           </PromptInputToolbar>
         </PromptInput>
-        <p className="px-1 text-xs text-muted-foreground">
-          {status === "generating" ? "Generazione in corso… premi ■ per interrompere." : last ? `Inviato: “${last}”` : "Invio per inviare · Maiusc+Invio per andare a capo · trascina qui i file"}
+        <p className="flex flex-wrap items-center gap-x-1.5 gap-y-1 px-1 text-xs text-muted-foreground" aria-live="polite">
+          {status === "generating" ? (
+            <>
+              <span className="size-1.5 rounded-full bg-brand motion-safe:animate-pulse" aria-hidden />
+              Generazione in corso… premi il pulsante stop per interrompere.
+            </>
+          ) : last ? (
+            <>
+              Inviato: <span className="truncate font-medium text-foreground">“{last}”</span>
+            </>
+          ) : (
+            <>
+              <Kbd>Invio</Kbd> per inviare · <Kbd>Maiusc</Kbd>+<Kbd>Invio</Kbd> per andare a capo · trascina qui i file
+            </>
+          )}
         </p>
       </div>
 
-      <PromptInput disabled>
+      <div className="grid grid-cols-1 gap-2">
+        <span className="px-1 text-xs font-medium text-muted-foreground">Stato disabilitato</span>
+        <PromptInput disabled>
         <PromptInputTextarea placeholder="Hai raggiunto il limite di messaggi. Riprova alle 18:00." />
         <PromptInputToolbar>
           <PromptInputTools>
             <PromptInputAttachButton />
           </PromptInputTools>
           <PromptInputSubmit />
-        </PromptInputToolbar>
-      </PromptInput>
+          </PromptInputToolbar>
+        </PromptInput>
+      </div>
     </div>
+  )
+}
+
+function Kbd({ children }: { children: string }) {
+  return (
+    <kbd className="inline-flex h-5 items-center rounded-[6px] bg-card px-1.5 font-sans text-[11px] font-medium text-foreground/80 shadow-[0_0_0_1px_var(--border),0_1px_0_var(--border)] dark:bg-input/30">
+      {children}
+    </kbd>
   )
 }

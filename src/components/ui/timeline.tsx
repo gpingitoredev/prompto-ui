@@ -38,8 +38,9 @@ export function TimelineItem({ title, description, date, icon, status = "complet
         aria-hidden
         className={cn(
           "absolute top-9 bottom-1 left-[15px] w-0.5 rounded-full group-last/tl:hidden",
-          status === "complete" ? "bg-foreground/70 dark:bg-foreground/50" : "bg-border/80",
-          status === "current" && "bg-gradient-to-b from-brand/60 to-border"
+          status === "complete" ? "bg-[linear-gradient(to_bottom,color-mix(in_oklch,var(--brand)_55%,transparent),color-mix(in_oklch,var(--brand)_35%,transparent))]" : "bg-border/80",
+          status === "current" && "bg-[linear-gradient(to_bottom,color-mix(in_oklch,var(--brand)_45%,transparent),var(--border))]",
+          status === "upcoming" && "bg-[repeating-linear-gradient(to_bottom,var(--border)_0_4px,transparent_4px_8px)]"
         )}
       />
 
@@ -49,17 +50,17 @@ export function TimelineItem({ title, description, date, icon, status = "complet
         )}
         <span
           className={cn(
-            "relative flex items-center justify-center rounded-full transition-[background-color,box-shadow,color] duration-200 [&_svg]:size-4",
+            "relative flex items-center justify-center rounded-full transition-[background-color,box-shadow,color,transform] duration-200 ease-out motion-safe:group-hover/tl:scale-[1.06] motion-reduce:transition-none [&_svg]:size-4",
             icon ? "size-8 border" : "size-3",
             icon
               ? cn(
                   status === "complete" && "border-primary bg-primary text-primary-foreground shadow-[inset_0_1px_0_rgb(255_255_255/0.15),0_1px_2px_rgb(0_0_0/0.2)]",
                   status === "current" && "border-brand bg-brand text-brand-foreground shadow-[inset_0_1px_0_rgb(255_255_255/0.22),0_0_0_4px_color-mix(in_oklch,var(--brand)_16%,transparent),0_6px_16px_-6px_var(--brand)]",
-                  status === "upcoming" && "border-dashed border-border bg-muted/55 text-muted-foreground dark:bg-input/25",
+                  status === "upcoming" && "border-dashed border-border bg-muted/55 text-muted-foreground dark:border-input dark:bg-input/25",
                   status === "error" && "border-destructive/25 bg-destructive/10 text-destructive"
                 )
               : cn(
-                  status === "complete" && "bg-foreground",
+                  status === "complete" && "bg-foreground shadow-[0_0_0_3px_var(--background)]",
                   status === "current" && "bg-brand ring-4 ring-brand/20",
                   status === "upcoming" && "border-2 border-border bg-background",
                   status === "error" && "bg-destructive ring-4 ring-destructive/15"
@@ -75,6 +76,7 @@ export function TimelineItem({ title, description, date, icon, status = "complet
           <h4
             className={cn(
               "text-sm font-semibold leading-6 tracking-[-0.01em]",
+              status === "current" && "text-foreground",
               status === "upcoming" && "text-muted-foreground",
               status === "error" && "text-destructive"
             )}
@@ -82,7 +84,7 @@ export function TimelineItem({ title, description, date, icon, status = "complet
             {title}
             <span className="sr-only"> — {statusText[status]}</span>
           </h4>
-          {date && <span className="font-mono text-[11px] text-muted-foreground tabular-nums">{date}</span>}
+          {date && <span className="shrink-0 font-mono text-[11px] text-muted-foreground tabular-nums">{date}</span>}
         </div>
         {description && <p className="mt-0.5 text-sm leading-relaxed text-muted-foreground">{description}</p>}
         {children && <div className="mt-3">{children}</div>}

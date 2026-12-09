@@ -85,20 +85,22 @@ function SourcePreview({ source, index, anchor, id, onEnter, onLeave }: { source
       onPointerLeave={onLeave}
       style={{ top: pos?.top ?? -9999, left: pos?.left ?? -9999 }}
       className={cn(
-        "fixed z-50 w-[300px] rounded-xl bg-popover p-3.5 text-popover-foreground shadow-[0_0_0_1px_var(--border),0_4px_8px_-2px_rgb(0_0_0/0.06),0_16px_40px_-12px_rgb(0_0_0/0.2)] dark:shadow-[0_0_0_1px_var(--border),inset_0_1px_0_rgb(255_255_255/0.05)]",
+        "fixed z-50 w-[300px] overflow-hidden rounded-xl bg-popover p-3.5 text-popover-foreground before:pointer-events-none before:absolute before:inset-x-5 before:top-0 before:h-px before:bg-[linear-gradient(90deg,transparent,color-mix(in_oklch,var(--brand)_50%,transparent),transparent)] shadow-[0_0_0_1px_var(--border),0_4px_8px_-2px_rgb(0_0_0/0.06),0_16px_40px_-12px_rgb(0_0_0/0.2)] dark:shadow-[0_0_0_1px_var(--border),inset_0_1px_0_rgb(255_255_255/0.05)]",
         pos ? "motion-safe:animate-in" : "invisible"
       )}
     >
       <div className="flex items-center gap-2 text-xs text-muted-foreground">
-        <SourceFavicon source={source} />
-        <span className="truncate">{getDomain(source.url)}</span>
-        <span className="ml-auto rounded-full bg-brand/10 px-1.5 font-mono text-[10.5px] font-semibold text-brand tabular-nums">{index}</span>
+        <span className="flex size-6 items-center justify-center rounded-[7px] bg-card shadow-[0_0_0_1px_var(--border),0_1px_2px_rgb(0_0_0/0.05)] dark:bg-input/30 dark:shadow-[inset_0_1px_0_rgb(255_255_255/0.06)]">
+          <SourceFavicon source={source} />
+        </span>
+        <span className="truncate font-medium">{getDomain(source.url)}</span>
+        <span className="ml-auto inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-brand/10 px-1.5 font-mono text-[10.5px] font-semibold text-brand tabular-nums ring-1 ring-brand/20 ring-inset dark:bg-brand/20">{index}</span>
       </div>
       <a
         href={source.url}
         target="_blank"
         rel="noreferrer"
-        className="mt-2 line-clamp-2 block text-sm leading-snug font-semibold tracking-[-0.01em] outline-none underline-offset-4 decoration-brand/40 hover:text-brand hover:underline focus-visible:underline"
+        className="mt-2.5 line-clamp-2 block font-display text-sm leading-snug font-semibold tracking-[-0.02em] outline-none underline-offset-4 decoration-brand/40 hover:text-brand hover:underline focus-visible:underline"
       >
         {source.title}
       </a>
@@ -198,24 +200,27 @@ export function Sources({ sources, label: labelProp, labels, collapsible = true,
       >
         <span className="flex -space-x-1">
           {sources.slice(0, 3).map((s, i) => (
-            <SourceFavicon key={i} source={s} className="size-[18px] ring-2 ring-background" />
+            <SourceFavicon key={i} source={s} className="size-[18px] rounded-full ring-2 ring-background" />
           ))}
         </span>
-        {label} · {sources.length}
+        {label}
+        <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-muted px-1.5 text-[11px] font-semibold text-foreground/70 tabular-nums ring-1 ring-border ring-inset dark:bg-input/30">
+          {sources.length}
+        </span>
         {collapsible && <ChevronDown className={cn("size-3.5 opacity-60 transition-transform duration-200", !open && "-rotate-90")} />}
       </Heading>
       <div id={id} inert={!isOpen} className={cn("grid transition-[grid-template-rows,opacity] duration-300 ease-out motion-reduce:transition-none", isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0")}>
-        <div className="overflow-hidden">
-          <ol className="grid gap-2 pt-2 sm:grid-cols-2">
+        <div className="-mx-1.5 min-h-0 overflow-hidden">
+          <ol className="grid gap-2 px-1.5 pt-2 pb-1.5 sm:grid-cols-2">
             {sources.map((s, i) => (
               <li key={s.url + i}>
                 <a
                   href={s.url}
                   target="_blank"
                   rel="noreferrer"
-                  className="group/card flex h-full items-start gap-3 rounded-xl bg-card p-3 text-card-foreground outline-none shadow-[0_0_0_1px_var(--border),0_1px_2px_rgb(0_0_0/0.04)] transition-[box-shadow,transform] duration-200 ease-out hover:shadow-[0_0_0_1px_color-mix(in_oklch,var(--brand)_35%,var(--border)),0_8px_20px_-10px_rgb(0_0_0/0.18)] focus-visible:ring-4 focus-visible:ring-brand/25 motion-safe:hover:-translate-y-px motion-safe:active:scale-[0.98] dark:shadow-[0_0_0_1px_var(--border),inset_0_1px_0_rgb(255_255_255/0.04)]"
+                  className="group/card flex h-full items-start gap-3 rounded-xl bg-card p-3 text-card-foreground outline-none shadow-[0_0_0_1px_var(--border),0_1px_2px_rgb(0_0_0/0.04),0_8px_20px_-14px_rgb(0_0_0/0.14)] transition-[box-shadow,transform] duration-200 ease-out hover:shadow-[0_0_0_1px_color-mix(in_oklch,var(--brand)_35%,var(--border)),0_2px_4px_rgb(0_0_0/0.04),0_12px_28px_-14px_color-mix(in_oklch,var(--brand)_40%,transparent)] focus-visible:ring-4 focus-visible:ring-brand/25 motion-safe:hover:-translate-y-px motion-safe:active:scale-[0.98] dark:shadow-[0_0_0_1px_var(--border),inset_0_1px_0_rgb(255_255_255/0.04)]"
                 >
-                  <span className="flex size-5 shrink-0 items-center justify-center rounded-full bg-muted font-mono text-[10.5px] font-semibold text-muted-foreground transition-colors duration-150 group-hover/card:bg-brand/10 group-hover/card:text-brand">
+                  <span className="mt-px flex size-5 shrink-0 items-center justify-center rounded-full bg-muted font-mono text-[10.5px] font-semibold text-muted-foreground tabular-nums ring-1 ring-border ring-inset transition-[background-color,color,box-shadow] duration-150 group-hover/card:bg-brand/10 group-hover/card:text-brand group-hover/card:ring-brand/25 dark:bg-input/30">
                     {i + 1}
                   </span>
                   <span className="grid min-w-0 flex-1 gap-1">

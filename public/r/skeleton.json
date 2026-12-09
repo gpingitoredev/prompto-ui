@@ -16,7 +16,7 @@
     {
       "path": "registry/ui/skeleton.tsx",
       "type": "registry:ui",
-      "content": "import * as React from \"react\"\nimport { cn } from \"@/lib/utils\"\n\nexport function Skeleton({ className, ...props }: React.ComponentProps<\"div\">) {\n  return (\n    <div\n      data-slot=\"skeleton\"\n      aria-hidden=\"true\"\n      className={cn(\"animate-pulse rounded-lg bg-muted motion-reduce:animate-none dark:bg-input/40\", className)}\n      {...props}\n    />\n  )\n}\n"
+      "content": "import * as React from \"react\"\nimport { cn } from \"@/lib/utils\"\n\nconst CSS = `@keyframes prompto-skeleton-sheen{0%{transform:translateX(-100%)}100%{transform:translateX(100%)}}`\n\n/**\n * Segnaposto di caricamento: una superficie incassata attraversata da un riflesso di luce lento.\n * Decorativo (aria-hidden): annuncia il caricamento con un contenitore role=\"status\".\n */\nexport function Skeleton({ className, children, ...props }: React.ComponentProps<\"div\">) {\n  return (\n    <div\n      data-slot=\"skeleton\"\n      aria-hidden=\"true\"\n      className={cn(\n        \"relative isolate overflow-hidden rounded-lg bg-muted shadow-[inset_0_0_0_1px_color-mix(in_oklch,var(--border)_60%,transparent)] dark:bg-input/40\",\n        \"after:absolute after:inset-0 after:bg-[linear-gradient(90deg,transparent,rgb(255_255_255/0.55),transparent)] dark:after:bg-[linear-gradient(90deg,transparent,rgb(255_255_255/0.06),transparent)]\",\n        \"after:translate-x-[-100%] motion-safe:after:animate-[prompto-skeleton-sheen_1.8s_ease-in-out_infinite] motion-reduce:after:hidden\",\n        className\n      )}\n      {...props}\n    >\n      <style href=\"prompto-skeleton\" precedence=\"prompto\">{CSS}</style>\n      {children}\n    </div>\n  )\n}\n"
     },
     {
       "path": "lib/utils.ts",
@@ -27,16 +27,16 @@
   "meta": {
     "category": "Feedback",
     "spec": [
-      "Div con animate-pulse, rounded-md e bg-accent; forma e dimensioni tramite className",
+      "Superficie incassata rounded-lg bg-muted con anello interno tenue, attraversata da un riflesso di luce lento (1,8s); forma e dimensioni tramite className",
       "aria-hidden=\"true\": annunciare il caricamento con un contenitore role=status",
-      "Disattiva l'animazione con prefers-reduced-motion"
+      "Con prefers-reduced-motion il riflesso è disattivato"
     ],
     "en": {
       "description": "Animated placeholder to show while content is loading.",
       "spec": [
-        "Div with animate-pulse, rounded-md and bg-accent; shape and size via className",
+        "Inset rounded-lg bg-muted surface with a faint inner ring, crossed by a slow light sheen (1.8s); shape and size via className",
         "aria-hidden=\"true\": announce loading with a role=status container",
-        "Disables the animation with prefers-reduced-motion"
+        "With prefers-reduced-motion the sheen is disabled"
       ]
     },
     "new": true

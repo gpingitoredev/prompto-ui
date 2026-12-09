@@ -181,7 +181,7 @@ export function TreeView({
           onFocus={(e) => {
             if (e.target === e.currentTarget) setFocusedId(node.id)
           }}
-          className="outline-none [&:focus-visible>div]:ring-4 [&:focus-visible>div]:ring-brand/25"
+          className="rounded-lg outline-none [&:focus-visible>div]:ring-4 [&:focus-visible>div]:ring-brand/25"
         >
           <div
             data-selected={isSelected || undefined}
@@ -193,28 +193,39 @@ export function TreeView({
             }}
             style={{ paddingLeft: (level - 1) * INDENT + 6 }}
             className={cn(
-              "relative flex h-8 cursor-pointer items-center gap-1.5 rounded-lg pr-2 text-sm transition-colors duration-150 select-none",
-              "hover:bg-accent dark:hover:bg-accent/60",
-              "data-selected:bg-brand/10 data-selected:font-medium data-selected:text-foreground data-selected:hover:bg-brand/15 dark:data-selected:bg-brand/15",
-              node.disabled && "pointer-events-none opacity-50"
+              "group/row relative flex h-8 cursor-pointer items-center gap-1.5 rounded-lg pr-2 text-sm text-foreground/85 transition-[background-color,color,box-shadow] duration-150 ease-out select-none",
+              "hover:bg-accent hover:text-foreground dark:hover:bg-accent/60",
+              "data-selected:bg-brand/[0.08] data-selected:text-foreground data-selected:shadow-[inset_0_0_0_1px_color-mix(in_oklch,var(--brand)_22%,transparent)] data-selected:hover:bg-brand/[0.12]",
+              "dark:data-selected:bg-brand/15 dark:data-selected:shadow-[inset_0_0_0_1px_color-mix(in_oklch,var(--brand)_32%,transparent)]",
+              node.disabled && "pointer-events-none opacity-45"
             )}
           >
-            {isSelected && <span aria-hidden className="absolute inset-y-1.5 left-0 w-0.5 rounded-full bg-brand" />}
-            <span className="flex size-4 shrink-0 items-center justify-center text-muted-foreground" aria-hidden>
+            {isSelected && (
+              <span aria-hidden className="absolute inset-y-2 left-0 w-[3px] rounded-full bg-brand shadow-[0_0_8px_var(--brand)]" />
+            )}
+            <span className="flex size-4 shrink-0 items-center justify-center text-muted-foreground/70 transition-colors group-hover/row:text-foreground" aria-hidden>
               {hasChildren && (
-                <ChevronRight className={cn("size-3.5 transition-transform duration-200 ease-out", isOpen && "rotate-90")} />
+                <ChevronRight
+                  className={cn(
+                    "size-3.5 transition-transform duration-200 ease-[cubic-bezier(0.2,0.8,0.2,1)] motion-reduce:transition-none",
+                    isOpen && "rotate-90"
+                  )}
+                  strokeWidth={2.5}
+                />
               )}
             </span>
             <span
               aria-hidden
               className={cn(
-                "flex size-4 shrink-0 items-center justify-center text-muted-foreground [&_svg]:size-4",
+                "flex size-4 shrink-0 items-center justify-center text-muted-foreground transition-colors [&_svg]:size-4",
+                hasChildren && !node.icon && "[&_svg]:fill-current/12",
+                isOpen && "text-foreground/70",
                 isSelected && "text-brand"
               )}
             >
               {node.icon ?? <Icon />}
             </span>
-            <span className={cn("truncate", isSelected && "font-medium")}>{node.name}</span>
+            <span className={cn("truncate", (isSelected || hasChildren) && "font-medium", isSelected && "font-semibold")}>{node.name}</span>
             {node.meta && <span className="ml-auto shrink-0 pl-2 text-xs text-muted-foreground tabular-nums">{node.meta}</span>}
           </div>
           {isOpen && (
@@ -222,8 +233,9 @@ export function TreeView({
               role="group"
               style={{ "--guide": `${(level - 1) * INDENT + 13}px` } as React.CSSProperties}
               className={cn(
-                "relative motion-safe:animate-fade",
-                guides && "before:absolute before:inset-y-0.5 before:left-(--guide) before:w-px before:bg-border/70"
+                "relative motion-safe:animate-in",
+                guides && "before:absolute before:inset-y-1 before:left-(--guide) before:w-px before:rounded-full before:transition-colors before:duration-200",
+                guides && (node.children!.some((c) => c.id === selectedId) ? "before:bg-brand/45" : "before:bg-border/80")
               )}
             >
               {renderNodes(node.children!, level + 1)}

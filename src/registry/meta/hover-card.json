@@ -1,0 +1,31 @@
+{
+  "name": "hover-card",
+  "title": "Hover Card",
+  "type": "ui",
+  "category": "Overlay",
+  "description": "Anteprima ricca che appare al passaggio del mouse o al focus da tastiera, con ritardi di apertura e chiusura, freccia e zona di passaggio sicura.",
+  "spec": [
+    "API composabile: HoverCard (open, defaultOpen, onOpenChange, openDelay 450 ms, closeDelay 200 ms, disabled), HoverCardTrigger (asChild), HoverCardContent (side, align, sideOffset, showArrow), HoverCardHeader, HoverCardTitle, HoverCardDescription, HoverCardFooter",
+    "Trigger predefinito: link con sottolineatura tratteggiata violet che si accende al passaggio e da aperto; apre solo con mouse (pointerType) o focus da tastiera (:focus-visible), mai con il tocco",
+    "Zona sicura: un ponte invisibile copre lo spazio tra trigger e card e il ritardo di chiusura lascia il tempo di raggiungerla; dentro la card il timer viene annullato",
+    "Posizionamento fixed in portale con ribaltamento e contenimento nel viewport; freccia ruotata con filo di bordo che segue il trigger anche quando la card è spostata",
+    "Tastiera: Tab dal trigger entra nella card se contiene link o pulsanti, Maiusc+Tab torna al trigger, Tab dall'ultimo elemento chiude e prosegue; Esc chiude e riporta il focus",
+    "Superficie rounded-2xl con anello, ombra profonda stratificata e filo di luce in dark mode; entrata con scala, scorrimento dal lato e leggero blur (180 ms), disattivata con prefers-reduced-motion",
+    "ARIA: il trigger punta alla card con aria-describedby mentre è aperta; tocco esterno chiude"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "new": true,
+  "en": {
+    "description": "Rich preview that appears on hover or keyboard focus, with open and close delays, an arrow and a safe hover area.",
+    "spec": [
+      "Composable API: HoverCard (open, defaultOpen, onOpenChange, openDelay 450 ms, closeDelay 200 ms, disabled), HoverCardTrigger (asChild), HoverCardContent (side, align, sideOffset, showArrow), HoverCardHeader, HoverCardTitle, HoverCardDescription, HoverCardFooter",
+      "Default trigger: link with a dashed violet underline that lights up on hover and while open; opens only with a mouse (pointerType) or keyboard focus (:focus-visible), never on touch",
+      "Safe area: an invisible bridge covers the gap between trigger and card and the close delay leaves time to reach it; inside the card the timer is cancelled",
+      "Fixed positioning in a portal with flipping and viewport containment; rotated arrow with a border edge that follows the trigger even when the card is shifted",
+      "Keyboard: Tab from the trigger enters the card if it contains links or buttons, Shift+Tab returns to the trigger, Tab from the last element closes and moves on; Esc closes and restores focus",
+      "rounded-2xl surface with ring, deep layered shadow and light edge in dark mode; enters with scale, side slide and a slight blur (180 ms), disabled with prefers-reduced-motion",
+      "ARIA: the trigger points to the card with aria-describedby while open; tapping outside closes"
+    ]
+  }
+}

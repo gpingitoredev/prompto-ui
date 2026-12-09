@@ -165,15 +165,24 @@ export function ApprovalCard({
         "relative w-full max-w-lg overflow-hidden rounded-2xl bg-card text-card-foreground outline-none",
         "shadow-[0_0_0_1px_var(--border),0_1px_2px_rgb(0_0_0/0.04),0_12px_32px_-16px_rgb(0_0_0/0.14)] dark:shadow-[0_0_0_1px_var(--border),inset_0_1px_0_rgb(255_255_255/0.04)]",
         "transition-shadow duration-200 focus-visible:shadow-[0_0_0_1px_var(--brand),0_0_0_4px_color-mix(in_oklch,var(--brand)_18%,transparent),0_12px_32px_-16px_rgb(0_0_0/0.14)]",
+        "dark:focus-visible:shadow-[0_0_0_1px_var(--brand),0_0_0_4px_color-mix(in_oklch,var(--brand)_24%,transparent),inset_0_1px_0_rgb(255_255_255/0.04)]",
         className
       )}
       {...props}
     >
       {/* Filo colorato in alto che segnala il rischio */}
       <span aria-hidden className={cn("absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r to-transparent transition-opacity duration-300", r.stripe, !pending && "opacity-0")} />
+      <span
+        aria-hidden
+        className={cn(
+          "pointer-events-none absolute -top-16 -left-10 size-44 rounded-full bg-gradient-to-br to-transparent opacity-[0.10] blur-2xl transition-opacity duration-300 dark:opacity-[0.14]",
+          r.stripe,
+          !pending && "opacity-0 dark:opacity-0"
+        )}
+      />
 
-      <div className="flex gap-3.5 p-4 pb-3">
-        <span aria-hidden className={cn("flex size-10 shrink-0 items-center justify-center rounded-xl [&_svg]:size-5", r.tile)}>
+      <div className="relative flex gap-3.5 p-4 pb-3">
+        <span aria-hidden className={cn("relative flex size-10 shrink-0 items-center justify-center rounded-xl before:absolute before:inset-0 before:rounded-[inherit] before:shadow-[inset_0_1px_0_rgb(255_255_255/0.5)] dark:before:shadow-[inset_0_1px_0_rgb(255_255_255/0.08)] [&_svg]:size-5", r.tile)}>
           {icon ?? <RiskIcon />}
         </span>
         <div className="flex min-w-0 flex-1 flex-col gap-1">
@@ -188,7 +197,12 @@ export function ApprovalCard({
             {title}
           </h3>
           {description && <p className="text-sm leading-relaxed text-muted-foreground">{description}</p>}
-          {tool && <code className="mt-0.5 w-fit rounded-md bg-muted px-1.5 py-0.5 font-mono text-[11px] text-foreground/75 dark:bg-input/30">{tool}</code>}
+          {tool && (
+            <code className="mt-1 inline-flex w-fit items-center gap-1.5 rounded-full bg-muted/70 py-0.5 pr-2 pl-1.5 font-mono text-[11px] text-foreground/75 shadow-[inset_0_0_0_1px_var(--border)] dark:bg-input/30">
+              <span aria-hidden className="size-1.5 rounded-full bg-brand/70" />
+              {tool}
+            </code>
+          )}
         </div>
       </div>
 
@@ -199,7 +213,7 @@ export function ApprovalCard({
             aria-expanded={expanded}
             aria-controls={`${id}-details`}
             onClick={() => setExpanded((x) => !x)}
-            className="-mx-1.5 inline-flex h-7 cursor-pointer items-center gap-1 rounded-lg px-1.5 text-xs font-semibold text-muted-foreground outline-none transition-colors hover:bg-accent hover:text-foreground focus-visible:ring-4 focus-visible:ring-brand/20"
+            className="-mx-1.5 inline-flex h-7 cursor-pointer items-center gap-1 rounded-lg px-1.5 text-xs font-semibold text-muted-foreground outline-none transition-[background-color,color,transform] duration-150 hover:bg-accent hover:text-foreground focus-visible:ring-4 focus-visible:ring-brand/20 motion-safe:active:scale-[0.97] aria-expanded:text-foreground"
           >
             <ChevronDown aria-hidden className={cn("size-3.5 transition-transform duration-200 motion-reduce:transition-none", expanded && "rotate-180")} />
             {expanded ? labels.hideDetails : labels.showDetails}
@@ -215,7 +229,7 @@ export function ApprovalCard({
                   <dl className="grid grid-cols-[minmax(0,auto)_1fr] gap-x-4 gap-y-1.5 text-[13px]">
                     {params.map((p) => (
                       <React.Fragment key={p.label}>
-                        <dt className="text-muted-foreground">{p.label}</dt>
+                        <dt className="text-[12px] font-medium text-muted-foreground">{p.label}</dt>
                         <dd className={cn("min-w-0 break-words text-foreground", p.mono && "font-mono text-xs leading-5")}>{p.value}</dd>
                       </React.Fragment>
                     ))}
@@ -227,7 +241,7 @@ export function ApprovalCard({
                       <Terminal aria-hidden className="size-3" />
                       {labels.command}
                     </span>
-                    <pre className="overflow-x-auto rounded-lg bg-[oklch(0.17_0.014_285)] px-3 py-2 font-mono text-xs leading-5 text-[oklch(0.93_0.01_285)] dark:bg-black/40">
+                    <pre className="overflow-x-auto rounded-[10px] bg-[oklch(0.17_0.014_285)] px-3 py-2 font-mono text-xs leading-5 text-[oklch(0.93_0.01_285)] shadow-[inset_0_1px_0_rgb(255_255_255/0.06),0_1px_2px_rgb(0_0_0/0.2)] dark:bg-black/40">
                       <span className="text-[oklch(0.72_0.14_287)] select-none">$ </span>
                       {command}
                     </pre>
@@ -265,8 +279,8 @@ export function ApprovalCard({
         ) : (
           <div
             className={cn(
-              "flex items-center gap-2 rounded-xl px-3 py-2 text-[13px] font-medium motion-safe:animate-in",
-              status === "deny" ? "bg-muted text-muted-foreground dark:bg-input/25" : "bg-success/10 text-success dark:bg-success/15"
+              "flex items-center gap-2 rounded-xl px-3 py-2 text-[13px] font-medium ring-1 ring-inset motion-safe:animate-in [&>svg]:motion-safe:animate-[prompto-approval-pop_320ms_cubic-bezier(.3,1.5,.6,1)]",
+              status === "deny" ? "bg-muted text-muted-foreground ring-border dark:bg-input/25" : "bg-success/10 text-success ring-success/20 dark:bg-success/15"
             )}
           >
             {status === "deny" ? <Ban aria-hidden className="size-4" /> : status === "allow-always" ? <CheckCheck aria-hidden className="size-4" /> : <CircleCheck aria-hidden className="size-4" />}
@@ -277,6 +291,7 @@ export function ApprovalCard({
           </div>
         )}
       </div>
+      <style href="prompto-approval-card" precedence="prompto">{`@keyframes prompto-approval-pop{0%{transform:scale(.5);opacity:0}100%{transform:scale(1);opacity:1}}`}</style>
     </div>
   )
 }

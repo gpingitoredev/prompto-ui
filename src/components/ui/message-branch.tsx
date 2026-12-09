@@ -32,6 +32,8 @@ export const messageBranchLabelsIt: MessageBranchLabels = {
 const navBtn =
   "inline-flex size-7 cursor-pointer items-center justify-center rounded-lg text-muted-foreground outline-none transition-[background-color,color,transform] duration-150 hover:bg-accent hover:text-foreground focus-visible:ring-4 focus-visible:ring-brand/25 motion-safe:active:scale-[0.92] disabled:pointer-events-none disabled:opacity-35 [&_svg]:size-4"
 
+const pillBtn = "size-6 rounded-full hover:bg-card hover:shadow-[0_0_0_1px_var(--border),0_1px_2px_rgb(0_0_0/0.06)] dark:hover:bg-input/50 [&_svg]:size-3.5"
+
 /* ───────────────── Navigatore ‹ 2/3 › ───────────────── */
 
 export interface BranchNavigatorProps extends Omit<React.ComponentProps<"div">, "onChange"> {
@@ -58,14 +60,17 @@ export function BranchNavigator({ index, total, onIndexChange, labels, className
           onIndexChange(index + 1)
         }
       }}
-      className={cn("inline-flex items-center gap-0.5 text-muted-foreground", className)}
+      className={cn(
+        "inline-flex h-7 items-center gap-0.5 rounded-full bg-muted/60 p-0.5 text-muted-foreground shadow-[inset_0_0_0_1px_var(--border)] dark:bg-input/25",
+        className
+      )}
       {...props}
     >
-      <button type="button" className={navBtn} aria-label={l.previous} disabled={index === 0} onClick={() => onIndexChange(index - 1)}>
+      <button type="button" className={cn(navBtn, pillBtn)} aria-label={l.previous} disabled={index === 0} onClick={() => onIndexChange(index - 1)}>
         <ChevronLeft aria-hidden="true" />
       </button>
       <span className="relative min-w-[3.5ch] overflow-hidden text-center font-mono text-[12px] font-medium tabular-nums">
-        <span aria-hidden="true" key={index} className="inline-block motion-safe:animate-[prompto-branch-num_200ms_ease-out]">
+        <span aria-hidden="true" key={index} className="inline-block font-semibold text-brand motion-safe:animate-[prompto-branch-num_200ms_ease-out]">
           {index + 1}
         </span>
         <span aria-hidden="true" className="text-muted-foreground/70">
@@ -75,7 +80,7 @@ export function BranchNavigator({ index, total, onIndexChange, labels, className
           {l.position(index + 1, total)}
         </span>
       </span>
-      <button type="button" className={navBtn} aria-label={l.next} disabled={index === total - 1} onClick={() => onIndexChange(index + 1)}>
+      <button type="button" className={cn(navBtn, pillBtn)} aria-label={l.next} disabled={index === total - 1} onClick={() => onIndexChange(index + 1)}>
         <ChevronRight aria-hidden="true" />
       </button>
     </div>
@@ -141,7 +146,7 @@ export function MessageBranch({
 
   const nav = (
     <div className={cn("flex items-center gap-1", navPosition === "top" ? "mb-1.5" : "mt-1.5")}>
-      <BranchNavigator index={index} total={branches.length} onIndexChange={setIndex} labels={labels} className="-ml-1.5" />
+      <BranchNavigator index={index} total={branches.length} onIndexChange={setIndex} labels={labels} className="-ml-0.5" />
       {footer}
     </div>
   )
@@ -243,7 +248,7 @@ export function EditableMessage({
   if (editing) {
     return (
       <div data-slot="editable-message" data-state="editing" className={cn("ml-auto w-full max-w-[85%] motion-safe:animate-[prompto-branch-edit_180ms_ease-out]", className)} {...props}>
-        <div className="rounded-2xl bg-background p-2 shadow-[inset_0_0_0_1px_var(--brand),0_0_0_4px_color-mix(in_oklch,var(--brand)_16%,transparent),0_8px_24px_-12px_rgb(0_0_0/0.18)]">
+        <div className="rounded-[20px] bg-background p-2 shadow-[inset_0_0_0_1px_var(--brand),0_0_0_4px_color-mix(in_oklch,var(--brand)_16%,transparent),0_8px_24px_-12px_rgb(0_0_0/0.18)] dark:bg-input/15 dark:shadow-[inset_0_0_0_1px_var(--brand),0_0_0_4px_color-mix(in_oklch,var(--brand)_22%,transparent)]">
           <textarea
             ref={textareaRef}
             value={draft}
@@ -270,7 +275,7 @@ export function EditableMessage({
               <button
                 type="button"
                 onClick={cancel}
-                className="inline-flex h-8 cursor-pointer items-center rounded-[9px] bg-card px-3 text-[13px] font-semibold text-foreground shadow-[inset_0_0_0_1px_var(--border),0_1px_2px_rgb(0_0_0/0.05)] outline-none transition-[background-color,transform] duration-150 hover:bg-accent focus-visible:ring-4 focus-visible:ring-brand/25 motion-safe:active:scale-[0.97] dark:bg-input/20"
+                className="inline-flex h-8 cursor-pointer items-center rounded-[9px] bg-card px-3 text-[13px] font-semibold text-foreground shadow-[inset_0_0_0_1px_var(--border),inset_0_-1px_0_rgb(0_0_0/0.04),0_1px_2px_rgb(0_0_0/0.05)] outline-none transition-[background-color,transform] duration-150 hover:bg-accent focus-visible:ring-4 focus-visible:ring-brand/25 motion-safe:active:scale-[0.97] dark:bg-input/20 dark:shadow-[inset_0_0_0_1px_var(--input),inset_0_1px_0_rgb(255_255_255/0.04)]"
               >
                 {l.cancel}
               </button>
@@ -292,10 +297,13 @@ export function EditableMessage({
 
   return (
     <div data-slot="editable-message" data-state="idle" className={cn("group/edit ml-auto flex max-w-[85%] flex-col items-end", className)} {...props}>
-      <div key={value} className="rounded-2xl rounded-br-md bg-muted px-4 py-2.5 text-[15px] leading-6 whitespace-pre-wrap text-foreground shadow-[inset_0_0_0_1px_var(--border)] motion-safe:animate-[prompto-branch-edit_180ms_ease-out] dark:bg-input/40">
+      <div
+        key={value}
+        className="rounded-[20px] rounded-br-md bg-muted/70 px-4 py-2.5 text-[15px] leading-6 whitespace-pre-wrap text-foreground shadow-[inset_0_0_0_1px_var(--border),inset_0_1px_0_rgb(255_255_255/0.5)] motion-safe:animate-[prompto-branch-edit_180ms_ease-out] dark:bg-input/30 dark:shadow-[inset_0_0_0_1px_var(--border),inset_0_1px_0_rgb(255_255_255/0.04)]"
+      >
         {value}
       </div>
-      <div className="mt-1 flex items-center gap-0.5">
+      <div className="mt-1.5 flex items-center gap-1">
         <button
           ref={editBtnRef}
           type="button"

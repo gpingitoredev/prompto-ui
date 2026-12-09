@@ -1,5 +1,6 @@
-import { AlertCircle, CheckCircle2, Info } from "lucide-react"
+import { AlertCircle, AlertTriangle, CheckCircle2, Info } from "lucide-react"
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
+import { Button } from "@/components/ui/button"
 
 export default function AlertDemo() {
   return (
@@ -11,7 +12,18 @@ export default function AlertDemo() {
       <Alert>
         <Info />
         <AlertTitle>Aggiornamento disponibile</AlertTitle>
-        <AlertDescription>Una nuova versione è pronta. Riavvia l'app per installarla.</AlertDescription>
+        <AlertDescription>
+          <p>La versione 2.4 è pronta. Riavvia l'app per installarla: ci vorrà meno di un minuto.</p>
+          <div className="mt-1.5 flex gap-2">
+            <Button size="sm" variant="brand">Riavvia ora</Button>
+            <Button size="sm" variant="ghost">Più tardi</Button>
+          </div>
+        </AlertDescription>
+      </Alert>
+      <Alert variant="warning">
+        <AlertTriangle />
+        <AlertTitle>Spazio di archiviazione quasi esaurito</AlertTitle>
+        <AlertDescription>Hai usato 9,2 GB su 10 GB. Libera spazio o passa al piano Pro.</AlertDescription>
       </Alert>
       <Alert variant="destructive">
         <AlertCircle />

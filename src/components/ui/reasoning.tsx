@@ -147,6 +147,14 @@ export function Reasoning({
 export function ReasoningTrigger({ className, children, ...props }: React.ComponentProps<"button">) {
   const { open, setOpen, isThinking, duration, contentId, labels } = useReasoning()
   const doneText = duration === undefined ? labels.thought : labels.thoughtFor(duration)
+  const [elapsed, setElapsed] = React.useState(0)
+  React.useEffect(() => {
+    if (!isThinking) return
+    const start = Date.now()
+    setElapsed(0)
+    const t = window.setInterval(() => setElapsed(Math.floor((Date.now() - start) / 1000)), 1000)
+    return () => window.clearInterval(t)
+  }, [isThinking])
   return (
     <button
       type="button"
@@ -155,17 +163,29 @@ export function ReasoningTrigger({ className, children, ...props }: React.Compon
       aria-controls={contentId}
       onClick={() => setOpen(!open)}
       className={cn(
-        "group/trigger -mx-2 inline-flex cursor-pointer items-center gap-2 rounded-full px-2 py-1 text-sm text-muted-foreground outline-none transition-[color,background-color,transform] duration-150 motion-safe:active:scale-[0.97]",
+        "group/trigger -mx-1.5 inline-flex cursor-pointer items-center gap-2 rounded-full py-1 pr-2.5 pl-1 text-sm text-muted-foreground outline-none transition-[color,background-color,transform] duration-150 motion-safe:active:scale-[0.97]",
         "hover:bg-accent hover:text-foreground focus-visible:ring-4 focus-visible:ring-brand/25",
         className
       )}
       {...props}
     >
-      <span className="relative flex size-4 items-center justify-center">
-        <Brain className={cn("size-4", isThinking && "text-brand")} />
-        {isThinking && <span aria-hidden className="absolute inset-0 rounded-full bg-brand/30 blur-[6px] motion-safe:animate-pulse" />}
+      <span
+        className={cn(
+          "relative flex size-6 items-center justify-center rounded-full transition-[background-color,color,box-shadow] duration-200",
+          isThinking
+            ? "bg-brand/10 text-brand shadow-[inset_0_0_0_1px_color-mix(in_oklch,var(--brand)_28%,transparent)] dark:bg-brand/20"
+            : "bg-muted/70 text-muted-foreground shadow-[inset_0_0_0_1px_var(--border)] group-hover/trigger:text-foreground dark:bg-input/30"
+        )}
+      >
+        <Brain className="relative z-10 size-3.5" />
+        {isThinking && <span aria-hidden className="absolute inset-0 rounded-full bg-brand/35 blur-[6px] motion-safe:animate-pulse" />}
       </span>
-      {children ?? (isThinking ? <TextShimmer className="font-semibold">{labels.thinking}</TextShimmer> : <span className="font-semibold">{doneText}</span>)}
+      {children ?? (isThinking ? <TextShimmer className="font-semibold">{labels.thinking}</TextShimmer> : <span className="font-semibold tracking-[-0.005em]">{doneText}</span>)}
+      {isThinking && (
+        <span aria-hidden className="rounded-full bg-muted px-1.5 font-mono text-[11px] leading-5 text-muted-foreground tabular-nums shadow-[inset_0_0_0_1px_var(--border)] dark:bg-input/30">
+          {elapsed}s
+        </span>
+      )}
       <ChevronDown className={cn("size-3.5 opacity-60 transition-transform duration-200 group-hover/trigger:opacity-100", open ? "rotate-0" : "-rotate-90")} />
       <span className="sr-only" aria-live="polite">
         {isThinking ? labels.thinkingAnnounce : doneText}
@@ -186,7 +206,14 @@ export function ReasoningContent({ className, children, ...props }: React.Compon
       className={cn("grid transition-[grid-template-rows,opacity] duration-300 ease-out motion-reduce:transition-none", open ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0")}
     >
       <div className="overflow-hidden">
-        <div className={cn("mt-2 ml-2 border-l border-brand/20 pl-5 text-sm leading-6 text-muted-foreground", className)} {...props}>
+        <div
+          className={cn(
+            "relative mt-2 ml-[11px] pl-5 text-sm leading-6 text-muted-foreground",
+            "before:absolute before:top-1 before:bottom-1 before:left-0 before:w-px before:rounded-full before:bg-[linear-gradient(to_bottom,color-mix(in_oklch,var(--brand)_45%,transparent),var(--border)_70%,transparent)]",
+            className
+          )}
+          {...props}
+        >
           {children}
         </div>
       </div>
@@ -209,7 +236,7 @@ export function ReasoningStep({ status = "done", title, className, children, ...
       <span
         aria-hidden
         className={cn(
-          "absolute top-[5px] -left-[27px] flex size-3.5 items-center justify-center rounded-full bg-background shadow-[inset_0_0_0_1.5px_var(--input)]",
+          "absolute top-[5px] -left-[27px] flex size-3.5 items-center justify-center rounded-full bg-background shadow-[inset_0_0_0_1.5px_var(--input)] transition-[background-color,box-shadow] duration-300",
           status === "done" && "bg-brand text-brand-foreground shadow-[inset_0_1px_0_rgb(255_255_255/0.2),0_2px_6px_-2px_var(--brand)]",
           status === "active" && "shadow-[inset_0_0_0_1.5px_var(--brand),0_0_0_4px_color-mix(in_oklch,var(--brand)_16%,transparent)]"
         )}
@@ -217,7 +244,7 @@ export function ReasoningStep({ status = "done", title, className, children, ...
         {status === "done" && <Check className="size-2.5" strokeWidth={3} />}
         {status === "active" && <span className="size-1.5 rounded-full bg-brand motion-safe:animate-pulse" />}
       </span>
-      {title && <p className="font-semibold text-foreground">{status === "active" ? <TextShimmer>{title}</TextShimmer> : title}</p>}
+      {title && <p className="font-semibold tracking-[-0.005em] text-foreground">{status === "active" ? <TextShimmer>{title}</TextShimmer> : title}</p>}
       {children && <div className="text-muted-foreground">{children}</div>}
     </li>
   )

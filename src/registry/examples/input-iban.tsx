@@ -3,18 +3,18 @@ import { InputIban } from "@/components/ui/input-iban"
 
 export default function InputIbanDemo() {
   return (
-    <div className="grid w-full max-w-md gap-8">
+    <div className="grid w-full max-w-md gap-7">
       <div className="grid gap-2">
-        <Label htmlFor="iban-accredito">IBAN per l'accredito</Label>
+        <Label htmlFor="iban-accredito">IBAN per l'accredito dello stipendio</Label>
         <InputIban id="iban-accredito" />
-        <p className="text-xs text-muted-foreground">
-          Accettiamo conti di tutti i paesi dell'area SEPA. Prova con{" "}
+        <p className="text-xs leading-relaxed text-muted-foreground">
+          Accettiamo conti di tutti i paesi dell'area SEPA. Prova a incollare{" "}
           <span className="font-mono text-foreground">IT60X0542811101000000123456</span>
         </p>
       </div>
 
       <div className="grid gap-2">
-        <Label htmlFor="iban-italiano">IBAN italiano valido</Label>
+        <Label htmlFor="iban-italiano">IBAN italiano · coordinate scomposte</Label>
         <InputIban id="iban-italiano" defaultValue="IT60X0542811101000000123456" />
       </div>
 

@@ -1,0 +1,33 @@
+{
+  "name": "navigation-menu",
+  "title": "Navigation Menu",
+  "type": "ui",
+  "category": "Navigazione",
+  "description": "Mega-menu per l'header di un sito: indicatore che scivola tra le voci, pannelli ricchi con link a icona e card in evidenza, viewport che cambia forma tra un pannello e l'altro.",
+  "spec": [
+    "API: NavigationMenu (value, defaultValue, onValueChange, delayDuration 120 ms, closeDelay 260 ms, viewport, labels), NavigationMenuList, NavigationMenuItem (value), NavigationMenuTrigger, NavigationMenuContent, NavigationMenuLink (active, asChild), NavigationMenuViewport, NavigationMenuHeading, NavigationMenuRichLink (icon, title, description, badge, active), NavigationMenuFeatured (eyebrow, title, description, cta, visual)",
+    "Indicatore animato: una pillola bg-accent scivola sotto la voce in hover o con focus da tastiera e torna sul trigger aperto; una barretta violet luminosa segna il pannello aperto; chevron che ruota e diventa text-brand",
+    "Viewport condiviso: si centra sul trigger restando nella finestra, interpola larghezza, altezza e posizione tra i pannelli (260 ms) e il contenuto entra dal lato del trigger di destinazione; freccia che segue il trigger; ponte invisibile per raggiungerlo col mouse",
+    "Mouse: apertura al passaggio con ritardo, passaggio immediato tra pannelli, chiusura ritardata all'uscita; un clic subito dopo l'apertura al passaggio non la richiude; su touch si apre e chiude con il tocco",
+    "Tastiera: Tab naturale tra le voci, Invio/Spazio aprono, Freccia giù o Tab entrano nel pannello, frecce su/giù tra i link, Maiusc+Tab torna al trigger, Tab dall'ultimo link prosegue alla voce successiva; frecce sinistra/destra tra le voci di primo livello; Esc chiude e riporta il focus",
+    "NavigationMenuRichLink: tessera icona con rilievo che si tinge di violet al passaggio, titolo con pillola opzionale, descrizione su due righe e freccia che scorre; NavigationMenuFeatured: card con bagliore radiale violet e CTA",
+    "ARIA: <nav> con aria-label (labels.nav, default italiano), trigger con aria-expanded e aria-controls, pannelli role=\"region\" con aria-labelledby, link attivi aria-current=\"page\"; animazioni disattivate con prefers-reduced-motion"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "new": true,
+  "en": {
+    "description": "Mega-menu for site headers: an indicator that glides between items, rich panels with icon links and a featured card, a viewport that morphs from one panel to the next.",
+    "spec": [
+      "API: NavigationMenu (value, defaultValue, onValueChange, delayDuration 120 ms, closeDelay 260 ms, viewport, labels), NavigationMenuList, NavigationMenuItem (value), NavigationMenuTrigger, NavigationMenuContent, NavigationMenuLink (active, asChild), NavigationMenuViewport, NavigationMenuHeading, NavigationMenuRichLink (icon, title, description, badge, active), NavigationMenuFeatured (eyebrow, title, description, cta, visual)",
+      "Animated indicator: a bg-accent pill glides under the hovered or keyboard-focused item and returns to the open trigger; a glowing violet bar marks the open panel; chevron rotates and turns text-brand",
+      "Shared viewport: centers on the trigger while staying inside the window, interpolates width, height and position between panels (260 ms) and the content enters from the side of the target trigger; arrow following the trigger; invisible bridge to reach it with the mouse",
+      "Mouse: opens on hover after a delay, switches panels instantly, closes with a delay on leave; a click right after hover-opening doesn't close it; on touch it opens and closes with a tap",
+      "Keyboard: natural Tab between items, Enter/Space open, Down arrow or Tab enter the panel, Up/Down arrows between links, Shift+Tab returns to the trigger, Tab from the last link moves on to the next item; Left/Right arrows between top-level items; Esc closes and restores focus",
+      "NavigationMenuRichLink: raised icon tile tinting violet on hover, title with optional pill, two-line description and sliding arrow; NavigationMenuFeatured: card with radial violet glow and CTA",
+      "ARIA: <nav> with aria-label (labels.nav, Italian default), triggers with aria-expanded and aria-controls, role=\"region\" panels with aria-labelledby, active links aria-current=\"page\"; animations disabled with prefers-reduced-motion"
+    ]
+  }
+}

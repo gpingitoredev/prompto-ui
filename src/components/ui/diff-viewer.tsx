@@ -172,8 +172,8 @@ export const diffViewerLabelsIt: DiffViewerLabels = {
 
 const rowTone: Record<DiffRowType, string> = {
   equal: "",
-  remove: "bg-destructive/[0.07] dark:bg-destructive/[0.12]",
-  add: "bg-success/[0.08] dark:bg-success/[0.12]",
+  remove: "bg-destructive/[0.07] shadow-[inset_2px_0_0_color-mix(in_oklch,var(--destructive)_70%,transparent)] dark:bg-destructive/[0.12]",
+  add: "bg-success/[0.08] shadow-[inset_2px_0_0_color-mix(in_oklch,var(--success)_70%,transparent)] dark:bg-success/[0.12]",
 }
 const gutterTone: Record<DiffRowType, string> = {
   equal: "text-muted-foreground/55",
@@ -313,7 +313,8 @@ export function DiffViewer({
   const [expanded, setExpanded] = React.useState<Set<number>>(new Set())
   React.useEffect(() => setExpanded(new Set()), [oldValue, newValue])
   const chunks = React.useMemo(() => foldLines(lines, contextLines), [lines, contextLines])
-  const gutterW = `${String(Math.max(lines.length, 9)).length + 1.5}ch`
+  // Larghezza gutter: cifre + mezzo ch di respiro + padding orizzontale (px-2 = 1rem, box-sizing border-box)
+  const gutterW = `calc(${String(Math.max(lines.length, 9)).length + 0.5}ch + 1rem)`
   const reviewable = !!(onAccept || onReject || statusProp !== undefined)
 
   // Barra a 5 quadratini stile revisione
@@ -328,9 +329,11 @@ export function DiffViewer({
       key={`fold-${c.id}`}
       type="button"
       onClick={() => setExpanded((s) => new Set(s).add(c.id))}
-      className="flex w-full cursor-pointer items-center gap-2 bg-muted/50 px-3 py-1 text-left text-[12px] font-medium text-muted-foreground outline-none transition-colors hover:bg-brand/[0.07] hover:text-brand focus-visible:bg-brand/[0.07] focus-visible:text-brand dark:bg-white/[0.03]"
+      className="group/fold my-px flex w-full cursor-pointer items-center gap-2 bg-[repeating-linear-gradient(135deg,transparent_0_6px,color-mix(in_oklch,var(--border)_45%,transparent)_6px_7px)] px-3 py-1 text-left font-sans text-[12px] font-medium text-muted-foreground outline-none transition-colors duration-150 hover:bg-brand/[0.07] hover:text-brand focus-visible:bg-brand/[0.07] focus-visible:text-brand focus-visible:shadow-[inset_0_0_0_2px_color-mix(in_oklch,var(--brand)_45%,transparent)]"
     >
-      <ChevronsUpDown aria-hidden="true" className="size-3.5" />
+      <span className="flex size-5 items-center justify-center rounded-md bg-card shadow-[0_0_0_1px_var(--border),0_1px_2px_rgb(0_0_0/0.05)] transition-colors group-hover/fold:text-brand dark:bg-input/40">
+        <ChevronsUpDown aria-hidden="true" className="size-3" />
+      </span>
       {l.expand(c.lines.length)}
     </button>
   )
@@ -377,25 +380,27 @@ export function DiffViewer({
       data-status={status}
       className={cn(
         "flex min-w-0 flex-col overflow-hidden rounded-2xl bg-card text-card-foreground",
-        "shadow-[0_0_0_1px_var(--border),0_1px_2px_rgb(0_0_0/0.04),0_12px_32px_-16px_rgb(0_0_0/0.12)] dark:shadow-[0_0_0_1px_var(--border),inset_0_1px_0_rgb(255_255_255/0.04)]",
+        "shadow-[0_0_0_1px_var(--border),0_1px_2px_rgb(0_0_0/0.04),0_12px_32px_-16px_rgb(0_0_0/0.12)] dark:shadow-[0_0_0_1px_var(--border),inset_0_1px_0_rgb(255_255_255/0.05)]",
         className
       )}
       {...props}
     >
-      <div className="flex flex-wrap items-center gap-x-3 gap-y-2 border-b bg-muted/40 px-3.5 py-2.5 dark:bg-white/[0.02]">
-        <FileDiff aria-hidden="true" className="size-4 shrink-0 text-muted-foreground" />
-        {title && <span className="min-w-0 truncate font-mono text-[12.5px] font-medium">{title}</span>}
-        <span className="flex items-center gap-2 text-[12px] font-semibold tabular-nums">
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-2 border-b border-border/70 bg-muted/40 py-2.5 pr-2.5 pl-3 dark:bg-white/[0.02]">
+        <span className="flex size-6 shrink-0 items-center justify-center rounded-[7px] bg-card text-brand shadow-[0_0_0_1px_var(--border),inset_0_1px_0_rgb(255_255_255/0.7),0_1px_2px_rgb(0_0_0/0.05)] dark:bg-white/5 dark:shadow-[0_0_0_1px_var(--border),inset_0_1px_0_rgb(255_255_255/0.06)]">
+          <FileDiff aria-hidden="true" className="size-3.5" />
+        </span>
+        {title && <span className={cn("min-w-0 truncate text-[12.5px] font-medium", variant === "code" ? "font-mono" : "font-semibold")}>{title}</span>}
+        <span className="flex items-center gap-1.5 text-[11.5px] font-semibold tabular-nums">
           <span className="sr-only">{l.stats(added, removed)}</span>
-          <span aria-hidden="true" className="text-success">
+          <span aria-hidden="true" className="rounded-full bg-success/10 px-1.5 py-px text-success ring-1 ring-success/20 ring-inset">
             +{added}
           </span>
-          <span aria-hidden="true" className="text-destructive">
+          <span aria-hidden="true" className="rounded-full bg-destructive/10 px-1.5 py-px text-destructive ring-1 ring-destructive/20 ring-inset">
             −{removed}
           </span>
           <span aria-hidden="true" className="flex gap-0.5">
             {blocks.map((b, i) => (
-              <span key={i} className={cn("size-2 rounded-[2px]", b === "a" ? "bg-success" : b === "r" ? "bg-destructive" : "bg-muted-foreground/25")} />
+              <span key={i} className={cn("size-2 rounded-[2.5px] shadow-[inset_0_1px_0_rgb(255_255_255/0.25)]", b === "a" ? "bg-success" : b === "r" ? "bg-destructive" : "bg-muted-foreground/25")} />
             ))}
           </span>
         </span>
@@ -422,8 +427,9 @@ export function DiffViewer({
                   }}
                   data-view={v}
                   className={cn(
-                    "inline-flex h-full cursor-pointer items-center gap-1.5 rounded-lg px-2.5 text-[12px] font-semibold text-muted-foreground outline-none transition-[color,background-color,box-shadow] duration-150 hover:text-foreground focus-visible:ring-4 focus-visible:ring-brand/25",
-                    active && "bg-card text-foreground shadow-[0_0_0_1px_var(--border),0_1px_3px_rgb(0_0_0/0.08)] dark:bg-input/50"
+                    "inline-flex h-full cursor-pointer items-center gap-1.5 rounded-lg px-2.5 text-[12px] font-semibold text-muted-foreground outline-none transition-[color,background-color,box-shadow,transform] duration-150 hover:text-foreground focus-visible:ring-4 focus-visible:ring-brand/25 motion-safe:active:scale-[0.97]",
+                    active &&
+                      "bg-card text-foreground shadow-[inset_0_1px_0_rgb(255_255_255/0.6),0_0_0_1px_var(--border),0_1px_3px_rgb(0_0_0/0.08)] dark:bg-input/50 dark:shadow-[inset_0_1px_0_rgb(255_255_255/0.06),0_0_0_1px_var(--input)] [&>svg]:text-brand"
                   )}
                 >
                   <Icon aria-hidden="true" className="size-3.5" />
@@ -437,15 +443,24 @@ export function DiffViewer({
       </div>
 
       {view === "split" && (
-        <div aria-hidden="true" className="grid grid-cols-2 divide-x divide-border border-b text-[11px] font-semibold tracking-[0.06em] text-muted-foreground uppercase">
-          <span className="px-3 py-1.5">{l.before}</span>
-          <span className="px-3 py-1.5">{l.after}</span>
+        <div aria-hidden="true" className="grid grid-cols-2 divide-x divide-border border-b border-border/70 text-[10.5px] font-semibold tracking-[0.08em] text-muted-foreground uppercase">
+          <span className="flex items-center gap-1.5 px-3 py-1.5">
+            <span className="size-1.5 rounded-full bg-destructive/70" />
+            {l.before}
+          </span>
+          <span className="flex items-center gap-1.5 px-3 py-1.5">
+            <span className="size-1.5 rounded-full bg-success/80" />
+            {l.after}
+          </span>
         </div>
       )}
 
       <div className={cn("overflow-auto py-1 [scrollbar-width:thin]", font)} style={maxHeight !== undefined ? { maxHeight } : undefined}>
         {total === 0 ? (
-          <p className="px-4 py-6 text-center font-sans text-sm text-muted-foreground">{l.noChanges}</p>
+          <p className="flex items-center justify-center gap-2 px-4 py-8 text-center font-sans text-sm text-muted-foreground">
+            <Check aria-hidden="true" className="size-4 text-success" />
+            {l.noChanges}
+          </p>
         ) : (
           chunks.map((c, i) =>
             c.kind === "fold" && !expanded.has(c.id) ? foldRow(c) : <React.Fragment key={i}>{renderLines(c.lines, String(i))}</React.Fragment>
@@ -454,7 +469,7 @@ export function DiffViewer({
       </div>
 
       {reviewable && (
-        <div className="flex items-center gap-2 border-t bg-muted/30 px-3.5 py-2.5 dark:bg-white/[0.02]" aria-live="polite">
+        <div className="flex items-center gap-2 border-t border-border/70 bg-muted/30 px-3.5 py-2.5 dark:bg-white/[0.02]" aria-live="polite">
           {status === "pending" ? (
             <>
               <button
@@ -463,7 +478,7 @@ export function DiffViewer({
                   setStatus("rejected")
                   onReject?.()
                 }}
-                className="ml-auto inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-[9px] bg-card px-3 text-[13px] font-semibold text-foreground shadow-[inset_0_0_0_1px_var(--border),0_1px_2px_rgb(0_0_0/0.05)] outline-none transition-[background-color,color,transform] duration-150 hover:bg-destructive/[0.07] hover:text-destructive focus-visible:ring-4 focus-visible:ring-brand/25 motion-safe:active:scale-[0.97] dark:bg-input/20"
+                className="ml-auto inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-[9px] bg-card px-3 text-[13px] font-semibold text-foreground shadow-[inset_0_0_0_1px_var(--border),inset_0_-1px_0_rgb(0_0_0/0.04),0_1px_2px_rgb(0_0_0/0.05)] outline-none transition-[background-color,color,transform] duration-150 hover:bg-destructive/[0.07] hover:text-destructive focus-visible:ring-4 focus-visible:ring-brand/25 motion-safe:active:scale-[0.97] dark:bg-input/20 dark:shadow-[inset_0_0_0_1px_var(--input),inset_0_1px_0_rgb(255_255_255/0.04)]"
               >
                 <X aria-hidden="true" className="size-3.5" />
                 {l.reject}
@@ -474,7 +489,7 @@ export function DiffViewer({
                   setStatus("accepted")
                   onAccept?.()
                 }}
-                className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-[9px] bg-primary px-3 text-[13px] font-semibold text-primary-foreground outline-none bg-[linear-gradient(to_bottom,rgb(255_255_255/0.12),transparent)] shadow-[inset_0_1px_0_rgb(255_255_255/0.15),0_1px_2px_rgb(0_0_0/0.2),0_4px_12px_-4px_rgb(0_0_0/0.25)] transition-[background-color,transform] duration-150 hover:bg-primary/92 focus-visible:ring-4 focus-visible:ring-brand/25 motion-safe:active:scale-[0.97]"
+                className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-[9px] bg-primary px-3 text-[13px] font-semibold text-primary-foreground outline-none bg-[linear-gradient(to_bottom,rgb(255_255_255/0.14),transparent_60%)] shadow-[inset_0_1px_0_rgb(255_255_255/0.16),0_1px_2px_rgb(0_0_0/0.18),0_4px_12px_-4px_rgb(0_0_0/0.22)] transition-[background-color,transform] duration-150 hover:bg-primary/92 focus-visible:ring-4 focus-visible:ring-brand/25 motion-safe:active:scale-[0.97] dark:shadow-[inset_0_1px_0_rgb(255_255_255/0.5),0_1px_2px_rgb(0_0_0/0.4)]"
               >
                 <Check aria-hidden="true" className="size-3.5" />
                 {l.accept}
@@ -494,7 +509,7 @@ export function DiffViewer({
               <button
                 type="button"
                 onClick={() => setStatus("pending")}
-                className="ml-auto inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-lg px-2 text-[12.5px] font-semibold text-muted-foreground outline-none transition-colors hover:bg-accent hover:text-foreground focus-visible:ring-4 focus-visible:ring-brand/25"
+                className="ml-auto inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-lg px-2 text-[12.5px] font-semibold text-muted-foreground outline-none transition-[background-color,color,transform] duration-150 hover:bg-accent hover:text-foreground focus-visible:ring-4 focus-visible:ring-brand/25 motion-safe:active:scale-[0.97]"
               >
                 <Undo2 aria-hidden="true" className="size-3.5" />
                 {l.undo}

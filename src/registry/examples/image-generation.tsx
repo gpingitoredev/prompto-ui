@@ -62,7 +62,7 @@ export default function ImageGenerationDemo() {
                 setCount(n)
                 start(n)
               }}
-              className="inline-flex h-full min-w-9 cursor-pointer items-center justify-center rounded-[9px] px-2.5 text-[13px] font-semibold text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:ring-4 focus-visible:ring-brand/25 aria-checked:bg-card aria-checked:text-foreground aria-checked:shadow-[0_0_0_1px_var(--border),0_1px_3px_rgb(0_0_0/0.08)] dark:aria-checked:bg-input/50"
+              className="inline-flex h-full min-w-9 cursor-pointer items-center justify-center rounded-[9px] px-2.5 text-[13px] font-semibold text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:ring-4 focus-visible:ring-brand/25 aria-checked:bg-card aria-checked:text-foreground aria-checked:shadow-[inset_0_1px_0_rgb(255_255_255/0.6),0_0_0_1px_var(--border),0_1px_3px_rgb(0_0_0/0.08)] dark:aria-checked:bg-input/50 dark:aria-checked:shadow-[inset_0_1px_0_rgb(255_255_255/0.06),0_0_0_1px_var(--input)] motion-safe:active:scale-[0.97]"
             >
               {n}
             </button>
@@ -81,6 +81,21 @@ export default function ImageGenerationDemo() {
         onVary={(img) => setImages((list) => list.map((i) => (i.id === img.id ? fresh(list.indexOf(i)) : i)))}
         onDownload={(img) => setNote(`Scaricata: ${img.alt}`)}
       />
+
+      <div className="mt-4 flex flex-col gap-3 border-t border-border/70 pt-6">
+        <span className="font-display text-[13px] font-semibold tracking-[-0.02em]">Formato panoramico · una generazione non riuscita</span>
+        <ImageGeneration
+          aspectRatio="16 / 9"
+          images={[
+            { id: "wide-1", background: palettes[5], alt: alts[5], status: "done" },
+            { id: "wide-2", alt: "Pineta al tramonto", status: "error" },
+          ]}
+          prompt="Banner per il sito di un lido: pineta e mare in stile grafico, tinte piatte"
+          meta={["Prompto Image 2", "1792 × 1024"]}
+          onVary={() => setNote("Nuova variazione richiesta")}
+          onDownload={(img) => setNote(`Scaricata: ${img.alt}`)}
+        />
+      </div>
     </div>
   )
 }

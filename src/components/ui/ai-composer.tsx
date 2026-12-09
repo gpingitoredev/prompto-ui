@@ -547,7 +547,7 @@ export function AiComposer({
         onBlur={() => setTrigger(null)}
         className={cn(
           "w-full overflow-y-auto leading-6 break-words whitespace-pre-wrap outline-none [overflow-wrap:anywhere]",
-          compact ? "max-h-28 text-sm" : "max-h-60 min-h-12 text-[15px]",
+          compact ? "max-h-28 min-h-6 text-sm" : "max-h-60 min-h-12 text-[15px]",
           disabled && "cursor-not-allowed"
         )}
       />
@@ -559,24 +559,24 @@ export function AiComposer({
       {files.map((f) => (
         <li
           key={f.id}
-          className="group/file flex max-w-56 items-center gap-2 rounded-xl bg-background py-1 pr-1 pl-1 text-xs shadow-[0_0_0_1px_var(--border),0_1px_2px_rgb(0_0_0/0.04)] motion-safe:animate-in dark:bg-input/30"
+          className="group/file flex max-w-56 items-center gap-2 rounded-xl bg-background py-1 pr-1 pl-1 text-xs shadow-[inset_0_1px_0_rgb(255_255_255/0.6),0_0_0_1px_var(--border),0_1px_2px_rgb(0_0_0/0.05),0_4px_10px_-6px_rgb(0_0_0/0.12)] motion-safe:animate-in dark:bg-input/30 dark:shadow-[0_0_0_1px_var(--border),inset_0_1px_0_rgb(255_255_255/0.05)]"
         >
           {f.url ? (
             <img src={f.url} alt="" className="size-8 shrink-0 rounded-lg object-cover" />
           ) : (
-            <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-brand/10 text-brand">
+            <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-brand/10 text-brand ring-1 ring-brand/15 ring-inset">
               <FileText className="size-4" />
             </span>
           )}
           <span className="flex min-w-0 flex-col">
             <span className="truncate font-medium">{f.file.name}</span>
-            <span className="text-[11px] text-muted-foreground">{labels.formatBytes(f.file.size)}</span>
+            <span className="text-[11px] text-muted-foreground tabular-nums">{labels.formatBytes(f.file.size)}</span>
           </span>
           <button
             type="button"
             aria-label={labels.removeAttachment(f.file.name)}
             onClick={() => removeFile(f.id)}
-            className="ml-auto flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-md text-muted-foreground outline-none hover:bg-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-brand/40"
+            className="ml-auto flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-full text-muted-foreground outline-none transition-[background-color,color,transform] duration-150 hover:bg-destructive/10 hover:text-destructive focus-visible:ring-4 focus-visible:ring-brand/25 motion-safe:active:scale-90"
           >
             <X className="size-3.5" />
           </button>
@@ -586,7 +586,7 @@ export function AiComposer({
   )
 
   const toolPills = tools.length > 0 && (
-    <div role="group" aria-label={labels.tools} className="flex items-center gap-1">
+    <div role="group" aria-label={labels.tools} className="flex shrink-0 items-center gap-1">
       {tools.map((t) => {
         const on = activeTools.includes(t.id)
         return (
@@ -633,10 +633,10 @@ export function AiComposer({
             setModelOpen(true)
           }
         }}
-        className="inline-flex h-8 shrink-0 cursor-pointer items-center gap-1 rounded-full px-2.5 text-[13px] font-medium text-muted-foreground outline-none transition-colors duration-150 select-none hover:bg-accent hover:text-foreground focus-visible:ring-4 focus-visible:ring-brand/20 aria-expanded:bg-accent aria-expanded:text-foreground disabled:opacity-50 [&_svg]:size-4"
+        className="inline-flex h-8 min-w-0 shrink cursor-pointer items-center gap-1.5 rounded-full px-2.5 text-[13px] font-medium text-muted-foreground outline-none transition-[background-color,color,transform] duration-150 select-none hover:bg-accent hover:text-foreground focus-visible:ring-4 focus-visible:ring-brand/20 motion-safe:active:scale-[0.97] aria-expanded:bg-accent aria-expanded:text-foreground disabled:opacity-50 [&_svg]:size-4 [&_svg]:shrink-0"
       >
         {currentModel?.icon}
-        <span className="max-w-32 truncate">{currentModel?.label}</span>
+        <span className="max-w-32 min-w-0 truncate">{currentModel?.label}</span>
         <ChevronDown className={cn("!size-3.5 transition-transform duration-150", modelOpen && "rotate-180")} />
       </button>
       <SlashCommandMenu
@@ -659,7 +659,7 @@ export function AiComposer({
   )
 
   const hints = (commands.length > 0 || mentions.length > 0) && (
-    <span aria-hidden className="hidden items-center gap-2.5 text-[11px] text-muted-foreground md:flex">
+    <span aria-hidden className="hidden shrink-0 items-center gap-2.5 text-[11px] whitespace-nowrap text-muted-foreground @[44rem]/composer:flex">
       {commands.length > 0 && (
         <span className="flex items-center gap-1">
           <KeyHint>
@@ -708,7 +708,7 @@ export function AiComposer({
       data-variant={variant}
       data-status={status}
       className={cn(
-        "group/composer relative w-full",
+        "group/composer @container/composer relative w-full",
         variant === "floating" && "mx-auto max-w-2xl",
         variant === "docked" && "border-t border-border/70 bg-background/80 px-3 pt-3 pb-2 backdrop-blur-xl supports-[backdrop-filter]:bg-background/65",
         disabled && "opacity-60",
@@ -728,17 +728,20 @@ export function AiComposer({
           "relative transition-[background-color,box-shadow] duration-200 ease-out motion-reduce:transition-none",
           variant === "floating" && [
             "rounded-[26px] bg-card p-2",
-            "shadow-[0_0_0_1px_var(--border),0_1px_2px_rgb(0_0_0/0.04),0_8px_24px_-8px_rgb(0_0_0/0.1),0_24px_48px_-24px_rgb(0_0_0/0.16)]",
-            "dark:shadow-[0_0_0_1px_var(--border),inset_0_1px_0_rgb(255_255_255/0.05),0_24px_48px_-24px_rgb(0_0_0/0.6)]",
-            "focus-within:shadow-[0_0_0_1px_color-mix(in_oklch,var(--brand)_55%,transparent),0_0_0_5px_color-mix(in_oklch,var(--brand)_12%,transparent),0_24px_56px_-24px_color-mix(in_oklch,var(--brand)_55%,transparent)]",
+            "shadow-[inset_0_1px_0_rgb(255_255_255/0.7),0_0_0_1px_var(--border),0_1px_2px_rgb(0_0_0/0.04),0_8px_24px_-8px_rgb(0_0_0/0.1),0_24px_48px_-24px_rgb(0_0_0/0.16)]",
+            "dark:shadow-[0_0_0_1px_var(--border),inset_0_1px_0_rgb(255_255_255/0.06),0_24px_48px_-24px_rgb(0_0_0/0.6)]",
+            "focus-within:shadow-[inset_0_1px_0_rgb(255_255_255/0.7),0_0_0_1px_color-mix(in_oklch,var(--brand)_55%,transparent),0_0_0_5px_color-mix(in_oklch,var(--brand)_12%,transparent),0_24px_56px_-24px_color-mix(in_oklch,var(--brand)_55%,transparent)]",
+            "dark:focus-within:shadow-[inset_0_1px_0_rgb(255_255_255/0.06),0_0_0_1px_color-mix(in_oklch,var(--brand)_60%,transparent),0_0_0_5px_color-mix(in_oklch,var(--brand)_18%,transparent),0_24px_56px_-24px_color-mix(in_oklch,var(--brand)_45%,transparent)]",
           ],
           variant === "docked" && [
             "mx-auto max-w-3xl rounded-2xl bg-muted/50 p-1.5 shadow-[inset_0_0_0_1px_var(--border)] dark:bg-input/20",
             "focus-within:bg-background focus-within:shadow-[inset_0_0_0_1px_var(--brand),0_0_0_4px_color-mix(in_oklch,var(--brand)_16%,transparent)] dark:focus-within:bg-input/10",
+            "dark:focus-within:shadow-[inset_0_0_0_1px_var(--brand),0_0_0_4px_color-mix(in_oklch,var(--brand)_22%,transparent)]",
           ],
           variant === "compact" && [
             "rounded-[22px] bg-muted/50 p-1 shadow-[inset_0_0_0_1px_var(--border)] dark:bg-input/20",
-            "focus-within:bg-background focus-within:shadow-[inset_0_0_0_1px_var(--brand),0_0_0_4px_color-mix(in_oklch,var(--brand)_16%,transparent)]",
+            "focus-within:bg-background focus-within:shadow-[inset_0_0_0_1px_var(--brand),0_0_0_4px_color-mix(in_oklch,var(--brand)_16%,transparent)] dark:focus-within:bg-input/10",
+            "dark:focus-within:shadow-[inset_0_0_0_1px_var(--brand),0_0_0_4px_color-mix(in_oklch,var(--brand)_22%,transparent)]",
           ]
         )}
       >

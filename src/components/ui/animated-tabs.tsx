@@ -98,7 +98,7 @@ export function AnimatedTabsList({ className, children, onKeyDown, ...props }: R
       }}
       className={cn(
         "relative isolate inline-flex w-fit items-center text-muted-foreground",
-        underline ? "h-10 gap-1 border-b" : "h-10 rounded-xl bg-muted/80 p-1 shadow-[inset_0_0_0_1px_var(--border)] dark:bg-input/25",
+        underline ? "h-11 max-w-full gap-1 overflow-x-auto overscroll-x-contain shadow-[inset_0_-1px_0_var(--border)] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" : "h-10 gap-0.5 rounded-xl bg-muted/80 p-1 shadow-[inset_0_0_0_1px_var(--border),inset_0_1px_2px_rgb(0_0_0/0.03)] dark:bg-input/25",
         className
       )}
       {...props}
@@ -111,8 +111,8 @@ export function AnimatedTabsList({ className, children, onKeyDown, ...props }: R
           "pointer-events-none absolute left-0 -z-10 opacity-0",
           "data-ready:transition-[transform,width,height,opacity] data-ready:duration-300 data-ready:ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:transition-none!",
           underline
-            ? "bottom-[-1px] h-0.5 rounded-full bg-brand shadow-[0_0_12px_0] shadow-brand/60"
-            : "top-0 rounded-[9px] bg-card shadow-[0_0_0_1px_var(--border),0_1px_3px_rgb(0_0_0/0.08)] dark:bg-input/50 dark:shadow-[inset_0_1px_0_rgb(255_255_255/0.06)]"
+            ? "bottom-0 h-0.5 rounded-full bg-brand shadow-[0_0_12px_0] shadow-brand/60"
+            : "top-0 rounded-[9px] bg-card bg-[linear-gradient(to_bottom,rgb(255_255_255/0.9),transparent_70%)] shadow-[0_0_0_1px_var(--border),inset_0_1px_0_rgb(255_255_255/0.9),0_1px_2px_rgb(0_0_0/0.06),0_4px_12px_-6px_rgb(0_0_0/0.14)] dark:bg-input/50 dark:bg-[linear-gradient(to_bottom,rgb(255_255_255/0.06),transparent_70%)] dark:shadow-[0_0_0_1px_rgb(255_255_255/0.06),inset_0_1px_0_rgb(255_255_255/0.08),0_2px_8px_-2px_rgb(0_0_0/0.5)]"
         )}
       />
       {children}
@@ -136,10 +136,11 @@ export function AnimatedTabsTrigger({ value, className, ...props }: React.Compon
       onClick={() => t.setValue(value)}
       className={cn(
         "relative inline-flex h-full cursor-pointer items-center justify-center gap-1.5 rounded-[9px] px-3 text-sm font-semibold whitespace-nowrap outline-none",
-        "transition-[color,transform] duration-200 hover:text-foreground data-[state=active]:text-foreground motion-safe:active:scale-[0.97]",
+        "transition-[color,transform] duration-200 ease-out hover:text-foreground/90 data-[state=active]:text-foreground motion-safe:active:scale-[0.97]",
+        "[&_svg]:transition-colors [&_svg]:duration-200 data-[state=active]:[&_svg]:text-brand",
         "focus-visible:ring-4 focus-visible:ring-brand/25 disabled:pointer-events-none disabled:opacity-50",
         "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
-        t.variant === "underline" && "rounded-md",
+        t.variant === "underline" && "h-9 rounded-lg hover:bg-accent/60 data-[state=active]:hover:bg-transparent",
         className
       )}
       {...props}

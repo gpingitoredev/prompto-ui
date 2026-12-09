@@ -365,16 +365,17 @@ export function InlineAiEdit({
 
   const fieldText = "px-4 py-3 text-sm leading-6 font-sans tracking-[inherit] whitespace-pre-wrap break-words [overflow-wrap:anywhere] [scrollbar-gutter:stable]"
 
-  const toolBtn = "inline-flex h-8 shrink-0 cursor-pointer items-center gap-1.5 rounded-lg px-2.5 text-[13px] font-medium text-foreground/85 outline-none transition-colors duration-100 hover:bg-accent hover:text-foreground focus-visible:bg-accent focus-visible:ring-2 focus-visible:ring-brand/40 aria-expanded:bg-accent [&_svg]:size-4 [&_svg]:text-muted-foreground"
+  const toolBtn =
+    "group/tool inline-flex h-8 shrink-0 cursor-pointer items-center gap-1.5 rounded-lg px-2.5 text-[13px] font-medium text-foreground/85 outline-none transition-[background-color,color,transform] duration-150 ease-out hover:bg-accent hover:text-foreground focus-visible:bg-accent focus-visible:ring-4 focus-visible:ring-brand/25 motion-safe:active:scale-[0.96] aria-expanded:bg-brand/10 aria-expanded:text-brand [&_svg]:size-4 [&_svg]:text-muted-foreground [&_svg]:transition-colors hover:[&_svg]:text-brand focus-visible:[&_svg]:text-brand aria-expanded:[&_svg]:text-brand"
 
-  const sub = (kind: "translate" | "tone") => {
+  const sub = (kind: "translate" | "tone", alignEnd = false) => {
     const opts = kind === "translate" ? labels.languages : labels.tones
     return (
       <div
         role="menu"
         id={`${uid}-${kind}`}
         aria-label={labels.actions[kind]}
-        className="absolute top-full left-0 z-10 mt-1.5 w-44 rounded-xl bg-popover p-1.5 shadow-[0_0_0_1px_var(--border),0_12px_32px_-12px_rgb(0_0_0/0.22)] motion-safe:animate-in dark:shadow-[0_0_0_1px_var(--border),0_12px_32px_-12px_rgb(0_0_0/0.55)]"
+        className={cn("absolute top-full z-10 mt-1.5 w-44 rounded-xl bg-popover p-1.5 shadow-[0_0_0_1px_var(--border),0_2px_4px_rgb(0_0_0/0.04),0_12px_32px_-12px_rgb(0_0_0/0.22)] motion-safe:animate-in dark:shadow-[0_0_0_1px_var(--border),inset_0_1px_0_rgb(255_255_255/0.05),0_12px_32px_-12px_rgb(0_0_0/0.55)]", alignEnd ? "right-0" : "left-0")}
         onKeyDown={(e) => {
           const items = Array.from(e.currentTarget.querySelectorAll<HTMLElement>("[role=menuitem]"))
           const i = items.indexOf(document.activeElement as HTMLElement)
@@ -397,7 +398,7 @@ export function InlineAiEdit({
             role="menuitem"
             tabIndex={-1}
             onClick={() => run(kind === "translate" ? { action: kind, language: o } : { action: kind, tone: o })}
-            className="flex w-full cursor-pointer items-center rounded-lg px-2.5 py-1.5 text-left text-[13px] outline-none hover:bg-accent focus-visible:bg-accent"
+            className="flex w-full cursor-pointer items-center rounded-lg px-2.5 py-1.5 text-left text-[13px] outline-none transition-colors duration-100 hover:bg-accent focus-visible:bg-brand/10 focus-visible:text-brand"
           >
             {o.label}
           </button>
@@ -417,7 +418,8 @@ export function InlineAiEdit({
       <div
         className={cn(
           "relative rounded-2xl bg-muted/50 shadow-[inset_0_0_0_1px_var(--border)] transition-[background-color,box-shadow] duration-150 dark:bg-input/20",
-          "hover:bg-muted/70 focus-within:bg-background focus-within:shadow-[inset_0_0_0_1px_var(--brand),0_0_0_4px_color-mix(in_oklch,var(--brand)_16%,transparent)] dark:focus-within:bg-input/10"
+          "hover:bg-muted/70 focus-within:bg-background focus-within:shadow-[inset_0_0_0_1px_var(--brand),0_0_0_4px_color-mix(in_oklch,var(--brand)_16%,transparent)] dark:hover:bg-input/30 dark:focus-within:bg-input/10",
+          "dark:focus-within:shadow-[inset_0_0_0_1px_var(--brand),0_0_0_4px_color-mix(in_oklch,var(--brand)_22%,transparent)]"
         )}
       >
         <div ref={backRef} aria-hidden className={cn("pointer-events-none absolute inset-0 overflow-hidden text-transparent", fieldText)}>
@@ -477,12 +479,13 @@ export function InlineAiEdit({
                 }}
                 className={cn(
                   "relative flex items-center gap-0.5 rounded-xl bg-popover p-1 text-popover-foreground",
-                  "shadow-[0_0_0_1px_var(--border),0_2px_4px_rgb(0_0_0/0.05),0_16px_36px_-12px_rgb(0_0_0/0.25)] dark:shadow-[0_0_0_1px_var(--border),inset_0_1px_0_rgb(255_255_255/0.05),0_16px_36px_-12px_rgb(0_0_0/0.6)]"
+                  "shadow-[inset_0_1px_0_rgb(255_255_255/0.7),0_0_0_1px_var(--border),0_2px_4px_rgb(0_0_0/0.05),0_16px_36px_-12px_rgb(0_0_0/0.25)] dark:shadow-[0_0_0_1px_var(--border),inset_0_1px_0_rgb(255_255_255/0.05),0_16px_36px_-12px_rgb(0_0_0/0.6)]"
                 )}
               >
-                <span aria-hidden className="mx-1 flex size-6 items-center justify-center rounded-md bg-background text-foreground shadow-[inset_0_0_0_1px_var(--border)] dark:bg-input/30">
+                <span aria-hidden className="mx-1 hidden size-6 items-center sm:flex justify-center rounded-[7px] bg-foreground text-background shadow-[inset_0_1px_0_rgb(255_255_255/0.18),0_1px_2px_rgb(0_0_0/0.2)]">
                   <PromptoMark className="size-3.5" />
                 </span>
+                <span aria-hidden className="mr-0.5 hidden h-5 w-px bg-border sm:block" />
                 {actions.map((a, i) => {
                   const Icon = ICONS[a]
                   const hasSub = a === "translate" || a === "tone"
@@ -510,10 +513,10 @@ export function InlineAiEdit({
                         className={toolBtn}
                       >
                         <Icon aria-hidden />
-                        <span className={cn(i > 1 && "max-sm:sr-only")}>{labels.actions[a]}</span>
+                        <span className={cn(i > 0 && "max-sm:sr-only")}>{labels.actions[a]}</span>
                         {hasSub && <ChevronDown aria-hidden className="!size-3 transition-transform duration-150 [[aria-expanded=true]>&]:rotate-180" />}
                       </button>
-                      {hasSub && submenu === a && sub(a)}
+                      {hasSub && submenu === a && sub(a, i >= actions.length / 2)}
                     </div>
                   )
                 })}
@@ -525,15 +528,27 @@ export function InlineAiEdit({
                 tabIndex={-1}
                 onKeyDown={onPanelKey}
                 className={cn(
-                  "w-[min(26rem,calc(100vw-1rem))] overflow-hidden rounded-2xl bg-popover text-popover-foreground outline-none",
+                  "relative w-[min(26rem,calc(100vw-1rem))] overflow-hidden rounded-2xl bg-popover text-popover-foreground outline-none",
                   "shadow-[0_0_0_1px_var(--border),0_2px_4px_rgb(0_0_0/0.05),0_20px_44px_-16px_rgb(0_0_0/0.28)] dark:shadow-[0_0_0_1px_var(--border),inset_0_1px_0_rgb(255_255_255/0.05),0_20px_44px_-16px_rgb(0_0_0/0.65)]"
                 )}
               >
+                {phase === "streaming" && (
+                  <span
+                    aria-hidden
+                    className="absolute inset-x-0 top-0 h-[2px] bg-[linear-gradient(90deg,transparent,var(--brand),transparent)] bg-[length:50%_100%] bg-no-repeat motion-safe:[animation:prompto-iae-shine_1.2s_linear_infinite]"
+                  />
+                )}
                 <div className="flex items-center gap-2 border-b border-border/70 px-3.5 py-2.5">
-                  <span aria-hidden className="flex size-6 items-center justify-center rounded-md bg-brand/10 text-brand dark:bg-brand/20">
+                  <span
+                    aria-hidden
+                    className={cn(
+                      "flex size-6 items-center justify-center rounded-[7px] ring-1 ring-inset transition-colors duration-200",
+                      phase === "error" ? "bg-destructive/10 text-destructive ring-destructive/20" : "bg-brand/10 text-brand ring-brand/20 dark:bg-brand/20"
+                    )}
+                  >
                     <JobIcon className="size-3.5" />
                   </span>
-                  <span className="text-[13px] font-semibold">{jobLabel}</span>
+                  <span className="font-display text-[13px] font-semibold tracking-[-0.01em]">{jobLabel}</span>
                   {phase === "streaming" && (
                     <span className="ml-auto bg-[linear-gradient(100deg,var(--muted-foreground)_40%,var(--brand)_50%,var(--muted-foreground)_60%)] bg-[length:250%_100%] bg-clip-text text-xs font-medium text-transparent motion-safe:[animation:prompto-iae-shine_1.6s_linear_infinite]">
                       {labels.working}
@@ -543,14 +558,17 @@ export function InlineAiEdit({
                     type="button"
                     aria-label={labels.reject}
                     onClick={() => close()}
-                    className={cn("inline-flex size-6 cursor-pointer items-center justify-center rounded-md text-muted-foreground outline-none hover:bg-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-brand/40", phase !== "streaming" && "ml-auto")}
+                    className={cn(
+                      "inline-flex size-6 cursor-pointer items-center justify-center rounded-full text-muted-foreground outline-none transition-[background-color,color,transform] duration-150 hover:bg-accent hover:text-foreground focus-visible:ring-4 focus-visible:ring-brand/25 motion-safe:active:scale-90",
+                      phase !== "streaming" && "ml-auto"
+                    )}
                   >
                     <X className="size-3.5" />
                   </button>
                 </div>
                 <div aria-live="polite" aria-busy={phase === "streaming"} className="max-h-60 overflow-y-auto px-3.5 py-3 text-sm leading-relaxed whitespace-pre-wrap">
                   {phase === "error" ? (
-                    <span className="text-destructive">{labels.error}</span>
+                    <span className="flex items-start gap-2 rounded-[10px] bg-destructive/[0.07] px-3 py-2 text-[13px] text-destructive ring-1 ring-destructive/20 ring-inset">{labels.error}</span>
                   ) : (
                     <>
                       {draft}
@@ -567,7 +585,7 @@ export function InlineAiEdit({
                     data-accept=""
                     disabled={phase !== "done"}
                     onClick={accept}
-                    className="inline-flex h-8 cursor-pointer items-center gap-2 rounded-[9px] bg-brand bg-[linear-gradient(to_bottom,rgb(255_255_255/0.14),transparent_60%)] px-3 text-[13px] font-semibold text-brand-foreground shadow-[inset_0_1px_0_rgb(255_255_255/0.22),0_1px_2px_rgb(0_0_0/0.15),0_6px_18px_-8px_var(--brand)] outline-none transition-[opacity,transform] duration-150 hover:bg-brand/92 focus-visible:ring-4 focus-visible:ring-brand/25 disabled:cursor-not-allowed disabled:opacity-50 motion-safe:active:scale-[0.97]"
+                    className="inline-flex h-8 cursor-pointer items-center gap-2 rounded-[9px] bg-brand bg-[linear-gradient(to_bottom,rgb(255_255_255/0.14),transparent_60%)] px-3 text-[13px] font-semibold text-brand-foreground shadow-[inset_0_1px_0_rgb(255_255_255/0.22),0_1px_2px_rgb(0_0_0/0.15),0_6px_18px_-8px_var(--brand)] outline-none transition-[opacity,transform,background-color,box-shadow] duration-150 hover:bg-brand/92 focus-visible:ring-4 focus-visible:ring-brand/25 disabled:cursor-not-allowed disabled:opacity-50 disabled:shadow-[inset_0_1px_0_rgb(255_255_255/0.22)] motion-safe:active:scale-[0.97]"
                   >
                     <Check aria-hidden className="size-4" />
                     {labels.accept}
@@ -578,7 +596,7 @@ export function InlineAiEdit({
                   <button
                     type="button"
                     onClick={() => close()}
-                    className="inline-flex h-8 cursor-pointer items-center gap-2 rounded-[9px] px-3 text-[13px] font-semibold text-foreground/80 outline-none hover:bg-accent hover:text-foreground focus-visible:ring-4 focus-visible:ring-brand/20"
+                    className="inline-flex h-8 cursor-pointer items-center gap-2 rounded-[9px] px-3 text-[13px] font-semibold text-foreground/80 outline-none transition-[background-color,color,transform] duration-150 hover:bg-accent hover:text-foreground focus-visible:ring-4 focus-visible:ring-brand/25 motion-safe:active:scale-[0.97]"
                   >
                     {labels.reject}
                     <kbd aria-hidden className="inline-flex h-[18px] items-center rounded-[5px] bg-background px-1 font-sans text-[10px] font-semibold text-muted-foreground shadow-[inset_0_0_0_1px_var(--border),inset_0_-1px_0_var(--border)] dark:bg-input/40">
@@ -590,7 +608,7 @@ export function InlineAiEdit({
                     data-retry=""
                     disabled={phase === "streaming" || !job}
                     onClick={() => job && run(job)}
-                    className="ml-auto inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-[9px] px-2.5 text-[13px] font-medium text-muted-foreground outline-none hover:bg-accent hover:text-foreground focus-visible:ring-4 focus-visible:ring-brand/20 disabled:cursor-not-allowed disabled:opacity-50"
+                    className="ml-auto inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-[9px] px-2.5 text-[13px] font-medium text-muted-foreground outline-none transition-[background-color,color,transform] duration-150 hover:bg-accent hover:text-foreground focus-visible:ring-4 focus-visible:ring-brand/25 disabled:cursor-not-allowed disabled:opacity-50 motion-safe:active:scale-[0.97]"
                   >
                     <RotateCcw aria-hidden className="size-3.5" />
                     {labels.retry}

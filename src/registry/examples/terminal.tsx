@@ -48,7 +48,7 @@ export default function TerminalDemo() {
 
   return (
     <div className="flex w-full max-w-2xl flex-col gap-4">
-      <Terminal command="npm test" cwd="~/prompto-shop" lines={lines} exitCode={exitCode} startedAt={startedAt} duration={duration} />
+      <Terminal command="npm test" cwd="~/prompto-shop" title="zsh" lineNumbers lines={lines} exitCode={exitCode} startedAt={startedAt} duration={duration} />
       <Terminal
         command="git status --short"
         cwd="~/prompto-shop"
@@ -57,10 +57,13 @@ export default function TerminalDemo() {
         defaultOpen={false}
         lines={[{ text: " M src/checkout/vat.ts" }, { text: " M src/checkout/vat.test.ts" }, { text: "?? src/checkout/rates.ts" }]}
       />
-      <Button variant="outline" size="sm" className="w-fit" onClick={() => setRound((r) => r + 1)}>
-        <RotateCcw />
-        Riesegui i test
-      </Button>
+      <div className="flex flex-wrap items-center gap-3">
+        <Button variant="outline" size="sm" onClick={() => setRound((r) => r + 1)} disabled={exitCode === undefined}>
+          <RotateCcw />
+          Riesegui i test
+        </Button>
+        <span className="text-xs text-muted-foreground">Il secondo terminale è compresso: premi la freccia per vedere l'output.</span>
+      </div>
     </div>
   )
 }

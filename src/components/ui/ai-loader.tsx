@@ -96,7 +96,7 @@ export function AiLoader({
           {[0, 1, 2].map((i) => (
             <span
               key={i}
-              className="rounded-full bg-brand"
+              className="rounded-full bg-[radial-gradient(circle_at_35%_30%,oklch(0.85_0.1_290),var(--brand)_70%)] shadow-[0_2px_6px_-1px_color-mix(in_oklch,var(--brand)_60%,transparent)]"
               style={{ width: s.dot, height: s.dot, animation: `prompto-ai-dot 1.2s ${i * 0.16}s infinite cubic-bezier(.45,0,.55,1)` }}
             />
           ))}
@@ -108,11 +108,11 @@ export function AiLoader({
           {[0, 1].map((i) => (
             <span
               key={i}
-              className="absolute inset-0 rounded-full border-2 border-brand/70"
+              className="absolute inset-0 rounded-full border-[1.5px] border-brand/70 bg-brand/[0.06]"
               style={{ animation: `prompto-ai-ring 1.8s ${i * 0.9}s infinite cubic-bezier(.2,.6,.3,1)` }}
             />
           ))}
-          <span className="size-[38%] rounded-full bg-brand shadow-[0_0_12px_var(--brand)]" />
+          <span className="relative size-[40%] rounded-full bg-[radial-gradient(circle_at_35%_30%,oklch(0.85_0.1_290),var(--brand)_65%)] shadow-[inset_0_1px_1px_rgb(255_255_255/0.5),0_0_12px_var(--brand)]" style={{ animation: "prompto-ai-breathe 1.8s ease-in-out infinite" }} />
         </span>
       )}
 
@@ -121,7 +121,7 @@ export function AiLoader({
           <span
             key={index}
             className={cn(
-              "font-medium [grid-area:1/1] motion-safe:[animation:prompto-ai-msg_.45s_cubic-bezier(.2,.8,.2,1)]",
+              "font-medium tracking-[-0.005em] whitespace-nowrap [grid-area:1/1] motion-safe:[animation:prompto-ai-msg_.45s_cubic-bezier(.2,.8,.2,1)]",
               variant === "shimmer" &&
                 "bg-[linear-gradient(100deg,var(--muted-foreground)_35%,var(--foreground)_48%,var(--brand)_52%,var(--muted-foreground)_65%)] bg-[length:250%_100%] bg-clip-text text-transparent motion-safe:[animation:prompto-ai-msg_.45s_cubic-bezier(.2,.8,.2,1),prompto-ai-shine_2.2s_linear_infinite]"
             )}

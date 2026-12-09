@@ -95,7 +95,7 @@ export function ChatMessage({ from, name, avatar, time, className, children, ...
             className={cn(
               "flex size-8 shrink-0 items-center justify-center overflow-hidden rounded-full text-xs font-semibold [&_img]:size-full [&_img]:object-cover [&_svg]:size-4",
               isUser
-                ? "bg-muted text-foreground shadow-[inset_0_0_0_1px_var(--border)] dark:bg-input/40"
+                ? "bg-muted text-foreground shadow-[inset_0_0_0_1px_var(--border),inset_0_1px_0_rgb(255_255_255/0.6)] dark:bg-input/40 dark:shadow-[inset_0_0_0_1px_var(--border),inset_0_1px_0_rgb(255_255_255/0.06)]"
                 : "bg-foreground text-background bg-[linear-gradient(to_bottom,rgb(255_255_255/0.14),transparent_60%)] shadow-[inset_0_1px_0_rgb(255_255_255/0.18),0_0_0_4px_color-mix(in_oklch,var(--brand)_14%,transparent)]"
             )}
           >
@@ -105,8 +105,8 @@ export function ChatMessage({ from, name, avatar, time, className, children, ...
         <div className={cn("flex min-w-0 flex-1 flex-col gap-1.5", isUser && "items-end")}>
           {(name || time) && (
             <div className={cn("flex items-baseline gap-2 text-xs", isUser && "flex-row-reverse")}>
-              {name && <span className="font-semibold text-foreground">{name}</span>}
-              {time && <time className="text-muted-foreground tabular-nums">{time}</time>}
+              {name && <span className="font-semibold tracking-[-0.005em] text-foreground">{name}</span>}
+              {time && <time className="text-[11px] text-muted-foreground/80 tabular-nums">{time}</time>}
             </div>
           )}
           {children}
@@ -131,7 +131,7 @@ export function ChatMessageContent({ markdown, labels, className, children, ...p
       className={cn(
         "min-w-0 text-[15px] leading-7 text-foreground",
         role === "user"
-          ? "max-w-[85%] rounded-2xl rounded-tr-md bg-muted/70 px-4 py-2.5 text-foreground shadow-[inset_0_0_0_1px_var(--border)] sm:max-w-[75%] dark:bg-input/30 dark:shadow-[inset_0_0_0_1px_var(--border),inset_0_1px_0_rgb(255_255_255/0.04)]"
+          ? "max-w-[85%] rounded-[20px] rounded-tr-md bg-muted/70 px-4 py-2.5 text-foreground shadow-[inset_0_0_0_1px_var(--border),inset_0_1px_0_rgb(255_255_255/0.5)] sm:max-w-[75%] dark:bg-input/30 dark:shadow-[inset_0_0_0_1px_var(--border),inset_0_1px_0_rgb(255_255_255/0.04)]"
           : "w-full",
         className
       )}
@@ -217,12 +217,14 @@ export function ChatMessageAction({ label, className, children, ...props }: Reac
       className={cn(
         "inline-flex size-7 cursor-pointer items-center justify-center rounded-lg text-muted-foreground outline-none transition-[color,background-color,transform] duration-150 motion-safe:active:scale-[0.92]",
         "hover:bg-accent hover:text-accent-foreground focus-visible:ring-4 focus-visible:ring-brand/25",
-        "aria-pressed:bg-brand/10 aria-pressed:text-brand [&_svg]:size-3.5",
+        "aria-pressed:bg-brand/10 aria-pressed:text-brand aria-pressed:shadow-[inset_0_0_0_1px_color-mix(in_oklch,var(--brand)_22%,transparent)] [&_svg]:size-3.5",
+        "aria-pressed:[&_svg]:motion-safe:animate-[prompto-chat-pop_300ms_cubic-bezier(.3,1.5,.6,1)]",
         className
       )}
       {...props}
     >
       {children}
+      <style href="prompto-chat-pop" precedence="prompto">{`@keyframes prompto-chat-pop{0%{transform:scale(.6) rotate(-12deg)}100%{transform:none}}`}</style>
     </button>
   )
 }
@@ -237,12 +239,21 @@ export function ChatTypingIndicator({
 }: React.ComponentProps<"div"> & { label?: string; labels?: Partial<ChatMessageLabels> }) {
   label ??= labels?.typing ?? chatMessageLabelsIt.typing
   return (
-    <div data-slot="chat-typing" role="status" aria-label={label} className={cn("flex h-7 items-center gap-1", className)} {...props}>
+    <div
+      data-slot="chat-typing"
+      role="status"
+      aria-label={label}
+      className={cn(
+        "flex h-8 w-fit items-center gap-1 rounded-full bg-muted/60 px-3 shadow-[inset_0_0_0_1px_var(--border)] dark:bg-input/25",
+        className
+      )}
+      {...props}
+    >
       {[0, 160, 320].map((d) => (
         <span
           key={d}
           style={{ animationDelay: `${d}ms` }}
-          className="size-1.5 rounded-full bg-brand/70 motion-safe:animate-[prompto-typing_1.2s_ease-in-out_infinite]"
+          className="size-1.5 rounded-full bg-brand/75 shadow-[0_1px_4px_-1px_var(--brand)] motion-safe:animate-[prompto-typing_1.2s_ease-in-out_infinite]"
         />
       ))}
       <style href="prompto-typing" precedence="prompto">{`@keyframes prompto-typing{0%,60%,100%{transform:translateY(0);opacity:.45}30%{transform:translateY(-4px);opacity:1}}`}</style>
@@ -267,8 +278,11 @@ export function CodeBlock({
   const { copied, copy } = useCopy()
   return (
     <div data-slot="code-block" className={cn("my-3 overflow-hidden rounded-xl bg-muted/50 shadow-[inset_0_0_0_1px_var(--border)] dark:bg-black/30 dark:shadow-[inset_0_0_0_1px_var(--border),inset_0_1px_0_rgb(255_255_255/0.04)]", className)}>
-      <div className="flex h-9 items-center justify-between border-b bg-muted/60 pr-1.5 pl-3.5 dark:bg-white/[0.03]">
-        <span className="font-mono text-xs text-muted-foreground">{language || l.codeFallbackLanguage}</span>
+      <div className="flex h-9 items-center justify-between border-b border-border/70 bg-muted/60 pr-1.5 pl-3.5 dark:bg-white/[0.03]">
+        <span className="flex items-center gap-2 font-mono text-xs text-muted-foreground">
+          <span aria-hidden="true" className="size-1.5 rounded-full bg-brand/70" />
+          {language || l.codeFallbackLanguage}
+        </span>
         <button
           type="button"
           onClick={() => copy(code)}

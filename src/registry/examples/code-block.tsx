@@ -68,16 +68,18 @@ export default function CodeBlockDemo() {
   }, [running])
 
   return (
-    <div className="flex w-full max-w-2xl flex-col gap-5">
+    <div className="flex w-full max-w-4xl flex-col gap-5">
       <CodeBlock filename="use-debounce.tsx" code={hook} highlightLines="4,8-9" collapseAfter={12} />
-      <div className="grid gap-2">
-        <CodeBlock filename="fattura.py" code={streamed} streaming={running} />
-        <Button variant="outline" size="sm" className="w-fit" onClick={() => setRunning(true)} disabled={running}>
-          {running ? <Play /> : <RotateCcw />}
-          Riproduci lo streaming
-        </Button>
+      <div className="grid items-start gap-5 lg:grid-cols-2">
+        <div className="grid gap-2.5">
+          <CodeBlock filename="fattura.py" code={streamed} streaming={running} className="min-h-[296px]" />
+          <Button variant="outline" size="sm" className="w-fit" onClick={() => setRunning(true)} disabled={running}>
+            {running ? <Play /> : <RotateCcw />}
+            Riproduci lo streaming
+          </Button>
+        </div>
+        <CodeBlock language="bash" code={bash} defaultWrap showLineNumbers={false} />
       </div>
-      <CodeBlock language="bash" code={bash} defaultWrap />
     </div>
   )
 }

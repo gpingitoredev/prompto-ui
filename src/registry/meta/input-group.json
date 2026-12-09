@@ -1,0 +1,33 @@
+{
+  "name": "input-group",
+  "title": "Input Group",
+  "type": "ui",
+  "category": "Form",
+  "description": "Campo morbido con prefissi e suffissi: testo, icone, pulsanti, select, scorciatoie Kbd, copia negli appunti e svuotamento rapido.",
+  "spec": [
+    "API: InputGroup, InputGroupInput, InputGroupTextarea, InputGroupAddon, InputGroupText, InputGroupButton, InputGroupCopyButton, InputGroupClearButton, InputGroupSelect",
+    "Superficie incassata Prompto (bg-muted/55 + anello interno); quando il controllo ha il focus l'alone brand avvolge l'intero gruppo e le icone degli addon si accendono di brand",
+    "InputGroupAddon con align inline-start | inline-end | block-start | block-end e variant inline | segment (blocco separato da un filo, es. 'https://' o 'kg')",
+    "Clic su un'etichetta non interattiva del gruppo porta il focus al campo; aria-invalid sul controllo colora di rosso tutto il gruppo; disabled attenua il gruppo",
+    "InputGroupCopyButton copia il valore del campo (o value) con icona che si trasforma in spunta e annuncio aria-live; InputGroupClearButton svuota anche i campi controllati e riporta il focus",
+    "InputGroupButton con varianti ghost, secondary e brand e dimensioni xs, sm, icon-xs; InputGroupSelect nativa compatta",
+    "Dimensioni sm, default, lg; aloni ripetuti in dark mode, labels personalizzabili (inputGroupLabelsIt)"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "new": true,
+  "en": {
+    "description": "Soft field with prefixes and suffixes: text, icons, buttons, selects, Kbd shortcuts, copy to clipboard and quick clear.",
+    "spec": [
+      "API: InputGroup, InputGroupInput, InputGroupTextarea, InputGroupAddon, InputGroupText, InputGroupButton, InputGroupCopyButton, InputGroupClearButton, InputGroupSelect",
+      "Prompto recessed surface (bg-muted/55 + inner ring); when the control is focused the brand halo wraps the whole group and addon icons light up in brand",
+      "InputGroupAddon with align inline-start | inline-end | block-start | block-end and variant inline | segment (block divided by a thin line, e.g. 'https://' or 'kg')",
+      "Clicking a non-interactive label in the group focuses the field; aria-invalid on the control turns the whole group red; disabled dims the group",
+      "InputGroupCopyButton copies the field value (or value) with an icon morphing into a check and an aria-live announcement; InputGroupClearButton clears even controlled fields and returns focus",
+      "InputGroupButton with ghost, secondary and brand variants and xs, sm, icon-xs sizes; compact native InputGroupSelect",
+      "Sizes sm, default, lg; halos repeated in dark mode, customizable labels (inputGroupLabelsIt)"
+    ]
+  }
+}

@@ -103,7 +103,7 @@ export function JsonView({
     return () => window.clearTimeout(t)
   }, [copied])
   return (
-    <div data-slot="json-view" className={cn("group/json relative", className)}>
+    <div data-slot="json-view" className={cn("group/json relative min-w-0", className)}>
       <div className="mb-1.5 flex items-center justify-between">
         <span className="text-[11px] font-semibold tracking-[0.08em] text-muted-foreground uppercase">{label}</span>
         <button
@@ -115,7 +115,7 @@ export function JsonView({
           {copied ? <Check className="size-3.5 text-success" /> : <Copy className="size-3.5" />}
         </button>
       </div>
-      <pre className="max-h-72 overflow-auto rounded-[10px] bg-muted/50 p-3 font-mono text-[12.5px] leading-5 shadow-[inset_0_0_0_1px_var(--border)] [scrollbar-width:thin] dark:bg-black/25">
+      <pre className="max-h-72 max-w-full overflow-auto rounded-[10px] bg-background/70 p-3 font-mono text-[12.5px] leading-5 shadow-[inset_0_0_0_1px_var(--border)] [scrollbar-width:thin] dark:bg-black/25">
         <code>{highlightJson(json)}</code>
       </pre>
     </div>
@@ -177,7 +177,7 @@ export function ToolCall({
       data-slot="tool-call"
       data-status={status}
       className={cn(
-        "w-full overflow-hidden rounded-xl bg-card text-card-foreground transition-shadow duration-200",
+        "w-full overflow-hidden rounded-2xl bg-card text-card-foreground transition-shadow duration-200",
         "shadow-[0_0_0_1px_var(--border),0_1px_2px_rgb(0_0_0/0.04),0_8px_24px_-14px_rgb(0_0_0/0.12)] dark:shadow-[0_0_0_1px_var(--border),inset_0_1px_0_rgb(255_255_255/0.05)]",
         status === "running" && "shadow-[0_0_0_1px_color-mix(in_oklch,var(--brand)_40%,var(--border)),0_0_0_4px_color-mix(in_oklch,var(--brand)_8%,transparent),0_8px_24px_-14px_rgb(0_0_0/0.12)] dark:shadow-[0_0_0_1px_color-mix(in_oklch,var(--brand)_45%,var(--border)),inset_0_1px_0_rgb(255_255_255/0.05)]",
         status === "error" && "shadow-[0_0_0_1px_color-mix(in_oklch,var(--destructive)_35%,var(--border)),0_8px_24px_-14px_rgb(0_0_0/0.12)] dark:shadow-[0_0_0_1px_color-mix(in_oklch,var(--destructive)_40%,var(--border)),inset_0_1px_0_rgb(255_255_255/0.05)]",
@@ -191,14 +191,31 @@ export function ToolCall({
         disabled={!hasBody}
         aria-expanded={hasBody ? open : undefined}
         aria-controls={hasBody ? id : undefined}
-        className="flex w-full cursor-pointer items-center gap-3 px-3.5 py-2.5 text-left outline-none transition-colors duration-150 hover:bg-muted/40 focus-visible:bg-muted/40 focus-visible:ring-4 focus-visible:ring-brand/25 focus-visible:ring-inset disabled:cursor-default disabled:hover:bg-transparent"
+        className="group/head flex w-full cursor-pointer items-center gap-3 px-3.5 py-3 text-left outline-none transition-colors duration-150 hover:bg-muted/40 focus-visible:bg-muted/40 focus-visible:ring-4 focus-visible:ring-brand/25 focus-visible:ring-inset disabled:cursor-default disabled:hover:bg-transparent"
       >
-        <span className="flex size-7 shrink-0 items-center justify-center rounded-lg bg-muted/55 text-muted-foreground shadow-[inset_0_0_0_1px_var(--border)] [&_svg]:size-3.5 dark:bg-input/30">
+        <span
+          aria-hidden
+          className={cn(
+            "flex size-8 shrink-0 items-center justify-center rounded-[10px] transition-[background-color,color,box-shadow] duration-200 [&_svg]:size-4",
+            status === "running"
+              ? "bg-brand/10 text-brand shadow-[inset_0_0_0_1px_color-mix(in_oklch,var(--brand)_30%,transparent),0_6px_16px_-10px_var(--brand)] dark:bg-brand/20"
+              : status === "error"
+                ? "bg-destructive/10 text-destructive shadow-[inset_0_0_0_1px_color-mix(in_oklch,var(--destructive)_25%,transparent)] dark:bg-destructive/15"
+                : "bg-card text-foreground/75 shadow-[0_0_0_1px_var(--border),0_1px_2px_rgb(0_0_0/0.06)] dark:bg-input/30 dark:shadow-[inset_0_1px_0_rgb(255_255_255/0.06)]"
+          )}
+        >
           {icon ?? <Wrench />}
         </span>
         <span className="flex min-w-0 flex-1 flex-wrap items-baseline gap-x-2">
-          <span className="truncate font-mono text-[13px] font-semibold">{name}</span>
-          {title && <span className="truncate text-sm text-muted-foreground">{title}</span>}
+          <span className="min-w-0 font-mono text-[13px] font-semibold tracking-[-0.01em] break-words">
+            {name.split(/(?<=[_.\-/])/).map((part, i) => (
+              <React.Fragment key={i}>
+                {i > 0 && <wbr />}
+                {part}
+              </React.Fragment>
+            ))}
+          </span>
+          {title && <span className="min-w-0 text-sm text-muted-foreground break-words">{title}</span>}
         </span>
         {duration !== undefined && status !== "running" && status !== "pending" && (
           <span className="hidden font-mono text-xs text-muted-foreground tabular-nums sm:inline">{l.duration(duration)}</span>
@@ -207,7 +224,7 @@ export function ToolCall({
           <StatusIcon className={cn("size-3.5", meta.iconClass)} />
           {l.status[status]}
         </span>
-        {hasBody && <ChevronDown className={cn("size-4 shrink-0 text-muted-foreground transition-transform duration-200", open && "rotate-180")} />}
+        {hasBody && <ChevronDown className={cn("size-4 shrink-0 text-muted-foreground transition-[transform,color] duration-200 group-hover/head:text-foreground", open && "rotate-180")} />}
       </button>
       {status === "running" && (
         <div aria-hidden className="relative h-px overflow-hidden bg-border">
@@ -221,11 +238,11 @@ export function ToolCall({
           inert={!open}
           className={cn("grid transition-[grid-template-rows] duration-300 ease-out motion-reduce:transition-none", open ? "grid-rows-[1fr]" : "grid-rows-[0fr]")}
         >
-          <div className="overflow-hidden">
-            <div className="grid gap-3 border-t px-3.5 py-3">
+          <div className="min-w-0 overflow-hidden">
+            <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-3 border-t border-border/70 bg-muted/20 px-3.5 py-3.5 dark:bg-black/10">
               {input !== undefined && <JsonView label={l.input} value={input} labels={l} />}
               {status === "error" && error ? (
-                <div role="alert" className="rounded-[10px] bg-destructive/[0.06] p-3 shadow-[inset_0_0_0_1px_color-mix(in_oklch,var(--destructive)_25%,transparent)] font-mono text-[12.5px] leading-5 text-destructive">
+                <div role="alert" className="rounded-[10px] bg-destructive/[0.06] p-3 shadow-[inset_2px_0_0_var(--destructive),inset_0_0_0_1px_color-mix(in_oklch,var(--destructive)_25%,transparent)] font-mono text-[12.5px] leading-5 text-destructive">
                   {error}
                 </div>
               ) : output !== undefined ? (

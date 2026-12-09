@@ -23,7 +23,17 @@ export default function ConversationListDemo() {
   const [note, setNote] = useState("")
 
   return (
-    <div className="flex h-[560px] w-full max-w-72 flex-col rounded-2xl bg-sidebar p-2.5 shadow-[0_0_0_1px_var(--sidebar-border)]">
+    <div className="flex h-[600px] w-full max-w-72 flex-col gap-3 rounded-2xl bg-sidebar p-2.5 shadow-[0_0_0_1px_var(--sidebar-border),0_1px_2px_rgb(0_0_0/0.04),0_12px_32px_-16px_rgb(0_0_0/0.12)] dark:shadow-[0_0_0_1px_var(--sidebar-border),inset_0_1px_0_rgb(255_255_255/0.05)]">
+      <div className="flex items-center gap-2 px-1.5 pt-1">
+        <span className="flex size-7 items-center justify-center rounded-[9px] bg-foreground text-background shadow-[inset_0_1px_0_rgb(255_255_255/0.18),0_1px_2px_rgb(0_0_0/0.2)]">
+          <svg viewBox="12 12 80 76" className="size-3.5" aria-hidden="true">
+            <path d="M14 14H34L64 50H44Z" fill="currentColor" />
+            <path d="M44 50H64L34 86H14Z" fill="currentColor" fillOpacity="0.45" />
+            <rect x="68" y="70.6" width="22" height="15.4" rx="2.5" className="fill-brand" />
+          </svg>
+        </span>
+        <span className="font-display text-[15px] font-semibold tracking-[-0.02em]">Prompto</span>
+      </div>
       <ConversationList
         conversations={items}
         activeId={active}
@@ -38,12 +48,20 @@ export default function ConversationListDemo() {
         onTogglePin={(id, pinned) => setItems((list) => list.map((c) => (c.id === id ? { ...c, pinned } : c)))}
         onShare={(id) => setNote(`Link di condivisione creato per “${items.find((c) => c.id === id)?.title}”`)}
         onDelete={(id) => setItems((list) => list.filter((c) => c.id !== id))}
+        className="flex-1"
       />
       {note && (
-        <p role="status" className="mt-2 rounded-lg bg-brand/10 px-2.5 py-1.5 text-[12px] text-foreground/85">
+        <p role="status" className="rounded-[10px] bg-brand/10 px-2.5 py-1.5 text-[12px] text-foreground/85 ring-1 ring-brand/20 ring-inset">
           {note}
         </p>
       )}
+      <div className="flex items-center gap-2.5 border-t border-sidebar-border px-1.5 pt-2.5">
+        <span className="flex size-8 items-center justify-center rounded-full bg-muted text-xs font-semibold shadow-[inset_0_0_0_1px_var(--border)] dark:bg-input/40">GR</span>
+        <span className="flex min-w-0 flex-col leading-tight">
+          <span className="truncate text-[13px] font-semibold">Giulia Romano</span>
+          <span className="truncate text-[11px] text-muted-foreground">Piano Pro</span>
+        </span>
+      </div>
     </div>
   )
 }

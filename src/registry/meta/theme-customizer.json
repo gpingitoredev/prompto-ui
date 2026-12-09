@@ -1,0 +1,33 @@
+{
+  "name": "theme-customizer",
+  "title": "Theme Customizer",
+  "type": "ui",
+  "category": "Form",
+  "description": "Pannello per regolare dal vivo i token del tema (tonalità e intensità del brand, raggio, tinta dei neutri, chiaro/scuro) applicati solo a un'area di anteprima, con copia delle variabili CSS.",
+  "spec": [
+    "ThemeCustomizer: value/defaultValue (ThemeConfig { hue, chroma, radius, tint, mode }), onValueChange, children (anteprima personalizzata), previewClassName, labels",
+    "Otto colori predefiniti a pastiglia (Viola, Indaco, Blu, Ottanio, Verde, Ambra, Corallo, Rosa), cursore della tonalità con traccia arcobaleno OKLCH e cursore dell'intensità con pollice del colore corrente",
+    "Controlli segmentati con navigazione a frecce per raggio (0 → 1rem, con anteprima dell'angolo), tinta dei neutri (grigio, leggera, marcata) e modalità chiaro/scuro",
+    "ThemeScope esportato: applica le variabili inline e la classe dark solo ai figli, così le varianti dark: di Tailwind valgono solo nell'anteprima",
+    "Generazione dei token in OKLCH con le stesse luminosità del tema Prompto: themeToCssVariables(config, mode) e themeToCss(config) con blocchi :root e .dark pronti per index.css",
+    "Copia CSS negli appunti con conferma e annuncio aria-live, pannello del codice espandibile (aria-expanded) e pulsante Ripristina",
+    "Anteprima predefinita con scheda prezzo, grafico sui colori chart-1…5, campo morbido, interruttore e pulsanti che seguono --radius; transizioni disattivate con prefers-reduced-motion"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "new": true,
+  "en": {
+    "description": "Panel to tweak theme tokens live (brand hue and intensity, radius, neutral tint, light/dark) applied only to a preview area, with a copy of the CSS variables.",
+    "spec": [
+      "ThemeCustomizer: value/defaultValue (ThemeConfig { hue, chroma, radius, tint, mode }), onValueChange, children (custom preview), previewClassName, labels",
+      "Eight preset colour swatches (Violet, Indigo, Blue, Teal, Green, Amber, Coral, Rose), hue slider with an OKLCH rainbow track and intensity slider with a thumb in the current colour",
+      "Segmented controls with arrow-key navigation for radius (0 → 1rem, with a corner preview), neutral tint (grey, light, strong) and light/dark mode",
+      "Exported ThemeScope: applies the variables inline and the dark class only to its children, so Tailwind dark: variants apply only inside the preview",
+      "OKLCH token generation with the same lightness values as the Prompto theme: themeToCssVariables(config, mode) and themeToCss(config) with :root and .dark blocks ready for index.css",
+      "Copy CSS to clipboard with confirmation and aria-live announcement, expandable code panel (aria-expanded) and Reset button",
+      "Default preview with a pricing card, a chart on the chart-1…5 colours, a soft field, a switch and buttons that follow --radius; transitions disabled with prefers-reduced-motion"
+    ]
+  }
+}

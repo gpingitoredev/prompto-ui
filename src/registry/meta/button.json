@@ -2,7 +2,7 @@
   "name": "button",
   "title": "Button",
   "category": "Azioni",
-  "description": "Bottone con 6 varianti (default, secondary, outline, ghost, destructive, link) e 4 dimensioni.",
+  "description": "Bottone con 7 varianti (default, brand, secondary, outline, ghost, destructive, link), 5 dimensioni e stato di caricamento.",
   "spec": [
     "Estende tutti gli attributi nativi di <button> (type=\"button\" di default)",
     "Prop `variant`: default | secondary | outline | ghost | destructive | link",
@@ -14,7 +14,7 @@
   "type": "ui",
   "dependencies": [],
   "en": {
-    "description": "Button with 6 variants (default, secondary, outline, ghost, destructive, link) and 4 sizes.",
+    "description": "Button with 7 variants (default, brand, secondary, outline, ghost, destructive, link), 5 sizes and a loading state.",
     "spec": [
       "Extends all native <button> attributes (type=\"button\" by default)",
       "Prop `variant`: default | secondary | outline | ghost | destructive | link",

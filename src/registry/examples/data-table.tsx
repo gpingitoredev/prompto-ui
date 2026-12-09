@@ -39,12 +39,14 @@ const ordini: Ordine[] = nomi.map(([cliente, citta], i) => ({
 const euro = new Intl.NumberFormat("it-IT", { style: "currency", currency: "EUR" })
 const data = new Intl.DateTimeFormat("it-IT", { day: "2-digit", month: "short", year: "numeric" })
 
-const statoUi: Record<Stato, { label: string; dot: string }> = {
-  consegnato: { label: "Consegnato", dot: "bg-success" },
-  spedito: { label: "Spedito", dot: "bg-chart-2" },
-  "in-lavorazione": { label: "In lavorazione", dot: "bg-warning" },
-  annullato: { label: "Annullato", dot: "bg-muted-foreground/50" },
+const statoUi: Record<Stato, { label: string; variant: "success" | "default" | "warning" | "secondary" }> = {
+  consegnato: { label: "Consegnato", variant: "success" },
+  spedito: { label: "Spedito", variant: "default" },
+  "in-lavorazione": { label: "In lavorazione", variant: "warning" },
+  annullato: { label: "Annullato", variant: "secondary" },
 }
+
+const initials = (n: string) => n.split(" ").map((p) => p[0]).slice(0, 2).join("")
 
 const columns: DataTableColumn<Ordine>[] = [
   {
@@ -52,7 +54,7 @@ const columns: DataTableColumn<Ordine>[] = [
     header: "Ordine",
     accessor: (o) => o.id,
     sortable: true,
-    cell: (o) => <span className="font-mono text-xs font-medium">{o.id}</span>,
+    cell: (o) => <span className="font-mono text-xs text-muted-foreground">{o.id}</span>,
   },
   {
     id: "cliente",
@@ -61,9 +63,14 @@ const columns: DataTableColumn<Ordine>[] = [
     sortable: true,
     hideable: false,
     cell: (o) => (
-      <div className="flex flex-col">
-        <span className="font-medium">{o.cliente}</span>
-        <span className="text-xs text-muted-foreground">{o.email}</span>
+      <div className="flex items-center gap-3">
+        <span aria-hidden="true" className="flex size-8 shrink-0 items-center justify-center rounded-full bg-[radial-gradient(120%_120%_at_20%_0%,color-mix(in_oklch,var(--brand)_24%,transparent),color-mix(in_oklch,var(--brand)_6%,transparent))] font-display text-[11px] font-semibold text-brand">
+          {initials(o.cliente)}
+        </span>
+        <div className="flex flex-col">
+          <span className="font-medium">{o.cliente}</span>
+          <span className="text-xs text-muted-foreground">{o.email}</span>
+        </div>
       </div>
     ),
   },
@@ -81,8 +88,7 @@ const columns: DataTableColumn<Ordine>[] = [
     accessor: (o) => statoUi[o.stato].label,
     sortable: true,
     cell: (o) => (
-      <Badge variant="outline" className="gap-1.5 text-muted-foreground">
-        <span className={`size-1.5 rounded-full ${statoUi[o.stato].dot}`} aria-hidden="true" />
+      <Badge variant={statoUi[o.stato].variant} dot>
         {statoUi[o.stato].label}
       </Badge>
     ),
@@ -94,7 +100,7 @@ const columns: DataTableColumn<Ordine>[] = [
     sortable: true,
     searchable: false,
     align: "right",
-    cell: (o) => <span className="font-medium tabular-nums">{euro.format(o.totale)}</span>,
+    cell: (o) => <span className={`font-semibold tabular-nums ${o.stato === "annullato" ? "text-muted-foreground line-through decoration-muted-foreground/50" : ""}`}>{euro.format(o.totale)}</span>,
   },
 ]
 
@@ -120,7 +126,7 @@ export default function DataTableDemo() {
                 <span className="hidden sm:inline">Esporta ({selezionati.length})</span>
               </Button>
             ) : null}
-            <Button size="sm">
+            <Button size="sm" variant="brand">
               <Plus />
               <span className="hidden sm:inline">Nuovo ordine</span>
             </Button>

@@ -39,6 +39,8 @@ export interface AnimatedBeamProps extends Omit<React.ComponentProps<"svg">, "re
   startYOffset?: number
   endXOffset?: number
   endYOffset?: number
+  /** Alone luminoso morbido attorno al bagliore (default true). */
+  glow?: boolean
 }
 
 type Geometry = { w: number; h: number; d: string; sx: number; sy: number; ex: number; ey: number }
@@ -63,6 +65,7 @@ export function AnimatedBeam({
   startYOffset = 0,
   endXOffset = 0,
   endYOffset = 0,
+  glow = true,
   className,
   ...props
 }: AnimatedBeamProps) {
@@ -148,6 +151,16 @@ export function AnimatedBeam({
       {...props}
     >
       <path d={geo.d} stroke="currentColor" strokeWidth={pathWidth} strokeOpacity={pathOpacity} strokeLinecap="round" className="text-foreground" />
+      {glow && !reduced && (
+        <path
+          d={geo.d}
+          stroke={`url(#${id})`}
+          strokeWidth={pathWidth * 4}
+          strokeLinecap="round"
+          filter={`url(#${id}-glow)`}
+          opacity={0.45}
+        />
+      )}
       <path
         d={geo.d}
         stroke={`url(#${id})`}
@@ -156,6 +169,11 @@ export function AnimatedBeam({
         style={reduced ? { opacity: 0.55 } : undefined}
       />
       <defs>
+        {glow && (
+          <filter id={`${id}-glow`} x="-20%" y="-20%" width="140%" height="140%">
+            <feGaussianBlur stdDeviation={pathWidth * 1.5} />
+          </filter>
+        )}
         <linearGradient
           ref={gradientRef}
           id={id}

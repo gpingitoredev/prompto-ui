@@ -106,7 +106,7 @@ function TimeColumn({ label, values, value, onChange, onConfirm, onSideKey, colu
         aria-activedescendant={value !== undefined ? `${id}-${value}` : undefined}
         onKeyDown={onKeyDown}
         className={cn(
-          "relative h-56 w-16 snap-y snap-mandatory overflow-y-auto overscroll-contain rounded-xl py-24 outline-none transition-shadow duration-150",
+          "relative h-56 w-16 snap-y snap-mandatory overflow-y-auto overscroll-contain rounded-xl bg-muted/30 py-24 outline-none transition-shadow duration-150 dark:bg-input/10",
           "[scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
           "[mask-image:linear-gradient(to_bottom,transparent,black_28%,black_72%,transparent)]",
           "focus-visible:ring-4 focus-visible:ring-brand/25"
@@ -123,8 +123,10 @@ function TimeColumn({ label, values, value, onChange, onConfirm, onSideKey, colu
               data-value={v}
               onClick={() => onChange(v)}
               className={cn(
-                "mx-1 flex h-8 cursor-pointer snap-center items-center justify-center rounded-lg font-mono text-sm tabular-nums transition-[color,background-color,transform] duration-150 motion-safe:active:scale-[0.97]",
-                sel ? "bg-brand font-semibold text-brand-foreground shadow-[inset_0_1px_0_rgb(255_255_255/0.2),0_6px_16px_-6px_var(--brand)]" : "text-muted-foreground hover:bg-accent hover:text-foreground"
+                "mx-1 flex h-8 cursor-pointer snap-center items-center justify-center rounded-[9px] font-mono text-sm tabular-nums transition-[color,background-color,transform] duration-150 ease-out motion-safe:active:scale-[0.94]",
+                sel
+                  ? "bg-brand bg-[linear-gradient(to_bottom,rgb(255_255_255/0.14),transparent_60%)] font-semibold text-brand-foreground shadow-[inset_0_1px_0_rgb(255_255_255/0.22),0_1px_2px_rgb(0_0_0/0.12),0_6px_16px_-6px_var(--brand)]"
+                  : "text-muted-foreground hover:bg-accent hover:text-foreground"
               )}
             >
               {pad(v)}
@@ -326,10 +328,10 @@ export function TimePicker({
         ref={anchorRef}
         data-slot="time-picker"
         className={cn(
-          "group/field relative flex h-10 w-full min-w-0 items-center rounded-[10px] bg-muted/55 shadow-[inset_0_0_0_1px_var(--border)] transition-[background-color,box-shadow] duration-150 hover:bg-muted/80 dark:bg-input/25 dark:shadow-[inset_0_0_0_1px_var(--input)] dark:hover:bg-input/35",
+          "group/field relative flex h-10 w-full min-w-0 items-center rounded-[10px] bg-muted/55 shadow-[inset_0_0_0_1px_var(--border),inset_0_1px_2px_rgb(0_0_0/0.03)] transition-[background-color,box-shadow] duration-150 ease-out hover:bg-muted/80 dark:bg-input/25 dark:shadow-[inset_0_0_0_1px_var(--input)] dark:hover:bg-input/35",
           "focus-within:bg-background focus-within:shadow-[inset_0_0_0_1px_var(--brand),0_0_0_4px_color-mix(in_oklch,var(--brand)_18%,transparent)] dark:focus-within:bg-input/15 dark:focus-within:shadow-[inset_0_0_0_1px_var(--brand),0_0_0_4px_color-mix(in_oklch,var(--brand)_18%,transparent)]",
           open && "bg-background shadow-[inset_0_0_0_1px_var(--brand),0_0_0_4px_color-mix(in_oklch,var(--brand)_18%,transparent)] dark:bg-input/15 dark:shadow-[inset_0_0_0_1px_var(--brand),0_0_0_4px_color-mix(in_oklch,var(--brand)_18%,transparent)]",
-          (ariaInvalid || invalid) && "shadow-[inset_0_0_0_1px_var(--destructive),0_0_0_4px_color-mix(in_oklch,var(--destructive)_15%,transparent)] dark:shadow-[inset_0_0_0_1px_var(--destructive),0_0_0_4px_color-mix(in_oklch,var(--destructive)_15%,transparent)] focus-within:shadow-[inset_0_0_0_1px_var(--destructive),0_0_0_4px_color-mix(in_oklch,var(--destructive)_15%,transparent)] dark:focus-within:shadow-[inset_0_0_0_1px_var(--destructive),0_0_0_4px_color-mix(in_oklch,var(--destructive)_15%,transparent)]",
+          (ariaInvalid || invalid) && "bg-destructive/[0.03] shadow-[inset_0_0_0_1px_var(--destructive),0_0_0_4px_color-mix(in_oklch,var(--destructive)_15%,transparent)] dark:shadow-[inset_0_0_0_1px_var(--destructive),0_0_0_4px_color-mix(in_oklch,var(--destructive)_15%,transparent)] focus-within:shadow-[inset_0_0_0_1px_var(--destructive),0_0_0_4px_color-mix(in_oklch,var(--destructive)_15%,transparent)] dark:focus-within:shadow-[inset_0_0_0_1px_var(--destructive),0_0_0_4px_color-mix(in_oklch,var(--destructive)_15%,transparent)]",
           disabled && "pointer-events-none opacity-50",
           className
         )}
@@ -371,7 +373,7 @@ export function TimePicker({
             }
           }}
           className={cn(
-            "h-full min-w-0 flex-1 bg-transparent font-mono text-base tabular-nums outline-none placeholder:font-sans placeholder:text-muted-foreground md:text-sm",
+            "h-full min-w-0 flex-1 bg-transparent font-mono text-base tabular-nums outline-none placeholder:font-sans placeholder:text-muted-foreground/80 selection:bg-brand/25 md:text-sm",
             variant === "input" ? "px-2.5" : "pr-1 pl-3.5"
           )}
           {...aria}
@@ -389,7 +391,7 @@ export function TimePicker({
               open && "bg-brand/10 text-brand hover:bg-brand/15 hover:text-brand"
             )}
           >
-            <ClockIcon className="size-4" />
+            <ClockIcon aria-hidden className="size-4" />
           </button>
         )}
       </div>
@@ -406,8 +408,16 @@ export function TimePicker({
               pos ? "motion-safe:animate-in" : "invisible"
             )}
           >
-            <div className="flex items-baseline justify-center gap-1 border-b border-border/70 px-4 pt-3.5 pb-3">
-              <span className="font-display text-[28px] leading-none font-semibold tracking-[-0.02em] tabular-nums">{current ?? "--:--"}</span>
+            <div className="flex flex-col items-center gap-1 border-b border-border/70 px-4 pt-4 pb-3">
+              <span className="text-[11px] font-semibold tracking-wider text-muted-foreground uppercase">Orario</span>
+              <span
+                className={cn(
+                  "font-display text-[30px] leading-none font-semibold tracking-[-0.02em] tabular-nums transition-colors duration-150",
+                  !current && "text-muted-foreground/50"
+                )}
+              >
+                {current ?? "--:--"}
+              </span>
             </div>
             <TimeSelector
               value={current}

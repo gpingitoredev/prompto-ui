@@ -48,13 +48,25 @@ export default function WebResultsDemo() {
   }, [round])
 
   return (
-    <div className="flex w-full max-w-xl flex-col gap-8">
-      <WebResults status={status} queries={queries} results={results} maxVisible={3} />
-      <WebResults status={status} layout="carousel" results={results} />
-      <Button variant="outline" size="sm" className="w-fit" onClick={() => setRound((r) => r + 1)}>
-        <RotateCcw />
-        Ripeti la ricerca
-      </Button>
+    <div className="flex w-full max-w-xl flex-col gap-6">
+      <div className="flex items-center justify-between gap-3">
+        <p className="text-sm">
+          <span className="text-muted-foreground">Tu · </span>
+          <span className="font-semibold">Conviene il treno per Napoli a dicembre?</span>
+        </p>
+        <Button variant="outline" size="sm" onClick={() => setRound((r) => r + 1)} disabled={status === "searching"}>
+          <RotateCcw />
+          Ripeti
+        </Button>
+      </div>
+      <section className="grid gap-2">
+        <span className="text-xs font-medium text-muted-foreground">Elenco · con le query eseguite</span>
+        <WebResults status={status} queries={queries} results={results} maxVisible={3} />
+      </section>
+      <section className="grid gap-2 border-t border-border/70 pt-5">
+        <span className="text-xs font-medium text-muted-foreground">Carosello · scorrimento orizzontale</span>
+        <WebResults status={status} layout="carousel" results={results} />
+      </section>
     </div>
   )
 }

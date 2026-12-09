@@ -3,7 +3,7 @@
   "name": "checkbox",
   "type": "registry:ui",
   "title": "Checkbox",
-  "description": "Casella di controllo basata sull'input nativo, con spunta SVG.",
+  "description": "Casella di controllo basata sull'input nativo, con spunta SVG animata e stato parziale (indeterminate).",
   "categories": [
     "Form"
   ],
@@ -16,7 +16,7 @@
     {
       "path": "registry/ui/checkbox.tsx",
       "type": "registry:ui",
-      "content": "import * as React from \"react\"\nimport { cn } from \"@/lib/utils\"\n\nexport function Checkbox({ className, ...props }: Omit<React.ComponentProps<\"input\">, \"type\">) {\n  return (\n    <span data-slot=\"checkbox\" className={cn(\"relative inline-flex size-[18px] shrink-0\", className)}>\n      <input\n        type=\"checkbox\"\n        className={cn(\n          \"peer size-[18px] shrink-0 cursor-pointer appearance-none rounded-[6px] bg-background outline-none transition-[background-color,box-shadow] duration-150\",\n          \"shadow-[inset_0_0_0_1.5px_var(--input),0_1px_2px_rgb(0_0_0/0.05)] hover:shadow-[inset_0_0_0_1.5px_color-mix(in_oklch,var(--brand)_55%,var(--input))] dark:bg-input/25\",\n          \"checked:bg-brand checked:shadow-[inset_0_0_0_1px_var(--brand),inset_0_1px_0_rgb(255_255_255/0.2),0_2px_8px_-2px_var(--brand)] dark:checked:bg-brand\",\n          \"focus-visible:ring-4 focus-visible:ring-brand/25\",\n          \"aria-invalid:border-destructive disabled:cursor-not-allowed disabled:opacity-50\"\n        )}\n        {...props}\n      />\n      <svg\n        viewBox=\"0 0 24 24\"\n        fill=\"none\"\n        stroke=\"currentColor\"\n        strokeWidth={3}\n        strokeLinecap=\"round\"\n        strokeLinejoin=\"round\"\n        className=\"pointer-events-none absolute inset-0 size-[18px] scale-50 p-[3px] text-brand-foreground opacity-0 transition-[opacity,transform] duration-150 ease-out peer-checked:scale-100 peer-checked:opacity-100 motion-reduce:transition-none\"\n        aria-hidden=\"true\"\n      >\n        <path d=\"M20 6 9 17l-5-5\" />\n      </svg>\n    </span>\n  )\n}\n"
+      "content": "import * as React from \"react\"\nimport { cn } from \"@/lib/utils\"\n\nexport interface CheckboxProps extends Omit<React.ComponentProps<\"input\">, \"type\"> {\n  /** Stato \"parziale\" (es. \"seleziona tutti\" quando solo alcune voci sono selezionate) */\n  indeterminate?: boolean\n}\n\nexport function Checkbox({ className, indeterminate = false, ref, disabled, ...props }: CheckboxProps) {\n  const inner = React.useRef<HTMLInputElement>(null)\n\n  // `indeterminate` esiste solo come proprietà DOM, non come attributo HTML\n  React.useEffect(() => {\n    if (inner.current) inner.current.indeterminate = indeterminate\n  }, [indeterminate])\n\n  const setRef = React.useCallback(\n    (node: HTMLInputElement | null) => {\n      inner.current = node\n      if (typeof ref === \"function\") ref(node)\n      else if (ref) ref.current = node\n    },\n    [ref]\n  )\n\n  return (\n    <span\n      data-slot=\"checkbox\"\n      data-disabled={disabled ? \"true\" : undefined}\n      className={cn(\"peer relative inline-flex size-[18px] shrink-0\", className)}\n    >\n      <input\n        ref={setRef}\n        type=\"checkbox\"\n        disabled={disabled}\n        aria-checked={indeterminate ? \"mixed\" : undefined}\n        className={cn(\n          \"peer size-[18px] shrink-0 cursor-pointer appearance-none rounded-[6px] bg-background outline-none\",\n          \"transition-[background-color,box-shadow,transform] duration-150 ease-out motion-safe:active:scale-[0.9]\",\n          \"shadow-[inset_0_0_0_1.5px_var(--input),0_1px_2px_rgb(0_0_0/0.05)] hover:shadow-[inset_0_0_0_1.5px_color-mix(in_oklch,var(--brand)_55%,var(--input))] dark:bg-input/25\",\n          \"checked:bg-brand checked:shadow-[inset_0_0_0_1px_var(--brand),inset_0_1px_0_rgb(255_255_255/0.2),0_2px_8px_-2px_var(--brand)] dark:checked:bg-brand\",\n          \"indeterminate:bg-brand indeterminate:shadow-[inset_0_0_0_1px_var(--brand),inset_0_1px_0_rgb(255_255_255/0.2),0_2px_8px_-2px_var(--brand)] dark:indeterminate:bg-brand\",\n          \"focus-visible:ring-4 focus-visible:ring-brand/25\",\n          \"aria-invalid:shadow-[inset_0_0_0_1.5px_var(--destructive)] aria-invalid:ring-destructive/20 aria-invalid:checked:bg-destructive aria-invalid:checked:shadow-[inset_0_0_0_1px_var(--destructive)]\",\n          \"disabled:cursor-not-allowed disabled:opacity-50\"\n        )}\n        {...props}\n      />\n      <svg\n        viewBox=\"0 0 24 24\"\n        fill=\"none\"\n        stroke=\"currentColor\"\n        strokeWidth={3}\n        strokeLinecap=\"round\"\n        strokeLinejoin=\"round\"\n        className={cn(\n          \"pointer-events-none absolute inset-0 size-[18px] p-[3px] text-brand-foreground motion-reduce:transition-none\",\n          \"scale-50 opacity-0 transition-[opacity,transform] duration-200 ease-[cubic-bezier(0.3,1.4,0.6,1)] peer-checked:scale-100 peer-checked:opacity-100\",\n          \"peer-indeterminate:scale-50 peer-indeterminate:opacity-0\"\n        )}\n        aria-hidden=\"true\"\n      >\n        <path d=\"M20 6 9 17l-5-5\" />\n      </svg>\n      <svg\n        viewBox=\"0 0 24 24\"\n        fill=\"none\"\n        stroke=\"currentColor\"\n        strokeWidth={3}\n        strokeLinecap=\"round\"\n        className=\"pointer-events-none absolute inset-0 size-[18px] scale-x-0 p-[3px] text-brand-foreground opacity-0 transition-[opacity,transform] duration-200 ease-out peer-indeterminate:scale-x-100 peer-indeterminate:opacity-100 motion-reduce:transition-none\"\n        aria-hidden=\"true\"\n      >\n        <path d=\"M6 12h12\" />\n      </svg>\n    </span>\n  )\n}\n"
     },
     {
       "path": "lib/utils.ts",
@@ -28,15 +28,19 @@
     "category": "Form",
     "spec": [
       "Basata su <input type=\"checkbox\"> nativo (accessibile di default)",
-      "16px, bordo primario, sfondo primario quando selezionata",
-      "Icona di spunta SVG visibile solo quando checked"
+      "18px rounded-[6px], anello interno sottile; selezionata bg-brand con filo di luce e ombra violet",
+      "Prop opzionale indeterminate: mostra un trattino e imposta aria-checked=\"mixed\"",
+      "Spunta SVG con piccolo rimbalzo, pressione tattile scale-[0.9], disattivata con prefers-reduced-motion",
+      "Stato aria-invalid con anello destructive; il contenitore espone data-disabled per attenuare l'etichetta"
     ],
     "en": {
-      "description": "Checkbox based on the native input, with an SVG checkmark.",
+      "description": "Checkbox based on the native input, with an animated SVG checkmark and partial (indeterminate) state.",
       "spec": [
         "Based on the native <input type=\"checkbox\"> (accessible by default)",
-        "16px, primary border, primary background when checked",
-        "SVG checkmark icon visible only when checked"
+        "18px rounded-[6px], thin inset ring; checked bg-brand with top light line and violet shadow",
+        "Optional indeterminate prop: shows a dash and sets aria-checked=\"mixed\"",
+        "SVG checkmark with a small bounce, tactile press scale-[0.9], disabled with prefers-reduced-motion",
+        "aria-invalid state with destructive ring; the wrapper exposes data-disabled to dim the label"
       ]
     }
   }

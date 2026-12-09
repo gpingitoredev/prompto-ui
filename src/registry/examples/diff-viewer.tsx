@@ -42,7 +42,17 @@ export default function DiffViewerDemo() {
   return (
     <div className="flex w-full max-w-3xl flex-col gap-5">
       <DiffViewer title="src/cart/totals.ts" oldValue={before} newValue={after} contextLines={2} onAccept={() => {}} onReject={() => {}} />
-      <DiffViewer title="Risposta al cliente" variant="text" oldValue={textBefore} newValue={textAfter} defaultView="split" contextLines={-1} />
+      <DiffViewer
+        title="Risposta al cliente"
+        variant="text"
+        oldValue={textBefore}
+        newValue={textAfter}
+        defaultView="split"
+        contextLines={-1}
+        defaultStatus="accepted"
+        onAccept={() => {}}
+        onReject={() => {}}
+      />
     </div>
   )
 }

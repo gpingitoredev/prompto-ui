@@ -9,15 +9,14 @@
   ],
   "dependencies": [
     "clsx",
-    "tailwind-merge",
-    "lucide-react"
+    "tailwind-merge"
   ],
   "registryDependencies": [],
   "files": [
     {
       "path": "registry/ui/spinner.tsx",
       "type": "registry:ui",
-      "content": "import * as React from \"react\"\nimport { LoaderCircle } from \"lucide-react\"\nimport { cn } from \"@/lib/utils\"\n\nexport interface SpinnerProps extends React.ComponentProps<\"svg\"> {\n  /** Testo letto dagli screen reader. */\n  label?: string\n}\n\nexport function Spinner({ className, label = \"Caricamento in corso\", ...props }: SpinnerProps) {\n  return (\n    <LoaderCircle\n      data-slot=\"spinner\"\n      role=\"status\"\n      aria-label={label}\n      aria-live=\"polite\"\n      className={cn(\"size-4 shrink-0 animate-spin motion-reduce:animate-[spin_1.5s_linear_infinite]\", className)}\n      {...props}\n    />\n  )\n}\n"
+      "content": "import * as React from \"react\"\nimport { cn } from \"@/lib/utils\"\n\nconst CSS = `@keyframes prompto-spinner-arc{0%{stroke-dasharray:6 51}50%{stroke-dasharray:30 27}100%{stroke-dasharray:6 51}}`\n\nexport interface SpinnerProps extends React.ComponentProps<\"svg\"> {\n  /** Testo letto dagli screen reader. */\n  label?: string\n}\n\n/**\n * Anello di caricamento: una traccia tenue e un arco che ruota e \"respira\" (si allunga e si accorcia).\n * Prende colore e dimensione dal contesto (currentColor, size-4 di default).\n */\nexport function Spinner({ className, label = \"Caricamento in corso\", ...props }: SpinnerProps) {\n  return (\n    <>\n      <style href=\"prompto-spinner\" precedence=\"prompto\">{CSS}</style>\n      <svg\n        data-slot=\"spinner\"\n        role=\"status\"\n        aria-label={label}\n        aria-live=\"polite\"\n        viewBox=\"0 0 24 24\"\n        fill=\"none\"\n        className={cn(\n          \"size-4 shrink-0 animate-spin [animation-duration:0.9s] motion-reduce:[animation-duration:1.8s]\",\n          className\n        )}\n        {...props}\n      >\n        <circle cx=\"12\" cy=\"12\" r=\"9\" stroke=\"currentColor\" strokeWidth=\"2.5\" opacity=\"0.18\" />\n        <circle\n          cx=\"12\"\n          cy=\"12\"\n          r=\"9\"\n          stroke=\"currentColor\"\n          strokeWidth=\"2.5\"\n          strokeLinecap=\"round\"\n          strokeDasharray=\"18 39\"\n          className=\"motion-safe:animate-[prompto-spinner-arc_1.6s_ease-in-out_infinite]\"\n        />\n      </svg>\n    </>\n  )\n}\n"
     },
     {
       "path": "lib/utils.ts",
@@ -28,16 +27,16 @@
   "meta": {
     "category": "Feedback",
     "spec": [
-      "Icona LoaderCircle con animate-spin, size-4 di default, dimensione e colore via className",
+      "SVG proprio: traccia tenue (opacità 18%) e arco con estremità arrotondate che ruota (0,9s) e si allunga/accorcia; size-4 di default, dimensione e colore via className",
       "role=\"status\" con aria-label personalizzabile (prop `label`, default \"Caricamento in corso\")",
-      "Si integra in Button e Badge; rotazione rallentata con prefers-reduced-motion"
+      "Si integra in Button e Badge; con prefers-reduced-motion rotazione rallentata e arco fermo"
     ],
     "en": {
       "description": "Rotating, accessible loading indicator.",
       "spec": [
-        "LoaderCircle icon with animate-spin, size-4 by default, size and color via className",
+        "Custom SVG: faint track (18% opacity) and a round-capped arc that rotates (0.9s) and grows/shrinks; size-4 by default, size and color via className",
         "role=\"status\" with a customizable aria-label (`label` prop, default \"Caricamento in corso\")",
-        "Integrates into Button and Badge; slower rotation with prefers-reduced-motion"
+        "Integrates into Button and Badge; with prefers-reduced-motion slower rotation and a static arc"
       ]
     },
     "new": true

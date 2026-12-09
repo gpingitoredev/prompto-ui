@@ -1,0 +1,31 @@
+{
+  "name": "qr-code",
+  "title": "QR Code",
+  "type": "ui",
+  "category": "Visualizzazione",
+  "description": "Generatore di codici QR scritto da zero, senza dipendenze: correzione d'errore Reed–Solomon L/M/Q/H, SVG nitido con moduli arrotondati, logo centrale e download SVG/PNG.",
+  "spec": [
+    "Encoder QR completo in TypeScript (encodeQr esportato): modalità byte UTF-8, Reed–Solomon su GF(256), livelli L/M/Q/H, versioni 1–40 scelte automaticamente, interleaving dei blocchi e scelta della maschera con le quattro penalità dello standard",
+    "Componente QrCode con props value, level (predefinito M, H se c'è un logo), size, quietZone, color, eyeColor, background",
+    "moduleStyle: rounded (moduli fusi con angoli arrotondati solo verso l'esterno), dots o square; i tre 'occhi' sono disegnati come anelli arrotondati con colore proprio",
+    "Logo centrale opzionale (URL incluso nelle esportazioni o nodo React) con area di moduli liberata, dimensione regolabile con logoSize",
+    "Con download mostra i pulsanti SVG e PNG (exportSize, filename); il logo viene incorporato come data URL e l'esito è annunciato con aria-live",
+    "SVG role='img' con aria-label 'Codice QR: …', comparsa morbida a ogni cambio di contenuto disattivata con prefers-reduced-motion",
+    "Cornice rounded-2xl sempre chiara anche in dark mode per garantire la leggibilità agli scanner; messaggio se il contenuto è troppo lungo"
+  ],
+  "dependencies": ["lucide-react"],
+  "registryDependencies": [],
+  "new": true,
+  "en": {
+    "description": "QR code generator written from scratch with no dependencies: Reed–Solomon error correction L/M/Q/H, crisp SVG with rounded modules, centered logo and SVG/PNG download.",
+    "spec": [
+      "Complete QR encoder in TypeScript (encodeQr exported): UTF-8 byte mode, Reed–Solomon over GF(256), L/M/Q/H levels, versions 1–40 chosen automatically, block interleaving and mask selection using the standard's four penalty rules",
+      "QrCode component with value, level (default M, H when a logo is present), size, quietZone, color, eyeColor, background props",
+      "moduleStyle: rounded (merged modules with corners rounded only outward), dots or square; the three 'eyes' are drawn as rounded rings with their own color",
+      "Optional centered logo (URL included in exports, or a React node) with a cleared module area, size adjustable with logoSize",
+      "With download it shows SVG and PNG buttons (exportSize, filename); the logo is embedded as a data URL and the result is announced via aria-live",
+      "SVG with role='img' and aria-label 'Codice QR: …', soft appearance on every content change disabled with prefers-reduced-motion",
+      "rounded-2xl frame that stays light even in dark mode to keep it readable by scanners; message when the content is too long"
+    ]
+  }
+}

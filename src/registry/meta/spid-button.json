@@ -1,0 +1,33 @@
+{
+  "name": "spid-button",
+  "title": "SPID Button",
+  "type": "ui",
+  "category": "Italia",
+  "description": "Pulsanti di accesso \"Entra con SPID\", con menu dei gestori di identità, ed \"Entra con CIE\", secondo il layout delle linee guida AgID: blu #0066CC e dimensioni S, M, L, XL.",
+  "spec": [
+    "SpidButton: size (s | m | l | xl), variant (solid | outline), providers (default SPID_PROVIDERS, solo nomi), shuffle (default true), onProviderSelect(provider, event), loadingProvider, moreInfoHref, noSpidHref, helpHref (null per nasconderli), labels",
+    "CieButton: size, variant, href (diventa link), loading, disabled, labels",
+    "Larghezze AgID 150 / 220 / 280 / 340 px, blu #0066CC con hover #004D99 e pressione #083966, filo di luce superiore e ombra blu morbida; variante outline per sfondi chiari e scuri",
+    "Icone generiche disegnate (persona in un cerchio, carta d'identità) al posto dei loghi ufficiali, con separatore verticale come nel layout AgID",
+    "Menu dei gestori con ordine casuale a ogni apertura (linee guida AgID), iniziale del gestore, spinner sulla voce in caricamento e link Maggiori informazioni / Non hai SPID? / Serve aiuto?",
+    "Tastiera completa: Invio, Spazio o Freccia giù aprono sul primo gestore, Freccia su sull'ultimo, frecce/Home/Fine per navigare, ricerca per iniziali, Esc chiude e riporta il focus, Tab chiude",
+    "role=menu con menuitem, aria-haspopup, aria-expanded, aria-busy durante il reindirizzamento e annuncio aria-live 'Reindirizzamento a …'"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "new": true,
+  "en": {
+    "description": "\"Entra con SPID\" login button with identity provider menu and \"Entra con CIE\" button, following the AgID guideline layout: #0066CC blue and S, M, L, XL sizes.",
+    "spec": [
+      "SpidButton: size (s | m | l | xl), variant (solid | outline), providers (default SPID_PROVIDERS, names only), shuffle (default true), onProviderSelect(provider, event), loadingProvider, moreInfoHref, noSpidHref, helpHref (null to hide them), labels",
+      "CieButton: size, variant, href (renders a link), loading, disabled, labels",
+      "AgID widths 150 / 220 / 280 / 340 px, #0066CC blue with #004D99 hover and #083966 press, top light edge and soft blue shadow; outline variant for light and dark backgrounds",
+      "Hand-drawn generic icons (person in a circle, ID card) instead of the official logos, with a vertical divider as in the AgID layout",
+      "Provider menu shuffled on every opening (AgID guidelines), provider initial, spinner on the loading item and More information / Don't have SPID? / Need help? links",
+      "Full keyboard: Enter, Space or Down open on the first provider, Up on the last, arrows/Home/End to navigate, type-ahead, Esc closes and restores focus, Tab closes",
+      "role=menu with menuitems, aria-haspopup, aria-expanded, aria-busy while redirecting and an aria-live 'Redirecting to …' announcement"
+    ]
+  }
+}

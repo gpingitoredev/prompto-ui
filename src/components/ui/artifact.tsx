@@ -342,7 +342,7 @@ export function ArtifactPanel({
               "data-[state=closed]:pointer-events-none data-[state=closed]:translate-x-8 data-[state=closed]:opacity-0",
               "starting:translate-x-8 starting:opacity-0"
             )
-          : "relative h-full min-w-0 shrink-0 rounded-2xl shadow-[0_0_0_1px_var(--border),0_12px_32px_-16px_rgb(0_0_0/0.12)] dark:shadow-[0_0_0_1px_var(--border),inset_0_1px_0_rgb(255_255_255/0.04)]",
+          : "relative h-full min-w-0 shrink-0 rounded-2xl shadow-[0_0_0_1px_var(--border),0_1px_2px_rgb(0_0_0/0.04),0_12px_32px_-16px_rgb(0_0_0/0.12)] dark:shadow-[0_0_0_1px_var(--border),inset_0_1px_0_rgb(255_255_255/0.05)]",
         dragging && "transition-none select-none",
         className
       )}
@@ -377,8 +377,8 @@ export function ArtifactPanel({
       </div>
 
       {/* Intestazione */}
-      <header className="flex shrink-0 items-center gap-3 border-b px-4 py-3">
-        <span className="flex size-9 shrink-0 items-center justify-center rounded-[10px] bg-brand/10 text-brand ring-1 ring-brand/20 ring-inset dark:bg-brand/15">
+      <header className="flex shrink-0 items-center gap-3 border-b border-border/70 px-4 py-3">
+        <span className="flex size-9 shrink-0 items-center justify-center rounded-[10px] bg-brand/10 text-brand ring-1 ring-brand/20 ring-inset shadow-[inset_0_1px_0_rgb(255_255_255/0.5)] dark:bg-brand/15 dark:shadow-[inset_0_1px_0_rgb(255_255_255/0.06)]">
           <Icon aria-hidden="true" className="size-[18px]" />
         </span>
         <div className="min-w-0 flex-1">
@@ -422,8 +422,9 @@ export function ArtifactPanel({
                 onClick={() => setTab(t)}
                 data-state={active ? "active" : "inactive"}
                 className={cn(
-                  "inline-flex h-full cursor-pointer items-center gap-1.5 rounded-[9px] px-3 text-[13px] font-semibold text-muted-foreground outline-none transition-[color,background-color,box-shadow] duration-150 hover:text-foreground focus-visible:ring-4 focus-visible:ring-brand/25",
-                  "data-[state=active]:bg-card data-[state=active]:text-foreground data-[state=active]:shadow-[0_0_0_1px_var(--border),0_1px_3px_rgb(0_0_0/0.08)] dark:data-[state=active]:bg-input/50"
+                  "inline-flex h-full cursor-pointer items-center gap-1.5 rounded-[9px] px-3 text-[13px] font-semibold text-muted-foreground outline-none transition-[color,background-color,box-shadow,transform] duration-150 hover:text-foreground focus-visible:ring-4 focus-visible:ring-brand/25 motion-safe:active:scale-[0.97]",
+                  "data-[state=active]:bg-card data-[state=active]:text-foreground data-[state=active]:shadow-[inset_0_1px_0_rgb(255_255_255/0.6),0_0_0_1px_var(--border),0_1px_3px_rgb(0_0_0/0.08)] dark:data-[state=active]:bg-input/50 dark:data-[state=active]:shadow-[inset_0_1px_0_rgb(255_255_255/0.06),0_0_0_1px_var(--input)]",
+                  "[&[data-state=active]>svg]:text-brand"
                 )}
               >
                 <TabIcon aria-hidden="true" className="size-3.5" />
@@ -457,6 +458,9 @@ export function ArtifactPanel({
           )}
         </div>
       </div>
+      <span className="sr-only" aria-live="polite">
+        {copied ? l.copied : ""}
+      </span>
       <style href="prompto-artifact" precedence="prompto">{`@keyframes prompto-artifact-in{from{opacity:0;transform:translateY(6px);filter:blur(2px)}to{opacity:1;transform:none;filter:none}}`}</style>
     </aside>
   )
@@ -517,9 +521,11 @@ export function Artifact({
       data-state={open ? "open" : "closed"}
       className={cn(
         "group/artifact relative w-full max-w-md overflow-hidden rounded-2xl bg-card text-card-foreground",
-        "shadow-[0_0_0_1px_var(--border),0_1px_2px_rgb(0_0_0/0.04),0_12px_32px_-16px_rgb(0_0_0/0.12)] dark:shadow-[0_0_0_1px_var(--border),inset_0_1px_0_rgb(255_255_255/0.04)]",
-        "transition-shadow duration-200 hover:shadow-[0_0_0_1px_color-mix(in_oklch,var(--brand)_35%,var(--border)),0_1px_2px_rgb(0_0_0/0.04),0_16px_40px_-16px_rgb(0_0_0/0.18)]",
+        "shadow-[0_0_0_1px_var(--border),0_1px_2px_rgb(0_0_0/0.04),0_12px_32px_-16px_rgb(0_0_0/0.12)] dark:shadow-[0_0_0_1px_var(--border),inset_0_1px_0_rgb(255_255_255/0.05)]",
+        "transition-[box-shadow,transform] duration-200 ease-out hover:shadow-[0_0_0_1px_color-mix(in_oklch,var(--brand)_35%,var(--border)),0_1px_2px_rgb(0_0_0/0.04),0_16px_40px_-16px_rgb(0_0_0/0.18)] motion-safe:hover:-translate-y-px",
+        "dark:hover:shadow-[0_0_0_1px_color-mix(in_oklch,var(--brand)_45%,var(--border)),inset_0_1px_0_rgb(255_255_255/0.05),0_16px_40px_-16px_rgb(0_0_0/0.6)]",
         "data-[state=open]:shadow-[0_0_0_1.5px_var(--brand),0_0_0_5px_color-mix(in_oklch,var(--brand)_14%,transparent),0_12px_32px_-16px_rgb(0_0_0/0.12)]",
+        "dark:data-[state=open]:shadow-[0_0_0_1.5px_var(--brand),0_0_0_5px_color-mix(in_oklch,var(--brand)_22%,transparent),inset_0_1px_0_rgb(255_255_255/0.05)]",
         className
       )}
       {...props}
@@ -534,27 +540,27 @@ export function Artifact({
             onClick={() => setOpen(true)}
             aria-haspopup="dialog"
             aria-expanded={open}
-            className="block max-w-full cursor-pointer truncate text-left font-display text-[15px] leading-tight font-semibold tracking-[-0.02em] outline-none after:absolute after:inset-0 after:rounded-2xl focus-visible:after:ring-4 focus-visible:after:ring-brand/25"
+            className="line-clamp-2 max-w-full cursor-pointer text-left font-display text-[15px] leading-tight font-semibold tracking-[-0.02em] outline-none after:absolute after:inset-0 after:rounded-2xl focus-visible:after:ring-4 focus-visible:after:ring-brand/25"
           >
             {title}
           </button>
           <p className="mt-1 flex items-center gap-1.5 truncate text-xs text-muted-foreground">
             <span>{subtitle}</span>
             <span aria-hidden="true">·</span>
-            <span className="font-mono tabular-nums">{l.version(safeIndex + 1)}</span>
+            <span className="rounded-full bg-brand/10 px-1.5 font-mono text-[10.5px] font-medium text-brand tabular-nums ring-1 ring-brand/20 ring-inset">{l.version(safeIndex + 1)}</span>
           </p>
           {description && <p className="mt-1.5 line-clamp-2 text-[13px] leading-5 text-foreground/75">{description}</p>}
         </div>
       </div>
 
       {showSnippet && snippet && (
-        <div aria-hidden="true" className="relative mx-3.5 mb-3 overflow-hidden rounded-[10px] bg-muted/50 px-3 py-2 font-mono text-[11.5px] leading-[18px] text-muted-foreground shadow-[inset_0_0_0_1px_var(--border)]">
+        <div aria-hidden="true" className="relative mx-3.5 mb-3 overflow-hidden rounded-[10px] bg-muted/50 px-3 py-2 font-mono text-[11.5px] leading-[18px] text-muted-foreground shadow-[inset_0_0_0_1px_var(--border)] dark:bg-input/15">
           <pre className="truncate whitespace-pre">{snippet}</pre>
           <div className="pointer-events-none absolute inset-x-0 bottom-0 h-6 bg-gradient-to-b from-transparent to-[color-mix(in_oklch,var(--muted)_50%,var(--card))]" />
         </div>
       )}
 
-      <div className="relative z-[1] flex items-center gap-1 border-t bg-muted/30 px-2.5 py-2 dark:bg-white/[0.02]">
+      <div className="relative z-[1] flex items-center gap-1 border-t border-border/70 bg-muted/30 px-2.5 py-2 dark:bg-white/[0.02]">
         <ArtifactVersionNav index={safeIndex} total={versions.length} onIndexChange={setIndex} labels={labels} size="sm" />
         <div className="ml-auto flex items-center gap-0.5">
           <button type="button" className={cn(iconBtn, "size-7 rounded-lg [&_svg]:size-3.5", copied && "text-success hover:text-success")} aria-label={copied ? l.copied : l.copy} title={l.copy} onClick={() => copy(current.content)}>
@@ -572,7 +578,7 @@ export function Artifact({
           <button
             type="button"
             onClick={() => setOpen(true)}
-            className="ml-1 inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-lg bg-primary px-2.5 text-[12.5px] font-semibold text-primary-foreground outline-none bg-[linear-gradient(to_bottom,rgb(255_255_255/0.12),transparent)] shadow-[inset_0_1px_0_rgb(255_255_255/0.15),0_1px_2px_rgb(0_0_0/0.2)] transition-[transform,background-color] duration-150 hover:bg-primary/92 focus-visible:ring-4 focus-visible:ring-brand/25 motion-safe:active:scale-[0.97]"
+            className="ml-1 inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-[9px] bg-primary px-2.5 text-[12.5px] font-semibold text-primary-foreground outline-none bg-[linear-gradient(to_bottom,rgb(255_255_255/0.14),transparent_60%)] shadow-[inset_0_1px_0_rgb(255_255_255/0.16),0_1px_2px_rgb(0_0_0/0.18),0_4px_12px_-4px_rgb(0_0_0/0.22)] transition-[transform,background-color] duration-150 hover:bg-primary/92 focus-visible:ring-4 focus-visible:ring-brand/25 motion-safe:active:scale-[0.97] dark:shadow-[inset_0_1px_0_rgb(255_255_255/0.5),0_1px_2px_rgb(0_0_0/0.4)]"
           >
             <Maximize2 aria-hidden="true" className="size-3.5" />
             {l.open}

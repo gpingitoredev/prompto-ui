@@ -1,6 +1,6 @@
 import { useState } from "react"
 import {
-  Calculator, CalendarDays, CreditCard, FilePlus2, FolderOpen, LayoutDashboard, LogOut, Moon, Settings, User, Users,
+  Calculator, CalendarDays, Search, CreditCard, FilePlus2, FolderOpen, LayoutDashboard, LogOut, Moon, Settings, User, Users,
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import {
@@ -20,7 +20,7 @@ export default function CommandDemo() {
 
   return (
     <div className="flex w-full max-w-md flex-col items-center gap-6">
-      <Command className="shadow-[0_12px_32px_-12px_rgb(0_0_0/0.15)]">
+      <Command label="Comandi rapidi">
         <CommandInput placeholder="Scrivi un comando o cerca…" />
         <CommandList>
           <CommandEmpty>Nessun comando trovato.</CommandEmpty>
@@ -40,12 +40,13 @@ export default function CommandDemo() {
       </Command>
 
       <div className="flex flex-col items-center gap-2">
-        <Button variant="outline" onClick={() => setAperto(true)} className="gap-3 pr-2 text-muted-foreground">
-          Apri la palette comandi
+        <Button variant="outline" onClick={() => setAperto(true)} className="h-10 w-72 justify-start gap-2.5 pr-2 pl-3 font-medium text-muted-foreground">
+          <Search className="text-muted-foreground" />
+          <span className="flex-1 text-left">Cerca o esegui un comando…</span>
           <span className="flex gap-1"><Kbd>⌘</Kbd><Kbd>K</Kbd></span>
         </Button>
         <p className="text-xs text-muted-foreground" aria-live="polite">
-          {ultima ? <>Ultimo comando: <span className="font-medium text-foreground">{ultima}</span></> : "Prova a cercare “fatt” o “clc”"}
+          {ultima ? <>Ultimo comando: <span className="font-semibold text-brand">{ultima}</span></> : "Prova a cercare “fatt” o “clc”, oppure premi ⌘K"}
         </p>
       </div>
 
@@ -70,7 +71,7 @@ export default function CommandDemo() {
             <CommandItem icon={<LogOut />} onSelect={esegui}>Esci</CommandItem>
           </CommandGroup>
         </CommandList>
-        <div className="flex items-center justify-between border-t border-border/70 px-3.5 py-2 text-[11px] text-muted-foreground">
+        <div className="flex items-center justify-between border-t border-border/70 bg-muted/30 px-3.5 py-2 text-[11px] font-medium text-muted-foreground dark:bg-input/10">
           <span className="flex items-center gap-1.5"><Kbd>↑</Kbd><Kbd>↓</Kbd> per navigare</span>
           <span className="flex items-center gap-1.5"><Kbd>↵</Kbd> per eseguire</span>
         </div>

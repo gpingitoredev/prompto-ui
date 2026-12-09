@@ -47,7 +47,9 @@ export function ShimmerButton({
         "shadow-[inset_0_1px_0_rgb(255_255_255/0.18),0_1px_2px_rgb(0_0_0/0.15),0_8px_24px_-8px_color-mix(in_oklch,var(--brand)_75%,transparent)] transition-[box-shadow,transform] duration-200 ease-out",
         "hover:shadow-[inset_0_1px_0_rgb(255_255_255/0.18),0_1px_2px_rgb(0_0_0/0.15),0_12px_32px_-8px_color-mix(in_oklch,var(--brand)_90%,transparent)] motion-safe:active:scale-[0.97]",
         "focus-visible:ring-4 focus-visible:ring-brand/25 disabled:pointer-events-none disabled:opacity-50",
-        "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+        "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 [&>svg]:transition-transform [&>svg]:duration-200 [&>svg]:ease-out",
+        // la freccia finale scivola di un soffio in avanti al passaggio del mouse
+        "motion-safe:hover:[&>svg:last-child:not(:first-child)]:translate-x-0.5",
         variants[variant],
         sizes[size],
         className
@@ -69,6 +71,11 @@ export function ShimmerButton({
         aria-hidden="true"
         className="absolute inset-px -z-10 rounded-[calc(var(--sr)-1px)] bg-(--shimmer-fill)"
         style={{ backgroundImage: "linear-gradient(to bottom, rgb(255 255 255 / 0.14), transparent 55%)" }}
+      />
+      {/* Filo di luce sul bordo superiore e leggero schiarimento all'hover */}
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-px -z-10 rounded-[calc(var(--sr)-1px)] bg-white/0 shadow-[inset_0_1px_0_rgb(255_255_255/0.22)] transition-colors duration-200 group-hover/shimmer:bg-white/[0.06]"
       />
       {/* Riflesso che attraversa il pulsante */}
       <span aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden rounded-[inherit] motion-reduce:hidden">

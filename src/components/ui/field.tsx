@@ -70,7 +70,9 @@ export function Field({ className, orientation = "vertical", invalid, disabled, 
       data-invalid={invalid ? "true" : undefined}
       data-disabled={disabled ? "true" : undefined}
       className={cn(
-        "group/field flex w-full gap-3 data-[invalid=true]:text-destructive",
+        "group/field flex w-full gap-3",
+        // In errore si colorano solo etichetta e titolo: il testo digitato resta leggibile
+        "data-[invalid=true]:[&>[data-slot=field-label]]:text-destructive data-[invalid=true]:[&_[data-slot=field-title]]:text-destructive data-[invalid=true]:[&>[data-slot=field-content]>[data-slot=field-label]]:text-destructive",
         orientations[orientation],
         className
       )}
@@ -91,10 +93,12 @@ export function FieldLabel({ className, ...props }: React.ComponentProps<typeof 
       className={cn(
         "group/field-label peer/field-label flex w-fit gap-2 leading-snug group-data-[disabled=true]/field:opacity-50",
         // Variante "card": un FieldLabel che contiene un Field diventa una scheda selezionabile
-        "has-[>[data-slot=field]]:w-full has-[>[data-slot=field]]:flex-col has-[>[data-slot=field]]:rounded-xl has-[>[data-slot=field]]:bg-card [&>*]:data-[slot=field]:p-4",
-        "has-[>[data-slot=field]]:shadow-[0_0_0_1px_var(--border),0_1px_2px_rgb(0_0_0/0.04)] has-[>[data-slot=field]]:transition-[background-color,box-shadow] has-[>[data-slot=field]]:duration-150 has-[>[data-slot=field]]:hover:bg-muted/40",
-        "has-data-[state=checked]:bg-brand/5 has-data-[state=checked]:shadow-[0_0_0_1.5px_var(--brand),0_4px_14px_-6px_var(--brand)] dark:has-data-[state=checked]:bg-brand/10",
-        "has-checked:bg-brand/5 has-checked:shadow-[0_0_0_1.5px_var(--brand),0_4px_14px_-6px_var(--brand)] dark:has-checked:bg-brand/10",
+        "has-[>[data-slot=field]]:w-full has-[>[data-slot=field]]:flex-col has-[>[data-slot=field]]:cursor-pointer has-[>[data-slot=field]]:rounded-2xl has-[>[data-slot=field]]:bg-card [&>*]:data-[slot=field]:p-4",
+        "has-[>[data-slot=field]]:shadow-[0_0_0_1px_var(--border),0_1px_2px_rgb(0_0_0/0.04)] dark:has-[>[data-slot=field]]:shadow-[0_0_0_1px_var(--border),inset_0_1px_0_rgb(255_255_255/0.04)]",
+        "has-[>[data-slot=field]]:transition-[background-color,box-shadow,transform] has-[>[data-slot=field]]:duration-200 has-[>[data-slot=field]]:ease-out has-[>[data-slot=field]]:hover:bg-muted/40 motion-safe:has-[>[data-slot=field]]:active:scale-[0.99]",
+        "has-[>[data-slot=field]]:has-focus-visible:shadow-[0_0_0_1px_var(--border),0_0_0_4px_color-mix(in_oklch,var(--brand)_20%,transparent)]",
+        "has-data-[state=checked]:bg-brand/5 has-data-[state=checked]:shadow-[0_0_0_1.5px_var(--brand),0_6px_18px_-8px_var(--brand)] dark:has-data-[state=checked]:bg-brand/10 dark:has-data-[state=checked]:shadow-[0_0_0_1.5px_var(--brand),inset_0_1px_0_rgb(255_255_255/0.05)]",
+        "has-checked:bg-brand/5 has-checked:shadow-[0_0_0_1.5px_var(--brand),0_6px_18px_-8px_var(--brand)] dark:has-checked:bg-brand/10 dark:has-checked:shadow-[0_0_0_1.5px_var(--brand),inset_0_1px_0_rgb(255_255_255/0.05)]",
         className
       )}
       {...props}
@@ -134,14 +138,20 @@ export function FieldSeparator({ children, className, ...props }: React.Componen
     <div
       data-slot="field-separator"
       data-content={children ? "true" : undefined}
-      className={cn("relative -my-2 h-5 text-sm group-data-[variant=outline]/field-group:-mb-2", className)}
+      className={cn("-my-1 flex h-5 items-center gap-3 text-xs font-medium text-muted-foreground", className)}
       {...props}
     >
-      <div aria-hidden="true" className="absolute inset-0 top-1/2 h-px bg-border" />
+      <div
+        aria-hidden="true"
+        className={cn("h-px flex-1", children ? "bg-[linear-gradient(to_right,transparent,var(--border)_24%)]" : "bg-border")}
+      />
       {children && (
-        <span data-slot="field-separator-content" className="relative mx-auto block w-fit bg-background px-2 text-muted-foreground">
-          {children}
-        </span>
+        <>
+          <span data-slot="field-separator-content" className="shrink-0">
+            {children}
+          </span>
+          <div aria-hidden="true" className="h-px flex-1 bg-[linear-gradient(to_left,transparent,var(--border)_24%)]" />
+        </>
       )}
     </div>
   )
@@ -170,7 +180,13 @@ export function FieldError({ className, children, errors, ...props }: FieldError
   if (!content) return null
 
   return (
-    <div role="alert" data-slot="field-error" className={cn("text-[13px] font-medium text-destructive", className)} {...props}>
+    <div
+      role="alert"
+      data-slot="field-error"
+      className={cn("text-[13px] font-medium leading-snug text-destructive motion-safe:animate-[prompto-field-error_180ms_ease-out]", className)}
+      {...props}
+    >
+      <style href="prompto-field" precedence="prompto">{`@keyframes prompto-field-error{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:none}}`}</style>
       {content}
     </div>
   )

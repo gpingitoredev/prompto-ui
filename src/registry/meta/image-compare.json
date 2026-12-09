@@ -1,0 +1,31 @@
+{
+  "name": "image-compare",
+  "title": "Image Compare",
+  "type": "ui",
+  "category": "Visualizzazione",
+  "description": "Confronto prima/dopo tra due immagini con divisore trascinabile, tastiera, etichette e orientamento orizzontale o verticale.",
+  "spec": [
+    "Componente ImageCompare con props before e after (URL o qualsiasi nodo React), beforeAlt/afterAlt, value (controllato) o defaultValue in percentuale, onValueChange e onValueCommit",
+    "Orientamento horizontal o vertical; l'immagine 'prima' viene ritagliata con clip-path fino al divisore, senza ridimensionamenti",
+    "Interazione drag (clic in un punto qualsiasi per spostare il divisore con transizione morbida, trascinamento con pointer capture) oppure hover (il divisore segue il mouse)",
+    "Maniglia rotonda in vetro smerigliato con role='slider', aria-valuetext in italiano, frecce (Maiusc ×10), PagSu/PagGiù, Home/Fine, Invio o doppio clic per tornare al centro",
+    "Etichette 'Prima' / 'Dopo' a pillola su vetro scuro che svaniscono quando il divisore si avvicina; testi personalizzabili con labels",
+    "Superficie rounded-2xl con ombra stratificata Prompto, anello di focus brand sulla maniglia, touch-none per il trascinamento su mobile",
+    "Transizioni disattivate con prefers-reduced-motion"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "new": true,
+  "en": {
+    "description": "Before/after comparison of two images with a draggable divider, keyboard support, labels and horizontal or vertical orientation.",
+    "spec": [
+      "ImageCompare component with before and after props (URL or any React node), beforeAlt/afterAlt, value (controlled) or defaultValue as a percentage, onValueChange and onValueCommit",
+      "Horizontal or vertical orientation; the 'before' image is clipped with clip-path up to the divider, without resizing",
+      "drag interaction (click anywhere to move the divider with a smooth transition, drag with pointer capture) or hover (the divider follows the mouse)",
+      "Round frosted-glass handle with role='slider', Italian aria-valuetext, arrows (Shift ×10), PageUp/PageDown, Home/End, Enter or double click to return to the center",
+      "'Before' / 'After' pill labels on dark glass that fade out when the divider gets close; texts customizable via labels",
+      "rounded-2xl surface with Prompto layered shadow, brand focus ring on the handle, touch-none for dragging on mobile",
+      "Transitions disabled with prefers-reduced-motion"
+    ]
+  }
+}

@@ -21,7 +21,7 @@ export interface TextRevealProps extends Omit<React.HTMLAttributes<HTMLElement>,
   text: string
   /** Elemento HTML da usare (default "p"). */
   as?: Tag
-  /** Parole da evidenziare con il colore brand (confronto senza punteggiatura, case-insensitive). */
+  /** Parole da evidenziare con il colore brand e un segno violet tenue (confronto senza punteggiatura, case-insensitive). */
   highlight?: string[]
   /** Ritardo iniziale in ms (default 0). */
   delay?: number
@@ -76,27 +76,43 @@ export function TextReveal({
     { ref, "data-slot": "text-reveal", "data-state": shown ? "visible" : "hidden", className: cn(className), ...props },
     <span className="sr-only">{text}</span>,
     <span aria-hidden="true">
-      {words.map((w, i) => (
-        <React.Fragment key={i}>
-          <span
-            className={cn("inline-block", marks.has(clean(w)) && "text-brand")}
-            style={
-              reduced
-                ? undefined
-                : {
-                    opacity: shown ? 1 : 0,
-                    filter: shown ? "blur(0)" : "blur(8px)",
-                    transform: shown ? "none" : "translateY(0.35em)",
-                    transition: `opacity ${duration}ms ease-out, filter ${duration}ms ease-out, transform ${duration}ms cubic-bezier(0.22,1,0.36,1)`,
-                    transitionDelay: shown ? `${delay + i * stagger}ms` : "0ms",
-                  }
+      {words.map((w, i) => {
+        const marked = marks.has(clean(w))
+        const wordDelay = delay + i * stagger
+        // Le parole evidenziate ricevono anche un segno violet tenue che si disegna da sinistra.
+        const marker: React.CSSProperties | undefined = marked
+          ? {
+              backgroundImage: "linear-gradient(color-mix(in oklch, var(--brand) 18%, transparent), color-mix(in oklch, var(--brand) 18%, transparent))",
+              backgroundRepeat: "no-repeat",
+              backgroundPosition: "0 88%",
+              backgroundSize: shown || reduced ? "100% 0.32em" : "0% 0.32em",
             }
-          >
-            {w}
-          </span>
-          {i < words.length - 1 && " "}
-        </React.Fragment>
-      ))}
+          : undefined
+        return (
+          <React.Fragment key={i}>
+            <span
+              className={cn("inline-block", marked && "rounded-[2px] text-brand")}
+              style={
+                reduced
+                  ? marker
+                  : {
+                      ...marker,
+                      opacity: shown ? 1 : 0,
+                      filter: shown ? "blur(0)" : "blur(8px)",
+                      transform: shown ? "none" : "translateY(0.35em)",
+                      transition: `opacity ${duration}ms ease-out, filter ${duration}ms ease-out, transform ${duration}ms cubic-bezier(0.22,1,0.36,1), background-size ${duration}ms cubic-bezier(0.22,1,0.36,1)`,
+                      transitionDelay: shown
+                        ? `${wordDelay}ms, ${wordDelay}ms, ${wordDelay}ms, ${wordDelay + duration * 0.6}ms`
+                        : "0ms",
+                    }
+              }
+            >
+              {w}
+            </span>
+            {i < words.length - 1 && " "}
+          </React.Fragment>
+        )
+      })}
     </span>
   )
 }

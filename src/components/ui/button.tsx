@@ -1,4 +1,5 @@
 import * as React from "react"
+import { Loader2 } from "lucide-react"
 import { cn } from "@/lib/utils"
 
 const lift =
@@ -9,8 +10,8 @@ const variants = {
   brand: `bg-brand text-brand-foreground hover:bg-brand/92 ${lift} shadow-[inset_0_1px_0_rgb(255_255_255/0.22),0_1px_2px_rgb(0_0_0/0.15),0_8px_24px_-8px_var(--brand)]`,
   secondary: "bg-secondary text-secondary-foreground hover:bg-secondary/70 shadow-[inset_0_0_0_1px_var(--border)]",
   outline:
-    "bg-card text-foreground shadow-[inset_0_0_0_1px_var(--border),inset_0_-1px_0_rgb(0_0_0/0.04),0_1px_2px_rgb(0_0_0/0.05)] hover:bg-accent dark:bg-input/20 dark:hover:bg-input/40 dark:shadow-[inset_0_0_0_1px_var(--input),inset_0_1px_0_rgb(255_255_255/0.04)]",
-  ghost: "text-foreground/80 hover:bg-accent hover:text-accent-foreground",
+    "bg-card text-foreground shadow-[inset_0_0_0_1px_var(--border),inset_0_-1px_0_rgb(0_0_0/0.04),0_1px_2px_rgb(0_0_0/0.05)] hover:bg-accent/70 hover:shadow-[inset_0_0_0_1px_color-mix(in_oklch,var(--brand)_22%,var(--border)),inset_0_-1px_0_rgb(0_0_0/0.04),0_2px_6px_-2px_rgb(0_0_0/0.08)] dark:bg-input/20 dark:hover:bg-input/40 dark:shadow-[inset_0_0_0_1px_var(--input),inset_0_1px_0_rgb(255_255_255/0.04)]",
+  ghost: "text-foreground/80 hover:bg-accent hover:text-accent-foreground aria-expanded:bg-accent",
   destructive: `bg-destructive text-white hover:bg-destructive/92 ${lift} focus-visible:ring-destructive/25`,
   link: "h-auto px-0 text-brand underline-offset-4 hover:underline",
 } as const
@@ -29,7 +30,8 @@ export type ButtonSize = keyof typeof sizes
 export function buttonVariants({ variant = "default", size = "default", className }: { variant?: ButtonVariant; size?: ButtonSize; className?: string } = {}) {
   return cn(
     "relative inline-flex shrink-0 cursor-pointer select-none items-center justify-center gap-2 whitespace-nowrap text-sm font-semibold tracking-[-0.005em] outline-none",
-    "transition-[background-color,box-shadow,transform,color] duration-150 ease-out motion-safe:active:scale-[0.97]",
+    "transition-[background-color,box-shadow,transform,color,opacity] duration-150 ease-[cubic-bezier(0.2,0.8,0.2,1)] motion-safe:active:scale-[0.97]",
+    "aria-busy:cursor-progress",
     "disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
     "focus-visible:ring-4 focus-visible:ring-brand/25",
     "aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40",
@@ -42,8 +44,23 @@ export function buttonVariants({ variant = "default", size = "default", classNam
 export interface ButtonProps extends React.ComponentProps<"button"> {
   variant?: ButtonVariant
   size?: ButtonSize
+  /** Mostra uno spinner, disattiva il pulsante e imposta aria-busy. */
+  loading?: boolean
 }
 
-export function Button({ className, variant, size, type = "button", ...props }: ButtonProps) {
-  return <button data-slot="button" type={type} className={buttonVariants({ variant, size, className })} {...props} />
+export function Button({ className, variant, size, type = "button", loading = false, disabled, children, ...props }: ButtonProps) {
+  return (
+    <button
+      data-slot="button"
+      type={type}
+      disabled={disabled || loading}
+      aria-busy={loading || undefined}
+      data-loading={loading || undefined}
+      className={buttonVariants({ variant, size, className: cn(loading && "disabled:opacity-80", className) })}
+      {...props}
+    >
+      {loading && <Loader2 aria-hidden="true" className="motion-safe:animate-spin" />}
+      {children}
+    </button>
+  )
 }

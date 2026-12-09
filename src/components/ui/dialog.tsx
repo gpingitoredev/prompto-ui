@@ -259,7 +259,8 @@ export function DialogContent({
         aria-hidden="true"
         onClick={() => (closeOnOutsideClick ? ctx.setOpen(false) : setPulse(true))}
         className={cn(
-          "fixed inset-0 z-50 bg-[oklch(0.2_0.02_285/0.45)] animate-fade supports-[backdrop-filter]:backdrop-blur-[3px] dark:bg-black/60 transition-opacity duration-150 ease-out",
+          "fixed inset-0 z-50 bg-[oklch(0.2_0.02_285/0.42)] animate-fade supports-[backdrop-filter]:backdrop-blur-[4px] dark:bg-black/60 transition-opacity duration-150 ease-out",
+          "bg-[radial-gradient(60%_50%_at_50%_45%,color-mix(in_oklch,var(--brand)_14%,transparent),transparent)]",
           "data-[state=closed]:pointer-events-none data-[state=closed]:opacity-0 motion-reduce:animate-none"
         )}
       />
@@ -278,13 +279,14 @@ export function DialogContent({
         className={cn(
           "fixed top-1/2 left-1/2 z-50 grid max-h-[calc(100dvh-2rem)] w-full max-w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 gap-4 overflow-y-auto",
           "rounded-2xl bg-card p-6 text-card-foreground outline-none sm:max-w-lg",
-          "shadow-[0_0_0_1px_var(--border),0_2px_4px_rgb(0_0_0/0.04),0_24px_64px_-16px_rgb(0_0_0/0.28)] dark:shadow-[0_0_0_1px_var(--border),inset_0_1px_0_rgb(255_255_255/0.06),0_24px_64px_-16px_rgb(0_0_0/0.6)]",
-          "animate-in transition-[opacity,scale] duration-150 ease-out motion-reduce:animate-none motion-reduce:transition-none",
-          "data-[state=closed]:pointer-events-none data-[state=closed]:scale-95 data-[state=closed]:opacity-0 data-pulse:scale-[1.015]",
+          "shadow-[0_0_0_1px_var(--border),inset_0_1px_0_rgb(255_255_255/0.6),0_2px_4px_rgb(0_0_0/0.04),0_24px_64px_-16px_rgb(0_0_0/0.3)] dark:shadow-[0_0_0_1px_var(--border),inset_0_1px_0_rgb(255_255_255/0.07),0_24px_64px_-16px_rgb(0_0_0/0.7)]",
+          "motion-safe:animate-[prompto-dialog-in_240ms_cubic-bezier(0.2,0.9,0.3,1.05)] transition-[opacity,scale] duration-150 ease-out motion-reduce:transition-none",
+          "data-[state=closed]:pointer-events-none data-[state=closed]:scale-[0.96] data-[state=closed]:opacity-0 data-pulse:scale-[1.015]",
           className
         )}
         {...props}
       >
+        <style href="prompto-dialog" precedence="prompto">{`@keyframes prompto-dialog-in{from{opacity:0;transform:translateY(8px) scale(.96)}to{opacity:1;transform:none}}`}</style>
         {children}
         {showCloseButton && (
           <button
@@ -292,8 +294,8 @@ export function DialogContent({
             data-slot="dialog-close-icon"
             onClick={() => ctx.setOpen(false)}
             className={cn(
-              "absolute top-3.5 right-3.5 inline-flex size-8 cursor-pointer items-center justify-center rounded-[9px] text-muted-foreground outline-none transition-[background-color,color,transform] duration-150 ease-out motion-safe:active:scale-[0.97]",
-              "hover:bg-accent hover:text-foreground focus-visible:ring-4 focus-visible:ring-brand/25"
+              "absolute top-3.5 right-3.5 inline-flex size-8 cursor-pointer items-center justify-center rounded-full text-muted-foreground outline-none transition-[background-color,color,transform,box-shadow] duration-150 ease-out motion-safe:active:scale-[0.92]",
+              "hover:bg-muted hover:text-foreground hover:shadow-[inset_0_0_0_1px_var(--border)] focus-visible:ring-4 focus-visible:ring-brand/25 dark:hover:bg-input/40"
             )}
           >
             <XIcon className="size-4" aria-hidden="true" />
@@ -307,7 +309,7 @@ export function DialogContent({
 }
 
 export function DialogHeader({ className, ...props }: React.ComponentProps<"div">) {
-  return <div data-slot="dialog-header" className={cn("flex flex-col gap-2 pr-6 text-center sm:text-left", className)} {...props} />
+  return <div data-slot="dialog-header" className={cn("flex flex-col gap-1.5 pr-6 text-center sm:text-left", className)} {...props} />
 }
 
 export function DialogFooter({ className, ...props }: React.ComponentProps<"div">) {
@@ -326,7 +328,7 @@ export function DialogTitle({ className, ...props }: React.ComponentProps<"h2">)
     <h2
       id={ctx.titleId}
       data-slot="dialog-title"
-      className={cn("font-display text-lg leading-tight font-semibold tracking-[-0.02em]", className)}
+      className={cn("font-display text-[19px] leading-tight font-semibold tracking-[-0.02em] text-balance", className)}
       {...props}
     />
   )
@@ -343,7 +345,7 @@ export function DialogDescription({ className, ...props }: React.ComponentProps<
     <p
       id={ctx.descriptionId}
       data-slot="dialog-description"
-      className={cn("text-sm leading-relaxed text-muted-foreground", className)}
+      className={cn("text-sm leading-relaxed text-pretty text-muted-foreground", className)}
       {...props}
     />
   )

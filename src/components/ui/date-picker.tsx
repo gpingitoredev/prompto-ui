@@ -1,6 +1,6 @@
 import * as React from "react"
 import { createPortal } from "react-dom"
-import { CalendarDaysIcon, CalendarRangeIcon, XIcon } from "lucide-react"
+import { CalendarDaysIcon, CalendarRangeIcon, ChevronDownIcon, XIcon } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import {
@@ -164,9 +164,9 @@ function PickerPopover({ open, onClose, anchorRef, align = "start", className, c
 /* ───────────────────────── Stile del campo ───────────────────────── */
 
 const fieldClass = cn(
-  "group/field relative flex h-10 w-full min-w-0 items-center rounded-[10px] bg-muted/55 shadow-[inset_0_0_0_1px_var(--border)] transition-[background-color,box-shadow] duration-150 hover:bg-muted/80 dark:bg-input/25 dark:shadow-[inset_0_0_0_1px_var(--input)] dark:hover:bg-input/35",
+  "group/field relative flex h-10 w-full min-w-0 items-center rounded-[10px] bg-muted/55 shadow-[inset_0_0_0_1px_var(--border),inset_0_1px_2px_rgb(0_0_0/0.03)] transition-[background-color,box-shadow,transform] duration-150 ease-out hover:bg-muted/80 dark:bg-input/25 dark:shadow-[inset_0_0_0_1px_var(--input)] dark:hover:bg-input/35",
   "focus-within:bg-background focus-within:shadow-[inset_0_0_0_1px_var(--brand),0_0_0_4px_color-mix(in_oklch,var(--brand)_18%,transparent)] dark:focus-within:bg-input/15 dark:focus-within:shadow-[inset_0_0_0_1px_var(--brand),0_0_0_4px_color-mix(in_oklch,var(--brand)_18%,transparent)]",
-  "has-[[aria-invalid=true]]:shadow-[inset_0_0_0_1px_var(--destructive),0_0_0_4px_color-mix(in_oklch,var(--destructive)_15%,transparent)] dark:has-[[aria-invalid=true]]:shadow-[inset_0_0_0_1px_var(--destructive),0_0_0_4px_color-mix(in_oklch,var(--destructive)_15%,transparent)]",
+  "has-[[aria-invalid=true]]:bg-destructive/[0.03] has-[[aria-invalid=true]]:shadow-[inset_0_0_0_1px_var(--destructive),0_0_0_4px_color-mix(in_oklch,var(--destructive)_15%,transparent)] dark:has-[[aria-invalid=true]]:shadow-[inset_0_0_0_1px_var(--destructive),0_0_0_4px_color-mix(in_oklch,var(--destructive)_15%,transparent)]",
   "aria-invalid:shadow-[inset_0_0_0_1px_var(--destructive),0_0_0_4px_color-mix(in_oklch,var(--destructive)_15%,transparent)] dark:aria-invalid:shadow-[inset_0_0_0_1px_var(--destructive),0_0_0_4px_color-mix(in_oklch,var(--destructive)_15%,transparent)]"
 )
 
@@ -355,7 +355,7 @@ export function DatePicker({
                 setOpen(true)
               }
             }}
-            className="h-full min-w-0 flex-1 bg-transparent pr-1 pl-3.5 text-base tabular-nums outline-none placeholder:text-muted-foreground md:text-sm"
+            className="h-full min-w-0 flex-1 bg-transparent pr-1 pl-3.5 text-base tabular-nums outline-none placeholder:text-muted-foreground/80 selection:bg-brand/25 md:text-sm"
             {...aria}
           />
           {clearable && current && !disabled && (
@@ -369,7 +369,7 @@ export function DatePicker({
               }}
               className="flex size-6 cursor-pointer items-center justify-center rounded-full text-muted-foreground opacity-0 transition-[opacity,background-color,color] duration-150 group-focus-within/field:opacity-100 group-hover/field:opacity-100 hover:bg-foreground/10 hover:text-foreground focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand/25"
             >
-              <XIcon className="size-3.5" />
+              <XIcon aria-hidden className="size-3.5" />
             </button>
           )}
           <button
@@ -385,7 +385,7 @@ export function DatePicker({
               open && "bg-brand/10 text-brand hover:bg-brand/15 hover:text-brand"
             )}
           >
-            <CalendarDaysIcon className="size-4" />
+            <CalendarDaysIcon aria-hidden className="size-4" />
           </button>
         </div>
       ) : (
@@ -406,10 +406,14 @@ export function DatePicker({
             )}
             {...aria}
           >
-            <CalendarDaysIcon className={cn("size-4 shrink-0 text-muted-foreground", current && "text-brand")} />
-            <span className={cn("truncate", !current && "text-muted-foreground")}>
+            <CalendarDaysIcon aria-hidden className={cn("size-4 shrink-0 text-muted-foreground transition-colors duration-150", current && "text-brand")} />
+            <span className={cn("flex-1 truncate", !current && "text-muted-foreground/80")}>
               {current ? formatDate(current) : (placeholder ?? "Seleziona una data")}
             </span>
+            <ChevronDownIcon
+              aria-hidden
+              className={cn("size-4 shrink-0 text-muted-foreground opacity-60 transition-transform duration-200 ease-out motion-reduce:transition-none", open && "rotate-180 text-brand opacity-100")}
+            />
           </button>
           {name && <input type="hidden" name={name} value={current ? formatNumeric(current) : ""} />}
         </div>
@@ -542,10 +546,15 @@ export function DateRangePicker({
           )}
           {...aria}
         >
-          <CalendarRangeIcon className={cn("size-4 shrink-0 text-muted-foreground", current?.from && "text-brand")} />
-          <span className={cn("flex-1 truncate tabular-nums", !current?.from && "text-muted-foreground")}>
+          <CalendarRangeIcon aria-hidden className={cn("size-4 shrink-0 text-muted-foreground transition-colors duration-150", current?.from && "text-brand")} />
+          <span className={cn("flex-1 truncate tabular-nums", !current?.from && "text-muted-foreground/80")}>
             {current?.from ? formatRange(current) : placeholder}
           </span>
+          {current?.from && current.to && (
+            <span className="shrink-0 rounded-full bg-brand/10 px-2 py-0.5 text-[11px] font-semibold tabular-nums text-brand ring-1 ring-inset ring-brand/20 dark:bg-brand/15">
+              {dayCount(current)} gg
+            </span>
+          )}
         </button>
       </div>
       <PickerPopover open={open} onClose={close} anchorRef={anchorRef} align={align} aria-label="Scegli un periodo">
@@ -554,7 +563,7 @@ export function DateRangePicker({
             <div
               role="group"
               aria-label="Periodi rapidi"
-              className="flex gap-1 overflow-x-auto border-b border-border/70 p-2 sm:w-44 sm:flex-col sm:overflow-visible sm:border-r sm:border-b-0 sm:p-3"
+              className="flex gap-1 overflow-x-auto border-b border-border/70 bg-muted/30 p-2 rounded-t-2xl sm:w-44 sm:flex-col sm:overflow-visible sm:rounded-tr-none sm:rounded-l-2xl sm:border-r sm:border-b-0 sm:p-3 dark:bg-input/10"
             >
               <p className="hidden px-2.5 pt-1 pb-2 text-[11px] font-semibold tracking-wider text-muted-foreground uppercase sm:block">
                 Periodi rapidi
@@ -624,7 +633,7 @@ export function DateRangePicker({
                 <Button size="sm" variant="outline" onClick={() => close("escape")}>
                   Annulla
                 </Button>
-                <Button size="sm" onClick={apply} disabled={!draft?.from && !current?.from}>
+                <Button size="sm" variant="brand" onClick={apply} disabled={!draft?.from && !current?.from}>
                   Applica
                 </Button>
               </div>

@@ -64,7 +64,7 @@ function Meter({ label, value, max = 5, format }: { label: string; value: number
       <span className="text-[11px] text-muted-foreground">{label}</span>
       <span className="flex items-end gap-[2px]" aria-hidden>
         {Array.from({ length: max }, (_, i) => (
-          <span key={i} style={{ height: 4 + i * 1.5 }} className={cn("w-[3px] rounded-full", i < value ? "bg-brand" : "bg-foreground/12")} />
+          <span key={i} style={{ height: 4 + i * 1.5 }} className={cn("w-[3px] rounded-full transition-colors duration-200", i < value ? "bg-brand" : "bg-foreground/12 dark:bg-foreground/15")} />
         ))}
       </span>
     </span>
@@ -185,18 +185,30 @@ export function ModelSelector({
           }
         }}
         className={cn(
-          "inline-flex h-10 cursor-pointer items-center gap-2 rounded-[10px] px-3.5 text-sm font-semibold outline-none transition-[background-color,box-shadow,transform] duration-150 ease-out motion-safe:active:scale-[0.98]",
+          "inline-flex h-10 max-w-full cursor-pointer items-center gap-2 rounded-[10px] px-3.5 text-sm font-semibold outline-none transition-[background-color,box-shadow,transform] duration-150 ease-out motion-safe:active:scale-[0.98]",
           "disabled:pointer-events-none disabled:opacity-50",
-          variant === "outline" && "bg-muted/55 shadow-[inset_0_0_0_1px_var(--border)] hover:bg-muted/80 dark:bg-input/25 dark:shadow-[inset_0_0_0_1px_var(--input)] dark:hover:bg-input/35 focus-visible:bg-background focus-visible:shadow-[inset_0_0_0_1px_var(--brand),0_0_0_4px_color-mix(in_oklch,var(--brand)_18%,transparent)] dark:focus-visible:bg-input/15 aria-invalid:shadow-[inset_0_0_0_1px_var(--destructive),0_0_0_4px_color-mix(in_oklch,var(--destructive)_15%,transparent)]",
-          variant === "outline" && open && "bg-background shadow-[inset_0_0_0_1px_var(--brand),0_0_0_4px_color-mix(in_oklch,var(--brand)_18%,transparent)] dark:bg-input/15",
-          variant === "ghost" && "hover:bg-accent focus-visible:ring-4 focus-visible:ring-brand/25",
+          variant === "outline" && "bg-muted/55 shadow-[inset_0_0_0_1px_var(--border)] hover:bg-muted/80 dark:bg-input/25 dark:shadow-[inset_0_0_0_1px_var(--input)] dark:hover:bg-input/35 focus-visible:bg-background focus-visible:shadow-[inset_0_0_0_1px_var(--brand),0_0_0_4px_color-mix(in_oklch,var(--brand)_18%,transparent)] dark:focus-visible:bg-input/15 dark:focus-visible:shadow-[inset_0_0_0_1px_var(--brand),0_0_0_4px_color-mix(in_oklch,var(--brand)_22%,transparent)] aria-invalid:shadow-[inset_0_0_0_1px_var(--destructive),0_0_0_4px_color-mix(in_oklch,var(--destructive)_15%,transparent)]",
+          variant === "outline" && open && "bg-background shadow-[inset_0_0_0_1px_var(--brand),0_0_0_4px_color-mix(in_oklch,var(--brand)_18%,transparent)] dark:bg-input/15 dark:shadow-[inset_0_0_0_1px_var(--brand),0_0_0_4px_color-mix(in_oklch,var(--brand)_22%,transparent)]",
+          variant === "ghost" && "h-9 px-2.5 text-foreground/90 hover:bg-accent focus-visible:ring-4 focus-visible:ring-brand/25",
           variant === "ghost" && open && "bg-accent",
           className
         )}
       >
-        {current?.icon && <span className="flex [&_svg]:size-4">{current.icon}</span>}
-        <span className={cn("truncate", !current && "text-muted-foreground")}>{current?.name ?? placeholder}</span>
-        <ChevronsUpDown className="size-3.5 shrink-0 text-muted-foreground" />
+        {current?.icon && (
+          <span
+            aria-hidden
+            className={cn(
+              "-ml-1 flex size-6 shrink-0 items-center justify-center rounded-[7px] text-foreground [&_svg]:size-3.5",
+              variant === "outline"
+                ? "bg-card shadow-[0_0_0_1px_var(--border),0_1px_2px_rgb(0_0_0/0.06)] dark:bg-input/40 dark:shadow-[inset_0_1px_0_rgb(255_255_255/0.06)]"
+                : "bg-muted/70 dark:bg-input/30"
+            )}
+          >
+            {current.icon}
+          </span>
+        )}
+        <span className={cn("truncate tracking-[-0.01em]", !current && "font-medium text-muted-foreground")}>{current?.name ?? placeholder}</span>
+        <ChevronsUpDown className={cn("ml-0.5 size-3.5 shrink-0 text-muted-foreground transition-[color,transform] duration-200", open && "text-brand")} />
       </button>
       {open &&
         createPortal(
@@ -238,7 +250,10 @@ export function ModelSelector({
               pos?.origin === "bottom" ? "origin-bottom" : "origin-top"
             )}
           >
-            <p className="px-2.5 pt-1.5 pb-2 text-[11px] font-semibold tracking-[0.08em] text-muted-foreground uppercase">{ariaLabel}</p>
+            <p className="flex items-center justify-between px-2.5 pt-1.5 pb-2">
+              <span className="font-display text-[13px] font-semibold tracking-[-0.02em]">{ariaLabel}</span>
+              <span className="text-[11px] text-muted-foreground tabular-nums">{enabled.length}/{models.length}</span>
+            </p>
             {models.map((m, i) => {
               const selected = m.id === value
               return (
@@ -251,13 +266,15 @@ export function ModelSelector({
                   onPointerMove={() => !m.disabled && setActive(i)}
                   onClick={() => choose(i)}
                   className={cn(
-                    "relative flex cursor-pointer gap-3 rounded-xl px-2.5 py-2.5 transition-colors duration-150",
-                    i === active && "bg-accent",
+                    "relative flex cursor-pointer gap-3 rounded-xl px-2.5 py-2.5 transition-[background-color,box-shadow] duration-150",
+                    selected && "bg-brand/[0.06] shadow-[inset_0_0_0_1px_color-mix(in_oklch,var(--brand)_20%,transparent)] dark:bg-brand/10",
+                    i === active && !selected && "bg-accent",
+                    i === active && selected && "bg-brand/10 dark:bg-brand/15",
                     m.disabled && "cursor-not-allowed opacity-50"
                   )}
                 >
                   {m.icon && (
-                    <span className={cn("mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-[10px] bg-muted/55 shadow-[inset_0_0_0_1px_var(--border)] transition-colors [&_svg]:size-4 dark:bg-input/30", selected && "bg-brand/10 text-brand shadow-[inset_0_0_0_1px_color-mix(in_oklch,var(--brand)_30%,transparent)]")}>
+                    <span className={cn("mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-[10px] bg-card shadow-[0_0_0_1px_var(--border),0_1px_2px_rgb(0_0_0/0.05)] transition-[background-color,color,box-shadow] duration-150 [&_svg]:size-4 dark:bg-input/30 dark:shadow-[inset_0_1px_0_rgb(255_255_255/0.06)]", selected && "bg-brand/10 text-brand shadow-[inset_0_0_0_1px_color-mix(in_oklch,var(--brand)_32%,transparent),0_6px_16px_-10px_var(--brand)] dark:bg-brand/20 dark:shadow-[inset_0_0_0_1px_color-mix(in_oklch,var(--brand)_40%,transparent)]")}>
                       {m.icon}
                     </span>
                   )}
@@ -274,7 +291,9 @@ export function ModelSelector({
                       </span>
                     )}
                   </span>
-                  <Check className={cn("mt-1 size-4 shrink-0 text-brand", !selected && "invisible")} />
+                  <span aria-hidden className={cn("mt-1 flex size-5 shrink-0 items-center justify-center rounded-full bg-brand text-brand-foreground transition-[opacity,transform] duration-200 ease-[cubic-bezier(.2,.8,.2,1)]", selected ? "scale-100 opacity-100" : "scale-50 opacity-0")}>
+                    <Check className="size-3" strokeWidth={3} />
+                  </span>
                 </div>
               )
             })}

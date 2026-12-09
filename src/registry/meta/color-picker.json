@@ -1,0 +1,31 @@
+{
+  "name": "color-picker",
+  "title": "Color Picker",
+  "type": "ui",
+  "category": "Form",
+  "description": "Selettore di colore con area saturazione/luminosità, tonalità, opacità, campi HEX/RGB/OKLCH, contagocce, campioni e navigazione completa da tastiera.",
+  "spec": [
+    "Componente ColorPicker con value (hex, rgb() o oklch()) o defaultValue, onValueChange(hex, { rgba, hsva, oklch }), onValueCommit(hex), alpha (default true), swatches, formats e defaultFormat",
+    "Area saturazione/luminosità 4:3 con role='slider', aria-valuetext in italiano e frecce (Maiusc ×10); cursori di tonalità e opacità su scacchiera con Home/Fine e PagSu/PagGiù",
+    "Stato interno in HSV: la tonalità non si perde sui grigi; conversioni esportate (parseColor, formatColor, hsvToRgb, rgbToHsv, rgbToOklch, oklchToRgb)",
+    "Campi HEX, RGB (tre canali) e OKLCH (L%, C, H°) più opacità %, confermati con Invio o all'uscita, Esc annulla, aria-invalid con alone rosso se il valore non è valido",
+    "Contagocce con l'API EyeDropper solo dove supportata, pulsante copia del valore nel formato attivo, campioni rotondi in radiogroup con segno di spunta",
+    "ColorPickerPopover: trigger a forma di campo morbido con anteprima su scacchiera e valore HEX, che apre il picker in un popover",
+    "Pollici bianchi con alone brand al focus che si ingrandiscono durante il trascinamento (disattivato con prefers-reduced-motion), annunci aria-live"
+  ],
+  "dependencies": ["lucide-react"],
+  "registryDependencies": ["popover"],
+  "new": true,
+  "en": {
+    "description": "Color picker with a saturation/brightness area, hue, opacity, HEX/RGB/OKLCH fields, eyedropper, swatches and full keyboard navigation.",
+    "spec": [
+      "ColorPicker component with value (hex, rgb() or oklch()) or defaultValue, onValueChange(hex, { rgba, hsva, oklch }), onValueCommit(hex), alpha (default true), swatches, formats and defaultFormat",
+      "4:3 saturation/brightness area with role='slider', Italian aria-valuetext and arrows (Shift ×10); hue and opacity sliders on a checkerboard with Home/End and PageUp/PageDown",
+      "Internal HSV state: the hue is not lost on grays; exported conversions (parseColor, formatColor, hsvToRgb, rgbToHsv, rgbToOklch, oklchToRgb)",
+      "HEX, RGB (three channels) and OKLCH (L%, C, H°) fields plus opacity %, committed on Enter or blur, Esc reverts, aria-invalid with a red halo for invalid values",
+      "Eyedropper via the EyeDropper API only where supported, copy button for the value in the active format, round swatches in a radiogroup with a check mark",
+      "ColorPickerPopover: soft field-shaped trigger with checkerboard preview and HEX value that opens the picker in a popover",
+      "White thumbs with a brand halo on focus that grow while dragging (disabled with prefers-reduced-motion), aria-live announcements"
+    ]
+  }
+}

@@ -77,6 +77,8 @@ export interface TerminalProps extends Omit<React.ComponentProps<"div">, "title"
   onOpenChange?: (open: boolean) => void
   /** Altezza massima dell'output (default 320) */
   maxHeight?: number
+  /** Mostra i numeri di riga nell'output */
+  lineNumbers?: boolean
   labels?: Partial<TerminalLabels>
 }
 
@@ -92,6 +94,7 @@ export function Terminal({
   defaultOpen = true,
   onOpenChange,
   maxHeight = 320,
+  lineNumbers = false,
   labels,
   className,
   ...props
@@ -143,26 +146,31 @@ export function Terminal({
       data-slot="terminal"
       data-state={running ? "running" : ok ? "success" : "error"}
       className={cn(
-        "w-full overflow-hidden rounded-2xl bg-[oklch(0.17_0.012_285)] text-[oklch(0.92_0.005_285)] dark:bg-[oklch(0.11_0.008_285)]",
+        "group/term w-full overflow-hidden rounded-2xl bg-[oklch(0.17_0.012_285)] text-[oklch(0.92_0.005_285)] dark:bg-[oklch(0.11_0.008_285)]",
         "shadow-[0_0_0_1px_oklch(0.3_0.02_285),inset_0_1px_0_rgb(255_255_255/0.06),0_1px_2px_rgb(0_0_0/0.1),0_16px_40px_-16px_rgb(0_0_0/0.45)] dark:shadow-[0_0_0_1px_var(--border),inset_0_1px_0_rgb(255_255_255/0.05)]",
         className
       )}
       {...props}
     >
       {/* Barra della finestra */}
-      <div className="flex h-10 items-center gap-2.5 border-b border-white/[0.07] bg-white/[0.03] pr-1.5 pl-3.5">
-        <span aria-hidden="true" className="flex gap-1.5">
-          <span className="size-2.5 rounded-full bg-white/15" />
-          <span className="size-2.5 rounded-full bg-white/15" />
-          <span className="size-2.5 rounded-full bg-white/15" />
+      <div className="relative flex h-10 items-center gap-2.5 border-b border-white/[0.07] bg-[linear-gradient(to_bottom,rgb(255_255_255/0.05),rgb(255_255_255/0.02))] pr-1.5 pl-3.5">
+        <span aria-hidden="true" className="hidden shrink-0 gap-1.5 sm:flex">
+          <span className="size-2.5 rounded-full bg-white/15 shadow-[inset_0_1px_0_rgb(255_255_255/0.12)] transition-colors duration-200 group-hover/term:bg-[oklch(0.68_0.18_25)]" />
+          <span className="size-2.5 rounded-full bg-white/15 shadow-[inset_0_1px_0_rgb(255_255_255/0.12)] transition-colors duration-200 group-hover/term:bg-[oklch(0.82_0.15_85)]" />
+          <span className="size-2.5 rounded-full bg-white/15 shadow-[inset_0_1px_0_rgb(255_255_255/0.12)] transition-colors duration-200 group-hover/term:bg-[oklch(0.74_0.16_150)]" />
         </span>
-        <SquareTerminal aria-hidden="true" className="ml-1 size-3.5 text-white/45" />
+        {running && (
+          <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 -bottom-px h-px overflow-hidden">
+            <span className="absolute inset-y-0 w-1/3 bg-[linear-gradient(90deg,transparent,oklch(0.78_0.16_287),transparent)] motion-safe:animate-[prompto-term-scan_1.6s_ease-in-out_infinite] motion-reduce:left-1/3" />
+          </span>
+        )}
+        <SquareTerminal aria-hidden="true" className="size-3.5 shrink-0 text-white/45 sm:ml-1" />
         <span className="min-w-0 truncate font-mono text-[12px] text-white/60">
           {title} — {cwd}
         </span>
 
         <span className="ml-auto flex shrink-0 items-center gap-2">
-          {elapsed !== undefined && <span className="font-mono text-[11.5px] text-white/45 tabular-nums">{l.duration(elapsed)}</span>}
+          {elapsed !== undefined && <span className="hidden font-mono text-[11.5px] text-white/45 tabular-nums min-[420px]:inline">{l.duration(elapsed)}</span>}
           {running ? (
             <span className="inline-flex h-[22px] items-center gap-1.5 rounded-full bg-brand/20 px-2 text-[11px] font-semibold text-[oklch(0.82_0.1_287)] ring-1 ring-brand/35 ring-inset">
               <span aria-hidden="true" className="size-1.5 rounded-full bg-[oklch(0.8_0.14_287)] motion-safe:animate-pulse" />
@@ -234,9 +242,22 @@ export function Terminal({
             style={{ maxHeight }}
           >
             {lines.map((line, i) => (
-              <div key={i} className={cn("break-words whitespace-pre-wrap motion-safe:animate-[prompto-term-line_160ms_ease-out]", streamClass[line.stream ?? "stdout"])}>
+              <div
+                key={i}
+                className={cn(
+                  "break-words whitespace-pre-wrap motion-safe:animate-[prompto-term-line_160ms_ease-out]",
+                  lineNumbers && "flex gap-3",
+                  line.stream === "stderr" && "-mx-4 bg-[oklch(0.6_0.2_25/0.08)] px-4 shadow-[inset_2px_0_0_oklch(0.7_0.17_25/0.7)]",
+                  streamClass[line.stream ?? "stdout"]
+                )}
+              >
+                {lineNumbers && (
+                  <span aria-hidden="true" className="w-6 shrink-0 text-right text-white/25 tabular-nums select-none">
+                    {i + 1}
+                  </span>
+                )}
                 {line.stream === "stderr" && <span className="sr-only">stderr: </span>}
-                {line.text || " "}
+                <span className={cn(lineNumbers && "min-w-0 flex-1")}>{line.text || " "}</span>
               </div>
             ))}
             {running ? (
@@ -261,7 +282,7 @@ export function Terminal({
           … {l.hiddenLines(lines.length)}
         </button>
       )}
-      <style href="prompto-terminal" precedence="prompto">{`@keyframes prompto-term-caret{to{visibility:hidden}}@keyframes prompto-term-line{from{opacity:0;transform:translateY(2px)}to{opacity:1;transform:none}}@keyframes prompto-term-pop{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:none}}`}</style>
+      <style href="prompto-terminal" precedence="prompto">{`@keyframes prompto-term-caret{to{visibility:hidden}}@keyframes prompto-term-line{from{opacity:0;transform:translateY(2px)}to{opacity:1;transform:none}}@keyframes prompto-term-pop{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:none}}@keyframes prompto-term-scan{from{left:-33%}to{left:100%}}`}</style>
     </div>
   )
 }

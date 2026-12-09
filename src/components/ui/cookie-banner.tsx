@@ -64,6 +64,8 @@ const CATEGORIE: { id: CookieCategoria; title: string; description: string; icon
   },
 ]
 
+const keyframes = `@keyframes prompto-cookie-view{from{opacity:0;transform:translateX(8px)}to{opacity:1;transform:none}}@keyframes prompto-cookie-back{from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:none}}`
+
 /* ───────────────────────── Componente ───────────────────────── */
 
 export interface CookieBannerProps extends Omit<React.ComponentProps<"div">, "title"> {
@@ -107,6 +109,7 @@ export function CookieBanner({
   const titleId = React.useId()
   const descId = React.useId()
   const prefsTitleRef = React.useRef<HTMLHeadingElement>(null)
+  const navigated = React.useRef(false)
   const isOpen = open ?? internalOpen
 
   // Primo avvio: mostra il banner solo se manca un consenso valido
@@ -127,6 +130,7 @@ export function CookieBanner({
     setVisible(false)
     const t = window.setTimeout(() => {
       setMounted(false)
+      navigated.current = false
       setView("main")
     }, 250)
     return () => window.clearTimeout(t)
@@ -186,9 +190,9 @@ export function CookieBanner({
       }}
       className={cn(
         contained ? "absolute" : "fixed",
-        "z-50",
+        "@container z-50",
         placement,
-        "rounded-2xl bg-popover text-popover-foreground",
+        "overflow-hidden rounded-2xl bg-popover/95 text-popover-foreground backdrop-blur-xl supports-[not(backdrop-filter:blur(0))]:bg-popover",
         "shadow-[0_0_0_1px_var(--border),0_2px_4px_rgb(0_0_0/0.04),0_16px_40px_-12px_rgb(0_0_0/0.2)] dark:shadow-[0_0_0_1px_var(--border),inset_0_1px_0_rgb(255_255_255/0.05),0_16px_40px_-12px_rgb(0_0_0/0.6)]",
         "transition-[opacity,transform] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
         "data-[state=closed]:translate-y-4 data-[state=closed]:opacity-0 motion-reduce:data-[state=closed]:translate-y-0",
@@ -196,20 +200,33 @@ export function CookieBanner({
       )}
       {...props}
     >
+      <style href="prompto-cookie-banner" precedence="prompto">
+        {keyframes}
+      </style>
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-20 -left-16 size-48 rounded-full bg-brand/10 blur-3xl dark:bg-brand/15"
+      />
       <button
         type="button"
         onClick={() => decide("chiuso", { statistiche: false, marketing: false })}
         aria-label="Chiudi: continua senza accettare"
         title="Chiudi: continua senza accettare"
-        className="absolute top-3 right-3 inline-flex size-8 cursor-pointer items-center justify-center rounded-[9px] text-muted-foreground outline-none transition-[background-color,color,transform] duration-150 ease-out hover:bg-accent hover:text-foreground motion-safe:active:scale-[0.97] focus-visible:ring-4 focus-visible:ring-brand/25"
+        className="absolute top-3 right-3 z-10 inline-flex size-8 cursor-pointer items-center justify-center rounded-[9px] text-muted-foreground outline-none transition-[background-color,color,transform] duration-150 ease-out hover:bg-accent hover:text-foreground motion-safe:active:scale-[0.97] focus-visible:ring-4 focus-visible:ring-brand/25"
       >
         <X className="size-4" aria-hidden="true" />
       </button>
 
       {view === "main" ? (
-        <div className={cn("flex gap-4 p-5", compact ? "flex-col" : "flex-col md:flex-row md:items-end md:gap-6")}>
+        <div
+          className={cn(
+            "relative flex gap-4 p-5",
+            compact ? "flex-col" : "flex-col @[52rem]:flex-row @[52rem]:items-end @[52rem]:gap-6",
+            navigated.current && "motion-safe:animate-[prompto-cookie-back_200ms_cubic-bezier(0.2,0.8,0.2,1)]"
+          )}
+        >
           <div className="flex flex-1 gap-3.5 pr-8">
-            <span aria-hidden="true" className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-brand/10 text-brand ring-1 ring-brand/20 ring-inset dark:bg-brand/15">
+            <span aria-hidden="true" className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-[linear-gradient(to_bottom,color-mix(in_oklch,var(--brand)_16%,transparent),color-mix(in_oklch,var(--brand)_6%,transparent))] text-brand shadow-[inset_0_0_0_1px_color-mix(in_oklch,var(--brand)_22%,transparent),inset_0_1px_0_rgb(255_255_255/0.4)] dark:shadow-[inset_0_0_0_1px_color-mix(in_oklch,var(--brand)_30%,transparent)]">
               <Cookie className="size-[18px]" />
             </span>
             <div className="grid gap-1.5">
@@ -227,8 +244,15 @@ export function CookieBanner({
               </p>
             </div>
           </div>
-          <div className={cn("flex flex-wrap items-center gap-2", compact ? "" : "md:flex-nowrap md:shrink-0")}>
-            <Button variant="ghost" className="h-9 w-full sm:w-auto" onClick={() => setView("preferenze")}>
+          <div className={cn("flex flex-wrap items-center gap-2", compact ? "" : "sm:justify-end @[52rem]:flex-nowrap @[52rem]:shrink-0")}>
+            <Button
+              variant="ghost"
+              className="h-9 w-full sm:w-auto"
+              onClick={() => {
+                navigated.current = true
+                setView("preferenze")
+              }}
+            >
               Personalizza
             </Button>
             <Button className={choice} onClick={rejectAll}>Rifiuta</Button>
@@ -236,7 +260,7 @@ export function CookieBanner({
           </div>
         </div>
       ) : (
-        <div className="grid gap-4 p-5 motion-safe:animate-in">
+        <div className="relative grid gap-4 p-5 motion-safe:animate-[prompto-cookie-view_220ms_cubic-bezier(0.2,0.8,0.2,1)]">
           <div className="flex items-center gap-2 pr-8">
             <button
               type="button"
@@ -259,15 +283,22 @@ export function CookieBanner({
               const checked = always ? true : prefs[c.id as "statistiche" | "marketing"]
               const sid = `${titleId}-${c.id}`
               return (
-                <li key={c.id} className="flex items-start gap-3 p-3.5">
-                  <span aria-hidden="true" className="mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-lg bg-background text-muted-foreground shadow-[inset_0_0_0_1px_var(--border),0_1px_2px_rgb(0_0_0/0.04)] dark:bg-input/30">
+                <li
+                  key={c.id}
+                  data-active={checked || undefined}
+                  className="group/cat flex items-start gap-3 p-3.5 transition-colors duration-200 data-active:bg-brand/[0.035] dark:data-active:bg-brand/[0.06]"
+                >
+                  <span
+                    aria-hidden="true"
+                    className="mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-lg bg-background text-muted-foreground shadow-[inset_0_0_0_1px_var(--border),0_1px_2px_rgb(0_0_0/0.04)] transition-colors duration-200 group-data-active/cat:text-brand dark:bg-input/30"
+                  >
                     <c.icon className="size-3.5" />
                   </span>
                   <div className="grid flex-1 gap-1">
                     <label htmlFor={sid} className="flex items-center gap-2 text-sm font-semibold">
                       {c.title}
                       {always && (
-                        <span className="rounded-full bg-success/10 px-2 py-0.5 text-[11px] font-semibold text-success ring-1 ring-success/20 ring-inset">Sempre attivi</span>
+                        <span className="rounded-full bg-success/10 px-2 py-0.5 text-[11px] font-semibold text-[color-mix(in_oklch,var(--success)_85%,var(--foreground))] ring-1 ring-success/20 ring-inset dark:text-success">Sempre attivi</span>
                       )}
                     </label>
                     <p id={`${sid}-desc`} className="text-xs leading-relaxed text-muted-foreground">{c.description}</p>

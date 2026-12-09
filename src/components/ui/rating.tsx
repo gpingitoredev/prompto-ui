@@ -44,6 +44,8 @@ export function Rating({
   const [internal, setInternal] = React.useState(defaultValue)
   const value = valueProp ?? internal
   const [hover, setHover] = React.useState<number | null>(null)
+  // Incrementato a ogni voto: fa "rimbalzare" la stella appena scelta
+  const [pop, setPop] = React.useState(0)
   const interactive = !readOnly && !disabled
   const step = allowHalf ? 0.5 : 1
   const shown = interactive && hover != null ? hover : value
@@ -51,6 +53,7 @@ export function Rating({
   const commit = (v: number) => {
     const next = Math.min(Math.max(Math.round(v / step) * step, 0), max)
     if (valueProp === undefined) setInternal(next)
+    if (next > 0) setPop((p) => p + 1)
     onValueChange?.(next)
   }
 
@@ -97,12 +100,15 @@ export function Rating({
       )}
       {...props}
     >
+      <style href="prompto-rating" precedence="prompto">{`@keyframes prompto-rating-pop{0%{transform:scale(1)}40%{transform:scale(1.3) rotate(-8deg)}100%{transform:scale(1)}}`}</style>
       {Array.from({ length: max }, (_, i) => {
         const fill = Math.min(Math.max(shown - i, 0), 1) // 0, 0.5 o 1
         const active = interactive && hover != null && i < Math.ceil(hover)
+        const previewing = interactive && hover != null
+        const popping = pop > 0 && i === Math.ceil(value) - 1
         return (
           <span
-            key={i}
+            key={popping ? `${i}-${pop}` : i}
             aria-hidden
             onPointerMove={interactive ? (e) => setHover(valueFromPointer(e, i)) : undefined}
             onClick={
@@ -117,7 +123,8 @@ export function Rating({
             className={cn(
               "relative inline-flex shrink-0 transition-transform duration-200 ease-[cubic-bezier(0.3,1.4,0.6,1)] motion-reduce:transition-none",
               interactive && "cursor-pointer motion-safe:hover:scale-115 motion-safe:active:scale-[0.97]",
-              active && "motion-safe:scale-105"
+              active && "motion-safe:scale-105",
+              popping && "motion-safe:animate-[prompto-rating-pop_380ms_cubic-bezier(0.3,1.4,0.6,1)]"
             )}
           >
             <Icon className={cn(sizes[size], "fill-muted text-muted-foreground/25 dark:fill-input/60 dark:text-transparent")} strokeWidth={1.5} />
@@ -125,7 +132,14 @@ export function Rating({
               className="absolute inset-0 overflow-hidden transition-[width] duration-150 ease-out"
               style={{ width: `${fill * 100}%` }}
             >
-              <Icon className={cn(sizes[size], "fill-brand text-brand drop-shadow-[0_2px_6px_color-mix(in_oklch,var(--brand)_35%,transparent)]")} strokeWidth={1.5} />
+              <Icon
+                className={cn(
+                  sizes[size],
+                  "fill-brand text-brand drop-shadow-[0_2px_6px_color-mix(in_oklch,var(--brand)_35%,transparent)] transition-opacity duration-150",
+                  previewing && "opacity-75"
+                )}
+                strokeWidth={1.5}
+              />
             </span>
           </span>
         )

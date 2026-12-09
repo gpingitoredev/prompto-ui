@@ -1,0 +1,31 @@
+{
+  "name": "signature-pad",
+  "title": "Signature Pad",
+  "type": "ui",
+  "category": "Form",
+  "description": "Area per la firma su canvas ad alta densità con tratto morbido sensibile alla velocità e alla pressione, annulla/ripeti, colori dell'inchiostro ed esportazione PNG o SVG.",
+  "spec": [
+    "Componente SignaturePad con ref di tipo SignaturePadHandle: clear(), undo(), redo(), isEmpty(), toDataURL({ type, background, trim }), toSVG({ background }), getStrokes(), setStrokes()",
+    "Tratto levigato con curve quadratiche tra i punti medi; spessore variabile tra minWidth e maxWidth calcolato dalla velocità (pressione simulata) o dalla pressione reale della penna, con eventi coalescenti",
+    "Canvas ad alta densità (devicePixelRatio) che segue il contenitore con ResizeObserver e ridisegna i tratti salvati",
+    "Barra strumenti: selettore del colore dell'inchiostro a pallini (radiogroup), annulla e ripeti, cancella; Ctrl/Cmd+Z e Ctrl/Cmd+Maiusc+Z sull'area a fuoco",
+    "Foglio sempre chiaro anche in dark mode, con texture a puntini, linea di firma tratteggiata con × e testo 'Firma qui' che svanisce al primo tratto",
+    "Alternativa accessibile con allowTyped: modalità 'Digita' che scrive il nome in corsivo ed esporta anch'essa in PNG/SVG",
+    "Annunci aria-live in italiano (tratti, annulla, cancella), istruzioni sr-only, onChange({ isEmpty, strokes, typed }), testi personalizzabili con labels"
+  ],
+  "dependencies": ["lucide-react"],
+  "registryDependencies": [],
+  "new": true,
+  "en": {
+    "description": "High-density canvas signature area with smooth velocity- and pressure-sensitive strokes, undo/redo, ink colors and PNG or SVG export.",
+    "spec": [
+      "SignaturePad component with a SignaturePadHandle ref: clear(), undo(), redo(), isEmpty(), toDataURL({ type, background, trim }), toSVG({ background }), getStrokes(), setStrokes()",
+      "Smoothed stroke with quadratic curves between midpoints; variable width between minWidth and maxWidth computed from velocity (simulated pressure) or real pen pressure, using coalesced events",
+      "High-density canvas (devicePixelRatio) that follows its container with ResizeObserver and redraws the saved strokes",
+      "Toolbar: dot ink color picker (radiogroup), undo and redo, clear; Ctrl/Cmd+Z and Ctrl/Cmd+Shift+Z on the focused area",
+      "Paper surface stays light even in dark mode, with dot texture, dashed signature line with × and a 'Sign here' hint that fades on the first stroke",
+      "Accessible alternative with allowTyped: a 'Type' mode that writes the name in cursive and also exports to PNG/SVG",
+      "Italian aria-live announcements (strokes, undo, clear), sr-only instructions, onChange({ isEmpty, strokes, typed }), texts customizable via labels"
+    ]
+  }
+}

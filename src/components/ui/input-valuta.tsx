@@ -2,6 +2,8 @@ import * as React from "react"
 import { CircleAlert, CircleCheck } from "lucide-react"
 import { cn } from "@/lib/utils"
 
+const fieldKeyframes = `@keyframes prompto-field-in{from{opacity:0;transform:translateY(-2px) scale(.96)}to{opacity:1;transform:none}}`
+
 /* ───────────────────────── Formattazione it-IT ───────────────────────── */
 
 const MAX_INT_DIGITS = 12
@@ -142,19 +144,22 @@ export function InputValuta({
 
   return (
     <div data-slot="input-valuta" className={cn("grid w-full gap-2", className)}>
+      <style href="prompto-field-in" precedence="prompto">
+        {fieldKeyframes}
+      </style>
       <div
         data-status={status}
         className={cn(
-          "relative flex h-10 w-full items-center rounded-[10px] bg-muted/55 shadow-[inset_0_0_0_1px_var(--border)] transition-[background-color,box-shadow] duration-150 hover:bg-muted/80 dark:bg-input/25 dark:shadow-[inset_0_0_0_1px_var(--input)] dark:hover:bg-input/35",
-          "focus-within:bg-background focus-within:shadow-[inset_0_0_0_1px_var(--brand),0_0_0_4px_color-mix(in_oklch,var(--brand)_18%,transparent)] dark:focus-within:bg-input/15 dark:focus-within:shadow-[inset_0_0_0_1px_var(--brand),0_0_0_4px_color-mix(in_oklch,var(--brand)_18%,transparent)]",
+          "group/valuta relative flex h-10 w-full items-center rounded-[10px] bg-muted/55 shadow-[inset_0_0_0_1px_var(--border)] transition-[background-color,box-shadow] duration-150 hover:bg-muted/80 dark:bg-input/25 dark:shadow-[inset_0_0_0_1px_var(--input)] dark:hover:bg-input/35",
+          "focus-within:bg-background focus-within:shadow-[inset_0_0_0_1px_var(--brand),0_0_0_4px_color-mix(in_oklch,var(--brand)_18%,transparent)] dark:focus-within:bg-input/15 dark:focus-within:shadow-[inset_0_0_0_1px_var(--brand),0_0_0_4px_color-mix(in_oklch,var(--brand)_22%,transparent)]",
           "data-[status=valid]:shadow-[inset_0_0_0_1px_color-mix(in_oklch,var(--success)_65%,transparent)] dark:data-[status=valid]:shadow-[inset_0_0_0_1px_color-mix(in_oklch,var(--success)_65%,transparent)] data-[status=valid]:focus-within:shadow-[inset_0_0_0_1px_var(--success),0_0_0_4px_color-mix(in_oklch,var(--success)_16%,transparent)] dark:data-[status=valid]:focus-within:shadow-[inset_0_0_0_1px_var(--success),0_0_0_4px_color-mix(in_oklch,var(--success)_16%,transparent)]",
           "data-[status=error]:shadow-[inset_0_0_0_1px_var(--destructive),0_0_0_4px_color-mix(in_oklch,var(--destructive)_15%,transparent)] dark:data-[status=error]:shadow-[inset_0_0_0_1px_var(--destructive),0_0_0_4px_color-mix(in_oklch,var(--destructive)_15%,transparent)]",
           disabled && "pointer-events-none opacity-50"
         )}
       >
         <span aria-hidden="true" className="flex w-9 shrink-0 items-center justify-center">
-          {status === "valid" && <CircleCheck className="size-4 text-success motion-safe:animate-in" />}
-          {status === "error" && <CircleAlert className="size-4 text-destructive motion-safe:animate-in" />}
+          {status === "valid" && <CircleCheck className="size-4 text-[color-mix(in_oklch,var(--success)_85%,var(--foreground))] dark:text-success motion-safe:animate-[prompto-field-in_180ms_cubic-bezier(0.2,0.8,0.2,1)_both]" />}
+          {status === "error" && <CircleAlert className="size-4 text-destructive motion-safe:animate-[prompto-field-in_180ms_cubic-bezier(0.2,0.8,0.2,1)_both]" />}
         </span>
         <input
           id={inputId}
@@ -184,10 +189,17 @@ export function InputValuta({
             setText(n === null ? "" : formatEuro(n, cents))
             onBlur?.(e)
           }}
-          className="h-full w-full min-w-0 bg-transparent text-right text-base font-semibold tracking-[-0.01em] tabular-nums outline-none placeholder:font-normal placeholder:text-muted-foreground/60 md:text-sm"
+          className="h-full w-full min-w-0 bg-transparent text-right text-base font-semibold tracking-[-0.01em] tabular-nums outline-none placeholder:font-normal placeholder:text-muted-foreground/50 disabled:cursor-not-allowed md:text-[15px]"
           {...props}
         />
-        <span aria-hidden="true" className="mr-1.5 ml-1.5 flex h-6 select-none items-center rounded-full bg-background px-2 text-xs font-semibold text-muted-foreground shadow-[0_0_0_1px_var(--border)] dark:bg-input/40">
+        <span
+          aria-hidden="true"
+          className={cn(
+            "mr-1.5 ml-2 flex h-7 min-w-7 select-none items-center justify-center rounded-[7px] bg-background px-2 text-[13px] font-semibold text-muted-foreground",
+            "shadow-[0_0_0_1px_var(--border),inset_0_-1px_0_rgb(0_0_0/0.03),0_1px_2px_rgb(0_0_0/0.05)] transition-colors duration-150 dark:bg-input/40 dark:shadow-[0_0_0_1px_var(--input),inset_0_1px_0_rgb(255_255_255/0.05)]",
+            "group-focus-within/valuta:text-brand"
+          )}
+        >
           {symbol}
         </span>
       </div>

@@ -1,0 +1,33 @@
+{
+  "name": "region-select",
+  "title": "Region Select",
+  "type": "ui",
+  "category": "Italia",
+  "description": "Selezione a cascata Regione → Provincia con tutte le 20 regioni e le 107 province italiane incluse, ricerca per nome o sigla e valori restituiti come codici ISTAT e sigle ufficiali.",
+  "spec": [
+    "Props: value/defaultValue { region (codice ISTAT) | null, province (sigla) | null }, onValueChange(value, { region, province }), orientation (horizontal | vertical), regionName e provinceName per i campi nascosti dei form, provinceFirst (default true), disabled, required, invalid, labels",
+    "Dati incorporati ITALIAN_REGIONS (codice ISTAT, statuto speciale, province con sigla e città metropolitane) ed helper findRegion e findRegionByProvince esportati",
+    "Ricerca senza accenti (\"forli\" trova Forlì-Cesena) con ordinamento per pertinenza: sigla esatta, inizio del nome, contenuto, regione; parte trovata evidenziata in brand",
+    "Cambiando regione la provincia viene azzerata se non appartiene più alla regione, con annuncio aria-live; scegliendo prima la provincia la regione si compila da sola",
+    "Campi morbidi Prompto con alone brand al focus, sigla selezionata come pillola mono nel campo, pulsante per cancellare, chevron che ruota",
+    "Combobox ARIA completa: role=combobox, listbox, aria-activedescendant, frecce, Home/Fine, Invio, Esc, Tab che conferma l'unico risultato; lo scorrimento avviene solo nella lista",
+    "Piè della lista con numero di risultati annunciato e suggerimento dei tasti; etichette 'Statuto speciale' e 'Città metropolitana'"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "new": true,
+  "en": {
+    "description": "Cascading Region → Province select with all 20 Italian regions and 107 provinces embedded, search by name or code, and values returned as ISTAT codes and official province codes.",
+    "spec": [
+      "Props: value/defaultValue { region (ISTAT code) | null, province (code) | null }, onValueChange(value, { region, province }), orientation (horizontal | vertical), regionName and provinceName for hidden form fields, provinceFirst (default true), disabled, required, invalid, labels",
+      "Embedded ITALIAN_REGIONS data (ISTAT code, special statute, provinces with code and metropolitan cities) plus exported findRegion and findRegionByProvince helpers",
+      "Accent-insensitive search (\"forli\" finds Forlì-Cesena) ranked by relevance: exact code, name prefix, substring, region; matched part highlighted in brand",
+      "Changing region clears the province if it no longer belongs, with an aria-live announcement; picking the province first fills in the region automatically",
+      "Prompto soft fields with brand focus halo, selected code shown as a mono pill in the field, clear button, rotating chevron",
+      "Full ARIA combobox: role=combobox, listbox, aria-activedescendant, arrows, Home/End, Enter, Esc, Tab confirming the single result; scrolling happens only inside the list",
+      "List footer with announced result count and key hints; 'Special statute' and 'Metropolitan city' tags"
+    ]
+  }
+}

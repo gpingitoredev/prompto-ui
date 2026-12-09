@@ -1,0 +1,33 @@
+{
+  "name": "onboarding-tour",
+  "title": "Onboarding Tour",
+  "type": "ui",
+  "category": "Overlay",
+  "description": "Tour guidato del prodotto con ritaglio luminoso sugli elementi, popover con testo del passo, pallini di avanzamento, Avanti/Indietro/Salta, tastiera e ricalcolo automatico su resize e scroll.",
+  "spec": [
+    "Props: steps, open/defaultOpen, onOpenChange, step/defaultStep (controllabile), onStepChange, onComplete, onSkip(step), padding (8), radius (14), allowInteraction, closeOnOverlayClick, showProgress, labels",
+    "TourStep: target (selettore CSS, ref o funzione), title, content, media, side (top | right | bottom | left), padding e radius per passo; senza target il passo è centrato a tutto schermo",
+    "Velo scuro con ritaglio arrotondato, anello brand e impulso morbido, che scivola da un target all'altro (300 ms) e segue scroll, resize e ResizeObserver del target",
+    "Popover con freccia che punta al target, posizionamento sul lato preferito con ribaltamento e contenimento nel viewport; sui telefoni usa sempre sopra o sotto",
+    "Intestazione 'Passo n di N', pallini cliccabili (attivo allungato in brand, completati tenui), pulsante brand Avanti → Ho capito all'ultimo passo, Indietro e Salta",
+    "Tastiera: frecce ← → per navigare, Esc per saltare, focus intrappolato nel popover e restituito all'elemento d'origine alla chiusura; focus e scroll solo dopo un'azione dell'utente",
+    "role=dialog con aria-modal, aria-labelledby e aria-describedby, annuncio aria-live del passo; animazioni disattivate con prefers-reduced-motion"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "new": true,
+  "en": {
+    "description": "Guided product tour with a glowing cut-out spotlight on elements, step popover, progress dots, Next/Back/Skip, keyboard support and automatic recalculation on resize and scroll.",
+    "spec": [
+      "Props: steps, open/defaultOpen, onOpenChange, step/defaultStep (controllable), onStepChange, onComplete, onSkip(step), padding (8), radius (14), allowInteraction, closeOnOverlayClick, showProgress, labels",
+      "TourStep: target (CSS selector, ref or function), title, content, media, side (top | right | bottom | left), per-step padding and radius; without a target the step is centred full-screen",
+      "Dark veil with a rounded cut-out, brand ring and soft pulse that glides from target to target (300 ms) and follows scroll, resize and the target's ResizeObserver",
+      "Popover with an arrow pointing at the target, placed on the preferred side with flipping and viewport containment; on phones it always goes above or below",
+      "'Step n of N' header, clickable dots (active one elongated in brand, completed ones faded), brand Next button that becomes Got it on the last step, Back and Skip",
+      "Keyboard: ← → arrows to navigate, Esc to skip, focus trapped in the popover and returned to the origin element on close; focus and scroll only after a user action",
+      "role=dialog with aria-modal, aria-labelledby and aria-describedby, aria-live step announcement; animations disabled with prefers-reduced-motion"
+    ]
+  }
+}

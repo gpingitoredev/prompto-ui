@@ -1,0 +1,33 @@
+{
+  "name": "context-menu",
+  "title": "Context Menu",
+  "type": "ui",
+  "category": "Overlay",
+  "description": "Menu contestuale che si apre al clic destro esattamente sotto il cursore, con sotto-menu, scorciatoie, voci a scelta e azioni distruttive; funziona anche da tastiera e su touch.",
+  "spec": [
+    "API: ContextMenu (onOpenChange, disabled, labels), ContextMenuTrigger (asChild), ContextMenuContent, ContextMenuItem (onSelect, disabled, inset, textValue, variant=\"destructive\"), ContextMenuCheckboxItem, ContextMenuRadioGroup, ContextMenuRadioItem, ContextMenuLabel, ContextMenuGroup, ContextMenuSeparator, ContextMenuShortcut, ContextMenuSub, ContextMenuSubTrigger, ContextMenuSubContent",
+    "Apertura alla posizione del cursore con ribaltamento a sinistra/in alto se manca spazio e transform-origin sul punto di clic; un nuovo clic destro nell'area lo riposiziona; scroll, resize, clic esterno o perdita di focus della finestra lo chiudono",
+    "Tastiera: Maiusc+F10 o tasto Menu aprono il menu sull'elemento con il focus (prima voce attiva); frecce cicliche, Home/End, typeahead, Invio/Spazio selezionano, Freccia destra apre il sotto-menu, Freccia sinistra o Esc lo chiudono, Tab chiude tutto",
+    "Touch: pressione prolungata (480 ms, con tolleranza di movimento e vibrazione leggera) apre il menu nel punto toccato; niente callout di sistema su iOS",
+    "Sotto-menu in portale posizionati a lato della voce con ribaltamento; apertura al passaggio con ritardo breve e tempo di grazia per raggiungerli in diagonale; chevron che diventa text-brand da aperto",
+    "Voci rounded-lg con evidenziazione bg-accent che segue il mouse; spunte e pallini radio violet animati in scala; variante destructive con tinta destructive/10; scorciatoie in kbd allineate a destra",
+    "ARIA: role menu / menuitem / menuitemcheckbox / menuitemradio con aria-checked, aria-haspopup e aria-expanded sui sotto-menu, istruzioni collegate all'area con aria-describedby (labels.hint, default italiano)"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "new": true,
+  "en": {
+    "description": "Context menu that opens on right click exactly under the cursor, with sub-menus, shortcuts, choice items and destructive actions; also works with the keyboard and on touch.",
+    "spec": [
+      "API: ContextMenu (onOpenChange, disabled, labels), ContextMenuTrigger (asChild), ContextMenuContent, ContextMenuItem (onSelect, disabled, inset, textValue, variant=\"destructive\"), ContextMenuCheckboxItem, ContextMenuRadioGroup, ContextMenuRadioItem, ContextMenuLabel, ContextMenuGroup, ContextMenuSeparator, ContextMenuShortcut, ContextMenuSub, ContextMenuSubTrigger, ContextMenuSubContent",
+      "Opens at the cursor position, flipping left/up when space runs out, with transform-origin on the click point; a new right click inside the area repositions it; scroll, resize, outside click or window blur close it",
+      "Keyboard: Shift+F10 or the Menu key open the menu on the focused element (first item active); cyclic arrows, Home/End, typeahead, Enter/Space select, Right arrow opens the sub-menu, Left arrow or Esc close it, Tab closes everything",
+      "Touch: long press (480 ms, with movement tolerance and a light vibration) opens the menu at the touched point; no system callout on iOS",
+      "Portaled sub-menus placed beside their item with flipping; open on hover after a short delay with a grace period to reach them diagonally; chevron turns text-brand when open",
+      "rounded-lg items with bg-accent highlight following the mouse; violet checks and radio dots with scale animation; destructive variant with destructive/10 tint; right-aligned kbd shortcuts",
+      "ARIA: menu/menuitem/menuitemcheckbox/menuitemradio roles with aria-checked, aria-haspopup and aria-expanded on sub-menus, instructions linked to the area with aria-describedby (labels.hint, Italian default)"
+    ]
+  }
+}

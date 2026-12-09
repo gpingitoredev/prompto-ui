@@ -6,8 +6,8 @@
   "description": "Stato vuoto con icona, titolo, descrizione e azioni.",
   "spec": [
     "Sottocomponenti: Empty, EmptyHeader, EmptyMedia, EmptyTitle, EmptyDescription, EmptyContent",
-    "EmptyMedia con variant default | icon (riquadro size-10 rounded-lg con bordo)",
-    "Contenuto centrato, max-w-sm, text-balance, padding p-6 / md:p-12, bordo tratteggiato opzionale",
+    "EmptyMedia con variant default | icon (riquadro size-12 rounded-xl in rilievo, icona violet) | stack (come icon con due schede inclinate dietro)",
+    "Contenuto centrato, max-w-sm, text-balance, padding p-6 / md:p-12, alone violet tenue in alto, bordo tratteggiato opzionale (className=\"border\")",
     "EmptyTitle è un <h3>; link nella descrizione sottolineati"
   ],
   "dependencies": [],
@@ -17,8 +17,8 @@
     "description": "Empty state with icon, title, description and actions.",
     "spec": [
       "Subcomponents: Empty, EmptyHeader, EmptyMedia, EmptyTitle, EmptyDescription, EmptyContent",
-      "EmptyMedia with variant default | icon (size-10 rounded-lg box with border)",
-      "Centered content, max-w-sm, text-balance, p-6 / md:p-12 padding, optional dashed border",
+      "EmptyMedia with variant default | icon (raised size-12 rounded-xl box, violet icon) | stack (like icon with two tilted cards behind)",
+      "Centered content, max-w-sm, text-balance, p-6 / md:p-12 padding, faint violet halo at the top, optional dashed border (className=\"border\")",
       "EmptyTitle is an <h3>; links in the description are underlined"
     ]
   }

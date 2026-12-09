@@ -208,14 +208,14 @@ export function SelectTrigger({ className, size = "default", children, onKeyDown
         }
       }}
       className={cn(
-        "flex w-fit cursor-pointer items-center justify-between gap-2 whitespace-nowrap border-0 px-3.5 py-2 text-sm font-medium outline-none rounded-[10px] bg-muted/55 shadow-[inset_0_0_0_1px_var(--border)] transition-[background-color,box-shadow] duration-150 hover:bg-muted/80 dark:bg-input/25 dark:shadow-[inset_0_0_0_1px_var(--input)] dark:hover:bg-input/35",
+        "group/select flex w-fit cursor-pointer items-center justify-between gap-2 whitespace-nowrap border-0 px-3.5 py-2 text-sm font-medium outline-none rounded-[10px] bg-muted/55 shadow-[inset_0_0_0_1px_var(--border),inset_0_1px_2px_rgb(0_0_0/0.03)] transition-[background-color,box-shadow] duration-150 ease-out hover:bg-muted/80 dark:bg-input/25 dark:shadow-[inset_0_0_0_1px_var(--input)] dark:hover:bg-input/35",
         "data-[size=default]:h-10 data-[size=sm]:h-8 data-[size=sm]:rounded-[9px] data-[size=sm]:px-3 data-[placeholder]:font-normal data-[placeholder]:text-muted-foreground",
         "focus-visible:bg-background focus-visible:shadow-[inset_0_0_0_1px_var(--brand),0_0_0_4px_color-mix(in_oklch,var(--brand)_18%,transparent)] dark:focus-visible:bg-input/15 dark:focus-visible:shadow-[inset_0_0_0_1px_var(--brand),0_0_0_4px_color-mix(in_oklch,var(--brand)_18%,transparent)]",
         "aria-expanded:bg-background aria-expanded:shadow-[inset_0_0_0_1px_var(--brand),0_0_0_4px_color-mix(in_oklch,var(--brand)_18%,transparent)] dark:aria-expanded:bg-input/15 dark:aria-expanded:shadow-[inset_0_0_0_1px_var(--brand),0_0_0_4px_color-mix(in_oklch,var(--brand)_18%,transparent)]",
-        "aria-invalid:shadow-[inset_0_0_0_1px_var(--destructive),0_0_0_4px_color-mix(in_oklch,var(--destructive)_15%,transparent)] dark:aria-invalid:shadow-[inset_0_0_0_1px_var(--destructive),0_0_0_4px_color-mix(in_oklch,var(--destructive)_15%,transparent)]",
+        "aria-invalid:bg-destructive/[0.03] aria-invalid:shadow-[inset_0_0_0_1px_var(--destructive),0_0_0_4px_color-mix(in_oklch,var(--destructive)_15%,transparent)] dark:aria-invalid:shadow-[inset_0_0_0_1px_var(--destructive),0_0_0_4px_color-mix(in_oklch,var(--destructive)_20%,transparent)]",
         "disabled:cursor-not-allowed disabled:opacity-50",
         "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 [&_svg:not([class*='text-'])]:text-muted-foreground",
-        "*:data-[slot=select-value]:line-clamp-1 *:data-[slot=select-value]:flex *:data-[slot=select-value]:items-center *:data-[slot=select-value]:gap-2",
+        "*:data-[slot=select-value]:line-clamp-1 *:data-[slot=select-value]:flex *:data-[slot=select-value]:items-center *:data-[slot=select-value]:gap-2 *:data-[slot=select-value]:min-w-0 *:data-[slot=select-value]:flex-1 *:data-[slot=select-value]:text-left",
         className
       )}
       {...props}
@@ -223,7 +223,10 @@ export function SelectTrigger({ className, size = "default", children, onKeyDown
       {children}
       <ChevronDownIcon
         aria-hidden="true"
-        className={cn("size-4 opacity-60 transition-transform duration-200 ease-out motion-reduce:transition-none", s.open && "rotate-180 text-brand opacity-100")}
+        className={cn(
+          "size-4 opacity-60 transition-[transform,opacity,color] duration-200 ease-out group-hover/select:opacity-100 motion-reduce:transition-none",
+          s.open && "rotate-180 text-brand opacity-100"
+        )}
       />
     </button>
   )
@@ -401,11 +404,12 @@ export function SelectContent({ className, children, sideOffset = 4, align = "st
       }}
       className={cn(
         "z-50 flex min-w-[8rem] motion-safe:animate-in flex-col overflow-x-hidden overflow-y-auto rounded-xl bg-popover p-1.5 text-popover-foreground shadow-[0_0_0_1px_var(--border),0_2px_4px_rgb(0_0_0/0.04),0_16px_40px_-12px_rgb(0_0_0/0.2)] dark:shadow-[0_0_0_1px_var(--border),inset_0_1px_0_rgb(255_255_255/0.05),0_16px_40px_-12px_rgb(0_0_0/0.6)] outline-none",
-        "data-[side=top]:origin-bottom data-[side=bottom]:origin-top",
+        "scroll-py-1.5 data-[side=top]:origin-bottom data-[side=bottom]:origin-top",
         className
       )}
       {...props}
     >
+      <style href="prompto-select" precedence="prompto">{`@keyframes prompto-select-check{from{opacity:0;transform:scale(.5)}to{opacity:1;transform:none}}`}</style>
       {children}
     </div>,
     document.body
@@ -454,10 +458,12 @@ export interface SelectItemProps extends Omit<React.ComponentProps<"div">, "chil
   disabled?: boolean
   /** Testo usato per la ricerca da tastiera quando i children non sono una stringa */
   textValue?: string
+  /** Riga secondaria in grigio sotto l'etichetta (mostrata solo nella lista) */
+  description?: React.ReactNode
   children?: React.ReactNode
 }
 
-export function SelectItem({ value, disabled = false, textValue, className, children, onClick, onPointerMove, ...props }: SelectItemProps) {
+export function SelectItem({ value, disabled = false, textValue, description, className, children, onClick, onPointerMove, ...props }: SelectItemProps) {
   const s = useSelect()
   const selected = s.value === value
   const highlighted = s.highlighted === value
@@ -493,8 +499,9 @@ export function SelectItem({ value, disabled = false, textValue, className, chil
         s.triggerRef.current?.focus()
       }}
       className={cn(
-        "relative flex w-full cursor-pointer select-none items-center gap-2 rounded-lg py-2 pr-8 pl-2.5 text-sm outline-hidden transition-colors duration-150",
+        "relative flex w-full cursor-pointer select-none items-center gap-2.5 rounded-lg py-2 pr-9 pl-2.5 text-sm outline-hidden transition-colors duration-150",
         "data-[highlighted]:bg-accent data-[highlighted]:text-accent-foreground aria-selected:font-semibold",
+        "data-[state=checked]:[&_svg:not([class*='text-'])]:text-brand",
         "data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
         "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 [&_svg:not([class*='text-'])]:text-muted-foreground",
         "*:[span]:last:flex *:[span]:last:items-center *:[span]:last:gap-2",
@@ -502,10 +509,23 @@ export function SelectItem({ value, disabled = false, textValue, className, chil
       )}
       {...props}
     >
-      <span className="absolute right-2.5 flex size-3.5 items-center justify-center">
-        {selected && <CheckIcon className="size-4 text-brand motion-safe:animate-in" strokeWidth={2.5} aria-hidden="true" />}
+      <span className="absolute right-2.5 flex size-4 items-center justify-center">
+        {selected && (
+          <CheckIcon
+            className="size-4 text-brand motion-safe:animate-[prompto-select-check_200ms_cubic-bezier(0.3,1.4,0.6,1)]"
+            strokeWidth={2.5}
+            aria-hidden="true"
+          />
+        )}
       </span>
-      <span>{children}</span>
+      {description ? (
+        <span className="flex min-w-0 flex-1 flex-col items-stretch! gap-0.5!">
+          <span className="flex items-center gap-2">{children}</span>
+          <span className="truncate text-xs font-normal text-muted-foreground">{description}</span>
+        </span>
+      ) : (
+        <span>{children}</span>
+      )}
     </div>
   )
 }

@@ -3,7 +3,7 @@ import { createPortal } from "react-dom"
 import { Bell, BellOff, Check, CheckCheck } from "lucide-react"
 import { cn } from "@/lib/utils"
 
-const keyframes = `@keyframes prompto-bell-ring{0%,100%{transform:rotate(0)}15%{transform:rotate(14deg)}30%{transform:rotate(-12deg)}45%{transform:rotate(8deg)}60%{transform:rotate(-5deg)}75%{transform:rotate(2deg)}}`
+const keyframes = `@keyframes prompto-bell-ring{0%,100%{transform:rotate(0)}15%{transform:rotate(14deg)}30%{transform:rotate(-12deg)}45%{transform:rotate(8deg)}60%{transform:rotate(-5deg)}75%{transform:rotate(2deg)}}@keyframes prompto-bell-ping{0%{box-shadow:0 0 0 0 color-mix(in oklch,var(--brand) 45%,transparent)}100%{box-shadow:0 0 0 8px transparent}}@keyframes prompto-notification-in{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}`
 
 /* ───────────────── Tempo relativo ───────────────── */
 
@@ -184,7 +184,7 @@ export function NotificationCenter({
 
   return (
     <>
-      <style href="prompto-notification-center" precedence="default">
+      <style href="prompto-notification-center" precedence="prompto">
         {keyframes}
       </style>
       <button
@@ -212,12 +212,19 @@ export function NotificationCenter({
         {unread > 0 && (
           <span
             aria-hidden
-            className="absolute -top-1.5 -right-1.5 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-brand px-1 text-[10px] font-bold text-brand-foreground tabular-nums ring-2 ring-background shadow-[0_2px_6px_-1px_var(--brand)] motion-safe:animate-in"
+            className={cn(
+              "absolute -top-1.5 -right-1.5 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-brand bg-[linear-gradient(to_bottom,rgb(255_255_255/0.2),transparent)] px-1 text-[10px] font-bold text-brand-foreground tabular-nums ring-2 ring-background shadow-[0_2px_6px_-1px_var(--brand)] motion-safe:animate-in",
+              ringing && "motion-safe:animate-[prompto-bell-ping_900ms_ease-out_2]"
+            )}
           >
             {unread > 99 ? "99+" : unread}
           </span>
         )}
       </button>
+
+      <span className="sr-only" aria-live="polite" aria-atomic="true">
+        {unread > 0 ? `${unread} notifiche non lette` : ""}
+      </span>
 
       {open &&
         createPortal(
@@ -236,7 +243,7 @@ export function NotificationCenter({
             )}
           >
             <div className="flex items-center justify-between gap-3 px-4 pt-4 pb-3">
-              <h2 className="font-display font-semibold tracking-[-0.02em]">{title}</h2>
+              <h2 className="font-display text-[17px] leading-tight font-semibold tracking-[-0.02em]">{title}</h2>
               {onMarkAllRead && (
                 <button
                   type="button"
@@ -270,8 +277,8 @@ export function NotificationCenter({
                   }}
                   className={cn(
                     "relative -mb-px flex items-center gap-1.5 rounded-t-md pb-2.5 text-sm font-semibold text-muted-foreground outline-none transition-colors duration-150 hover:text-foreground focus-visible:ring-4 focus-visible:ring-brand/25",
-                    "after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:rounded-full after:bg-brand after:opacity-0 after:transition-opacity after:duration-150",
-                    "aria-selected:text-foreground aria-selected:after:opacity-100"
+                    "after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:scale-x-50 after:rounded-full after:bg-brand after:opacity-0 after:transition-[opacity,transform] after:duration-200 after:ease-out",
+                    "aria-selected:text-foreground aria-selected:after:scale-x-100 aria-selected:after:opacity-100 aria-selected:after:shadow-[0_0_10px_var(--brand)]"
                   )}
                 >
                   {t.label}
@@ -295,7 +302,7 @@ export function NotificationCenter({
             >
               {list.length === 0 ? (
                 <div className="flex flex-col items-center gap-3 px-6 py-12 text-center motion-safe:animate-fade">
-                  <div className="flex size-11 items-center justify-center rounded-xl bg-brand/10 text-brand ring-1 ring-brand/20 ring-inset dark:bg-brand/15">
+                  <div className="flex size-12 items-center justify-center rounded-2xl bg-brand/10 text-brand ring-1 ring-brand/20 ring-inset shadow-[0_0_0_6px_color-mix(in_oklch,var(--brand)_6%,transparent),0_10px_24px_-10px_var(--brand)] dark:bg-brand/15">
                     <BellOff className="size-5" />
                   </div>
                   <div className="grid gap-1">
@@ -306,9 +313,9 @@ export function NotificationCenter({
                   </div>
                 </div>
               ) : (
-                <ul className="divide-y">
+                <ul className="divide-y divide-border/60">
                   {list.map((n) => (
-                    <li key={n.id} className="group/item relative">
+                    <li key={n.id} className="group/item relative motion-safe:animate-[prompto-notification-in_240ms_cubic-bezier(0.2,0.8,0.2,1)]">
                       <div
                         role={onItemClick ? "button" : undefined}
                         tabIndex={onItemClick ? 0 : undefined}
@@ -324,13 +331,21 @@ export function NotificationCenter({
                           }
                         }}
                         className={cn(
-                          "flex gap-3 px-4 py-3.5 pr-12 outline-none transition-colors focus-visible:bg-accent/70",
+                          "flex gap-3 px-4 py-3.5 pr-12 outline-none transition-colors duration-150 focus-visible:bg-accent/70 focus-visible:shadow-[inset_0_0_0_2px_color-mix(in_oklch,var(--brand)_35%,transparent)]",
                           onItemClick && "cursor-pointer hover:bg-accent/50",
-                          !n.read && "bg-brand/[0.03] dark:bg-brand/[0.06]"
+                          !n.read && "bg-brand/[0.035] dark:bg-brand/[0.07]"
                         )}
                       >
                         <span className="relative shrink-0" aria-hidden>
-                          <span className="flex size-9 items-center justify-center overflow-hidden rounded-full bg-muted text-xs font-semibold text-muted-foreground ring-1 ring-border ring-inset [&_svg]:size-4">
+                          <span
+                            className={cn(
+                              "flex size-9 items-center justify-center overflow-hidden text-xs font-semibold [&_svg]:size-4",
+                              n.icon && !n.avatar
+                                ? "rounded-[10px] bg-card text-foreground/75 shadow-[0_0_0_1px_var(--border),0_1px_2px_rgb(0_0_0/0.05)] dark:bg-input/40"
+                                : "rounded-full bg-[linear-gradient(to_bottom,var(--muted),color-mix(in_oklch,var(--muted)_60%,var(--background)))] text-foreground/70 ring-1 ring-border ring-inset",
+                              !n.read && n.icon && !n.avatar && "text-brand"
+                            )}
+                          >
                             {n.avatar ? (
                               <img src={n.avatar} alt="" className="size-full object-cover" />
                             ) : n.icon ? (
@@ -341,12 +356,12 @@ export function NotificationCenter({
                           </span>
                         </span>
                         <span className="grid min-w-0 flex-1 gap-0.5">
-                          <span className={cn("text-sm leading-snug", n.read ? "text-muted-foreground" : "text-foreground")}>
+                          <span className={cn("text-sm leading-snug", n.read ? "text-muted-foreground" : "font-medium text-foreground")}>
                             {!n.read && <span className="sr-only">Non letta: </span>}
                             {n.title}
                           </span>
                           {n.description && <span className="line-clamp-2 text-xs leading-relaxed text-muted-foreground">{n.description}</span>}
-                          <time dateTime={new Date(n.time).toISOString()} className="mt-0.5 text-xs text-muted-foreground/80">
+                          <time dateTime={new Date(n.time).toISOString()} className={cn("mt-0.5 text-xs font-medium", n.read ? "text-muted-foreground/70" : "text-brand")}>
                             {formatRelativeTime(n.time, now)}
                           </time>
                           {n.action && (

@@ -1,0 +1,36 @@
+{
+  "name": "button-group",
+  "title": "Button Group",
+  "type": "ui",
+  "category": "Azioni",
+  "description": "Pulsanti uniti con bordi condivisi, split button con menu, segmenti di testo, separatori luminosi e orientamento orizzontale o verticale.",
+  "spec": [
+    "API: ButtonGroup, ButtonGroupButton, ButtonGroupText, ButtonGroupSeparator, SplitButton; ButtonGroup con role=\"group\", props orientation (horizontal | vertical), variant e size ereditati dagli elementi",
+    "Bordi condivisi: angoli interni azzerati, bordi adiacenti sovrapposti di 1px, l'elemento in hover o a fuoco sale in primo piano così l'alone brand resta intero",
+    "ButtonGroupButton con prop active: diventa un toggle con aria-pressed e luce brand (bg-brand/10, anello brand)",
+    "ButtonGroupText: segmento incassato per etichette, contatori e unità (es. 'Pagina 3 di 12')",
+    "ButtonGroupSeparator: tra pulsanti pieni (default, brand, destructive) disegna un filo di luce sulla stessa superficie, così il gruppo resta un blocco unico",
+    "SplitButton: azione principale + freccia con DropdownMenu (prop menu), freccia che ruota all'apertura, aria-label da labels.moreOptions",
+    "Dimensioni sm, default, lg; pressione tattile attenuata e transizioni disattivate con prefers-reduced-motion"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "button",
+    "dropdown-menu"
+  ],
+  "new": true,
+  "en": {
+    "description": "Joined buttons with shared borders, split button with menu, text segments, glowing separators and horizontal or vertical orientation.",
+    "spec": [
+      "API: ButtonGroup, ButtonGroupButton, ButtonGroupText, ButtonGroupSeparator, SplitButton; ButtonGroup with role=\"group\", orientation (horizontal | vertical), variant and size props inherited by its items",
+      "Shared borders: inner corners removed, adjacent borders overlapped by 1px, the hovered or focused item is raised so the brand halo stays whole",
+      "ButtonGroupButton with active prop: becomes a toggle with aria-pressed and brand light (bg-brand/10, brand ring)",
+      "ButtonGroupText: recessed segment for labels, counters and units (e.g. 'Page 3 of 12')",
+      "ButtonGroupSeparator: between solid buttons (default, brand, destructive) it draws a thin line of light on the same surface, so the group reads as one block",
+      "SplitButton: main action + chevron with a DropdownMenu (menu prop), chevron rotating when open, aria-label from labels.moreOptions",
+      "Sizes sm, default, lg; softened tactile press and transitions disabled with prefers-reduced-motion"
+    ]
+  }
+}

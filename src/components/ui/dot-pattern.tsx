@@ -55,16 +55,21 @@ export function DotPattern({
           </pattern>
         </defs>
         <rect width="100%" height="100%" fill={`url(#${id})`} />
-        {glow?.map(([cx, cy], i) => (
-          <circle
-            key={`${cx}-${cy}`}
-            cx={x + cx * width + width / 2}
-            cy={y + cy * height + height / 2}
-            r={radius * 1.8}
-            className="fill-brand opacity-60 motion-safe:animate-[prompto-dot-glow_3.2s_ease-in-out_infinite]"
-            style={{ animationDelay: `${(i * 0.73) % 3.2}s`, filter: "drop-shadow(0 0 3px var(--brand))" }}
-          />
-        ))}
+        {glow?.map(([cx, cy], i) => {
+          const px = x + cx * width + width / 2
+          const py = y + cy * height + height / 2
+          return (
+            <g
+              key={`${cx}-${cy}`}
+              className="opacity-60 motion-safe:animate-[prompto-dot-glow_3.2s_ease-in-out_infinite]"
+              style={{ animationDelay: `${(i * 0.73) % 3.2}s` }}
+            >
+              {/* alone morbido + punto acceso: il violet è luce, non riempimento */}
+              <circle cx={px} cy={py} r={radius * 5} className="fill-brand/15" />
+              <circle cx={px} cy={py} r={radius * 1.8} className="fill-brand" style={{ filter: "drop-shadow(0 0 3px var(--brand))" }} />
+            </g>
+          )
+        })}
       </svg>
     </>
   )

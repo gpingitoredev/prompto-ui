@@ -88,7 +88,7 @@ export function StreamingCursor({ className, ...props }: React.ComponentProps<"s
         aria-hidden
         data-slot="streaming-cursor"
         className={cn(
-          "ml-0.5 inline-block h-[1.1em] w-[2px] translate-y-[0.18em] rounded-full bg-brand shadow-[0_0_8px_var(--brand)] motion-safe:animate-[prompto-blink_1s_steps(2,start)_infinite]",
+          "ml-0.5 inline-block h-[1.1em] w-[2px] translate-y-[0.18em] rounded-full bg-brand shadow-[0_0_10px_var(--brand),0_0_2px_var(--brand)] motion-safe:animate-[prompto-blink_1s_steps(2,start)_infinite]",
           className
         )}
         {...props}
@@ -97,6 +97,8 @@ export function StreamingCursor({ className, ...props }: React.ComponentProps<"s
     </>
   )
 }
+
+const TAIL = 14
 
 export interface StreamingTextProps extends Omit<React.ComponentProps<"span">, "children"> {
   /** Testo completo, oppure testo che cresce mentre arriva lo stream */
@@ -114,6 +116,8 @@ export interface StreamingTextProps extends Omit<React.ComponentProps<"span">, "
   cursor?: boolean
   paused?: boolean
   onComplete?: () => void
+  /** Sfuma in violet gli ultimi caratteri appena arrivati, come inchiostro fresco (default true) */
+  tail?: boolean
 }
 
 export function StreamingText({
@@ -126,6 +130,7 @@ export function StreamingText({
   cursor = true,
   paused,
   onComplete,
+  tail = true,
   className,
   ...props
 }: StreamingTextProps) {
@@ -145,7 +150,16 @@ export function StreamingText({
 
   return (
     <span data-slot="streaming-text" aria-busy={!done} className={cn("whitespace-pre-wrap", className)} {...props}>
-      {shown.text}
+      {tail && !done && !paused && shown.text.length > 0 ? (
+        <>
+          {shown.text.slice(0, -TAIL)}
+          <span className="bg-[linear-gradient(90deg,currentColor_0%,color-mix(in_oklch,var(--brand)_85%,currentColor)_100%)] bg-clip-text [-webkit-text-fill-color:transparent] [box-decoration-break:clone] motion-reduce:bg-none motion-reduce:[-webkit-text-fill-color:currentColor]">
+            {shown.text.slice(-TAIL)}
+          </span>
+        </>
+      ) : (
+        shown.text
+      )}
       {showCursor && <StreamingCursor />}
     </span>
   )

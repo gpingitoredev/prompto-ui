@@ -15,7 +15,7 @@
     "FileItem: icona per tipo (immagine, video, audio, PDF, archivio, codice, foglio di calcolo), miniatura per le immagini con URL.createObjectURL e revoca alla rimozione",
     "FileItem: props file, status (idle | uploading | done | error), progress 0–100, error, preview, onRemove, onRetry; barra role=\"progressbar\" brand durante l'upload, percentuale in font mono",
     "Pulsanti icona 28px per riprova e rimuovi con aria-label descrittive; bordo destructive in stato errore",
-    "Bordo tratteggiato rounded-xl, dark mode con dark:bg-input/10, animazioni ridotte con motion-safe"
+    "Bordo tratteggiato in SVG rounded-2xl (anima il tratteggio e accende un alone violet durante il trascinamento), dark mode con dark:bg-input/10, animazioni ridotte con motion-safe"
   ],
   "dependencies": [
     "lucide-react"
@@ -35,7 +35,7 @@
       "FileItem: icon by type (image, video, audio, PDF, archive, code, spreadsheet), thumbnail for images with URL.createObjectURL and revocation on removal",
       "FileItem: props file, status (idle | uploading | done | error), progress 0–100, error, preview, onRemove, onRetry; brand role=\"progressbar\" bar during upload, percentage in mono font",
       "28px icon buttons for retry and remove with descriptive aria-labels; destructive border in error state",
-      "Dashed rounded-xl border, dark mode with dark:bg-input/10, reduced animations with motion-safe"
+      "SVG dashed rounded-2xl border (marching dashes and a violet glow while dragging), dark mode with dark:bg-input/10, reduced animations with motion-safe"
     ]
   }
 }

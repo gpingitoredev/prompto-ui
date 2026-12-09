@@ -1,0 +1,33 @@
+{
+  "name": "confetti",
+  "title": "Confetti",
+  "type": "ui",
+  "category": "Effetti",
+  "description": "Esplosione di coriandoli su canvas con tavolozza centrata sul violet, da lanciare con un hook, una funzione o un pulsante, con origine da qualsiasi elemento. Disattivata con riduci movimento.",
+  "spec": [
+    "Funzione confetti(options) che restituisce una Promise risolta a fine animazione; confettiCannons() per due cannoni dai lati; clearConfetti() per interrompere",
+    "Opzioni: element (origine al centro dell'elemento), origin { x, y } in frazioni del viewport, particleCount, angle, spread, startVelocity, decay, gravity, drift, ticks, scalar, colors, shapes (square | circle | strip), force, zIndex",
+    "Hook useConfetti(defaults) con fire, cannons, clear e reducedMotion reattivo; pulizia della tela allo smontaggio",
+    "ConfettiButton: Button brand che esplode da sé stesso al clic, effect burst o cannons, accetta tutte le props di Button",
+    "Un'unica tela fixed a tutto schermo, aria-hidden e pointer-events none, creata al primo lancio e rimossa quando l'ultimo pezzo sparisce; nitida su schermi retina (DPR fino a 2)",
+    "Fisica con velocità, attrito, gravità, oscillazione e rotazione 3D dei pezzi, normalizzata a 60 fps per lo stesso risultato a 120 Hz; dissolvenza nell'ultimo 30% della vita",
+    "Con prefers-reduced-motion non viene disegnato nulla (salvo force: true)"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "button"
+  ],
+  "new": true,
+  "en": {
+    "description": "Canvas confetti burst with a violet-centred palette, fired from a hook, a function or a button, originating from any element. Disabled with reduced motion.",
+    "spec": [
+      "confetti(options) function returning a Promise resolved when the animation ends; confettiCannons() for two side cannons; clearConfetti() to stop",
+      "Options: element (origin at the element's centre), origin { x, y } as viewport fractions, particleCount, angle, spread, startVelocity, decay, gravity, drift, ticks, scalar, colors, shapes (square | circle | strip), force, zIndex",
+      "useConfetti(defaults) hook with fire, cannons, clear and a reactive reducedMotion flag; canvas cleaned up on unmount",
+      "ConfettiButton: brand Button that bursts from itself on click, burst or cannons effect, accepts every Button prop",
+      "A single full-screen fixed canvas, aria-hidden and pointer-events none, created on the first shot and removed when the last piece disappears; crisp on retina screens (DPR up to 2)",
+      "Physics with velocity, drag, gravity, wobble and 3D piece rotation, normalised to 60 fps for the same result at 120 Hz; fade-out during the last 30% of life",
+      "With prefers-reduced-motion nothing is drawn (unless force: true)"
+    ]
+  }
+}

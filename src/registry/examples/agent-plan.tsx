@@ -65,12 +65,36 @@ export default function AgentPlanDemo() {
   })
 
   return (
-    <div className="flex w-full max-w-lg flex-col gap-3">
-      <AgentPlan title="Correzione del bug sul carrello" steps={script.map(toStep)} />
-      <Button variant="outline" size="sm" className="w-fit" onClick={() => setRound((r) => r + 1)}>
-        <RotateCcw />
-        Riavvia il piano
-      </Button>
+    <div className="grid w-full max-w-4xl grid-cols-1 items-start gap-4 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
+      <div className="flex min-w-0 flex-col gap-3">
+        <AgentPlan title="Correzione del bug sul carrello" steps={script.map(toStep)} />
+        <Button variant="outline" size="sm" className="w-fit" onClick={() => setRound((r) => r + 1)}>
+          <RotateCcw />
+          Riavvia il piano
+        </Button>
+      </div>
+      <div className="flex min-w-0 flex-col gap-4">
+        <AgentPlan title="Traduzione delle schede prodotto" defaultOpen={false} steps={completed} />
+        <AgentPlan title="Migrazione del database" steps={failed} />
+      </div>
     </div>
   )
 }
+
+const completed: PlanStep[] = [
+  { id: "c1", title: "Esporto 48 schede dal CMS", status: "done", duration: 2300 },
+  { id: "c2", title: "Traduco in inglese e tedesco", status: "done", duration: 14800 },
+  { id: "c3", title: "Verifico la terminologia del glossario", status: "done", duration: 3100 },
+]
+
+const failed: PlanStep[] = [
+  { id: "f1", title: "Backup della tabella ordini", status: "done", duration: 4200, description: "1,2 GB salvati su storage" },
+  {
+    id: "f2",
+    title: "Applico la migrazione 0042",
+    status: "error",
+    duration: 860,
+    error: "Vincolo violato: la colonna customer_id contiene 3 valori nulli.",
+  },
+  { id: "f3", title: "Ricostruisco gli indici", status: "pending" },
+]
