@@ -1,0 +1,31 @@
+{
+  "name": "toggle",
+  "title": "Toggle",
+  "type": "ui",
+  "category": "Azioni",
+  "description": "Bottone a due stati (attivo/non attivo), ad esempio per la formattazione del testo.",
+  "spec": [
+    "Estende gli attributi di <button>; props: pressed, defaultPressed, onPressedChange(boolean)",
+    "aria-pressed e data-state on | off",
+    "Prop `variant`: default (trasparente) | outline (border-input, shadow-xs, dark:bg-input/30)",
+    "Prop `size`: sm (h-8) | default (h-9) | lg (h-10), larghezza minima pari all'altezza",
+    "Hover bg-muted text-muted-foreground; stato attivo bg-accent text-accent-foreground",
+    "Funzione `toggleVariants()` esportata per riutilizzare gli stili (usata da ToggleGroup)",
+    "Icone SVG dimensionate a size-4, focus ring 3px, disabled al 50%"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "new": true,
+  "en": {
+    "description": "Two-state button (on/off), for example for text formatting.",
+    "spec": [
+      "Extends <button> attributes; props: pressed, defaultPressed, onPressedChange(boolean)",
+      "aria-pressed and data-state on | off",
+      "Prop `variant`: default (transparent) | outline (border-input, shadow-xs, dark:bg-input/30)",
+      "Prop `size`: sm (h-8) | default (h-9) | lg (h-10), minimum width equal to the height",
+      "Hover bg-muted text-muted-foreground; active state bg-accent text-accent-foreground",
+      "`toggleVariants()` function exported to reuse the styles (used by ToggleGroup)",
+      "SVG icons sized to size-4, 3px focus ring, disabled at 50%"
+    ]
+  }
+}
