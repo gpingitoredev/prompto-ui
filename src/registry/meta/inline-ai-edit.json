@@ -1,0 +1,36 @@
+{
+  "name": "inline-ai-edit",
+  "title": "Inline AI Edit",
+  "type": "ui",
+  "category": "AI",
+  "group": "Input",
+  "description": "Toolbar fluttuante sopra il testo selezionato: Migliora, Accorcia, Allunga, Correggi, Traduci e Tono, con anteprima in streaming e Accetta / Rifiuta / Riprova.",
+  "spec": [
+    "InlineAiEdit: textarea controllata o non controllata (value/defaultValue/onValueChange) + onRewrite({ action, text, language, tone, context, signal })",
+    "onRewrite può restituire una stringa, una Promise (streaming simulato parola per parola) o un AsyncIterable per lo streaming reale; signal annulla le richieste superate",
+    "La selezione resta evidenziata in violet anche quando il focus passa alla barra (livello specchio sotto la textarea, scroll sincronizzato)",
+    "Barra role=toolbar sopra la selezione (si ribalta sotto se manca spazio), frecce/Home/End, ⌘J / Ctrl+J per entrarci, Esc per uscire",
+    "Traduci e Tono aprono un sottomenu (role=menu) con lingue e toni configurabili via labels",
+    "Pannello di anteprima con cursore lampeggiante durante lo streaming, aria-busy e aria-live, focus su Accetta quando pronto",
+    "Accetta (Invio) sostituisce il testo e lo fa lampeggiare; Rifiuta (Esc) ripristina la selezione; Riprova rilancia la stessa azione",
+    "Animazioni disattivate con prefers-reduced-motion; prop `labels` per tradurre tutti i testi (default in italiano)"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "new": true,
+  "en": {
+    "description": "Floating toolbar above selected text: Improve, Shorten, Lengthen, Fix, Translate and Tone, with a streaming preview and Accept / Reject / Retry.",
+    "spec": [
+      "InlineAiEdit: controlled or uncontrolled textarea (value/defaultValue/onValueChange) + onRewrite({ action, text, language, tone, context, signal })",
+      "onRewrite can return a string, a Promise (simulated word-by-word streaming) or an AsyncIterable for real streaming; signal cancels stale requests",
+      "The selection stays highlighted in violet even when focus moves to the toolbar (mirror layer under the textarea, synced scrolling)",
+      "role=toolbar above the selection (flips below when there is no room), arrows/Home/End, ⌘J / Ctrl+J to enter it, Esc to leave",
+      "Translate and Tone open a submenu (role=menu) with languages and tones configurable through labels",
+      "Preview panel with a blinking caret while streaming, aria-busy and aria-live, focus on Accept when ready",
+      "Accept (Enter) replaces the text and flashes it; Reject (Esc) restores the selection; Retry runs the same action again",
+      "Animations disabled with prefers-reduced-motion; `labels` prop to translate every text (Italian by default)"
+    ]
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "name": "prompt-library",
+  "title": "Prompt Library",
+  "type": "ui",
+  "category": "AI",
+  "group": "Input",
+  "description": "Galleria di template di prompt con categorie, ricerca, variabili {{nome}} evidenziate e un piccolo form con anteprima dal vivo prima dell'invio.",
+  "spec": [
+    "PromptLibrary: templates ({ id, title, description, category, icon, prompt, variables }), categories opzionali, onUse(prompt, template, values)",
+    "Schede categoria come pillole (role=tablist, frecce/Home/End) con conteggio, più ricerca senza accenti",
+    "Card con icona, titolo, categoria, anteprima su tre righe con le variabili evidenziate in violet e numero di variabili",
+    "Click su una card: form con un campo per variabile (testo, multilinea o scelte rapide a pillola) e anteprima live che sostituisce i valori compilati",
+    "Usa prompt abilitato solo quando tutte le variabili sono compilate; Invio invia, Esc torna alla galleria con il focus sulla card d'origine",
+    "Utilità esportate: parsePromptVariables e fillPrompt",
+    "Prop `labels` per tradurre tutti i testi (default in italiano)"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "new": true,
+  "en": {
+    "description": "Gallery of prompt templates with categories, search, highlighted {{name}} variables and a small form with live preview before sending.",
+    "spec": [
+      "PromptLibrary: templates ({ id, title, description, category, icon, prompt, variables }), optional categories, onUse(prompt, template, values)",
+      "Category tabs as pills (role=tablist, arrows/Home/End) with counts, plus accent-insensitive search",
+      "Cards with icon, title, category, three-line preview with variables highlighted in violet and variable count",
+      "Clicking a card opens a form with one field per variable (text, multiline or quick-choice pills) and a live preview that fills in the values",
+      "Use prompt is enabled only when every variable is filled; Enter submits, Esc goes back to the gallery focusing the original card",
+      "Exported utilities: parsePromptVariables and fillPrompt",
+      "`labels` prop to translate every text (Italian by default)"
+    ]
+  }
+}
