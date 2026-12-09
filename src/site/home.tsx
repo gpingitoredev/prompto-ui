@@ -8,16 +8,16 @@ import { SITE } from "./config"
 import { GithubIcon, Mark, useCopy } from "./shared"
 import { useT } from "./i18n"
 import { HeroStage } from "./hero-showcase"
-import { HeroFilm } from "./hero-film"
+import { Intro, useIntroActive } from "./intro"
 
 const INSTALL = `npx shadcn@latest add ${SITE.registryUrl}/button.json`
 
 export function Home() {
   return (
     <div className="flex flex-col">
+      <Intro />
       <Hero />
       <Stack />
-      <RealComponents />
       <ThreeWays />
       <Showcase />
       <PromptSection />
@@ -29,12 +29,22 @@ export function Home() {
 /* ─────────────── Hero: bianca in tema chiaro, notte viola in tema scuro ─────────────── */
 function Hero() {
   const t = useT().home
+  const introActive = useIntroActive()
+  // Entrata a cascata quando l'intro si apre (o subito, se l'intro non c'è).
+  const enter = (i: number): React.CSSProperties => ({
+    opacity: introActive ? 0 : 1,
+    transform: introActive ? "translateY(28px)" : "none",
+    filter: introActive ? "blur(8px)" : "none",
+    transition: "opacity 900ms cubic-bezier(.16,1,.3,1), transform 900ms cubic-bezier(.16,1,.3,1), filter 900ms cubic-bezier(.16,1,.3,1)",
+    transitionDelay: `${120 + i * 90}ms`,
+  })
   return (
     <section className="prompto-hero relative isolate overflow-hidden border-b">
       <div className="prompto-grid pointer-events-none absolute inset-0 -z-10" />
       <div className="relative mx-auto flex max-w-4xl flex-col items-center px-4 pt-20 text-center md:pt-24">
         <a
           href={href("docs", "esplora")}
+          style={enter(0)}
           className="group mb-8 inline-flex items-center gap-2 rounded-full border bg-background/60 py-1 pr-3 pl-1 text-sm text-foreground/80 shadow-xs backdrop-blur transition-colors hover:bg-background dark:border-white/10 dark:bg-white/5 dark:shadow-none dark:hover:bg-white/10"
         >
           <span className="rounded-full bg-brand px-2 py-0.5 text-xs font-medium text-brand-foreground">{t.badgeNew}</span>
@@ -42,7 +52,7 @@ function Hero() {
           <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" />
         </a>
 
-        <h1 className="font-display text-[44px] leading-[1.02] font-medium tracking-[-0.035em] text-balance md:text-7xl lg:text-[84px]">
+        <h1 style={enter(1)} className="font-display text-[44px] leading-[1.02] font-medium tracking-[-0.035em] text-balance md:text-7xl lg:text-[84px]">
           <span className="text-silver">{t.h1a}</span>
           <br />
           <span className="text-silver">{t.h1b}</span>
@@ -50,9 +60,9 @@ function Hero() {
           <span className="text-silver">.</span>
         </h1>
 
-        <p className="mt-6 max-w-2xl text-base text-balance text-muted-foreground md:text-lg">{t.sub}</p>
+        <p style={enter(2)} className="mt-6 max-w-2xl text-base text-balance text-muted-foreground md:text-lg">{t.sub}</p>
 
-        <div className="mt-9 flex flex-col items-center gap-3 sm:flex-row">
+        <div style={enter(3)} className="mt-9 flex flex-col items-center gap-3 sm:flex-row">
           <a href={href("docs", "esplora")}>
             <Button size="lg" className="h-11 rounded-full bg-brand px-6 text-brand-foreground shadow-[0_8px_30px_-6px] shadow-brand/60 hover:bg-brand/90">
               {t.ctaPrimary} <ArrowRight />
@@ -65,9 +75,9 @@ function Hero() {
           </a>
         </div>
 
-        <InstallPill label={t.copyInstall} />
+        <div style={enter(4)}><InstallPill label={t.copyInstall} /></div>
 
-        <p className="mt-5 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-sm text-muted-foreground">
+        <p style={enter(4)} className="mt-5 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-sm text-muted-foreground">
           {[
             [String(components.length), t.statComponents],
             [String(blockList.length), t.statBlocks],
@@ -80,8 +90,8 @@ function Hero() {
           ))}
         </p>
       </div>
-      <div className="mt-14 pb-20 md:mt-16 md:pb-24">
-        <HeroFilm />
+      <div style={enter(5)}>
+        <HeroStage />
       </div>
     </section>
   )
@@ -103,17 +113,6 @@ function InstallPill({ label }: { label: string }) {
 }
 
 /* ─────────────── Funziona con ─────────────── */
-/* ─────────────── Componenti veri (vetrina interattiva) ─────────────── */
-function RealComponents() {
-  const t = useT().home
-  return (
-    <section className="relative overflow-hidden pt-24 md:pt-32">
-      <SectionTitle center eyebrow={t.realEyebrow} title={t.realTitle} desc={t.realDesc} />
-      <HeroStage />
-    </section>
-  )
-}
-
 function Stack() {
   const t = useT().home
   const items = ["React 19", "Tailwind CSS v4", "TypeScript", "Vite", "Next.js", "Claude", "Cursor", "v0", "Lovable"]
