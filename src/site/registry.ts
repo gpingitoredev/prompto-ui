@@ -24,7 +24,7 @@ export const all = Object.values(metaFiles).sort((a, b) => a.title.localeCompare
 export const components = all.filter((m) => m.type === "ui")
 export const blockList = all.filter((m) => m.type === "block")
 
-export const UI_CATEGORIES = ["Azioni", "Form", "Visualizzazione", "Feedback", "Overlay", "Navigazione", "Layout", "Dati"]
+export const UI_CATEGORIES = ["AI", "Italia", "Effetti", "Azioni", "Form", "Visualizzazione", "Feedback", "Overlay", "Navigazione", "Layout", "Dati"]
 export const BLOCK_CATEGORIES = ["Dashboard", "Autenticazione", "Marketing", "Applicazione"]
 
 export function byCategory(list: Meta[], order: string[]) {
