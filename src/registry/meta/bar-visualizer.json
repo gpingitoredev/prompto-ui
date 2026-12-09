@@ -1,0 +1,30 @@
+{
+  "name": "bar-visualizer",
+  "title": "Bar Visualizer",
+  "type": "ui",
+  "category": "AI",
+  "group": "Voce",
+  "description": "Visualizzatore a barre verticali per agenti vocali con stati connecting, initializing, listening, thinking e speaking dalle bande di frequenza reali.",
+  "spec": [
+    "BarVisualizer: state connecting | initializing | listening | thinking | speaking, barCount 3–31 (default 7), size sm | md | lg",
+    "Connecting: le barre si accendono in sequenza; initializing: si riempiono dal centro; listening: le barre centrali respirano; thinking: onda che scorre",
+    "Speaking: energia per banda log-spaziata 80 Hz – 8 kHz (media in potenza) da analyser o getBands(), bande gravi al centro, simulazione vocale se manca la sorgente",
+    "Smussamento attacco/rilascio a costante di tempo (attack 40 ms, release 180 ms), indipendente dal frame rate",
+    "Barre a pillola DOM aggiornate via ref senza re-render: attive in violet con alone, inattive tenui",
+    "Stato annunciato con aria-live, pausa fuori vista, forme statiche con prefers-reduced-motion; prop `labels` per tradurre tutti i testi"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "new": true,
+  "en": {
+    "description": "Vertical bar visualizer for voice agents with connecting, initializing, listening, thinking and speaking states driven by real frequency bands.",
+    "spec": [
+      "BarVisualizer: state connecting | initializing | listening | thinking | speaking, barCount 3–31 (default 7), size sm | md | lg",
+      "Connecting: bars light up in sequence; initializing: they fill from the centre; listening: central bars breathe; thinking: travelling wave",
+      "Speaking: energy per log-spaced band 80 Hz – 8 kHz (power average) from analyser or getBands(), low bands in the middle, voice simulation without a source",
+      "Time-constant attack/release smoothing (attack 40 ms, release 180 ms), frame-rate independent",
+      "DOM pill bars updated via ref without re-renders: active in violet with glow, inactive muted",
+      "State announced via aria-live, pauses off screen, static shapes with prefers-reduced-motion; `labels` prop to translate all texts"
+    ]
+  }
+}

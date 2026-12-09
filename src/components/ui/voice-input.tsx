@@ -1,19 +1,7 @@
 import * as React from "react"
 import { Check, Mic, X } from "lucide-react"
 import { cn } from "@/lib/utils"
-
-function useReducedMotion() {
-  const [reduce, setReduce] = React.useState(false)
-  React.useEffect(() => {
-    const mq = window.matchMedia?.("(prefers-reduced-motion: reduce)")
-    if (!mq) return
-    setReduce(mq.matches)
-    const on = () => setReduce(mq.matches)
-    mq.addEventListener("change", on)
-    return () => mq.removeEventListener("change", on)
-  }, [])
-  return reduce
-}
+import { LiveWaveform } from "@/components/ui/live-waveform"
 
 function formatTime(s: number) {
   const m = Math.floor(s / 60)
@@ -51,38 +39,37 @@ export interface VoiceWaveformProps extends React.ComponentProps<"div"> {
   /** Livelli reali 0..1 (es. da un AnalyserNode). Se assenti la forma d'onda è simulata. */
   levels?: number[]
   bars?: number
+  /** AnalyserNode sorgente: barre a scorrimento dal segnale reale (RMS) */
+  analyser?: AnalyserNode | null
 }
 
-export function VoiceWaveform({ active = true, levels, bars = 28, className, ...props }: VoiceWaveformProps) {
-  const reduce = useReducedMotion()
-  const [sim, setSim] = React.useState<number[]>(() => Array.from({ length: bars }, () => 0.15))
-
-  React.useEffect(() => {
-    if (!active || levels || reduce) return
-    let phase = 0
-    const id = window.setInterval(() => {
-      phase += 0.45
-      setSim((prev) =>
-        prev.map((v, i) => {
-          const env = 0.55 + 0.45 * Math.sin(phase + i * 0.5) // inviluppo "parlato"
-          const target = Math.min(1, Math.max(0.08, env * (0.25 + Math.random() * 0.75)))
-          return v + (target - v) * 0.55
-        })
-      )
-    }, 90)
-    return () => window.clearInterval(id)
-  }, [active, levels, reduce, bars])
-
-  const values = (levels ?? sim).slice(0, bars)
+/**
+ * Forma d'onda della registrazione, basata su LiveWaveform:
+ * barre a scorrimento dall'analyser (o simulate), oppure barre statiche se passi `levels`.
+ */
+export function VoiceWaveform({ active = true, levels, bars = 28, analyser, className, style, ...props }: VoiceWaveformProps) {
   return (
-    <div data-slot="voice-waveform" aria-hidden className={cn("flex h-6 items-center gap-[3px]", className)} {...props}>
-      {values.map((v, i) => (
-        <span
-          key={i}
-          style={{ height: `${Math.round((active ? (reduce && !levels ? 0.35 + 0.25 * Math.sin(i) : v) : 0.12) * 100)}%` }}
-          className="w-[3px] min-h-[3px] rounded-full bg-current transition-[height] duration-100 ease-out"
-        />
-      ))}
+    <div
+      data-slot="voice-waveform"
+      aria-hidden
+      className={cn("flex h-6 items-center", className)}
+      style={{ width: bars * 5 - 2, ...style }}
+      {...props}
+    >
+      <LiveWaveform
+        aria-hidden
+        className="h-full text-current"
+        analyser={analyser}
+        values={levels}
+        mode={levels ? "static" : "scrolling"}
+        barCount={levels ? Math.min(bars, levels.length) : undefined}
+        state={active ? "recording" : "idle"}
+        barWidth={3}
+        barGap={2}
+        minBarHeight={3}
+        fadeWidth={28}
+        updateInterval={60}
+      />
     </div>
   )
 }
@@ -99,6 +86,12 @@ export interface VoiceInputProps extends Omit<React.ComponentProps<"div">, "onCh
   /** Durata massima in secondi: allo scadere la registrazione viene confermata */
   maxDuration?: number
   levels?: number[]
+  /** AnalyserNode esterno: la forma d'onda scorre dal segnale reale */
+  analyser?: AnalyserNode | null
+  /** Usa il microfono reale (getUserMedia) durante la registrazione; se negato resta simulata */
+  microphone?: boolean
+  /** Chiamata se il microfono non è disponibile o il permesso è negato */
+  onMicrophoneError?: (error: unknown) => void
   disabled?: boolean
   size?: "sm" | "default" | "lg"
   /** Testi dell'interfaccia (default: italiano) */
@@ -119,6 +112,9 @@ export function VoiceInput({
   onCancel,
   maxDuration,
   levels,
+  analyser: analyserProp,
+  microphone = false,
+  onMicrophoneError,
   disabled,
   size = "default",
   labels,
@@ -140,6 +136,37 @@ export function VoiceInput({
     },
     [onRecordingChange]
   )
+
+  // Microfono reale (opzionale): aperto all'avvio, chiuso alla fine
+  const [micAnalyser, setMicAnalyser] = React.useState<AnalyserNode | null>(null)
+  const micErrorRef = React.useRef(onMicrophoneError)
+  micErrorRef.current = onMicrophoneError
+  React.useEffect(() => {
+    if (!recording || !microphone || analyserProp || !navigator.mediaDevices?.getUserMedia) return
+    let alive = true
+    let stream: MediaStream | null = null
+    let ctx: AudioContext | null = null
+    navigator.mediaDevices
+      .getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } })
+      .then((st) => {
+        stream = st
+        if (!alive) return st.getTracks().forEach((t) => t.stop())
+        ctx = new AudioContext()
+        const an = ctx.createAnalyser()
+        an.fftSize = 2048
+        an.smoothingTimeConstant = 0.2
+        ctx.createMediaStreamSource(st).connect(an)
+        setMicAnalyser(an)
+      })
+      .catch((e) => alive && micErrorRef.current?.(e))
+    return () => {
+      alive = false
+      stream?.getTracks().forEach((t) => t.stop())
+      ctx?.close().catch(() => {})
+      setMicAnalyser(null)
+    }
+  }, [recording, microphone, analyserProp])
+  const analyser = analyserProp ?? micAnalyser
 
   React.useEffect(() => {
     if (!recording) return
@@ -181,7 +208,12 @@ export function VoiceInput({
             set(true)
             requestAnimationFrame(() => stopRef.current?.focus())
           }}
-          className={cn(iconBtn, "bg-card shadow-[inset_0_0_0_1px_var(--border),inset_0_-1px_0_rgb(0_0_0/0.04),0_1px_2px_rgb(0_0_0/0.05)] dark:bg-input/20 dark:shadow-[inset_0_0_0_1px_var(--input),inset_0_1px_0_rgb(255_255_255/0.04)] text-foreground hover:bg-brand/[0.06] hover:text-brand disabled:pointer-events-none disabled:opacity-50")}
+          className={cn(
+            iconBtn,
+            "bg-card text-foreground shadow-[inset_0_0_0_1px_var(--border),inset_0_-1px_0_rgb(0_0_0/0.04),0_1px_2px_rgb(0_0_0/0.05),0_4px_12px_-6px_rgb(0_0_0/0.12)] dark:bg-input/20 dark:shadow-[inset_0_0_0_1px_var(--input),inset_0_1px_0_rgb(255_255_255/0.05)]",
+            "hover:bg-brand/[0.06] hover:text-brand hover:shadow-[inset_0_0_0_1px_color-mix(in_oklch,var(--brand)_35%,var(--border)),0_1px_2px_rgb(0_0_0/0.05),0_6px_16px_-8px_var(--brand)] dark:hover:bg-brand/15 dark:hover:shadow-[inset_0_0_0_1px_color-mix(in_oklch,var(--brand)_45%,var(--input)),inset_0_1px_0_rgb(255_255_255/0.05)]",
+            "disabled:pointer-events-none disabled:opacity-50"
+          )}
         >
           <Mic />
         </button>
@@ -216,8 +248,15 @@ export function VoiceInput({
           <span className="absolute inset-0 rounded-full bg-destructive/60 motion-safe:animate-ping" />
           <span className="relative size-2 rounded-full bg-destructive" />
         </span>
-        <VoiceWaveform levels={levels} className={cn("text-brand", s.wave)} bars={size === "sm" ? 16 : 24} />
-        <span role="timer" aria-label={l.duration(seconds)} className="min-w-[2.5rem] font-mono text-xs tabular-nums text-muted-foreground">
+        <VoiceWaveform levels={analyser ? undefined : levels} analyser={analyser} className={cn("text-brand", s.wave)} bars={size === "sm" ? 16 : size === "lg" ? 30 : 24} />
+        <span
+          role="timer"
+          aria-label={l.duration(seconds)}
+          className={cn(
+            "min-w-[2.5rem] font-mono text-xs tabular-nums text-muted-foreground transition-colors duration-300",
+            maxDuration && maxDuration - seconds <= 10 && "text-[color-mix(in_oklch,var(--warning)_70%,var(--foreground))]"
+          )}
+        >
           {formatTime(seconds)}
           {maxDuration ? <span className="opacity-60"> / {formatTime(maxDuration)}</span> : null}
         </span>

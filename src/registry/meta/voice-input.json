@@ -6,26 +6,28 @@
   "group": "Voce",
   "description": "Pulsante microfono che si espande in una pillola di registrazione con forma d'onda animata e timer.",
   "spec": [
-    "VoiceInput: recording/defaultRecording/onRecordingChange, onComplete(secondi), onCancel, maxDuration (conferma automatica), levels (livelli reali 0..1 opzionali), disabled, size sm | default | lg",
+    "VoiceInput: recording/defaultRecording/onRecordingChange, onComplete(secondi), onCancel, maxDuration (conferma automatica), levels (livelli reali 0..1 opzionali), disabled, size sm | default | lg, analyser o microphone (microfono reale opzionale con onMicrophoneError)",
     "Durante la registrazione: annulla (X, anche Esc), punto rosso pulsante, forma d'onda a barre violet, timer m:ss (role=timer) e conferma",
-    "VoiceWaveform esportato: barre simulate con inviluppo “parlato” e smorzamento, oppure livelli reali; con prefers-reduced-motion barre statiche",
+    "VoiceWaveform esportato, basato su LiveWaveform: barre a scorrimento dal segnale reale (RMS) o simulate con inviluppo “parlato”, oppure barre statiche da levels; con prefers-reduced-motion scorrimento ridotto",
     "Focus spostato sul pulsante Conferma all'avvio e di nuovo sul microfono alla fine",
-    "Nessuna API del browser obbligatoria: registrazione simulata",
+    "Nessuna API del browser obbligatoria: registrazione simulata; microfono solo se richiesto, con ripiego sulla simulazione se il permesso è negato",
     "Prop `labels` per tradurre tutti i testi (default in italiano)"
   ],
   "dependencies": [
     "lucide-react"
   ],
-  "registryDependencies": [],
+  "registryDependencies": [
+    "live-waveform"
+  ],
   "new": true,
   "en": {
     "description": "Microphone button that expands into a recording pill with an animated waveform and timer.",
     "spec": [
-      "VoiceInput: recording/defaultRecording/onRecordingChange, onComplete(seconds), onCancel, maxDuration (automatic confirm), levels (optional real 0..1 levels), disabled, size sm | default | lg",
+      "VoiceInput: recording/defaultRecording/onRecordingChange, onComplete(seconds), onCancel, maxDuration (automatic confirm), levels (optional real 0..1 levels), disabled, size sm | default | lg, analyser or microphone (optional real mic with onMicrophoneError)",
       "While recording: cancel (X, also Esc), pulsing red dot, violet bar waveform, m:ss timer (role=timer) and confirm",
-      "VoiceWaveform exported: simulated bars with a “speech” envelope and damping, or real levels; static bars with prefers-reduced-motion",
+      "VoiceWaveform exported, built on LiveWaveform: scrolling bars from the real signal (RMS) or simulated with a “speech” envelope, or static bars from levels; reduced scrolling with prefers-reduced-motion",
       "Focus moved to the Confirm button on start and back to the microphone at the end",
-      "No browser API required: simulated recording",
+      "No browser API required: simulated recording; microphone only when requested, falling back to simulation if permission is denied",
       "`labels` prop to translate all texts (default in Italian)"
     ]
   }

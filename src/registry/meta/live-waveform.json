@@ -1,0 +1,32 @@
+{
+  "name": "live-waveform",
+  "title": "Live Waveform",
+  "type": "ui",
+  "category": "AI",
+  "group": "Voce",
+  "description": "Forma d'onda live a barre in stile registratore: barre arrotondate dal livello RMS, scorrimento continuo, sfumatura a sinistra, badge Live con tempo e kbps.",
+  "spec": [
+    "LiveWaveform: analyser, getLevel() o segnale simulato deterministico; state idle | processing | recording; mode scrolling | static",
+    "Scrolling: una barra ogni updateInterval ms con il picco RMS (dBFS) del periodo, scorrimento sub-pixel, opacità che sfuma sul bordo sinistro",
+    "Static: barre simmetriche centrate dalle bande di frequenza (gravi al centro) con attacco/rilascio, oppure values esterni",
+    "Idle: linea piatta che pulsa; processing: onda sintetica; recording: segnale reale o simulato",
+    "Badge “Live” con punto rosso, tempo trascorso (role=timer) e kbps opzionali",
+    "Barre: barWidth, barGap, barRadius, minBarHeight, sensitivity, colore da currentColor (text-brand) o color",
+    "Canvas nitido su retina, pausa fuori vista, prefers-reduced-motion; prop `labels` per tradurre tutti i testi"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "new": true,
+  "en": {
+    "description": "Recorder-style live bar waveform: rounded bars from the RMS level, continuous scrolling, left fade, Live badge with time and kbps.",
+    "spec": [
+      "LiveWaveform: analyser, getLevel() or a deterministic simulated signal; state idle | processing | recording; mode scrolling | static",
+      "Scrolling: one bar every updateInterval ms with the period's RMS peak (dBFS), sub-pixel scrolling, opacity fading on the left edge",
+      "Static: symmetric centred bars from frequency bands (lows in the middle) with attack/release, or external values",
+      "Idle: pulsing flat line; processing: synthetic wave; recording: real or simulated signal",
+      "“Live” badge with red dot, elapsed time (role=timer) and optional kbps",
+      "Bars: barWidth, barGap, barRadius, minBarHeight, sensitivity, colour from currentColor (text-brand) or color",
+      "Retina-sharp canvas, pauses off screen, prefers-reduced-motion; `labels` prop to translate all texts"
+    ]
+  }
+}

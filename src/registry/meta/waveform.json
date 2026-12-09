@@ -1,0 +1,32 @@
+{
+  "name": "waveform",
+  "title": "Waveform",
+  "type": "ui",
+  "category": "AI",
+  "group": "Voce",
+  "description": "Waveform statica di un file audio con picchi min/max reali, avanzamento in violet, seek con clic, trascinamento e tastiera, tempo al passaggio.",
+  "spec": [
+    "Waveform: buffer (AudioBuffer) oppure peaks + duration, currentTime, onSeek/onSeekStart/onSeekEnd, barWidth, barGap, barRadius, normalize, height",
+    "computePeaks(buffer, n): min/max reali per colonna su tutti i canali, ricalcolati alla larghezza del componente",
+    "Parte riprodotta in brand, resto muted, anteprima tra avanzamento e cursore al passaggio; la barra di confine è tagliata per un avanzamento continuo",
+    "Seek con clic e trascinamento (pointer capture, touch), tempo mostrato al passaggio",
+    "role=slider con aria-valuetext “1:23 di 3:45”, frecce ±5 s, Pag su/giù ±10%, Home/Fine",
+    "renderSyntheticTrack({ duration 20–40 s }): traccia demo stereo generata con OfflineAudioContext (pad, basso, arpeggio, batteria, struttura intro/drop/finale), in cache e riusabile",
+    "Canvas nitido su retina, colori dai token aggiornati al cambio tema; prop `labels` per tradurre tutti i testi"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "new": true,
+  "en": {
+    "description": "Static waveform of an audio file with real min/max peaks, violet progress, seeking by click, drag and keyboard, time on hover.",
+    "spec": [
+      "Waveform: buffer (AudioBuffer) or peaks + duration, currentTime, onSeek/onSeekStart/onSeekEnd, barWidth, barGap, barRadius, normalize, height",
+      "computePeaks(buffer, n): real min/max per column across all channels, recomputed at the component width",
+      "Played part in brand, rest muted, preview between progress and cursor on hover; the boundary bar is clipped for continuous progress",
+      "Seek by click and drag (pointer capture, touch), time shown on hover",
+      "role=slider with aria-valuetext “1:23 of 3:45”, arrows ±5 s, Page Up/Down ±10%, Home/End",
+      "renderSyntheticTrack({ duration 20–40 s }): stereo demo track generated with OfflineAudioContext (pad, bass, arpeggio, drums, intro/drop/outro structure), cached and reusable",
+      "Retina-sharp canvas, token colours updated on theme change; `labels` prop to translate all texts"
+    ]
+  }
+}
