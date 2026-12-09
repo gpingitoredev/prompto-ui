@@ -13,6 +13,18 @@
       ]
     },
     {
+      "name": "agent-orb",
+      "type": "registry:ui",
+      "title": "Agent Orb",
+      "description": "Card “Assistente vocale” in stile chiamata: orb liquido al centro, nome dell'agente, stato animato, timer, controlli muto e pulsante per avviare o terminare, con una conversazione simulata e voce sintetica.",
+      "categories": [
+        "AI"
+      ],
+      "meta": {
+        "group": "Voce"
+      }
+    },
+    {
       "name": "agent-plan",
       "type": "registry:ui",
       "title": "Agent Plan",
@@ -61,7 +73,7 @@
       "name": "alert",
       "type": "registry:ui",
       "title": "Alert",
-      "description": "Messaggio in evidenza con titolo e descrizione.",
+      "description": "Messaggio in evidenza con titolo, descrizione e un filo di luce laterale nel colore della variante.",
       "categories": [
         "Feedback"
       ]
@@ -127,10 +139,31 @@
       }
     },
     {
+      "name": "aspect-ratio",
+      "type": "registry:ui",
+      "title": "Aspect Ratio",
+      "description": "Contenitore che mantiene un rapporto fisso (16:9, 4:3, 1:1…) per immagini, video e iframe, con cornice arrotondata e skeleton durante il caricamento.",
+      "categories": [
+        "Layout"
+      ]
+    },
+    {
+      "name": "audio-player",
+      "type": "registry:ui",
+      "title": "Audio Player",
+      "description": "Lettore audio curato con titolo e artista, precedente / play-pausa / successivo, scrubber a forma d'onda con tempo corrente e durata, volume con muto, velocità da 0,5× a 2× e scorciatoie da tastiera.",
+      "categories": [
+        "AI"
+      ],
+      "meta": {
+        "group": "Voce"
+      }
+    },
+    {
       "name": "avatar",
       "type": "registry:ui",
       "title": "Avatar",
-      "description": "Immagine profilo circolare con iniziali di fallback.",
+      "description": "Immagine profilo con iniziali di fallback, indicatore di presenza e gruppi sovrapposti.",
       "categories": [
         "Visualizzazione"
       ]
@@ -143,6 +176,18 @@
       "categories": [
         "Visualizzazione"
       ]
+    },
+    {
+      "name": "bar-visualizer",
+      "type": "registry:ui",
+      "title": "Bar Visualizer",
+      "description": "Visualizzatore a barre verticali per agenti vocali con stati connecting, initializing, listening, thinking e speaking dalle bande di frequenza reali.",
+      "categories": [
+        "AI"
+      ],
+      "meta": {
+        "group": "Voce"
+      }
     },
     {
       "name": "bento-grid",
@@ -175,7 +220,16 @@
       "name": "button",
       "type": "registry:ui",
       "title": "Button",
-      "description": "Bottone con 6 varianti (default, secondary, outline, ghost, destructive, link) e 4 dimensioni.",
+      "description": "Bottone con 7 varianti (default, brand, secondary, outline, ghost, destructive, link), 5 dimensioni e stato di caricamento.",
+      "categories": [
+        "Azioni"
+      ]
+    },
+    {
+      "name": "button-group",
+      "type": "registry:ui",
+      "title": "Button Group",
+      "description": "Pulsanti uniti con bordi condivisi, split button con menu, segmenti di testo, separatori luminosi e orientamento orizzontale o verticale.",
       "categories": [
         "Azioni"
       ]
@@ -196,6 +250,24 @@
       "description": "Contenitore con header, titolo, descrizione, contenuto e footer.",
       "categories": [
         "Layout"
+      ]
+    },
+    {
+      "name": "carousel",
+      "type": "registry:ui",
+      "title": "Carousel",
+      "description": "Carosello basato su scroll-snap nativo con frecce, punti con progresso, miniature, swipe e trascinamento, autoplay con pausa e navigazione da tastiera.",
+      "categories": [
+        "Layout"
+      ]
+    },
+    {
+      "name": "chart",
+      "type": "registry:ui",
+      "title": "Chart",
+      "description": "Wrapper per Recharts con configurazione delle serie, palette violet, tooltip e legenda nello stile Prompto e numeri formattati in italiano.",
+      "categories": [
+        "Dati"
       ]
     },
     {
@@ -223,7 +295,7 @@
       "name": "checkbox",
       "type": "registry:ui",
       "title": "Checkbox",
-      "description": "Casella di controllo basata sull'input nativo, con spunta SVG.",
+      "description": "Casella di controllo basata sull'input nativo, con spunta SVG animata e stato parziale (indeterminate).",
       "categories": [
         "Form"
       ]
@@ -250,6 +322,24 @@
       }
     },
     {
+      "name": "collapsible",
+      "type": "registry:ui",
+      "title": "Collapsible",
+      "description": "Regione che si espande e si richiude con una transizione d'altezza fluida, chevron che ruota e variante card con rilievo.",
+      "categories": [
+        "Layout"
+      ]
+    },
+    {
+      "name": "color-picker",
+      "type": "registry:ui",
+      "title": "Color Picker",
+      "description": "Selettore di colore con area saturazione/luminosità, tonalità, opacità, campi HEX/RGB/OKLCH, contagocce, campioni e navigazione completa da tastiera.",
+      "categories": [
+        "Form"
+      ]
+    },
+    {
       "name": "combobox",
       "type": "registry:ui",
       "title": "Combobox",
@@ -265,6 +355,24 @@
       "description": "Palette comandi componibile con ricerca fuzzy a punteggio, gruppi, scorciatoie e modale ⌘K.",
       "categories": [
         "Navigazione"
+      ]
+    },
+    {
+      "name": "confetti",
+      "type": "registry:ui",
+      "title": "Confetti",
+      "description": "Esplosione di coriandoli su canvas con tavolozza centrata sul violet, da lanciare con un hook, una funzione o un pulsante, con origine da qualsiasi elemento. Disattivata con riduci movimento.",
+      "categories": [
+        "Effetti"
+      ]
+    },
+    {
+      "name": "context-menu",
+      "type": "registry:ui",
+      "title": "Context Menu",
+      "description": "Menu contestuale che si apre al clic destro esattamente sotto il cursore, con sotto-menu, scorciatoie, voci a scelta e azioni distruttive; funziona anche da tastiera e su touch.",
+      "categories": [
+        "Overlay"
       ]
     },
     {
@@ -287,6 +395,18 @@
       "categories": [
         "Dati"
       ]
+    },
+    {
+      "name": "conversation-bar",
+      "type": "registry:ui",
+      "title": "Conversation Bar",
+      "description": "Barra compatta per una conversazione vocale con un agente: nome e stato, mini visualizzatore a barre, microfono, tastiera con campo di testo inline e pulsante chiama / termina.",
+      "categories": [
+        "AI"
+      ],
+      "meta": {
+        "group": "Voce"
+      }
     },
     {
       "name": "conversation-list",
@@ -421,6 +541,15 @@
       ]
     },
     {
+      "name": "drawer",
+      "type": "registry:ui",
+      "title": "Drawer",
+      "description": "Pannello inferiore per mobile con maniglia, swipe per chiudere basato sulla velocità, altezze di aggancio e finestra centrata su desktop.",
+      "categories": [
+        "Overlay"
+      ]
+    },
+    {
       "name": "dropdown-menu",
       "type": "registry:ui",
       "title": "Dropdown Menu",
@@ -460,7 +589,7 @@
       "name": "follow-ups",
       "type": "registry:ui",
       "title": "Follow-ups",
-      "description": "Domande di approfondimento suggerite dopo una risposta: elenco verticale con freccia e animazione in entrata scaglionata.",
+      "description": "Domande di approfondimento suggerite dopo una risposta: elenco verticale con freccia o pillole affiancate, con animazione in entrata scaglionata.",
       "categories": [
         "AI"
       ],
@@ -484,6 +613,24 @@
       "description": "Sfondo decorativo a griglia in SVG, con celle evidenziate, linee tratteggiate e sfumatura radiale.",
       "categories": [
         "Effetti"
+      ]
+    },
+    {
+      "name": "hover-card",
+      "type": "registry:ui",
+      "title": "Hover Card",
+      "description": "Anteprima ricca che appare al passaggio del mouse o al focus da tastiera, con ritardi di apertura e chiusura, freccia e zona di passaggio sicura.",
+      "categories": [
+        "Overlay"
+      ]
+    },
+    {
+      "name": "image-compare",
+      "type": "registry:ui",
+      "title": "Image Compare",
+      "description": "Confronto prima/dopo tra due immagini con divisore trascinabile, tastiera, etichette e orientamento orizzontale o verticale.",
+      "categories": [
+        "Visualizzazione"
       ]
     },
     {
@@ -535,6 +682,15 @@
       "description": "Campo per il codice fiscale con maiuscolo automatico, verifica del carattere di controllo, omocodia ed estrazione di sesso e data di nascita.",
       "categories": [
         "Italia"
+      ]
+    },
+    {
+      "name": "input-group",
+      "type": "registry:ui",
+      "title": "Input Group",
+      "description": "Campo morbido con prefissi e suffissi: testo, icone, pulsanti, select, scorciatoie Kbd, copia negli appunti e svuotamento rapido.",
+      "categories": [
+        "Form"
       ]
     },
     {
@@ -592,6 +748,15 @@
       ]
     },
     {
+      "name": "invoice-preview",
+      "type": "registry:ui",
+      "title": "Invoice Preview",
+      "description": "Anteprima di una fattura elettronica italiana con cedente e cessionario, righe, riepilogo IVA per aliquota, rivalsa, ritenuta d'acconto, bollo, netto a pagare, IBAN copiabile e stampa A4.",
+      "categories": [
+        "Italia"
+      ]
+    },
+    {
       "name": "kanban",
       "type": "registry:ui",
       "title": "Kanban",
@@ -628,6 +793,30 @@
       ]
     },
     {
+      "name": "liquid-orb",
+      "type": "registry:ui",
+      "title": "Liquid Orb",
+      "description": "Sfera di vetro liquido per agenti vocali: un fluido viscoso violet che scorre con correnti lente, disegnato da un fragment shader WebGL originale, che reagisce ad ascolto, pensiero e parlato.",
+      "categories": [
+        "AI"
+      ],
+      "meta": {
+        "group": "Voce"
+      }
+    },
+    {
+      "name": "live-waveform",
+      "type": "registry:ui",
+      "title": "Live Waveform",
+      "description": "Forma d'onda live a barre in stile registratore: barre arrotondate dal livello RMS, scorrimento continuo, sfumatura a sinistra, badge Live con tempo e kbps.",
+      "categories": [
+        "AI"
+      ],
+      "meta": {
+        "group": "Voce"
+      }
+    },
+    {
       "name": "login-semplice",
       "type": "registry:block",
       "title": "Login semplice",
@@ -652,6 +841,15 @@
       "description": "Scorrimento infinito orizzontale o verticale, con pausa al passaggio del mouse e bordi sfumati.",
       "categories": [
         "Effetti"
+      ]
+    },
+    {
+      "name": "menubar",
+      "type": "registry:ui",
+      "title": "Menubar",
+      "description": "Barra dei menu da applicazione desktop (File, Modifica, Vista…) con sotto-menu, scorciatoie, voci a spunta e a scelta singola e navigazione completa da tastiera.",
+      "categories": [
+        "Navigazione"
       ]
     },
     {
@@ -691,6 +889,15 @@
       }
     },
     {
+      "name": "navigation-menu",
+      "type": "registry:ui",
+      "title": "Navigation Menu",
+      "description": "Mega-menu per l'header di un sito: indicatore che scivola tra le voci, pannelli ricchi con link a icona e card in evidenza, viewport che cambia forma tra un pannello e l'altro.",
+      "categories": [
+        "Navigazione"
+      ]
+    },
+    {
       "name": "notification-center",
       "type": "registry:ui",
       "title": "Notification Center",
@@ -706,6 +913,15 @@
       "description": "Numero che scorre fino al valore finale quando entra in vista, formattato in it-IT (anche valuta e percentuale).",
       "categories": [
         "Effetti"
+      ]
+    },
+    {
+      "name": "onboarding-tour",
+      "type": "registry:ui",
+      "title": "Onboarding Tour",
+      "description": "Tour guidato del prodotto con ritaglio luminoso sugli elementi, popover con testo del passo, pallini di avanzamento, Avanti/Indietro/Salta, tastiera e ricalcolo automatico su resize e scroll.",
+      "categories": [
+        "Overlay"
       ]
     },
     {
@@ -725,6 +941,18 @@
       "categories": [
         "Form"
       ]
+    },
+    {
+      "name": "playlist",
+      "type": "registry:ui",
+      "title": "Playlist",
+      "description": "Elenco di tracce numerate con la traccia attiva evidenziata da un equalizzatore animato, composto con il lettore audio in una card a due colonne.",
+      "categories": [
+        "AI"
+      ],
+      "meta": {
+        "group": "Voce"
+      }
     },
     {
       "name": "popover",
@@ -778,6 +1006,15 @@
       }
     },
     {
+      "name": "qr-code",
+      "type": "registry:ui",
+      "title": "QR Code",
+      "description": "Generatore di codici QR scritto da zero, senza dipendenze: correzione d'errore Reed–Solomon L/M/Q/H, SVG nitido con moduli arrotondati, logo centrale e download SVG/PNG.",
+      "categories": [
+        "Visualizzazione"
+      ]
+    },
+    {
       "name": "radio-group",
       "type": "registry:ui",
       "title": "Radio Group",
@@ -808,12 +1045,39 @@
       }
     },
     {
+      "name": "region-select",
+      "type": "registry:ui",
+      "title": "Region Select",
+      "description": "Selezione a cascata Regione → Provincia con tutte le 20 regioni e le 107 province italiane incluse, ricerca per nome o sigla e valori restituiti come codici ISTAT e sigle ufficiali.",
+      "categories": [
+        "Italia"
+      ]
+    },
+    {
       "name": "registrazione",
       "type": "registry:block",
       "title": "Registrazione",
       "description": "Creazione account in due colonne con requisiti della password che si spuntano in tempo reale.",
       "categories": [
         "Autenticazione"
+      ]
+    },
+    {
+      "name": "resizable",
+      "type": "registry:ui",
+      "title": "Resizable",
+      "description": "Gruppi di pannelli ridimensionabili in orizzontale o verticale con maniglie trascinabili, limiti, pannelli collassabili, tastiera e gruppi annidati.",
+      "categories": [
+        "Layout"
+      ]
+    },
+    {
+      "name": "rich-text-editor",
+      "type": "registry:ui",
+      "title": "Rich Text Editor",
+      "description": "Editor di testo formattato leggero su contentEditable, senza dipendenze: titoli, grassetto, elenchi, link, citazioni e codice, con barra strumenti, menu flottante sulla selezione e output HTML.",
+      "categories": [
+        "Form"
       ]
     },
     {
@@ -862,6 +1126,24 @@
       ]
     },
     {
+      "name": "sidebar",
+      "type": "registry:ui",
+      "title": "Sidebar",
+      "description": "Barra laterale per applicazioni: si comprime in una colonna di icone, gruppi con etichette, sotto-menu annidati, contatori, voce attiva in luce violet, card utente e pannello off-canvas su mobile.",
+      "categories": [
+        "Navigazione"
+      ]
+    },
+    {
+      "name": "signature-pad",
+      "type": "registry:ui",
+      "title": "Signature Pad",
+      "description": "Area per la firma su canvas ad alta densità con tratto morbido sensibile alla velocità e alla pressione, annulla/ripeti, colori dell'inchiostro ed esportazione PNG o SVG.",
+      "categories": [
+        "Form"
+      ]
+    },
+    {
       "name": "skeleton",
       "type": "registry:ui",
       "title": "Skeleton",
@@ -902,6 +1184,27 @@
       "meta": {
         "group": "Output"
       }
+    },
+    {
+      "name": "spectrogram",
+      "type": "registry:ui",
+      "title": "Spectrogram",
+      "description": "Spettrogramma a scorrimento in tempo reale su Canvas: FFT da AnalyserNode o segnale di prova sintetico, asse log/mel/lineare, colormap percettivamente uniformi, tooltip con frequenza, nota e dB.",
+      "categories": [
+        "AI"
+      ],
+      "meta": {
+        "group": "Voce"
+      }
+    },
+    {
+      "name": "spid-button",
+      "type": "registry:ui",
+      "title": "SPID Button",
+      "description": "Pulsanti di accesso \"Entra con SPID\", con menu dei gestori di identità, ed \"Entra con CIE\", secondo il layout delle linee guida AgID: blu #0066CC e dimensioni S, M, L, XL.",
+      "categories": [
+        "Italia"
+      ]
     },
     {
       "name": "spinner",
@@ -1030,6 +1333,15 @@
       ]
     },
     {
+      "name": "theme-customizer",
+      "type": "registry:ui",
+      "title": "Theme Customizer",
+      "description": "Pannello per regolare dal vivo i token del tema (tonalità e intensità del brand, raggio, tinta dei neutri, chiaro/scuro) applicati solo a un'area di anteprima, con copia delle variabili CSS.",
+      "categories": [
+        "Form"
+      ]
+    },
+    {
       "name": "time-picker",
       "type": "registry:ui",
       "title": "Time Picker",
@@ -1069,7 +1381,7 @@
       "name": "toggle-group",
       "type": "registry:ui",
       "title": "Toggle Group",
-      "description": "Gruppo di toggle a scelta singola o multipla, uniti in un'unica barra o separati.",
+      "description": "Gruppo di toggle a scelta singola o multipla: barra unita, elementi separati o controllo a segmenti.",
       "categories": [
         "Azioni"
       ]
@@ -1105,6 +1417,39 @@
       ]
     },
     {
+      "name": "voice-agent",
+      "type": "registry:block",
+      "title": "Studio vocale",
+      "description": "Pagina “Studio vocale” a mosaico di card: chiamata vocale con orb liquido, player con playlist, segnale live e bande dell'agente, modulo compilato a voce, barra di conversazione e spettrogramma, tutto con audio generato nel browser.",
+      "categories": [
+        "Applicazione"
+      ]
+    },
+    {
+      "name": "voice-call",
+      "type": "registry:ui",
+      "title": "Voice Call",
+      "description": "Card “Assistenza clienti — Tocca per avviare la chat vocale” con un grande orb liquido, pulsante di chiamata rotondo, timer, muto e trascrizione live parola per parola, con una simulazione completa a voce sintetica.",
+      "categories": [
+        "AI"
+      ],
+      "meta": {
+        "group": "Voce"
+      }
+    },
+    {
+      "name": "voice-fill",
+      "type": "registry:ui",
+      "title": "Voice Fill",
+      "description": "Modulo compilato a voce: detti nome, cognome, email e telefono e le parole vengono assegnate ai campi giusti in tempo reale, con il campo che si sta riempiendo evidenziato e la possibilità di correggere a mano.",
+      "categories": [
+        "AI"
+      ],
+      "meta": {
+        "group": "Voce"
+      }
+    },
+    {
       "name": "voice-input",
       "type": "registry:ui",
       "title": "Voice Input",
@@ -1120,7 +1465,19 @@
       "name": "voice-orb",
       "type": "registry:ui",
       "title": "Voice Orb",
-      "description": "Modalità vocale a pannello o a tutto schermo: grande sfera animata su Canvas che reagisce ad ascolto, pensiero e risposta, sottotitoli live e pulsanti muto, termina e tastiera.",
+      "description": "Modalità vocale a pannello o a tutto schermo: grande Liquid Orb (fluido violet in WebGL) che reagisce ad ascolto, pensiero e risposta, sottotitoli live e pulsanti muto, termina e tastiera.",
+      "categories": [
+        "AI"
+      ],
+      "meta": {
+        "group": "Voce"
+      }
+    },
+    {
+      "name": "waveform",
+      "type": "registry:ui",
+      "title": "Waveform",
+      "description": "Waveform statica di un file audio con picchi min/max reali, avanzamento in violet, seek con clic, trascinamento e tastiera, tempo al passaggio.",
       "categories": [
         "AI"
       ],
