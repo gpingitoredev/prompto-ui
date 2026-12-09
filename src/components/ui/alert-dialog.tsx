@@ -68,8 +68,9 @@ export function AlertDialogMedia({
       data-slot="alert-dialog-media"
       data-variant={variant}
       className={cn(
-        "mx-auto mb-1 flex size-11 items-center justify-center rounded-full bg-muted text-foreground sm:mx-0 [&_svg:not([class*='size-'])]:size-5",
-        "data-[variant=destructive]:bg-destructive/10 data-[variant=destructive]:text-destructive dark:data-[variant=destructive]:bg-destructive/20",
+        "mx-auto mb-1 flex size-11 items-center justify-center rounded-xl bg-brand/10 text-brand ring-1 ring-brand/20 ring-inset sm:mx-0 dark:bg-brand/15 [&_svg:not([class*='size-'])]:size-5",
+        "shadow-[inset_0_1px_0_rgb(255_255_255/0.5)] dark:shadow-[inset_0_1px_0_rgb(255_255_255/0.06)]",
+        "data-[variant=destructive]:bg-destructive/10 data-[variant=destructive]:text-destructive data-[variant=destructive]:ring-destructive/20 dark:data-[variant=destructive]:bg-destructive/15",
         className
       )}
       {...props}

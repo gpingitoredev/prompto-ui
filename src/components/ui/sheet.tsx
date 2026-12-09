@@ -184,10 +184,10 @@ export type SheetSide = "top" | "right" | "bottom" | "left"
 
 const sides: Record<SheetSide, string> = {
   right:
-    "inset-y-0 right-0 h-full w-3/4 border-l sm:max-w-sm data-[state=closed]:translate-x-full",
-  left: "inset-y-0 left-0 h-full w-3/4 border-r sm:max-w-sm data-[state=closed]:-translate-x-full",
-  top: "inset-x-0 top-0 h-auto max-h-[85dvh] border-b data-[state=closed]:-translate-y-full",
-  bottom: "inset-x-0 bottom-0 h-auto max-h-[85dvh] rounded-t-xl border-t data-[state=closed]:translate-y-full",
+    "inset-y-0 right-0 h-full w-3/4 sm:max-w-sm data-[state=closed]:translate-x-full",
+  left: "inset-y-0 left-0 h-full w-3/4 sm:max-w-sm data-[state=closed]:-translate-x-full",
+  top: "inset-x-0 top-0 h-auto max-h-[85dvh] rounded-b-2xl data-[state=closed]:-translate-y-full",
+  bottom: "inset-x-0 bottom-0 h-auto max-h-[85dvh] rounded-t-2xl data-[state=closed]:translate-y-full",
 }
 
 export interface SheetContentProps extends React.ComponentProps<"div"> {
@@ -268,7 +268,7 @@ export function SheetContent({
         aria-hidden="true"
         onClick={() => closeOnOutsideClick && ctx.setOpen(false)}
         className={cn(
-          "fixed inset-0 z-50 bg-black/50 transition-opacity supports-[backdrop-filter]:backdrop-blur-[2px] duration-300 ease-out motion-reduce:transition-none",
+          "fixed inset-0 z-50 bg-[oklch(0.2_0.02_285/0.45)] transition-opacity supports-[backdrop-filter]:backdrop-blur-[3px] dark:bg-black/60 duration-300 ease-out motion-reduce:transition-none",
           "data-[state=closed]:opacity-0",
           !open && "pointer-events-none"
         )}
@@ -286,7 +286,8 @@ export function SheetContent({
         data-state={state}
         onKeyDown={handleKeyDown}
         className={cn(
-          "fixed z-50 flex flex-col gap-4 overflow-y-auto bg-background text-foreground shadow-2xl shadow-black/15 outline-none dark:shadow-black/50",
+          "fixed z-50 flex flex-col gap-4 overflow-y-auto bg-card text-card-foreground outline-none",
+          "shadow-[0_0_0_1px_var(--border),0_24px_64px_-12px_rgb(0_0_0/0.25)] dark:shadow-[0_0_0_1px_var(--border),inset_0_1px_0_rgb(255_255_255/0.05),0_24px_64px_-12px_rgb(0_0_0/0.6)]",
           "transition-[translate,opacity] duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:transition-none",
           sides[side],
           !open && "pointer-events-none",
@@ -295,7 +296,7 @@ export function SheetContent({
         {...props}
       >
         {side === "bottom" && (
-          <div aria-hidden="true" className="mx-auto mt-3 -mb-1 h-1.5 w-10 shrink-0 rounded-full bg-muted-foreground/25" />
+          <div aria-hidden="true" className="mx-auto mt-3 -mb-1 h-1.5 w-10 shrink-0 rounded-full bg-muted-foreground/20" />
         )}
         {children}
         {showCloseButton && (
@@ -304,8 +305,8 @@ export function SheetContent({
             data-slot="sheet-close-icon"
             onClick={() => ctx.setOpen(false)}
             className={cn(
-              "absolute top-3.5 right-3.5 inline-flex size-7 cursor-pointer items-center justify-center rounded-md text-muted-foreground transition-colors outline-none",
-              "hover:bg-accent hover:text-accent-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50 dark:hover:bg-accent/50"
+              "absolute top-3.5 right-3.5 inline-flex size-8 cursor-pointer items-center justify-center rounded-[9px] text-muted-foreground outline-none transition-[background-color,color,transform] duration-150 ease-out motion-safe:active:scale-[0.97]",
+              "hover:bg-accent hover:text-foreground focus-visible:ring-4 focus-visible:ring-brand/25"
             )}
           >
             <XIcon className="size-4" aria-hidden="true" />
@@ -333,7 +334,7 @@ export function SheetFooter({ className, ...props }: React.ComponentProps<"div">
 export function SheetTitle({ className, ...props }: React.ComponentProps<"h2">) {
   const ctx = useSheet()
   return (
-    <h2 id={ctx.titleId} data-slot="sheet-title" className={cn("text-base font-semibold tracking-tight text-foreground", className)} {...props} />
+    <h2 id={ctx.titleId} data-slot="sheet-title" className={cn("font-display text-[17px] leading-tight font-semibold tracking-[-0.02em] text-foreground", className)} {...props} />
   )
 }
 
@@ -345,7 +346,7 @@ export function SheetDescription({ className, ...props }: React.ComponentProps<"
     return () => setHasDescription(false)
   }, [setHasDescription])
   return (
-    <p id={ctx.descriptionId} data-slot="sheet-description" className={cn("text-sm text-muted-foreground", className)} {...props} />
+    <p id={ctx.descriptionId} data-slot="sheet-description" className={cn("text-sm leading-relaxed text-muted-foreground", className)} {...props} />
   )
 }
 

@@ -60,7 +60,7 @@ export default function DialogDemo() {
             <DialogTitle>Termini di servizio</DialogTitle>
             <DialogDescription>Ultimo aggiornamento: 2 dicembre 2026</DialogDescription>
           </DialogHeader>
-          <div className="-mx-6 max-h-64 space-y-4 overflow-y-auto border-y px-6 py-4 text-sm leading-relaxed text-muted-foreground">
+          <div className="-mx-6 max-h-64 space-y-4 overflow-y-auto border-y border-border/70 px-6 py-4 text-sm leading-relaxed text-muted-foreground">
             {[
               "Utilizzando il servizio accetti di rispettare le presenti condizioni e tutte le leggi applicabili.",
               "I contenuti che pubblichi restano di tua proprietà: ci concedi solo la licenza necessaria per mostrarli.",
