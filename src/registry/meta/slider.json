@@ -1,0 +1,33 @@
+{
+  "name": "slider",
+  "title": "Slider",
+  "type": "ui",
+  "category": "Form",
+  "description": "Cursore per scegliere un valore o un intervallo, con trascinamento e controllo da tastiera.",
+  "spec": [
+    "Props: value, defaultValue (number[] con uno o due valori), onValueChange(number[]), onValueCommit(number[]), min (0), max (100), step (1), disabled, name, thumbLabels, getValueText",
+    "Con due valori diventa un intervallo: i cursori non possono superarsi",
+    "Traccia h-1.5 rounded-full bg-muted; intervallo selezionato bg-primary",
+    "Cursori 16px rounded-full con border-primary, bg-background, shadow-sm; ring di 4px ring-ring/50 in hover e focus-visible",
+    "Click sulla traccia sposta il cursore più vicino; trascinamento con pointer capture (touch-none)",
+    "Tastiera: frecce ±step (Shift ×10), PageUp/PageDown ±10% del range, Home/End al minimo/massimo",
+    "Ogni cursore ha role=\"slider\" con aria-valuemin, aria-valuemax, aria-valuenow, aria-valuetext e aria-label",
+    "Valori arrotondati allo step, disabled al 50%"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "new": true,
+  "en": {
+    "description": "Slider to pick a value or a range, with dragging and keyboard control.",
+    "spec": [
+      "Props: value, defaultValue (number[] with one or two values), onValueChange(number[]), onValueCommit(number[]), min (0), max (100), step (1), disabled, name, thumbLabels, getValueText",
+      "With two values it becomes a range: thumbs cannot cross each other",
+      "h-1.5 rounded-full bg-muted track; selected range bg-primary",
+      "16px rounded-full thumbs with border-primary, bg-background, shadow-sm; 4px ring-ring/50 ring on hover and focus-visible",
+      "Clicking the track moves the nearest thumb; dragging with pointer capture (touch-none)",
+      "Keyboard: arrows ±step (Shift ×10), PageUp/PageDown ±10% of the range, Home/End to min/max",
+      "Each thumb has role=\"slider\" with aria-valuemin, aria-valuemax, aria-valuenow, aria-valuetext and aria-label",
+      "Values rounded to the step, disabled at 50%"
+    ]
+  }
+}

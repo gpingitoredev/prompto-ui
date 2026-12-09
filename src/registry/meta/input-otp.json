@@ -1,0 +1,37 @@
+{
+  "name": "input-otp",
+  "title": "Input OTP",
+  "type": "ui",
+  "category": "Form",
+  "description": "Campo per codici monouso a più caselle con incolla, cancellazione e navigazione da tastiera.",
+  "spec": [
+    "Sottocomponenti: InputOTP, InputOTPGroup, InputOTPSlot (index), InputOTPSeparator",
+    "InputOTP: maxLength, value, defaultValue, onChange(string), onComplete(string), pattern (RegExp per carattere), disabled, autoFocus, name, label, aria-invalid",
+    "Costanti esportate REGEXP_ONLY_DIGITS (default, inputMode numeric) e REGEXP_ONLY_DIGITS_AND_CHARS",
+    "Digitando si passa automaticamente alla casella successiva; il focus va sempre alla prima casella vuota (niente buchi)",
+    "Incolla distribuisce il codice sulle caselle; autocomplete=\"one-time-code\" sulla prima casella",
+    "Backspace cancella e torna indietro, Canc cancella, frecce sinistra/destra e Home/End spostano il focus",
+    "Caselle 36px unite (bordi collassati, angoli arrotondati agli estremi del gruppo), shadow-xs, dark:bg-input/30",
+    "Casella attiva con border-ring e ring 3px ring-ring/50 e cursore lampeggiante se vuota; stato aria-invalid in destructive",
+    "role=\"group\" con aria-label; ogni casella ha aria-label \"carattere N di M\""
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "new": true,
+  "en": {
+    "description": "One-time code field with multiple slots, supporting paste, deletion and keyboard navigation.",
+    "spec": [
+      "Subcomponents: InputOTP, InputOTPGroup, InputOTPSlot (index), InputOTPSeparator",
+      "InputOTP: maxLength, value, defaultValue, onChange(string), onComplete(string), pattern (per-character RegExp), disabled, autoFocus, name, label, aria-invalid",
+      "Exported constants REGEXP_ONLY_DIGITS (default, inputMode numeric) and REGEXP_ONLY_DIGITS_AND_CHARS",
+      "Typing automatically advances to the next slot; focus always goes to the first empty slot (no gaps)",
+      "Paste distributes the code across the slots; autocomplete=\"one-time-code\" on the first slot",
+      "Backspace deletes and moves back, Delete deletes, left/right arrows and Home/End move focus",
+      "36px joined slots (collapsed borders, rounded corners at the group's ends), shadow-xs, dark:bg-input/30",
+      "Active slot with border-ring and 3px ring-ring/50 ring and a blinking caret when empty; aria-invalid state in destructive",
+      "role=\"group\" with aria-label; each slot has aria-label \"carattere N di M\""
+    ]
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "name": "field",
+  "title": "Field",
+  "type": "ui",
+  "category": "Form",
+  "description": "Primitive per comporre form accessibili: etichetta, controllo, descrizione ed errore.",
+  "spec": [
+    "Sottocomponenti: FieldSet, FieldLegend (variant legend | label), FieldGroup, Field, FieldContent, FieldLabel, FieldTitle, FieldDescription, FieldSeparator, FieldError",
+    "Field: role=\"group\", orientation vertical | horizontal | responsive (orizzontale da @md del FieldGroup via container query), invalid, disabled",
+    "Field invalid colora etichetta in text-destructive; disabled porta l'etichetta al 50%",
+    "FieldGroup: colonna con gap-7; FieldSet/FieldLegend per gruppi di opzioni",
+    "FieldLabel che contiene un Field diventa una scheda selezionabile (border, rounded-md, p-4; border-primary e bg-primary/5 quando il controllo interno è selezionato)",
+    "FieldDescription text-sm text-muted-foreground con link sottolineati",
+    "FieldError role=\"alert\" text-destructive; accetta children o errors[] (più errori in lista puntata, duplicati rimossi); non renderizza nulla se vuoto",
+    "FieldSeparator: linea h-px bg-border con testo centrale opzionale"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "label"
+  ],
+  "new": true,
+  "en": {
+    "description": "Primitives for composing accessible forms: label, control, description and error.",
+    "spec": [
+      "Subcomponents: FieldSet, FieldLegend (variant legend | label), FieldGroup, Field, FieldContent, FieldLabel, FieldTitle, FieldDescription, FieldSeparator, FieldError",
+      "Field: role=\"group\", orientation vertical | horizontal | responsive (horizontal from the FieldGroup's @md via container query), invalid, disabled",
+      "Field invalid colors the label text-destructive; disabled sets the label to 50%",
+      "FieldGroup: column with gap-7; FieldSet/FieldLegend for option groups",
+      "A FieldLabel that contains a Field becomes a selectable card (border, rounded-md, p-4; border-primary and bg-primary/5 when the inner control is selected)",
+      "FieldDescription text-sm text-muted-foreground with underlined links",
+      "FieldError role=\"alert\" text-destructive; accepts children or errors[] (multiple errors as a bulleted list, duplicates removed); renders nothing if empty",
+      "FieldSeparator: h-px bg-border line with optional centered text"
+    ]
+  }
+}

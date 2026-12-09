@@ -1,0 +1,176 @@
+import * as React from "react"
+import { cn } from "@/lib/utils"
+import { Label } from "@/components/ui/label"
+
+/* Insieme di campi correlati (es. "Indirizzo di spedizione") */
+export function FieldSet({ className, ...props }: React.ComponentProps<"fieldset">) {
+  return (
+    <fieldset
+      data-slot="field-set"
+      className={cn(
+        "flex min-w-0 flex-col gap-6 border-0 p-0",
+        "has-[>[data-slot=checkbox-group]]:gap-3 has-[>[data-slot=radio-group]]:gap-3",
+        className
+      )}
+      {...props}
+    />
+  )
+}
+
+export function FieldLegend({ className, variant = "legend", ...props }: React.ComponentProps<"legend"> & { variant?: "legend" | "label" }) {
+  return (
+    <legend
+      data-slot="field-legend"
+      data-variant={variant}
+      className={cn("mb-3 font-medium data-[variant=legend]:text-base data-[variant=label]:text-sm", className)}
+      {...props}
+    />
+  )
+}
+
+/* Contenitore verticale di più Field con spaziatura coerente */
+export function FieldGroup({ className, ...props }: React.ComponentProps<"div">) {
+  return (
+    <div
+      data-slot="field-group"
+      className={cn(
+        "group/field-group @container/field-group flex w-full flex-col gap-7 data-[slot=checkbox-group]:gap-3 [&>[data-slot=field-group]]:gap-4",
+        className
+      )}
+      {...props}
+    />
+  )
+}
+
+const orientations = {
+  vertical: "flex-col [&>*]:w-full [&>.sr-only]:w-auto",
+  horizontal:
+    "flex-row items-center [&>[data-slot=field-label]]:flex-auto has-[>[data-slot=field-content]]:items-start has-[>[data-slot=field-content]]:[&>[data-slot=checkbox]]:mt-0.5 has-[>[data-slot=field-content]]:[&>[role=radio]]:mt-0.5 has-[>[data-slot=field-content]]:[&>[role=switch]]:mt-0.5",
+  responsive:
+    "flex-col [&>*]:w-full [&>.sr-only]:w-auto @md/field-group:flex-row @md/field-group:items-center @md/field-group:[&>*]:w-auto @md/field-group:[&>[data-slot=field-label]]:flex-auto @md/field-group:has-[>[data-slot=field-content]]:items-start",
+} as const
+
+export type FieldOrientation = keyof typeof orientations
+
+export interface FieldProps extends React.ComponentProps<"div"> {
+  /** vertical: etichetta sopra; horizontal: controllo accanto (checkbox, switch); responsive: orizzontale da @md del FieldGroup */
+  orientation?: FieldOrientation
+  /** Mostra lo stato di errore su etichetta e descrizione */
+  invalid?: boolean
+  disabled?: boolean
+}
+
+/* Singolo campo: etichetta + controllo + descrizione/errore */
+export function Field({ className, orientation = "vertical", invalid, disabled, ...props }: FieldProps) {
+  return (
+    <div
+      role="group"
+      data-slot="field"
+      data-orientation={orientation}
+      data-invalid={invalid ? "true" : undefined}
+      data-disabled={disabled ? "true" : undefined}
+      className={cn(
+        "group/field flex w-full gap-3 data-[invalid=true]:text-destructive",
+        orientations[orientation],
+        className
+      )}
+      {...props}
+    />
+  )
+}
+
+/* Raggruppa etichetta e descrizione accanto a un controllo orizzontale */
+export function FieldContent({ className, ...props }: React.ComponentProps<"div">) {
+  return <div data-slot="field-content" className={cn("group/field-content flex flex-1 flex-col gap-1.5 leading-snug", className)} {...props} />
+}
+
+export function FieldLabel({ className, ...props }: React.ComponentProps<typeof Label>) {
+  return (
+    <Label
+      data-slot="field-label"
+      className={cn(
+        "group/field-label peer/field-label flex w-fit gap-2 leading-snug group-data-[disabled=true]/field:opacity-50",
+        // Variante "card": un FieldLabel che contiene un Field diventa una scheda selezionabile
+        "has-[>[data-slot=field]]:w-full has-[>[data-slot=field]]:flex-col has-[>[data-slot=field]]:rounded-md has-[>[data-slot=field]]:border [&>*]:data-[slot=field]:p-4",
+        "has-data-[state=checked]:border-primary has-data-[state=checked]:bg-primary/5 dark:has-data-[state=checked]:bg-primary/10",
+        "has-checked:border-primary has-checked:bg-primary/5 dark:has-checked:bg-primary/10",
+        className
+      )}
+      {...props}
+    />
+  )
+}
+
+/* Titolo non associato a un controllo (es. dentro FieldContent) */
+export function FieldTitle({ className, ...props }: React.ComponentProps<"div">) {
+  return (
+    <div
+      data-slot="field-title"
+      className={cn("flex w-fit items-center gap-2 text-sm font-medium leading-snug group-data-[disabled=true]/field:opacity-50", className)}
+      {...props}
+    />
+  )
+}
+
+export function FieldDescription({ className, ...props }: React.ComponentProps<"p">) {
+  return (
+    <p
+      data-slot="field-description"
+      className={cn(
+        "text-sm font-normal leading-normal text-muted-foreground group-has-[[data-orientation=horizontal]]/field:text-balance",
+        "nth-last-2:-mt-1 last:mt-0 [[data-variant=legend]+&]:-mt-1.5",
+        "[&>a]:underline [&>a]:underline-offset-4 [&>a:hover]:text-primary",
+        className
+      )}
+      {...props}
+    />
+  )
+}
+
+/* Separatore orizzontale, con testo opzionale al centro (es. "oppure") */
+export function FieldSeparator({ children, className, ...props }: React.ComponentProps<"div">) {
+  return (
+    <div
+      data-slot="field-separator"
+      data-content={children ? "true" : undefined}
+      className={cn("relative -my-2 h-5 text-sm group-data-[variant=outline]/field-group:-mb-2", className)}
+      {...props}
+    >
+      <div aria-hidden="true" className="absolute inset-0 top-1/2 h-px bg-border" />
+      {children && (
+        <span data-slot="field-separator-content" className="relative mx-auto block w-fit bg-background px-2 text-muted-foreground">
+          {children}
+        </span>
+      )}
+    </div>
+  )
+}
+
+export interface FieldErrorProps extends React.ComponentProps<"div"> {
+  /** Elenco di errori: se più di uno vengono mostrati come lista puntata */
+  errors?: Array<{ message?: string } | undefined | null | false>
+}
+
+export function FieldError({ className, children, errors, ...props }: FieldErrorProps) {
+  const content = React.useMemo(() => {
+    if (children) return children
+    const messages = [...new Set((errors ?? []).map((e) => (e ? e.message : undefined)).filter(Boolean))] as string[]
+    if (messages.length === 0) return null
+    if (messages.length === 1) return messages[0]
+    return (
+      <ul className="ml-4 flex list-disc flex-col gap-1">
+        {messages.map((m) => (
+          <li key={m}>{m}</li>
+        ))}
+      </ul>
+    )
+  }, [children, errors])
+
+  if (!content) return null
+
+  return (
+    <div role="alert" data-slot="field-error" className={cn("text-sm font-normal text-destructive", className)} {...props}>
+      {content}
+    </div>
+  )
+}

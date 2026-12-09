@@ -1,0 +1,510 @@
+import * as React from "react"
+import { createPortal } from "react-dom"
+import { CheckIcon, ChevronDownIcon } from "lucide-react"
+import { cn } from "@/lib/utils"
+
+/* ───────────────────────── Contesto ───────────────────────── */
+
+type SelectCtx = {
+  value: string | undefined
+  select: (v: string) => void
+  open: boolean
+  setOpen: (open: boolean) => void
+  disabled: boolean
+  required: boolean
+  name?: string
+  labels: Map<string, React.ReactNode>
+  register: (value: string, label: React.ReactNode, text?: string) => void
+  highlighted: string | null
+  setHighlighted: (v: string | null) => void
+  triggerRef: React.RefObject<HTMLButtonElement | null>
+  contentRef: React.RefObject<HTMLDivElement | null>
+  contentId: string
+  baseId: string
+  typeahead: (key: string, from: string | null) => string | null
+}
+
+const Ctx = React.createContext<SelectCtx | null>(null)
+function useSelect() {
+  const c = React.useContext(Ctx)
+  if (!c) throw new Error("I componenti Select vanno usati dentro <Select>")
+  return c
+}
+
+const GroupCtx = React.createContext<string | null>(null)
+
+const optionId = (base: string, value: string) => `${base}-opt-${value.replace(/[^\w-]/g, "_")}`
+
+function getOptions(root: HTMLElement | null) {
+  if (!root) return []
+  return Array.from(root.querySelectorAll<HTMLElement>('[role="option"]:not([data-disabled])'))
+}
+
+/* ───────────────────────── Select ───────────────────────── */
+
+export interface SelectProps {
+  value?: string
+  defaultValue?: string
+  onValueChange?: (value: string) => void
+  open?: boolean
+  defaultOpen?: boolean
+  onOpenChange?: (open: boolean) => void
+  disabled?: boolean
+  required?: boolean
+  /** Nome del campo: crea un input nascosto per l'invio dei form nativi */
+  name?: string
+  children?: React.ReactNode
+}
+
+export function Select({
+  value,
+  defaultValue,
+  onValueChange,
+  open,
+  defaultOpen = false,
+  onOpenChange,
+  disabled = false,
+  required = false,
+  name,
+  children,
+}: SelectProps) {
+  const [internalValue, setInternalValue] = React.useState(defaultValue)
+  const [internalOpen, setInternalOpen] = React.useState(defaultOpen)
+  const [labels, setLabels] = React.useState<Map<string, React.ReactNode>>(() => new Map())
+  const [highlighted, setHighlighted] = React.useState<string | null>(null)
+  const triggerRef = React.useRef<HTMLButtonElement>(null)
+  const contentRef = React.useRef<HTMLDivElement>(null)
+  const textRef = React.useRef(new Map<string, string>())
+  const search = React.useRef({ text: "", timer: 0 })
+  const baseId = React.useId()
+
+  const current = value !== undefined ? value : internalValue
+  const isOpen = open ?? internalOpen
+
+  const setOpen = React.useCallback(
+    (next: boolean) => {
+      if (open === undefined) setInternalOpen(next)
+      onOpenChange?.(next)
+    },
+    [open, onOpenChange]
+  )
+
+  const select = React.useCallback(
+    (v: string) => {
+      if (value === undefined) setInternalValue(v)
+      onValueChange?.(v)
+    },
+    [value, onValueChange]
+  )
+
+  const register = React.useCallback((v: string, label: React.ReactNode) => {
+    setLabels((prev) => {
+      if (prev.get(v) === label) return prev
+      const next = new Map(prev)
+      next.set(v, label)
+      return next
+    })
+  }, [])
+
+  // Ricerca per digitazione: accumula i caratteri per ~500ms
+  const typeahead = React.useCallback(
+    (key: string, from: string | null) => {
+      window.clearTimeout(search.current.timer)
+      search.current.text += key.toLowerCase()
+      search.current.timer = window.setTimeout(() => (search.current.text = ""), 500)
+      const q = search.current.text
+      const entries = Array.from(textRef.current.entries())
+      // Se si ripete la stessa lettera, scorre tra le voci che iniziano con quella lettera
+      const same = q.length > 1 && q.split("").every((c) => c === q[0])
+      const needle = same ? q[0] : q
+      const start = from ? entries.findIndex(([v]) => v === from) : -1
+      const ordered = [...entries.slice(start + 1), ...entries.slice(0, start + 1)]
+      const pool = same || q.length === 1 ? ordered : [...entries.slice(start), ...entries.slice(0, start)]
+      return pool.find(([, t]) => t.toLowerCase().startsWith(needle))?.[0] ?? null
+    },
+    []
+  )
+
+  const ctx: SelectCtx = {
+    value: current,
+    select,
+    open: isOpen,
+    setOpen,
+    disabled,
+    required,
+    name,
+    labels,
+    register: (v, label, text) => {
+      if (text !== undefined) textRef.current.set(v, text)
+      register(v, label)
+    },
+    highlighted,
+    setHighlighted,
+    triggerRef,
+    contentRef,
+    contentId: `${baseId}-listbox`,
+    baseId,
+    typeahead,
+  }
+
+  return (
+    <Ctx.Provider value={ctx}>
+      {children}
+      {name && <input type="hidden" name={name} value={current ?? ""} required={required} disabled={disabled} />}
+    </Ctx.Provider>
+  )
+}
+
+/* ───────────────────────── Trigger ───────────────────────── */
+
+export interface SelectTriggerProps extends React.ComponentProps<"button"> {
+  size?: "sm" | "default"
+}
+
+export function SelectTrigger({ className, size = "default", children, onKeyDown, onClick, ref, ...props }: SelectTriggerProps) {
+  const s = useSelect()
+
+  const setRefs = (el: HTMLButtonElement | null) => {
+    s.triggerRef.current = el
+    if (typeof ref === "function") ref(el)
+    else if (ref) ref.current = el
+  }
+
+  const openWith = (highlight: string | null) => {
+    s.setHighlighted(highlight)
+    s.setOpen(true)
+  }
+
+  return (
+    <button
+      ref={setRefs}
+      type="button"
+      role="combobox"
+      data-slot="select-trigger"
+      data-size={size}
+      data-state={s.open ? "open" : "closed"}
+      data-placeholder={s.value === undefined || s.value === "" ? "" : undefined}
+      aria-haspopup="listbox"
+      aria-expanded={s.open}
+      aria-controls={s.open ? s.contentId : undefined}
+      aria-required={s.required || undefined}
+      disabled={s.disabled}
+      onClick={(e) => {
+        onClick?.(e)
+        if (e.defaultPrevented) return
+        if (s.open) s.setOpen(false)
+        else openWith(s.value ?? null)
+      }}
+      onKeyDown={(e) => {
+        onKeyDown?.(e)
+        if (e.defaultPrevented || s.open) return
+        if (["ArrowDown", "ArrowUp", "Enter", " "].includes(e.key)) {
+          e.preventDefault()
+          openWith(s.value ?? null)
+        } else if (e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) {
+          // Digitazione a menu chiuso: seleziona direttamente la voce corrispondente
+          const match = s.typeahead(e.key, s.value ?? null)
+          if (match) s.select(match)
+        }
+      }}
+      className={cn(
+        "flex w-fit cursor-pointer items-center justify-between gap-2 whitespace-nowrap rounded-md border border-input bg-transparent px-3 py-2 text-sm shadow-xs transition-[color,box-shadow] outline-none dark:bg-input/30 dark:hover:bg-input/50",
+        "data-[size=default]:h-9 data-[size=sm]:h-8 data-[placeholder]:text-muted-foreground",
+        "focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50",
+        "aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40",
+        "disabled:cursor-not-allowed disabled:opacity-50",
+        "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 [&_svg:not([class*='text-'])]:text-muted-foreground",
+        "*:data-[slot=select-value]:line-clamp-1 *:data-[slot=select-value]:flex *:data-[slot=select-value]:items-center *:data-[slot=select-value]:gap-2",
+        className
+      )}
+      {...props}
+    >
+      {children}
+      <ChevronDownIcon
+        aria-hidden="true"
+        className={cn("size-4 opacity-50 transition-transform duration-200", s.open && "rotate-180")}
+      />
+    </button>
+  )
+}
+
+/* ───────────────────────── Value ───────────────────────── */
+
+export function SelectValue({ placeholder, className, ...props }: React.ComponentProps<"span"> & { placeholder?: React.ReactNode }) {
+  const s = useSelect()
+  const label = s.value !== undefined ? s.labels.get(s.value) : undefined
+  return (
+    <span data-slot="select-value" className={cn("pointer-events-none truncate", className)} {...props}>
+      {label ?? (s.value ? s.value : placeholder)}
+    </span>
+  )
+}
+
+/* ───────────────────────── Content ───────────────────────── */
+
+export interface SelectContentProps extends React.ComponentProps<"div"> {
+  /** Distanza dal trigger in px */
+  sideOffset?: number
+  align?: "start" | "center" | "end"
+}
+
+export function SelectContent({ className, children, sideOffset = 4, align = "start", style, ...props }: SelectContentProps) {
+  const s = useSelect()
+  const [pos, setPos] = React.useState<{ top: number; left: number; minWidth: number; maxHeight: number; side: "top" | "bottom" } | null>(null)
+
+  // Posizionamento rispetto al trigger (con ribaltamento verso l'alto se manca spazio)
+  React.useLayoutEffect(() => {
+    if (!s.open) {
+      setPos(null)
+      return
+    }
+    const update = () => {
+      const t = s.triggerRef.current
+      const c = s.contentRef.current
+      if (!t) return
+      const r = t.getBoundingClientRect()
+      const margin = 8
+      const h = c?.scrollHeight ?? 0
+      const below = window.innerHeight - r.bottom - sideOffset - margin
+      const above = r.top - sideOffset - margin
+      const side: "top" | "bottom" = below < Math.min(h, 240) && above > below ? "top" : "bottom"
+      const maxHeight = Math.min(384, side === "bottom" ? below : above)
+      const cw = Math.max(c?.offsetWidth ?? r.width, r.width)
+      let left = align === "start" ? r.left : align === "end" ? r.right - cw : r.left + r.width / 2 - cw / 2
+      left = Math.max(margin, Math.min(left, window.innerWidth - cw - margin))
+      const height = Math.min(h, maxHeight)
+      const top = side === "bottom" ? r.bottom + sideOffset : r.top - sideOffset - height
+      setPos({ top, left, minWidth: r.width, maxHeight, side })
+    }
+    update()
+    // Seconda misura dopo che il contenuto ha preso le sue dimensioni reali
+    const raf = requestAnimationFrame(update)
+    window.addEventListener("resize", update)
+    window.addEventListener("scroll", update, true)
+    return () => {
+      cancelAnimationFrame(raf)
+      window.removeEventListener("resize", update)
+      window.removeEventListener("scroll", update, true)
+    }
+  }, [s.open, s.triggerRef, s.contentRef, sideOffset, align])
+
+  // Focus sulla lista all'apertura; evidenzia il valore corrente o la prima voce
+  React.useEffect(() => {
+    if (!s.open) return
+    const el = s.contentRef.current
+    el?.focus({ preventScroll: true })
+    if (s.highlighted === null) {
+      const first = getOptions(el)[0]
+      if (first) s.setHighlighted(first.dataset.value ?? null)
+    }
+  }, [s.open])
+
+  // Chiusura con click esterno
+  React.useEffect(() => {
+    if (!s.open) return
+    const onDown = (e: PointerEvent) => {
+      const target = e.target as Node
+      if (s.contentRef.current?.contains(target) || s.triggerRef.current?.contains(target)) return
+      s.setOpen(false)
+    }
+    document.addEventListener("pointerdown", onDown)
+    return () => document.removeEventListener("pointerdown", onDown)
+  }, [s])
+
+  // Mantiene visibile la voce evidenziata
+  React.useEffect(() => {
+    if (!s.open || s.highlighted === null) return
+    document.getElementById(optionId(s.baseId, s.highlighted))?.scrollIntoView({ block: "nearest" })
+  }, [s.open, s.highlighted, s.baseId])
+
+  if (!s.open) {
+    // Montato nascosto: le voci registrano le loro etichette per <SelectValue>
+    return (
+      <div hidden aria-hidden="true">
+        {children}
+      </div>
+    )
+  }
+
+  const close = (refocus = true) => {
+    s.setOpen(false)
+    if (refocus) s.triggerRef.current?.focus()
+  }
+
+  const onKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    const options = getOptions(s.contentRef.current)
+    const values = options.map((o) => o.dataset.value ?? "")
+    const i = s.highlighted !== null ? values.indexOf(s.highlighted) : -1
+    switch (e.key) {
+      case "ArrowDown":
+        e.preventDefault()
+        s.setHighlighted(values[Math.min(i + 1, values.length - 1)] ?? null)
+        break
+      case "ArrowUp":
+        e.preventDefault()
+        s.setHighlighted(values[i <= 0 ? 0 : i - 1] ?? null)
+        break
+      case "Home":
+      case "PageUp":
+        e.preventDefault()
+        s.setHighlighted(values[0] ?? null)
+        break
+      case "End":
+      case "PageDown":
+        e.preventDefault()
+        s.setHighlighted(values.at(-1) ?? null)
+        break
+      case "Enter":
+      case " ":
+        e.preventDefault()
+        if (s.highlighted !== null && values.includes(s.highlighted)) {
+          s.select(s.highlighted)
+          close()
+        }
+        break
+      case "Escape":
+        e.preventDefault()
+        close()
+        break
+      case "Tab":
+        e.preventDefault()
+        close()
+        break
+      default:
+        if (e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) {
+          const match = s.typeahead(e.key, s.highlighted)
+          if (match && values.includes(match)) s.setHighlighted(match)
+        }
+    }
+  }
+
+  return createPortal(
+    <div
+      ref={s.contentRef}
+      id={s.contentId}
+      role="listbox"
+      tabIndex={-1}
+      data-slot="select-content"
+      data-state="open"
+      data-side={pos?.side ?? "bottom"}
+      aria-activedescendant={s.highlighted !== null ? optionId(s.baseId, s.highlighted) : undefined}
+      onKeyDown={onKeyDown}
+      style={{
+        position: "fixed",
+        top: pos?.top ?? -9999,
+        left: pos?.left ?? -9999,
+        minWidth: pos?.minWidth,
+        maxHeight: pos?.maxHeight,
+        visibility: pos ? undefined : "hidden",
+        ...style,
+      }}
+      className={cn(
+        "z-50 flex min-w-[8rem] animate-in flex-col overflow-x-hidden overflow-y-auto rounded-md border bg-popover p-1 text-popover-foreground shadow-md outline-none",
+        "data-[side=top]:origin-bottom data-[side=bottom]:origin-top",
+        className
+      )}
+      {...props}
+    >
+      {children}
+    </div>,
+    document.body
+  )
+}
+
+/* ───────────────────────── Group / Label / Separator ───────────────────────── */
+
+export function SelectGroup({ className, ...props }: React.ComponentProps<"div">) {
+  const id = React.useId()
+  return (
+    <GroupCtx.Provider value={id}>
+      <div role="group" aria-labelledby={id} data-slot="select-group" className={cn("scroll-my-1", className)} {...props} />
+    </GroupCtx.Provider>
+  )
+}
+
+export function SelectLabel({ className, ...props }: React.ComponentProps<"div">) {
+  const id = React.useContext(GroupCtx) ?? undefined
+  return (
+    <div
+      id={id}
+      data-slot="select-label"
+      className={cn("px-2 py-1.5 text-xs font-medium text-muted-foreground", className)}
+      {...props}
+    />
+  )
+}
+
+export function SelectSeparator({ className, ...props }: React.ComponentProps<"div">) {
+  return (
+    <div
+      role="separator"
+      aria-hidden="true"
+      data-slot="select-separator"
+      className={cn("pointer-events-none -mx-1 my-1 h-px bg-border", className)}
+      {...props}
+    />
+  )
+}
+
+/* ───────────────────────── Item ───────────────────────── */
+
+export interface SelectItemProps extends Omit<React.ComponentProps<"div">, "children"> {
+  value: string
+  disabled?: boolean
+  /** Testo usato per la ricerca da tastiera quando i children non sono una stringa */
+  textValue?: string
+  children?: React.ReactNode
+}
+
+export function SelectItem({ value, disabled = false, textValue, className, children, onClick, onPointerMove, ...props }: SelectItemProps) {
+  const s = useSelect()
+  const selected = s.value === value
+  const highlighted = s.highlighted === value
+  const { register } = s
+
+  React.useLayoutEffect(() => {
+    const text = textValue ?? (typeof children === "string" ? children : undefined)
+    register(value, children, text)
+  }, [value, textValue, children])
+
+  if (!s.open) return null
+
+  return (
+    <div
+      id={optionId(s.baseId, value)}
+      role="option"
+      data-slot="select-item"
+      data-value={value}
+      data-state={selected ? "checked" : "unchecked"}
+      data-highlighted={highlighted ? "" : undefined}
+      data-disabled={disabled ? "" : undefined}
+      aria-selected={selected}
+      aria-disabled={disabled || undefined}
+      onPointerMove={(e) => {
+        onPointerMove?.(e)
+        if (!disabled && !highlighted) s.setHighlighted(value)
+      }}
+      onClick={(e) => {
+        onClick?.(e)
+        if (disabled || e.defaultPrevented) return
+        s.select(value)
+        s.setOpen(false)
+        s.triggerRef.current?.focus()
+      }}
+      className={cn(
+        "relative flex w-full cursor-default select-none items-center gap-2 rounded-sm py-1.5 pr-8 pl-2 text-sm outline-hidden",
+        "data-[highlighted]:bg-accent data-[highlighted]:text-accent-foreground",
+        "data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
+        "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 [&_svg:not([class*='text-'])]:text-muted-foreground",
+        "*:[span]:last:flex *:[span]:last:items-center *:[span]:last:gap-2",
+        className
+      )}
+      {...props}
+    >
+      <span className="absolute right-2 flex size-3.5 items-center justify-center">
+        {selected && <CheckIcon className="size-4" aria-hidden="true" />}
+      </span>
+      <span>{children}</span>
+    </div>
+  )
+}
