@@ -1,0 +1,31 @@
+{
+  "name": "shimmer-button",
+  "title": "Shimmer Button",
+  "type": "ui",
+  "category": "Effetti",
+  "description": "Pulsante CTA con un riflesso che lo attraversa e un bordo di luce violet che gira intorno.",
+  "spec": [
+    "Estende gli attributi di <button> (type=\"button\" di default); props `variant` default (inchiostro) | brand (violet) e `size` sm | default | lg (h-8 / h-10 / h-12)",
+    "Bordo animato: conic-gradient con angolo registrato via @property e animato da keyframes (durata `borderDuration`, default 4s); riempimento interno a 1px con luce dall'alto",
+    "Riflesso: banda obliqua (skewX -20deg) con gradiente trasparente → glint → trasparente che attraversa il pulsante ogni `shimmerDuration` secondi (default 3) e poi riposa",
+    "Ombra morbida tinta di violet che si intensifica su hover, scale 0.98 su active",
+    "Keyframes e @property definiti nel componente con <style href precedence> (React 19)",
+    "Focus ring di 3px, disabled al 50% e senza puntatore",
+    "prefers-reduced-motion: niente riflesso, bordo statico, niente scale"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "new": true,
+  "en": {
+    "description": "CTA button with a glint that sweeps across it and a violet light border that travels around.",
+    "spec": [
+      "Extends <button> attributes (type=\"button\" by default); props `variant` default (ink) | brand (violet) and `size` sm | default | lg (h-8 / h-10 / h-12)",
+      "Animated border: conic-gradient with an angle registered via @property and animated by keyframes (duration `borderDuration`, default 4s); 1px inner fill with light from above",
+      "Glint: oblique band (skewX -20deg) with a transparent → glint → transparent gradient that sweeps across the button every `shimmerDuration` seconds (default 3) and then rests",
+      "Soft violet-tinted shadow that intensifies on hover, scale 0.98 on active",
+      "Keyframes and @property defined in the component with <style href precedence> (React 19)",
+      "3px focus ring, disabled at 50% and without pointer events",
+      "prefers-reduced-motion: no glint, static border, no scale"
+    ]
+  }
+}
