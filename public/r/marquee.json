@@ -23,5 +23,28 @@
       "type": "registry:lib",
       "content": "import { clsx, type ClassValue } from \"clsx\"\nimport { twMerge } from \"tailwind-merge\"\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs))\n}\n"
     }
-  ]
+  ],
+  "meta": {
+    "category": "Effetti",
+    "spec": [
+      "Componente <Marquee> che ripete i children `repeat` volte (default 4) in gruppi flex affiancati e li anima con translate da 0 a -100% - gap",
+      "Props: `vertical` (scorrimento verticale), `reverse`, `pauseOnHover` (default true, pausa anche su focus-within), `duration` in secondi per giro (default 30), `gap` CSS (default 2.5rem), `fade` (default true)",
+      "Sfumatura ai bordi con mask-image linear-gradient (12% per lato) nella direzione di scorrimento",
+      "Keyframes definiti nel componente con <style href precedence> (React 19), variabili CSS --marquee-gap e --marquee-duration",
+      "Le copie duplicate sono aria-hidden e inert: lettori di schermo e tastiera vedono il contenuto una sola volta",
+      "prefers-reduced-motion: una sola copia, nessuna animazione, contenitore scorrevole manualmente"
+    ],
+    "en": {
+      "description": "Infinite horizontal or vertical scrolling, with pause on mouse hover and faded edges.",
+      "spec": [
+        "<Marquee> component that repeats the children `repeat` times (default 4) in side-by-side flex groups and animates them with a translate from 0 to -100% - gap",
+        "Props: `vertical` (vertical scrolling), `reverse`, `pauseOnHover` (default true, also pauses on focus-within), `duration` in seconds per loop (default 30), CSS `gap` (default 2.5rem), `fade` (default true)",
+        "Edge fade with a mask-image linear-gradient (12% per side) in the scroll direction",
+        "Keyframes defined in the component with <style href precedence> (React 19), CSS variables --marquee-gap and --marquee-duration",
+        "The duplicated copies are aria-hidden and inert: screen readers and keyboard see the content only once",
+        "prefers-reduced-motion: a single copy, no animation, manually scrollable container"
+      ]
+    },
+    "new": true
+  }
 }

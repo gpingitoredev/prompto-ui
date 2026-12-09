@@ -35,5 +35,37 @@
       "type": "registry:lib",
       "content": "import { clsx, type ClassValue } from \"clsx\"\nimport { twMerge } from \"tailwind-merge\"\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs))\n}\n"
     }
-  ]
+  ],
+  "meta": {
+    "category": "Applicazione",
+    "spec": [
+      "Layout h-svh: navigazione laterale (da md), header con ricerca e pulsante Copilota con Kbd ⌘J, pagina Ordini con KPI, schede di stato e tabella; il pannello è agganciato a destra",
+      "Pannello ridimensionabile da 320 a 600 px con maniglia role=separator (trascinamento con pointer capture, frecce da tastiera, doppio clic per ripristinare) e larghezza animata alla chiusura; ⌘J / Ctrl+J lo apre e lo chiude",
+      "Sotto 1024 px il Copilota diventa un pannello a scomparsa da destra con overlay sfocato, Esc per chiudere e inert quando nascosto; dopo un'azione si chiude per mostrare l'effetto",
+      "Contesto: cliccando una riga (o con Invio) diventa il contesto, mostrato nel chip “Stai guardando: Ordine #1042” che si aggiorna con animazione e si può rimuovere; un secondo chip riassume il filtro attivo",
+      "Stato vuoto con saluto e azioni suggerite; header con ModelSelector compatto e Nuova conversazione",
+      "Risposte simulate: ToolCall in esecuzione e completato (cerca_ordini, filtra_tabella, ordina_tabella, leggi_ordine, aggiorna_stato) → Markdown in streaming con cursore → pulsanti di azione; Stop interrompe",
+      "Le azioni applicano modifiche reali alla pagina: evidenziano righe con lampo violet e barretta, filtrano per stato o città, ordinano per totale, segnano un ordine come spedito (i KPI si aggiornano), copiano una bozza di email",
+      "Ogni azione applicata diventa “Applicato · Annulla” e mostra un toast con Annulla; i chip con scintilla sopra la tabella indicano gli effetti del Copilota e si rimuovono singolarmente",
+      "Tabella accessibile: caption, aria-selected, aria-sort, testo sr-only per le righe evidenziate; colonne che si nascondono su mobile e scorrimento orizzontale",
+      "Domande successive come Suggestions sopra il composer; dark mode solo con token del tema, animazioni disattivate con prefers-reduced-motion"
+    ],
+    "en": {
+      "title": "Copilot sidebar",
+      "description": "Order management app with a Copilot panel docked on the right, resizable and toggled with ⌘J: it knows the row you are looking at and replies with undoable actions that change the page.",
+      "spec": [
+        "h-svh layout: side navigation (from md), header with search and a Copilot button with Kbd ⌘J, Orders page with KPIs, status tabs and table; the panel is docked on the right",
+        "Panel resizable from 320 to 600 px with a role=separator handle (pointer-capture drag, keyboard arrows, double click to reset) and animated width when closing; ⌘J / Ctrl+J opens and closes it",
+        "Below 1024 px the Copilot becomes a slide-in panel from the right with blurred overlay, Esc to close and inert when hidden; after an action it closes to reveal the effect",
+        "Context: clicking a row (or pressing Enter) makes it the context, shown in the “You're looking at: Order #1042” chip that updates with an animation and can be removed; a second chip summarises the active filter",
+        "Empty state with greeting and suggested actions; header with compact ModelSelector and New conversation",
+        "Simulated replies: running then completed ToolCall (cerca_ordini, filtra_tabella, ordina_tabella, leggi_ordine, aggiorna_stato) → streaming Markdown with cursor → action buttons; Stop interrupts",
+        "Actions apply real changes to the page: highlight rows with a violet flash and bar, filter by status or city, sort by total, mark an order as shipped (KPIs update), copy an email draft",
+        "Every applied action turns into “Applied · Undo” and shows a toast with Undo; sparkle chips above the table show the Copilot's effects and can be removed one by one",
+        "Accessible table: caption, aria-selected, aria-sort, sr-only text for highlighted rows; columns hide on mobile with horizontal scrolling",
+        "Follow-up questions as Suggestions above the composer; dark mode using theme tokens only, animations disabled with prefers-reduced-motion"
+      ]
+    },
+    "new": true
+  }
 }

@@ -23,5 +23,21 @@
       "type": "registry:lib",
       "content": "import { clsx, type ClassValue } from \"clsx\"\nimport { twMerge } from \"tailwind-merge\"\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs))\n}\n"
     }
-  ]
+  ],
+  "meta": {
+    "category": "Visualizzazione",
+    "spec": [
+      "<span> con bordo, rounded-md, testo xs medium",
+      "Prop `variant`: default | secondary | outline | destructive | success",
+      "Supporta un'icona SVG (size-3) prima del testo"
+    ],
+    "en": {
+      "description": "Small rounded label for statuses, tags and counters.",
+      "spec": [
+        "<span> with border, rounded-md, xs medium text",
+        "Prop `variant`: default | secondary | outline | destructive | success",
+        "Supports an SVG icon (size-3) before the text"
+      ]
+    }
+  }
 }

@@ -24,5 +24,35 @@
       "type": "registry:lib",
       "content": "import { clsx, type ClassValue } from \"clsx\"\nimport { twMerge } from \"tailwind-merge\"\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs))\n}\n"
     }
-  ]
+  ],
+  "meta": {
+    "category": "AI",
+    "group": "Output",
+    "spec": [
+      "Diff riga per riga scritto a mano (LCS con taglio di prefisso e suffisso comuni), senza dipendenze",
+      "Vista unificata con doppia numerazione e segni + / −, oppure affiancata Prima | Dopo con celle vuote tratteggiate",
+      "Righe aggiunte e rimosse con verde e rosso tenui; nelle righe modificate le parole cambiate sono evidenziate (diff a livello di parola)",
+      "Contatori +N −M con barra a cinque quadratini; letti dagli screen reader come frase completa",
+      "Righe invariate lontane dalle modifiche raccolte in “Mostra N righe invariate” (contextLines, -1 per mostrare tutto)",
+      "Accetta / Rifiuta con badge di esito animato e “Annulla” per tornare alla revisione; stato controllato o non controllato",
+      "Scelta della vista come radiogroup con frecce da tastiera; variant \"text\" per prosa con font proporzionale",
+      "Esporta computeDiff e diffWords per riusare l'algoritmo",
+      "Prop `labels` per tradurre tutti i testi (default in italiano)"
+    ],
+    "en": {
+      "description": "Before/after comparison of text or code proposed by the AI: unified and split views, highlighted changed words, +N −M counters and Accept / Reject.",
+      "spec": [
+        "Hand-written line diff (LCS with common prefix and suffix trimming), no dependencies",
+        "Unified view with dual line numbers and + / − signs, or split Before | After view with hatched empty cells",
+        "Added and removed lines in soft green and red; in modified lines the changed words are highlighted (word-level diff)",
+        "+N −M counters with a five-square bar; read by screen readers as a full sentence",
+        "Unchanged lines far from changes folded into “Show N unchanged lines” (contextLines, -1 to show everything)",
+        "Accept / Reject with an animated outcome badge and “Undo” to go back to review; controlled or uncontrolled status",
+        "View switcher as a radiogroup with arrow keys; variant \"text\" for prose with a proportional font",
+        "Exports computeDiff and diffWords to reuse the algorithm",
+        "`labels` prop to translate all texts (default in Italian)"
+      ]
+    },
+    "new": true
+  }
 }

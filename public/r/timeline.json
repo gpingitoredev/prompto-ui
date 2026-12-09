@@ -23,5 +23,32 @@
       "type": "registry:lib",
       "content": "import { clsx, type ClassValue } from \"clsx\"\nimport { twMerge } from \"tailwind-merge\"\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs))\n}\n"
     }
-  ]
+  ],
+  "meta": {
+    "category": "Dati",
+    "spec": [
+      "Esporta Timeline (<ol>) e TimelineItem (<li>)",
+      "TimelineItem: props title, description?, date?, icon?, status (complete | current | upcoming | error), children per contenuto ricco sotto la descrizione",
+      "Griglia a due colonne: binario da 32px per il marcatore e contenuto; linea verticale di 2px che collega al successivo, nascosta sull'ultimo elemento",
+      "Marcatore con icona: cerchio 32px pieno primary se completato, brand con ombra colorata se in corso, tratteggiato se previsto, destructive tenue in caso di errore",
+      "Marcatore senza icona: punto 12px con ring di 4px per in corso (brand) ed errore (destructive)",
+      "Elemento in corso con alone pulsante animate-ping solo con motion-safe e aria-current=\"step\"; linea sfumata da brand a border",
+      "Titolo text-sm font-medium, data text-xs muted tabular-nums allineata a destra, elementi previsti con opacità ridotta",
+      "Stato leggibile dagli screen reader (Completato, In corso, Previsto, Problema)"
+    ],
+    "en": {
+      "description": "Vertical timeline with icon or dot markers, date, title, description and rich content for each event.",
+      "spec": [
+        "Exports Timeline (<ol>) and TimelineItem (<li>)",
+        "TimelineItem: props title, description?, date?, icon?, status (complete | current | upcoming | error), children for rich content below the description",
+        "Two-column grid: 32px rail for the marker and content; 2px vertical line connecting to the next item, hidden on the last item",
+        "Marker with icon: 32px circle filled primary if completed, brand with colored shadow if current, dashed if upcoming, soft destructive on error",
+        "Marker without icon: 12px dot with 4px ring for current (brand) and error (destructive)",
+        "Current item with a pulsing animate-ping halo only with motion-safe and aria-current=\"step\"; line fading from brand to border",
+        "Title text-sm font-medium, date text-xs muted tabular-nums right-aligned, upcoming items with reduced opacity",
+        "State readable by screen readers (Completato, In corso, Previsto, Problema)"
+      ]
+    },
+    "new": true
+  }
 }

@@ -24,5 +24,35 @@
       "type": "registry:lib",
       "content": "import { clsx, type ClassValue } from \"clsx\"\nimport { twMerge } from \"tailwind-merge\"\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs))\n}\n"
     }
-  ]
+  ],
+  "meta": {
+    "category": "AI",
+    "group": "Input",
+    "spec": [
+      "API composita: PromptInput (form + contesto), PromptInputAttachments, PromptInputTextarea, PromptInputToolbar, PromptInputTools, PromptInputButton, PromptInputAttachButton, PromptInputModelSelect, PromptInputMicButton, PromptInputCounter, PromptInputSubmit; hook usePromptInput()",
+      "PromptInput: value/defaultValue/onValueChange, onSubmit({ text, files }), onStop, status: idle | submitted | generating, disabled, maxLength, accept; svuota campo e allegati dopo l'invio",
+      "Textarea con crescita automatica fino a maxHeight (240px) poi scorre; Invio invia, Maiusc+Invio va a capo, rispetta la composizione IME",
+      "Allegati da pulsante, trascinamento (overlay tratteggiato violet) o incolla; chip con miniatura immagine o icona file, nome, tipo e peso, pulsante rimuovi; URL oggetto revocati",
+      "Selettore modello inline che si apre verso l'alto: role=listbox, aria-activedescendant, frecce/Home/End/Invio/Esc, click fuori chiude",
+      "PromptInputSubmit: freccia su in modalità idle, quadrato Stop durante la generazione (chiama onStop); disabilitato se vuoto o oltre il limite",
+      "Contatore caratteri con colore warning oltre il 90% e destructive oltre il limite",
+      "Contenitore rounded-2xl con focus-within: bordo brand/50 e ring-4 brand/10; stato disabled al 60%",
+      "Prop `labels` per tradurre tutti i testi (default in italiano)"
+    ],
+    "en": {
+      "description": "Prompt field for AI chat: growing textarea, attachments with preview, model selector, microphone, counter and Send/Stop button.",
+      "spec": [
+        "Composite API: PromptInput (form + context), PromptInputAttachments, PromptInputTextarea, PromptInputToolbar, PromptInputTools, PromptInputButton, PromptInputAttachButton, PromptInputModelSelect, PromptInputMicButton, PromptInputCounter, PromptInputSubmit; usePromptInput() hook",
+        "PromptInput: value/defaultValue/onValueChange, onSubmit({ text, files }), onStop, status: idle | submitted | generating, disabled, maxLength, accept; clears the field and attachments after sending",
+        "Textarea that auto-grows up to maxHeight (240px) then scrolls; Enter sends, Shift+Enter adds a new line, respects IME composition",
+        "Attachments via button, drag (dashed violet overlay) or paste; chips with image thumbnail or file icon, name, type and size, remove button; object URLs revoked",
+        "Inline model selector that opens upward: role=listbox, aria-activedescendant, arrows/Home/End/Enter/Esc, outside click closes",
+        "PromptInputSubmit: up arrow in idle mode, Stop square during generation (calls onStop); disabled if empty or over the limit",
+        "Character counter with warning color above 90% and destructive above the limit",
+        "rounded-2xl container with focus-within: brand/50 border and ring-4 brand/10; disabled state at 60%",
+        "`labels` prop to translate all texts (default in Italian)"
+      ]
+    },
+    "new": true
+  }
 }

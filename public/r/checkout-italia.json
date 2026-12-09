@@ -37,5 +37,37 @@
       "type": "registry:lib",
       "content": "import { clsx, type ClassValue } from \"clsx\"\nimport { twMerge } from \"tailwind-merge\"\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs))\n}\n"
     }
-  ]
+  ],
+  "meta": {
+    "category": "Applicazione",
+    "spec": [
+      "Layout: intestazione sticky con logo, passaggi (Carrello ✓ › Dati e pagamento › Conferma) e 'Checkout sicuro'; griglia lg:grid-cols-[1fr_400px] con riepilogo sticky a destra",
+      "Mobile/tablet: riepilogo compresso in alto ('Mostra riepilogo · 3 articoli · totale') che si espande con animazione grid-rows",
+      "Sezioni numerate in card: 1 Contatti (email, InputTelefono, newsletter), 2 Spedizione (nome, cognome, metodo di consegna a schede, InputIndirizzo), 3 Fattura elettronica, 4 Pagamento",
+      "Metodi di consegna: Standard 4,90 € (gratis sopra 49 €), Express 9,90 €, Ritiro in negozio (nasconde l'indirizzo)",
+      "Switch 'Richiedi fattura': schede Privato (InputCodiceFiscale) / Azienda (ragione sociale, InputPartitaIva, controllo segmentato Codice destinatario SDI a 7 caratteri o PEC)",
+      "Pagamento a schede: carta (numero formattato a gruppi di 4 con Luhn e rilevamento circuito, scadenza MM/AA non scaduta, CVC, intestatario), PayPal, bonifico con beneficiario, IBAN, causale e importo copiabili",
+      "Riepilogo: prodotti con miniatura, badge quantità e stepper, codice sconto (BENVENUTO10, CAFFE5) con errore e rimozione, barra di avanzamento verso la spedizione gratuita",
+      "Totali in centesimi: subtotale, sconto, spedizione, 'di cui IVA 22%' (prezzi IVA inclusa come da normativa B2C), totale in font display",
+      "Invio: validazione di tutti i campi, avviso con numero di errori, scroll e focus sul primo campo non valido, pulsante con spinner, schermata 'Grazie' con numero d'ordine",
+      "Violet solo per stato selezionato, passo attivo, sconto e progresso; dark mode e prefers-reduced-motion curati"
+    ],
+    "en": {
+      "title": "Italian Checkout",
+      "description": "Two-column Italian e-commerce checkout with address, electronic invoicing (tax code or VAT number with SDI/PEC), card, PayPal or bank transfer, and a summary with 22% VAT.",
+      "spec": [
+        "Layout: sticky header with logo, steps (Cart ✓ › Details and payment › Confirmation) and 'Secure checkout'; lg:grid-cols-[1fr_400px] grid with a sticky summary on the right",
+        "Mobile/tablet: collapsed summary at the top ('Show summary · 3 items · total') that expands with a grid-rows animation",
+        "Numbered sections in cards: 1 Contacts (email, InputTelefono, newsletter), 2 Shipping (first name, last name, tabbed delivery method, InputIndirizzo), 3 Electronic invoice, 4 Payment",
+        "Delivery methods: Standard €4.90 (free above €49), Express €9.90, Store pickup (hides the address)",
+        "'Request invoice' switch: Private (InputCodiceFiscale) / Company (company name, InputPartitaIva, segmented check for 7-character SDI recipient code or PEC) tabs",
+        "Tabbed payment: card (number formatted in groups of 4 with Luhn and network detection, non-expired MM/YY expiry, CVC, cardholder), PayPal, bank transfer with copyable beneficiary, IBAN, reference and amount",
+        "Summary: products with thumbnail, quantity badge and stepper, discount code (BENVENUTO10, CAFFE5) with error and removal, progress bar towards free shipping",
+        "Totals in cents: subtotal, discount, shipping, 'of which 22% VAT' (VAT-inclusive prices as required for B2C), total in display font",
+        "Submit: validation of all fields, notice with the number of errors, scroll and focus to the first invalid field, button with spinner, 'Thank you' screen with order number",
+        "Violet only for selected state, active step, discount and progress; polished dark mode and prefers-reduced-motion"
+      ]
+    },
+    "new": true
+  }
 }

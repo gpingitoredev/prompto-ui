@@ -31,5 +31,33 @@
       "type": "registry:lib",
       "content": "import { clsx, type ClassValue } from \"clsx\"\nimport { twMerge } from \"tailwind-merge\"\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs))\n}\n"
     }
-  ]
+  ],
+  "meta": {
+    "category": "Autenticazione",
+    "spec": [
+      "Schermata min-h-svh con card centrata max-w-sm su sfondo bg-muted/40 e pattern a puntini sfumato",
+      "Logo in alto, titolo 'Bentornato' e descrizione",
+      "Due bottoni outline affiancati per Google e Apple con icone SVG ufficiali inline",
+      "Separatore 'oppure con l'email' con linea orizzontale",
+      "Campi Email e Password con Label associate, link 'Password dimenticata?' allineato a destra",
+      "Bottone occhio per mostrare/nascondere la password (aria-label e aria-pressed)",
+      "Checkbox 'Ricordami', bottone Accedi con stato di caricamento (spinner, disabled)",
+      "Link 'Registrati gratis' e note legali con link a Termini e Privacy sotto la card"
+    ],
+    "en": {
+      "title": "Simple Login",
+      "description": "Centered sign-in card with email, password, Google and Apple sign-in and legal notes.",
+      "spec": [
+        "min-h-svh screen with a centered max-w-sm card on a bg-muted/40 background and a faded dot pattern",
+        "Logo at the top, title 'Bentornato' and description",
+        "Two side-by-side outline buttons for Google and Apple with official inline SVG icons",
+        "'oppure con l'email' separator with a horizontal line",
+        "Email and Password fields with associated Labels, 'Password dimenticata?' link aligned right",
+        "Eye button to show/hide the password (aria-label and aria-pressed)",
+        "'Ricordami' checkbox, Accedi button with loading state (spinner, disabled)",
+        "'Registrati gratis' link and legal notes with links to Terms and Privacy below the card"
+      ]
+    },
+    "new": true
+  }
 }

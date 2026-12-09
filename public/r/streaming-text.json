@@ -24,5 +24,27 @@
       "type": "registry:lib",
       "content": "import { clsx, type ClassValue } from \"clsx\"\nimport { twMerge } from \"tailwind-merge\"\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs))\n}\n"
     }
-  ]
+  ],
+  "meta": {
+    "category": "AI",
+    "group": "Output",
+    "spec": [
+      "StreamingText: text (stringa completa o che cresce), chunks (array di token emessi ogni interval ms), speed in caratteri/s (default 70), animate, streaming (forza il cursore), cursor, paused, onComplete",
+      "Hook useStreamingText(text, { speed, animate, paused, onComplete }) → { text, done, progress }: se il testo cresce continua da dove era, se cambia riparte",
+      "Hook useSimulatedStream(chunks, { interval }) per simulare uno stream di token",
+      "StreamingCursor: barretta violet 2px che lampeggia a scatti",
+      "Avanzamento con requestAnimationFrame; con prefers-reduced-motion mostra subito tutto il testo; aria-busy finché non è completo"
+    ],
+    "en": {
+      "description": "Text that appears progressively like a streaming AI reply, with a blinking cursor.",
+      "spec": [
+        "StreamingText: text (full or growing string), chunks (array of tokens emitted every interval ms), speed in characters/s (default 70), animate, streaming (forces the cursor), cursor, paused, onComplete",
+        "useStreamingText(text, { speed, animate, paused, onComplete }) hook → { text, done, progress }: if the text grows it continues from where it was, if it changes it restarts",
+        "useSimulatedStream(chunks, { interval }) hook to simulate a token stream",
+        "StreamingCursor: 2px violet bar that blinks in steps",
+        "Progress with requestAnimationFrame; with prefers-reduced-motion shows all the text immediately; aria-busy until complete"
+      ]
+    },
+    "new": true
+  }
 }

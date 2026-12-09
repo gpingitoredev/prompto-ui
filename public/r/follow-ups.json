@@ -24,5 +24,27 @@
       "type": "registry:lib",
       "content": "import { clsx, type ClassValue } from \"clsx\"\nimport { twMerge } from \"tailwind-merge\"\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs))\n}\n"
     }
-  ]
+  ],
+  "meta": {
+    "category": "AI",
+    "group": "Conversazione",
+    "spec": [
+      "FollowUps: items (stringhe o { id, label, icon }), onSelect, titolo “Approfondisci” opzionale",
+      "Voci a tutta larghezza separate da un filo, icona di risposta a sinistra e freccia violet che scivola dentro al passaggio del mouse o al focus",
+      "Entrata scaglionata (stagger, default 70 ms) con dissolvenza dal basso; disattivata con prefers-reduced-motion",
+      "Navigazione con frecce su/giù, Home/End fra le voci; nav con aria-labelledby",
+      "Prop `labels` per tradurre tutti i testi (default in italiano)"
+    ],
+    "en": {
+      "description": "Suggested follow-up questions after an answer: vertical list with arrows and a staggered entrance animation.",
+      "spec": [
+        "FollowUps: items (strings or { id, label, icon }), onSelect, optional “Dig deeper” title",
+        "Full-width rows separated by a hairline, reply icon on the left and a violet arrow that slides in on hover or focus",
+        "Staggered entrance (stagger, default 70 ms) fading up from below; disabled with prefers-reduced-motion",
+        "Up/down arrow and Home/End navigation between items; nav with aria-labelledby",
+        "`labels` prop to translate every text (Italian by default)"
+      ]
+    },
+    "new": true
+  }
 }

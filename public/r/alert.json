@@ -23,5 +23,21 @@
       "type": "registry:lib",
       "content": "import { clsx, type ClassValue } from \"clsx\"\nimport { twMerge } from \"tailwind-merge\"\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs))\n}\n"
     }
-  ]
+  ],
+  "meta": {
+    "category": "Feedback",
+    "spec": [
+      "Sottocomponenti: Alert, AlertTitle, AlertDescription",
+      "role=\"alert\"",
+      "Prop `variant`: default | destructive | success"
+    ],
+    "en": {
+      "description": "Highlighted message with title and description.",
+      "spec": [
+        "Subcomponents: Alert, AlertTitle, AlertDescription",
+        "role=\"alert\"",
+        "Prop `variant`: default | destructive | success"
+      ]
+    }
+  }
 }

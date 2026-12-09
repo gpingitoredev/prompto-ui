@@ -26,5 +26,30 @@
       "type": "registry:lib",
       "content": "import { clsx, type ClassValue } from \"clsx\"\nimport { twMerge } from \"tailwind-merge\"\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs))\n}\n"
     }
-  ]
+  ],
+  "meta": {
+    "category": "Overlay",
+    "spec": [
+      "API: AlertDialog, AlertDialogTrigger, AlertDialogContent, AlertDialogHeader, AlertDialogMedia, AlertDialogTitle, AlertDialogDescription, AlertDialogFooter, AlertDialogAction, AlertDialogCancel",
+      "Costruito su Dialog: stesso portale, focus trap, Escape, blocco scroll e ritorno del focus",
+      "AlertDialogContent: role=\"alertdialog\", sm:max-w-md, nessuna \"X\", il click sull'overlay NON chiude (feedback con leggero pulse del pannello)",
+      "AlertDialogCancel: bottone outline che riceve il focus all'apertura (data-autofocus) così Invio non conferma per errore",
+      "AlertDialogAction: prop variant del Button (es. \"destructive\"); chiude dopo onClick, event.preventDefault() la mantiene aperta",
+      "AlertDialogMedia: medaglione rotondo size-11 per un'icona, variant=\"destructive\" con bg-destructive/10 e text-destructive",
+      "Open controllato o non controllato (open, defaultOpen, onOpenChange); asChild sul trigger"
+    ],
+    "en": {
+      "description": "Confirmation dialog for destructive actions: it does not close on outside click and requires an explicit choice.",
+      "spec": [
+        "API: AlertDialog, AlertDialogTrigger, AlertDialogContent, AlertDialogHeader, AlertDialogMedia, AlertDialogTitle, AlertDialogDescription, AlertDialogFooter, AlertDialogAction, AlertDialogCancel",
+        "Built on Dialog: same portal, focus trap, Escape, scroll lock and focus return",
+        "AlertDialogContent: role=\"alertdialog\", sm:max-w-md, no \"X\", clicking the overlay does NOT close it (feedback via a slight pulse of the panel)",
+        "AlertDialogCancel: outline button that receives focus on open (data-autofocus) so Enter does not confirm by mistake",
+        "AlertDialogAction: Button `variant` prop (e.g. \"destructive\"); closes after onClick, event.preventDefault() keeps it open",
+        "AlertDialogMedia: round size-11 medallion for an icon, variant=\"destructive\" with bg-destructive/10 and text-destructive",
+        "Controlled or uncontrolled open (open, defaultOpen, onOpenChange); asChild on the trigger"
+      ]
+    },
+    "new": true
+  }
 }

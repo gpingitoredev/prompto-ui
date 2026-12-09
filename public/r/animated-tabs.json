@@ -23,5 +23,32 @@
       "type": "registry:lib",
       "content": "import { clsx, type ClassValue } from \"clsx\"\nimport { twMerge } from \"tailwind-merge\"\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs))\n}\n"
     }
-  ]
+  ],
+  "meta": {
+    "category": "Effetti",
+    "spec": [
+      "API composta: AnimatedTabs (defaultValue, value, onValueChange, variant), AnimatedTabsList, AnimatedTabsTrigger (value), AnimatedTabsContent (value)",
+      "variant `pill`: sfondo bg-background con ombra che scivola dentro una lista bg-muted rounded-xl; variant `underline`: barra di 2px bg-brand con leggero glow sotto il tab attivo",
+      "L'indicatore misura offsetLeft/offsetWidth del tab attivo (useLayoutEffect + ResizeObserver) e si sposta con transform/width in 300ms, easing cubic-bezier(0.32,0.72,0,1)",
+      "Alla prima misura nessuna transizione: l'indicatore compare già in posizione",
+      "Il pannello entra con fade + translate + blur leggero (keyframes definiti con <style precedence> nel componente)",
+      "Tastiera: frecce sinistra/destra, Home, End; roving tabindex; tab disabilitati saltati",
+      "ARIA: role tablist/tab/tabpanel, aria-selected, aria-controls, aria-labelledby",
+      "prefers-reduced-motion: indicatore e pannelli senza animazione"
+    ],
+    "en": {
+      "description": "Tabs with an indicator that slides to the active tab: pill background or violet underline.",
+      "spec": [
+        "Composite API: AnimatedTabs (defaultValue, value, onValueChange, variant), AnimatedTabsList, AnimatedTabsTrigger (value), AnimatedTabsContent (value)",
+        "variant `pill`: bg-background with shadow sliding inside a bg-muted rounded-xl list; variant `underline`: 2px bg-brand bar with a slight glow under the active tab",
+        "The indicator measures the active tab's offsetLeft/offsetWidth (useLayoutEffect + ResizeObserver) and moves with transform/width in 300ms, easing cubic-bezier(0.32,0.72,0,1)",
+        "No transition on the first measurement: the indicator appears already in place",
+        "The panel enters with fade + translate + slight blur (keyframes defined with <style precedence> in the component)",
+        "Keyboard: left/right arrows, Home, End; roving tabindex; disabled tabs are skipped",
+        "ARIA: role tablist/tab/tabpanel, aria-selected, aria-controls, aria-labelledby",
+        "prefers-reduced-motion: indicator and panels without animation"
+      ]
+    },
+    "new": true
+  }
 }

@@ -23,5 +23,21 @@
       "type": "registry:lib",
       "content": "import { clsx, type ClassValue } from \"clsx\"\nimport { twMerge } from \"tailwind-merge\"\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs))\n}\n"
     }
-  ]
+  ],
+  "meta": {
+    "category": "Visualizzazione",
+    "spec": [
+      "Props: src, alt, fallback (testo o nodo)",
+      "Cerchio 32px; se l'immagine non c'è o fallisce mostra il fallback su sfondo muted",
+      "AvatarGroup: avatar sovrapposti con anello del colore di sfondo"
+    ],
+    "en": {
+      "description": "Circular profile image with initials fallback.",
+      "spec": [
+        "Props: src, alt, fallback (text or node)",
+        "32px circle; if the image is missing or fails, shows the fallback on a muted background",
+        "AvatarGroup: overlapping avatars with a ring in the background color"
+      ]
+    }
+  }
 }

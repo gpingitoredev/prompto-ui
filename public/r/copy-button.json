@@ -26,5 +26,30 @@
       "type": "registry:lib",
       "content": "import { clsx, type ClassValue } from \"clsx\"\nimport { twMerge } from \"tailwind-merge\"\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs))\n}\n"
     }
-  ]
+  ],
+  "meta": {
+    "category": "Azioni",
+    "spec": [
+      "Componente CopyButton che estende gli attributi di <button> con value (stringa o funzione), timeout (default 2000 ms), onCopy(text), variant e size di Button, tooltip (default 'Copia', false per nasconderlo), copiedLabel (default 'Copiato!')",
+      "Senza children è un pulsante icona (icon-sm, aria-label dal tooltip); con children mostra icona e testo (size sm); variante di default outline",
+      "Copia con navigator.clipboard.writeText e ripiego su textarea nascosta + execCommand('copy') nei contesti non sicuri",
+      "Transizione incrociata dell'icona Copy → Check (success) in 200ms con scala, rotazione, opacità e sfocatura; ritorno automatico dopo il timeout",
+      "Tooltip scuro sopra il pulsante con freccia: 'Copia' al passaggio o al focus da tastiera, 'Copiato!' dopo la copia, con leggera traslazione in ingresso",
+      "Annuncio per screen reader 'Copiato negli appunti' in una regione role=\"status\" aria-live=\"polite\"",
+      "Usa buttonVariants() di Button per stili, focus ring e stato disabled"
+    ],
+    "en": {
+      "description": "Button that copies to the clipboard with an icon transition from copy to checkmark and a 'Copiato!' tooltip.",
+      "spec": [
+        "CopyButton component extending <button> attributes with value (string or function), timeout (default 2000 ms), onCopy(text), Button's variant and size, tooltip (default 'Copia', false to hide it), copiedLabel (default 'Copiato!')",
+        "Without children it is an icon button (icon-sm, aria-label from the tooltip); with children it shows icon and text (size sm); default variant outline",
+        "Copies with navigator.clipboard.writeText and falls back to a hidden textarea + execCommand('copy') in insecure contexts",
+        "Cross-fade of the Copy → Check (success) icon in 200ms with scale, rotation, opacity and blur; automatically reverts after the timeout",
+        "Dark tooltip above the button with an arrow: 'Copia' on hover or keyboard focus, 'Copiato!' after copying, with a slight translate on entry",
+        "Screen reader announcement 'Copiato negli appunti' in a role=\"status\" aria-live=\"polite\" region",
+        "Uses Button's buttonVariants() for styles, focus ring and disabled state"
+      ]
+    },
+    "new": true
+  }
 }

@@ -29,5 +29,29 @@
       "type": "registry:lib",
       "content": "import { clsx, type ClassValue } from \"clsx\"\nimport { twMerge } from \"tailwind-merge\"\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs))\n}\n"
     }
-  ]
+  ],
+  "meta": {
+    "category": "Marketing",
+    "spec": [
+      "Intestazione con badge, titolo e bottone 'Tutte le funzionalità'",
+      "Griglia 1 colonna su mobile, 2 su md, 6 su lg con card da 4, 2 e 3 colonne",
+      "Ogni card: area illustrazione con pattern a puntini e dissolvenza, icona, titolo e descrizione",
+      "Illustrazioni in markup: flusso di automazione, chat AI, orbita di integrazioni, grafico SVG ad area, badge di sicurezza, cursori collaborativi, commenti",
+      "Leggero sollevamento dell'illustrazione e ombra all'hover; disattivato con prefers-reduced-motion",
+      "Illustrazioni decorative con aria-hidden"
+    ],
+    "en": {
+      "title": "Feature Bento Grid",
+      "description": "Bento grid of features with cards of different sizes and mini-illustrations built in markup.",
+      "spec": [
+        "Header with badge, title and 'Tutte le funzionalità' button",
+        "Grid with 1 column on mobile, 2 on md, 6 on lg with 4-, 2- and 3-column cards",
+        "Each card: illustration area with dot pattern and fade, icon, title and description",
+        "Markup illustrations: automation flow, AI chat, integrations orbit, SVG area chart, security badge, collaborative cursors, comments",
+        "Slight lift of the illustration and shadow on hover; disabled with prefers-reduced-motion",
+        "Decorative illustrations with aria-hidden"
+      ]
+    },
+    "new": true
+  }
 }

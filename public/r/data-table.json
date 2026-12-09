@@ -29,5 +29,34 @@
       "type": "registry:lib",
       "content": "import { clsx, type ClassValue } from \"clsx\"\nimport { twMerge } from \"tailwind-merge\"\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs))\n}\n"
     }
-  ]
+  ],
+  "meta": {
+    "category": "Dati",
+    "spec": [
+      "Componente generico DataTable<T> con props: data, columns: DataTableColumn<T>[], getRowId",
+      "DataTableColumn: id, header, label, accessor (valore per ordinamento/ricerca), cell (render), sortable, searchable, hideable, defaultHidden, align, className",
+      "Ricerca testuale su tutte le colonne con accessor, insensibile a maiuscole e accenti, con pulsante per cancellare",
+      "Ordinamento cliccando l'intestazione: crescente → decrescente → nessuno, con icone e aria-sort; confronto Intl.Collator it (numerico)",
+      "Selezione righe con checkbox (anche indeterminata in intestazione), controllata (selectedIds/onSelectionChange) o non controllata",
+      "Paginazione con selettore righe per pagina, indicatore 'Pagina X di Y' e pulsanti prima/precedente/successiva/ultima",
+      "Menu 'Colonne' per mostrare/nascondere colonne: role=menu, menuitemcheckbox, frecce, Home/End, Escape, click fuori",
+      "Slot `toolbar` per azioni extra, `emptyState` personalizzabile, `initialSort`, `pageSize`, `pageSizeOptions`",
+      "Numeri e date formattati in it-IT"
+    ],
+    "en": {
+      "description": "Generic typed data table with search, sorting, row selection, pagination and hideable columns.",
+      "spec": [
+        "Generic DataTable<T> component with props: data, columns: DataTableColumn<T>[], getRowId",
+        "DataTableColumn: id, header, label, accessor (value for sorting/search), cell (render), sortable, searchable, hideable, defaultHidden, align, className",
+        "Text search across all columns with an accessor, case- and accent-insensitive, with a clear button",
+        "Sorting by clicking the header: ascending → descending → none, with icons and aria-sort; Intl.Collator it comparison (numeric)",
+        "Row selection with checkboxes (also indeterminate in the header), controlled (selectedIds/onSelectionChange) or uncontrolled",
+        "Pagination with rows-per-page selector, 'Pagina X di Y' indicator and first/previous/next/last buttons",
+        "'Colonne' menu to show/hide columns: role=menu, menuitemcheckbox, arrows, Home/End, Escape, outside click",
+        "`toolbar` slot for extra actions, customizable `emptyState`, `initialSort`, `pageSize`, `pageSizeOptions`",
+        "Numbers and dates formatted in it-IT"
+      ]
+    },
+    "new": true
+  }
 }

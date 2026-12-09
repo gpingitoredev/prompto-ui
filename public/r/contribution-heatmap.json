@@ -23,5 +23,32 @@
       "type": "registry:lib",
       "content": "import { clsx, type ClassValue } from \"clsx\"\nimport { twMerge } from \"tailwind-merge\"\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs))\n}\n"
     }
-  ]
+  ],
+  "meta": {
+    "category": "Dati",
+    "spec": [
+      "Componente ContributionHeatmap con props data: { date: 'AAAA-MM-GG', count }[], endDate (default oggi), weeks (default 53), getLevel(count, max)?, formatCount(count)?, showTotal, showLegend, onDayClick(day)?",
+      "Settimane in colonne da lunedì a domenica, celle da 12px con spazio di 3px e raggio 3px; i giorni futuri dell'ultima settimana restano vuoti",
+      "5 livelli: 0 bg-muted, poi brand/20, brand/45, brand/70 e brand pieno, con varianti dark dedicate; livelli proporzionali al massimo di default",
+      "Etichette dei mesi in italiano abbreviato (gen, feb, mar…) allineate alla colonna di inizio mese, giorni lun/mer/ven a sinistra",
+      "Totale in alto ('1.234 contributi nell'ultimo anno') con Intl.NumberFormat('it-IT') e legenda Meno → Più in basso a destra",
+      "Tooltip scuro sopra la cella al passaggio o al focus con conteggio e data estesa in italiano ('Mercoledì 3 dicembre 2026')",
+      "Accessibile da tastiera con roving tabindex: frecce Su/Giù cambiano giorno, Sinistra/Destra cambiano settimana, Home/End; ogni cella ha aria-label con conteggio e data",
+      "Hover con leggero ingrandimento (solo motion-safe), scorrimento orizzontale su schermi stretti"
+    ],
+    "en": {
+      "description": "GitHub-style yearly activity grid with 5 violet levels, Italian months and days, and a tooltip with date and count.",
+      "spec": [
+        "ContributionHeatmap component with props data: { date: 'AAAA-MM-GG', count }[], endDate (default today), weeks (default 53), getLevel(count, max)?, formatCount(count)?, showTotal, showLegend, onDayClick(day)?",
+        "Weeks as columns from Monday to Sunday, 12px cells with 3px gap and 3px radius; future days in the last week stay empty",
+        "5 levels: 0 bg-muted, then brand/20, brand/45, brand/70 and full brand, with dedicated dark variants; levels proportional to the maximum by default",
+        "Abbreviated Italian month labels (gen, feb, mar…) aligned to the month's start column, Mon/Wed/Fri days on the left",
+        "Total at the top ('1.234 contributi nell'ultimo anno') with Intl.NumberFormat('it-IT') and a Meno → Più legend at the bottom right",
+        "Dark tooltip above the cell on hover or focus with count and long Italian date ('Mercoledì 3 dicembre 2026')",
+        "Keyboard accessible with roving tabindex: Up/Down arrows change day, Left/Right change week, Home/End; each cell has an aria-label with count and date",
+        "Slight scale-up on hover (motion-safe only), horizontal scrolling on narrow screens"
+      ]
+    },
+    "new": true
+  }
 }

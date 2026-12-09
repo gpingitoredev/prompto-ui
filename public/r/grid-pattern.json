@@ -23,5 +23,26 @@
       "type": "registry:lib",
       "content": "import { clsx, type ClassValue } from \"clsx\"\nimport { twMerge } from \"tailwind-merge\"\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs))\n}\n"
     }
-  ]
+  ],
+  "meta": {
+    "category": "Effetti",
+    "spec": [
+      "Componente <GridPattern> che rende un <svg> absolute inset-0 size-full pointer-events-none aria-hidden, da mettere in un contenitore relative",
+      "Usa un <pattern> SVG con id univoco (useId sanificato); props `width`/`height` (cella, default 40), `x`/`y` (offset, default -1), `strokeDasharray`",
+      "Colori via classi: stroke-foreground/[0.09] per le linee e fill-foreground/[0.035] per le celle evidenziate (sovrascrivibili, es. [&_svg_rect]:fill-brand/10)",
+      "Prop `squares`: elenco di celle [colonna, riga] da riempire",
+      "Prop `fade`: none | radial (default) | top | bottom | edges, applicata con mask-image"
+    ],
+    "en": {
+      "description": "Decorative SVG grid background, with highlighted cells, dashed lines and a radial fade.",
+      "spec": [
+        "<GridPattern> component that renders an absolute inset-0 size-full pointer-events-none aria-hidden <svg>, to be placed in a relative container",
+        "Uses an SVG <pattern> with a unique id (sanitized useId); props `width`/`height` (cell, default 40), `x`/`y` (offset, default -1), `strokeDasharray`",
+        "Colors via classes: stroke-foreground/[0.09] for lines and fill-foreground/[0.035] for highlighted cells (overridable, e.g. [&_svg_rect]:fill-brand/10)",
+        "Prop `squares`: list of [column, row] cells to fill",
+        "Prop `fade`: none | radial (default) | top | bottom | edges, applied with mask-image"
+      ]
+    },
+    "new": true
+  }
 }

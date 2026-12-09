@@ -32,5 +32,33 @@
       "type": "registry:lib",
       "content": "import { clsx, type ClassValue } from \"clsx\"\nimport { twMerge } from \"tailwind-merge\"\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs))\n}\n"
     }
-  ]
+  ],
+  "meta": {
+    "category": "Dashboard",
+    "spec": [
+      "Navigazione superiore sticky con logo, link di sezione con indicatore attivo sottolineato, ricerca, notifiche e avatar; sotto md i link finiscono in un menu a scomparsa (Escape per chiudere)",
+      "Intestazione con badge «Live» pulsante, selettore periodo a tabs (Oggi, 7 giorni, 30 giorni, Anno) che aggiorna i KPI, pulsante Esporta",
+      "Striscia KPI in un'unica card divisa da bordi (1/2/4 colonne): Ricavi, Ordini, Nuovi clienti, Tasso di conversione, con icona, variazione +/− colorata e testo di confronto",
+      "Grafico a barre impilate per canale (Sito web, Marketplace, Social, Negozio fisico) su 12 mesi con legenda cliccabile per nascondere i canali, totale annuo e tooltip custom con dettaglio e totale",
+      "Vendite per regione italiana: classifica con importo, variazione, barra proporzionale e quota percentuale",
+      "Ordini recenti: avatar o iniziali, città, numero articoli, orario, importo (barrato se rimborsato) e badge di stato con pallino colorato",
+      "Prodotti più venduti con immagini segnaposto colorate (icona su sfondo chart-N), ordinabili per unità o ricavi",
+      "Valute e percentuali con Intl it-IT (anche formato compatto), solo token del tema, dark mode completa"
+    ],
+    "en": {
+      "title": "Sales Dashboard",
+      "description": "E-commerce dashboard with sales KPIs, revenue by channel, recent orders, top-selling products and sales by Italian region.",
+      "spec": [
+        "Sticky top navigation with logo, section links with underlined active indicator, search, notifications and avatar; below md the links go into a collapsible menu (Escape to close)",
+        "Header with pulsing «Live» badge, tabbed period selector (Oggi, 7 giorni, 30 giorni, Anno) that updates the KPIs, Esporta button",
+        "KPI strip in a single card divided by borders (1/2/4 columns): Ricavi, Ordini, Nuovi clienti, Tasso di conversione, with icon, colored +/− change and comparison text",
+        "Stacked bar chart by channel (Sito web, Marketplace, Social, Negozio fisico) over 12 months with a clickable legend to hide channels, annual total and custom tooltip with breakdown and total",
+        "Sales by Italian region: ranking with amount, change, proportional bar and percentage share",
+        "Recent orders: avatar or initials, city, item count, time, amount (struck through if refunded) and status badge with colored dot",
+        "Top-selling products with colored placeholder images (icon on chart-N background), sortable by units or revenue",
+        "Currencies and percentages via Intl it-IT (including compact format), theme tokens only, full dark mode"
+      ]
+    },
+    "new": true
+  }
 }

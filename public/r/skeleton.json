@@ -23,5 +23,22 @@
       "type": "registry:lib",
       "content": "import { clsx, type ClassValue } from \"clsx\"\nimport { twMerge } from \"tailwind-merge\"\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs))\n}\n"
     }
-  ]
+  ],
+  "meta": {
+    "category": "Feedback",
+    "spec": [
+      "Div con animate-pulse, rounded-md e bg-accent; forma e dimensioni tramite className",
+      "aria-hidden=\"true\": annunciare il caricamento con un contenitore role=status",
+      "Disattiva l'animazione con prefers-reduced-motion"
+    ],
+    "en": {
+      "description": "Animated placeholder to show while content is loading.",
+      "spec": [
+        "Div with animate-pulse, rounded-md and bg-accent; shape and size via className",
+        "aria-hidden=\"true\": announce loading with a role=status container",
+        "Disables the animation with prefers-reduced-motion"
+      ]
+    },
+    "new": true
+  }
 }

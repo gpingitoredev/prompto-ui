@@ -24,5 +24,31 @@
       "type": "registry:lib",
       "content": "import { clsx, type ClassValue } from \"clsx\"\nimport { twMerge } from \"tailwind-merge\"\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs))\n}\n"
     }
-  ]
+  ],
+  "meta": {
+    "category": "AI",
+    "group": "Conversazione",
+    "spec": [
+      "ChatMessage: from=\"user\" | \"assistant\", name, avatar (ReactNode), time; l'utente è allineato a destra con bolla, l'assistente a sinistra senza bolla",
+      "ChatMessageContent: prop markdown (stringa) oppure children; bolla utente bg-secondary rounded-2xl con angolo rounded-tr-md",
+      "Markdown leggero esportato: paragrafi, titoli #-####, elenchi puntati (pallini violet) e numerati, citazioni >, separatori, **grassetto**, *corsivo*, `codice`, [link](url) (solo http/https/mailto), riferimenti [n] tramite renderCitation; prop trailing per accodare in linea un elemento (es. cursore di streaming) alla fine del testo",
+      "CodeBlock esportato: intestazione con linguaggio e pulsante Copia (feedback Copiato per 1,8 s); tollera blocchi non chiusi durante lo streaming",
+      "ChatMessageActions: Copia, Rigenera, Utile/Non utile (aria-pressed); visibili al passaggio o al focus, sempre visibili su dispositivi touch; annuncio aria-live dopo la copia",
+      "ChatTypingIndicator: tre puntini con rimbalzo sfasato, role=status; motion-reduce statico",
+      "Prop `labels` per tradurre tutti i testi (default in italiano)"
+    ],
+    "en": {
+      "description": "User/assistant chat message with avatar, name, time, light markdown, copyable code blocks, hover actions and typing indicator.",
+      "spec": [
+        "ChatMessage: from=\"user\" | \"assistant\", name, avatar (ReactNode), time; the user is right-aligned with a bubble, the assistant left-aligned without a bubble",
+        "ChatMessageContent: markdown prop (string) or children; user bubble bg-secondary rounded-2xl with a rounded-tr-md corner",
+        "Exported light markdown: paragraphs, #-#### headings, bulleted (violet dots) and numbered lists, > quotes, separators, **bold**, *italic*, `code`, [link](url) (http/https/mailto only), [n] references via renderCitation; `trailing` prop to inline-append an element (e.g. a streaming cursor) at the end of the text",
+        "Exported CodeBlock: header with language and Copy button (\"Copiato\" feedback for 1.8 s); tolerates unclosed blocks during streaming",
+        "ChatMessageActions: Copy, Regenerate, Helpful/Not helpful (aria-pressed); visible on hover or focus, always visible on touch devices; aria-live announcement after copying",
+        "ChatTypingIndicator: three dots with staggered bounce, role=status; static under motion-reduce",
+        "`labels` prop to translate every string (Italian defaults)"
+      ]
+    },
+    "new": true
+  }
 }

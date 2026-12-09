@@ -26,5 +26,35 @@
       "type": "registry:lib",
       "content": "import { clsx, type ClassValue } from \"clsx\"\nimport { twMerge } from \"tailwind-merge\"\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs))\n}\n"
     }
-  ]
+  ],
+  "meta": {
+    "category": "AI",
+    "group": "Output",
+    "spec": [
+      "Griglia che si adatta a 1 (grande), 2 o 4 immagini con rapporto d'aspetto configurabile",
+      "Caricamento progressivo: l'immagine parte sfocata, desaturata e ingrandita e si mette a fuoco con l'avanzamento; percentuale grande e barra sottile",
+      "Stati in coda, in generazione (riflesso che scorre), pronta (bagliore violet di rivelazione) ed errore con “Crea variazione”",
+      "Azioni per immagine al passaggio del mouse o al focus: scarica, crea variazione, ingrandisci (sempre visibili su touch)",
+      "Ingrandimento in Dialog con titolo, prompt, variazione, download e chiusura; Escape e clic fuori chiudono",
+      "Prompt mostrato sotto la griglia con avanzamento medio, chip informative (modello, formato, seed) e copia",
+      "Funziona con src o con `background` CSS: segnaposto fatti con gradienti, nessun URL esterno",
+      "progressbar per ogni immagine, aria-busy, annuncio “4 immagini pronte”; transizioni disattivate con prefers-reduced-motion",
+      "Prop `labels` per tradurre tutti i testi (default in italiano)"
+    ],
+    "en": {
+      "description": "Image generation: grid of 1, 2 or 4 with progressive loading (blur that resolves and percentage), prompt below, per-image actions and zoom in a dialog.",
+      "spec": [
+        "Grid that adapts to 1 (large), 2 or 4 images with a configurable aspect ratio",
+        "Progressive loading: the image starts blurred, desaturated and scaled up and comes into focus as it progresses; large percentage and thin bar",
+        "Queued, generating (sweeping sheen), ready (violet reveal glow) and error states with “Create variation”",
+        "Per-image actions on hover or focus: download, create variation, zoom (always visible on touch)",
+        "Zoom in a Dialog with title, prompt, variation, download and close; Escape and outside click close it",
+        "Prompt shown below the grid with average progress, info chips (model, size, seed) and copy",
+        "Works with src or a CSS `background`: placeholders made of gradients, no external URLs",
+        "progressbar for each image, aria-busy, “4 images ready” announcement; transitions disabled with prefers-reduced-motion",
+        "`labels` prop to translate all texts (default in Italian)"
+      ]
+    },
+    "new": true
+  }
 }

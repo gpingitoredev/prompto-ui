@@ -25,5 +25,30 @@
       "type": "registry:lib",
       "content": "import { clsx, type ClassValue } from \"clsx\"\nimport { twMerge } from \"tailwind-merge\"\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs))\n}\n"
     }
-  ]
+  ],
+  "meta": {
+    "category": "Dati",
+    "spec": [
+      "Sottocomponenti: Table, TableHeader, TableBody, TableFooter, TableRow, TableHead, TableCell, TableCaption",
+      "Table è avvolta in un contenitore con overflow-x-auto per lo scroll orizzontale su mobile (prop `containerClassName`)",
+      "Testo text-sm, celle p-2, intestazioni h-10 font-medium, righe con bordo inferiore e hover:bg-muted/50",
+      "Riga selezionata con data-state=\"selected\" (bg-muted); TableFooter con bg-muted/50 e bordo superiore",
+      "Allineamento delle checkbox nelle celle e nelle intestazioni gestito in automatico",
+      "Elementi HTML nativi (table, thead, tbody, tfoot, tr, th, td, caption) per la massima accessibilità",
+      "Demo: fatture con stato (Badge), importi in € formattati con Intl it-IT e totale nel footer"
+    ],
+    "en": {
+      "description": "Semantic, responsive table with header, body, footer and caption, ready for tabular data.",
+      "spec": [
+        "Subcomponents: Table, TableHeader, TableBody, TableFooter, TableRow, TableHead, TableCell, TableCaption",
+        "Table is wrapped in an overflow-x-auto container for horizontal scrolling on mobile (`containerClassName` prop)",
+        "text-sm text, p-2 cells, h-10 font-medium headers, rows with bottom border and hover:bg-muted/50",
+        "Selected row with data-state=\"selected\" (bg-muted); TableFooter with bg-muted/50 and top border",
+        "Checkbox alignment in cells and headers handled automatically",
+        "Native HTML elements (table, thead, tbody, tfoot, tr, th, td, caption) for maximum accessibility",
+        "Demo: invoices with status (Badge), amounts in € formatted with Intl it-IT and total in the footer"
+      ]
+    },
+    "new": true
+  }
 }

@@ -23,5 +23,30 @@
       "type": "registry:lib",
       "content": "import { clsx, type ClassValue } from \"clsx\"\nimport { twMerge } from \"tailwind-merge\"\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs))\n}\n"
     }
-  ]
+  ],
+  "meta": {
+    "category": "Effetti",
+    "spec": [
+      "Componente <BorderBeam> da inserire come ultimo figlio di un contenitore relative con border-radius; si posiziona absolute inset-0 rounded-[inherit]",
+      "Il bordo luminoso è un anello ottenuto con mask-image a due strati (padding-box e border-box) e mask-composite: exclude; spessore `borderWidth` (default 1.5px)",
+      "Il raggio è un quadrato di lato `size` (default 80px) con gradiente coda → testa (`colorFrom`, `colorTo`, default violet chiaro → --brand) e leggero drop-shadow",
+      "Movimento con offset-path: rect(0 auto auto 0 round <size>px) e keyframes su offset-distance 0% → 100% (durata `duration`, default 7s, lineare, infinita)",
+      "Props `delay` (anche negativo per sfasare più raggi) e `reverse` (senso antiorario)",
+      "Decorativo: aria-hidden, pointer-events-none; keyframes definiti con <style href precedence>",
+      "prefers-reduced-motion: il raggio non viene mostrato"
+    ],
+    "en": {
+      "description": "Violet beam of light that travels around a container's border.",
+      "spec": [
+        "<BorderBeam> component to place as the last child of a relative container with border-radius; positions itself absolute inset-0 rounded-[inherit]",
+        "The glowing border is a ring obtained with a two-layer mask-image (padding-box and border-box) and mask-composite: exclude; thickness `borderWidth` (default 1.5px)",
+        "The beam is a square of side `size` (default 80px) with a tail → head gradient (`colorFrom`, `colorTo`, default light violet → --brand) and a slight drop-shadow",
+        "Motion via offset-path: rect(0 auto auto 0 round <size>px) and keyframes on offset-distance 0% → 100% (duration `duration`, default 7s, linear, infinite)",
+        "Props `delay` (can be negative to offset several beams) and `reverse` (counterclockwise)",
+        "Decorative: aria-hidden, pointer-events-none; keyframes defined with <style href precedence>",
+        "prefers-reduced-motion: the beam is not shown"
+      ]
+    },
+    "new": true
+  }
 }

@@ -24,5 +24,36 @@
       "type": "registry:lib",
       "content": "import { clsx, type ClassValue } from \"clsx\"\nimport { twMerge } from \"tailwind-merge\"\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs))\n}\n"
     }
-  ]
+  ],
+  "meta": {
+    "category": "Form",
+    "spec": [
+      "API composita: Select, SelectTrigger, SelectValue, SelectContent, SelectGroup, SelectLabel, SelectItem, SelectSeparator",
+      "Select: value, defaultValue, onValueChange(string), open, defaultOpen, onOpenChange, disabled, required, name (input nascosto per i form)",
+      "SelectTrigger stile Input (h-9, size=\"sm\" h-8, border-input, shadow-xs, dark:bg-input/30) con ChevronDown che ruota all'apertura; role=\"combobox\", aria-expanded, aria-controls",
+      "SelectValue mostra l'etichetta della voce selezionata o il placeholder in text-muted-foreground",
+      "SelectContent in portale (createPortal) posizionato sotto il trigger, larghezza minima uguale al trigger, si ribalta sopra se manca spazio, max-h 384px con scroll; animate-in, bg-popover, rounded-md, border, shadow-md, p-1",
+      "role=\"listbox\" con aria-activedescendant; SelectItem role=\"option\" con aria-selected, check a destra per la voce selezionata, evidenziazione bg-accent al passaggio del mouse",
+      "Tastiera: frecce su/giù, Home/End, PageUp/PageDown, Invio/Spazio per selezionare, Escape e Tab per chiudere, digitazione per cercare (anche a menu chiuso)",
+      "Chiusura con click esterno; il focus torna al trigger alla selezione",
+      "SelectItem: value, disabled, textValue (testo di ricerca quando i children contengono icone)",
+      "SelectGroup role=\"group\" etichettato da SelectLabel (text-xs text-muted-foreground); SelectSeparator h-px bg-border"
+    ],
+    "en": {
+      "description": "Custom dropdown with groups, keyboard search and controlled or uncontrolled state.",
+      "spec": [
+        "Composite API: Select, SelectTrigger, SelectValue, SelectContent, SelectGroup, SelectLabel, SelectItem, SelectSeparator",
+        "Select: value, defaultValue, onValueChange(string), open, defaultOpen, onOpenChange, disabled, required, name (hidden input for forms)",
+        "SelectTrigger Input-style (h-9, size=\"sm\" h-8, border-input, shadow-xs, dark:bg-input/30) with a ChevronDown that rotates on open; role=\"combobox\", aria-expanded, aria-controls",
+        "SelectValue shows the selected item's label or the placeholder in text-muted-foreground",
+        "SelectContent in a portal (createPortal) positioned below the trigger, min width equal to the trigger, flips above if there is no room, max-h 384px with scroll; animate-in, bg-popover, rounded-md, border, shadow-md, p-1",
+        "role=\"listbox\" with aria-activedescendant; SelectItem role=\"option\" with aria-selected, check on the right for the selected item, bg-accent highlight on mouse hover",
+        "Keyboard: up/down arrows, Home/End, PageUp/PageDown, Enter/Space to select, Escape and Tab to close, typing to search (even with the menu closed)",
+        "Closes on outside click; focus returns to the trigger on selection",
+        "SelectItem: value, disabled, textValue (search text when children contain icons)",
+        "SelectGroup role=\"group\" labelled by SelectLabel (text-xs text-muted-foreground); SelectSeparator h-px bg-border"
+      ]
+    },
+    "new": true
+  }
 }

@@ -23,5 +23,19 @@
       "type": "registry:lib",
       "content": "import { clsx, type ClassValue } from \"clsx\"\nimport { twMerge } from \"tailwind-merge\"\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs))\n}\n"
     }
-  ]
+  ],
+  "meta": {
+    "category": "Form",
+    "spec": [
+      "Elemento <label> nativo, testo sm medium",
+      "Si attenua se il campo associato (peer) è disabilitato"
+    ],
+    "en": {
+      "description": "Accessible label for form fields.",
+      "spec": [
+        "Native <label> element, sm medium text",
+        "Dims when the associated (peer) field is disabled"
+      ]
+    }
+  }
 }

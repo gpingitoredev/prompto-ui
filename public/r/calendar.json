@@ -26,5 +26,40 @@
       "type": "registry:lib",
       "content": "import { clsx, type ClassValue } from \"clsx\"\nimport { twMerge } from \"tailwind-merge\"\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs))\n}\n"
     }
-  ]
+  ],
+  "meta": {
+    "category": "Form",
+    "spec": [
+      "Prop `mode`: single | range | multiple; `selected`, `defaultSelected`, `onSelect` tipizzati per modalità (Date, DateRange { from, to }, Date[]); `required` impedisce di deselezionare; `maxSelected` per multiple",
+      "Locale it-IT: settimana da lunedì, nomi di mesi e giorni con Intl.DateTimeFormat, intestazioni Lun…Dom, griglia fissa di 6 settimane",
+      "Prop `month`/`defaultMonth`/`onMonthChange` (controllato o no), `numberOfMonths` per più mesi affiancati (in colonna su mobile), frecce nella prima/ultima intestazione",
+      "Prop `captionLayout`: label | dropdown (select nativi stilizzati per mese e anno, `fromYear`/`toYear`)",
+      "Disabilitazione con `minDate`, `maxDate` e `disabled` (array di Date o funzione); giorni disabilitati barrati e non selezionabili (aria-disabled)",
+      "Festività italiane calcolate (Capodanno, Epifania, Pasqua e Pasquetta con algoritmo di Meeus, 25 aprile, 1 maggio, 2 giugno, Ferragosto, Ognissanti, Immacolata, Natale, S. Stefano): pallino violet sotto il numero e tooltip con il nome al passaggio/focus; prop `holidays` (false o funzione personalizzata)",
+      "Esporta utilità: getItalianHolidays(anno), getItalianHoliday(data), getEaster(anno), addDays, addMonths, isSameDay, startOfMonth, MONTHS_IT",
+      "Oggi evidenziato con anello violet interno e testo in grassetto; giorni fuori mese attenuati ma cliccabili (spostano il mese)",
+      "Selezione: bg-brand con ombra colorata morbida; intervallo come fascia continua bg-brand/10 con bordi arrotondati all'inizio/fine e a ogni cambio di riga o mese; anteprima tratteggiata dell'intervallo al passaggio del mouse",
+      "Tastiera (roving tabindex, role=grid): frecce ±1 giorno/±1 settimana, Home/End inizio/fine settimana, PageUp/PageDown mese (Shift = anno), Invio/Spazio seleziona; il mese cambia seguendo il focus",
+      "Transizione al cambio mese: dissolvenza + scorrimento di 12px nella direzione di navigazione (300ms, disattivata con prefers-reduced-motion)",
+      "Celle 40px, rounded-lg, aria-label con data completa, 'oggi' e nome della festività; `autoFocus` per l'uso nei popover; slot `footer`"
+    ],
+    "en": {
+      "description": "Monthly calendar in Italian with single, range or multiple selection, highlighted Italian holidays and full keyboard navigation.",
+      "spec": [
+        "Prop `mode`: single | range | multiple; `selected`, `defaultSelected`, `onSelect` typed per mode (Date, DateRange { from, to }, Date[]); `required` prevents deselecting; `maxSelected` for multiple",
+        "it-IT locale: week starting Monday, month and day names via Intl.DateTimeFormat, headers Lun…Dom, fixed 6-week grid",
+        "Props `month`/`defaultMonth`/`onMonthChange` (controlled or not), `numberOfMonths` for several side-by-side months (stacked on mobile), arrows in the first/last header",
+        "Prop `captionLayout`: label | dropdown (styled native selects for month and year, `fromYear`/`toYear`)",
+        "Disabling with `minDate`, `maxDate` and `disabled` (array of Dates or function); disabled days are struck through and not selectable (aria-disabled)",
+        "Computed Italian holidays (Capodanno, Epifania, Pasqua and Pasquetta via the Meeus algorithm, 25 aprile, 1 maggio, 2 giugno, Ferragosto, Ognissanti, Immacolata, Natale, S. Stefano): violet dot under the number and tooltip with the name on hover/focus; `holidays` prop (false or a custom function)",
+        "Exports utilities: getItalianHolidays(year), getItalianHoliday(date), getEaster(year), addDays, addMonths, isSameDay, startOfMonth, MONTHS_IT",
+        "Today highlighted with an inner violet ring and bold text; out-of-month days dimmed but clickable (they change the month)",
+        "Selection: bg-brand with soft colored shadow; range as a continuous bg-brand/10 band with rounded ends at start/end and at every row or month change; dashed range preview on mouse hover",
+        "Keyboard (roving tabindex, role=grid): arrows ±1 day/±1 week, Home/End start/end of week, PageUp/PageDown month (Shift = year), Enter/Space selects; the month changes following focus",
+        "Month change transition: fade + 12px slide in the navigation direction (300ms, disabled with prefers-reduced-motion)",
+        "40px cells, rounded-lg, aria-label with full date, 'today' and holiday name; `autoFocus` for use in popovers; `footer` slot"
+      ]
+    },
+    "new": true
+  }
 }

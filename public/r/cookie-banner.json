@@ -27,5 +27,35 @@
       "type": "registry:lib",
       "content": "import { clsx, type ClassValue } from \"clsx\"\nimport { twMerge } from \"tailwind-merge\"\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs))\n}\n"
     }
-  ]
+  ],
+  "meta": {
+    "category": "Italia",
+    "spec": [
+      "Props: open/onOpenChange (opzionali), onConsent(consent), storageKey (default 'prompto-consenso-cookie', null = non salvare), maxAgeDays (default 180), privacyHref, position ('bottom' | 'bottom-left' | 'bottom-right'), contained, title, description",
+      "Pulsanti 'Rifiuta' e 'Accetta tutti' con lo stesso identico stile e dimensione (pari evidenza)",
+      "La X in alto a destra chiude mantenendo solo i cookie necessari (come previsto dal Garante)",
+      "'Personalizza' apre le preferenze: Necessari (switch disabilitato, badge 'Sempre attivi'), Statistiche e Marketing con Switch",
+      "Nelle preferenze: 'Salva le mie scelte', 'Rifiuta tutti' e 'Accetta tutti'; Escape torna alla vista principale",
+      "Consenso salvato in localStorage con data e tipo di azione; richiesto di nuovo dopo maxAgeDays; helper getCookieConsent e resetCookieConsent",
+      "Link all'informativa sui cookie sempre visibile",
+      "role='dialog' non modale con aria-labelledby/aria-describedby; focus sul titolo all'apertura delle preferenze",
+      "Entrata/uscita con fade e slide di 300ms, disattivate con prefers-reduced-motion"
+    ],
+    "en": {
+      "title": "GDPR Cookie Banner",
+      "description": "Cookie banner compliant with the Italian Data Protection Authority (Garante Privacy) guidelines: Reject and Accept with equal prominence, per-category preferences, and a stored choice.",
+      "spec": [
+        "Props: open/onOpenChange (optional), onConsent(consent), storageKey (default 'prompto-consenso-cookie', null = do not persist), maxAgeDays (default 180), privacyHref, position ('bottom' | 'bottom-left' | 'bottom-right'), contained, title, description",
+        "'Rifiuta' and 'Accetta tutti' buttons with the exact same style and size (equal prominence)",
+        "The X at the top right closes the banner keeping only necessary cookies (as required by the Garante)",
+        "'Personalizza' opens the preferences: Necessary (disabled switch, 'Sempre attivi' badge), Statistics and Marketing with Switch",
+        "In the preferences: 'Salva le mie scelte', 'Rifiuta tutti' and 'Accetta tutti'; Escape returns to the main view",
+        "Consent saved in localStorage with date and action type; asked again after maxAgeDays; getCookieConsent and resetCookieConsent helpers",
+        "Link to the cookie policy always visible",
+        "Non-modal role='dialog' with aria-labelledby/aria-describedby; focus on the title when the preferences open",
+        "300ms fade and slide enter/exit, disabled with prefers-reduced-motion"
+      ]
+    },
+    "new": true
+  }
 }

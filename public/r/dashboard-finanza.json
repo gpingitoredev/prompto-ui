@@ -32,5 +32,33 @@
       "type": "registry:lib",
       "content": "import { clsx, type ClassValue } from \"clsx\"\nimport { twMerge } from \"tailwind-merge\"\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs))\n}\n"
     }
-  ]
+  ],
+  "meta": {
+    "category": "Dashboard",
+    "spec": [
+      "Sidebar comprimibile: da lg in su passa da w-60 a una barra di sole icone w-16 (con title/aria-label), sotto lg si apre come drawer con overlay ed Escape",
+      "Selettore conto a tabs (Personale / Aziendale) che aggiorna saldo, sottoconti, intestatario e grafico",
+      "Card saldo: importo grande, pulsante occhio per nascondere gli importi, variazione mensile, IBAN mascherato, azioni rapide Invia / Ricevi / Ricarica e lista dei sottoconti",
+      "Carte di pagamento disegnate in CSS (gradiente, chip, numero mascherato, titolare, scadenza) con indicatori a pallini per cambiare carta e barra del plafond mensile",
+      "Grafico combinato recharts (ComposedChart): barre entrate/uscite e linea del risparmio netto, riepilogo dei totali e tooltip custom con netto colorato +/−",
+      "Budget per categoria con icone e barre di avanzamento verdi, ambra oltre l'85% e rosse oltre il limite, con avviso di sforamento",
+      "Transazioni recenti con icona di categoria colorata, metodo di pagamento, data, badge «In attesa», importi +/− e filtro Tutte / Entrate / Uscite",
+      "Obiettivi di risparmio con anelli di progresso SVG, importo raggiunto e scadenza; formati € e date con Intl it-IT"
+    ],
+    "en": {
+      "title": "Finance Dashboard",
+      "description": "Personal and business finance dashboard with balance, cards, income and expenses, budget by category, transactions and savings goals.",
+      "spec": [
+        "Collapsible sidebar: from lg up it goes from w-60 to an icon-only w-16 bar (with title/aria-label), below lg it opens as a drawer with overlay and Escape",
+        "Tabbed account selector (Personale / Aziendale) that updates balance, sub-accounts, account holder and chart",
+        "Balance card: large amount, eye button to hide amounts, monthly change, masked IBAN, quick actions Invia / Ricevi / Ricarica and a list of sub-accounts",
+        "Payment cards drawn in CSS (gradient, chip, masked number, holder, expiry) with dot indicators to switch cards and a monthly limit bar",
+        "recharts combined chart (ComposedChart): income/expense bars and net savings line, totals summary and custom tooltip with +/− colored net",
+        "Budget by category with icons and progress bars green, amber above 85% and red over the limit, with an overspend warning",
+        "Recent transactions with colored category icon, payment method, date, «In attesa» badge, +/− amounts and a Tutte / Entrate / Uscite filter",
+        "Savings goals with SVG progress rings, amount reached and deadline; € and date formats via Intl it-IT"
+      ]
+    },
+    "new": true
+  }
 }

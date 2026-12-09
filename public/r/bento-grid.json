@@ -24,5 +24,32 @@
       "type": "registry:lib",
       "content": "import { clsx, type ClassValue } from \"clsx\"\nimport { twMerge } from \"tailwind-merge\"\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs))\n}\n"
     }
-  ]
+  ],
+  "meta": {
+    "category": "Effetti",
+    "spec": [
+      "BentoGrid: grid 1 colonna su mobile e 3 da md, righe auto-rows-[20rem], gap-4; le card usano md:col-span-2 / md:row-span-2 tramite className",
+      "BentoCard: props `name`, `description`, `icon` (componente icona), `background` (ReactNode decorativo), `href`, `cta` (default \"Scopri di più\")",
+      "Card rounded-xl, border, bg-card, shadow-sm; contenuto in basso (justify-end) con icona in riquadro bordato size-10",
+      "Sfondo decorativo absolute dietro al contenuto, aria-hidden, sfumato verso il basso con mask-image e scale 1.03 su hover",
+      "Su hover o focus da tastiera: il testo sale di 36px e la CTA (testo + freccia) entra dal basso con fade; l'icona si rimpicciolisce a 0.9 e diventa text-brand",
+      "Con `href` l'intera card è un link (overlay absolute inset-0) con nome da aria-labelledby (titolo) e aria-describedby (descrizione); focus ring di 3px sulla card",
+      "Su dispositivi senza hover la CTA è sempre visibile",
+      "prefers-reduced-motion: niente transizioni né scale"
+    ],
+    "en": {
+      "description": "Tile grid with cards featuring an icon, decorative background and a CTA that appears on hover.",
+      "spec": [
+        "BentoGrid: 1 column on mobile and 3 from md, auto-rows-[20rem] rows, gap-4; cards use md:col-span-2 / md:row-span-2 via className",
+        "BentoCard: props `name`, `description`, `icon` (icon component), `background` (decorative ReactNode), `href`, `cta` (default \"Scopri di più\")",
+        "Card rounded-xl, border, bg-card, shadow-sm; content at the bottom (justify-end) with the icon in a bordered size-10 box",
+        "Decorative background absolute behind the content, aria-hidden, faded toward the bottom with mask-image and scale 1.03 on hover",
+        "On hover or keyboard focus: the text rises 36px and the CTA (text + arrow) enters from below with a fade; the icon shrinks to 0.9 and becomes text-brand",
+        "With `href` the whole card is a link (absolute inset-0 overlay) named via aria-labelledby (title) and aria-describedby (description); 3px focus ring on the card",
+        "On devices without hover the CTA is always visible",
+        "prefers-reduced-motion: no transitions or scale"
+      ]
+    },
+    "new": true
+  }
 }

@@ -23,5 +23,30 @@
       "type": "registry:lib",
       "content": "import { clsx, type ClassValue } from \"clsx\"\nimport { twMerge } from \"tailwind-merge\"\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs))\n}\n"
     }
-  ]
+  ],
+  "meta": {
+    "category": "Effetti",
+    "spec": [
+      "Componente <SpotlightCard> con lo stesso stile di Card (rounded-xl, border, bg-card, shadow-sm, py-6, gap-6) ed estende gli attributi di <div>",
+      "onPointerMove scrive la posizione in variabili CSS --spot-x / --spot-y: nessun re-render durante il movimento",
+      "Due livelli decorativi aria-hidden: radial-gradient violet tenue sullo sfondo (intensità `intensity`, default 12%) e radial-gradient più netto visibile solo sul bordo di 1px (mask-composite: exclude)",
+      "Prop `size`: diametro dell'alone in px (default 360)",
+      "Gli aloni appaiono con fade di 300ms su hover e su focus-within (con la tastiera l'alone si accende in alto al centro)",
+      "Colore dal token --brand, funziona in chiaro e scuro",
+      "prefers-reduced-motion: niente transizioni di opacità"
+    ],
+    "en": {
+      "description": "Card with a violet glow that follows the pointer, on the background and along the border.",
+      "spec": [
+        "<SpotlightCard> component with the same style as Card (rounded-xl, border, bg-card, shadow-sm, py-6, gap-6), extends <div> attributes",
+        "onPointerMove writes the position into the CSS variables --spot-x / --spot-y: no re-renders while moving",
+        "Two decorative aria-hidden layers: a faint violet radial-gradient on the background (intensity `intensity`, default 12%) and a sharper radial-gradient visible only on the 1px border (mask-composite: exclude)",
+        "Prop `size`: glow diameter in px (default 360)",
+        "The glows appear with a 300ms fade on hover and on focus-within (with the keyboard the glow lights up at the top center)",
+        "Color from the --brand token, works in light and dark",
+        "prefers-reduced-motion: no opacity transitions"
+      ]
+    },
+    "new": true
+  }
 }

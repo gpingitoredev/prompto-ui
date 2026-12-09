@@ -24,5 +24,33 @@
       "type": "registry:lib",
       "content": "import { clsx, type ClassValue } from \"clsx\"\nimport { twMerge } from \"tailwind-merge\"\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs))\n}\n"
     }
-  ]
+  ],
+  "meta": {
+    "category": "Italia",
+    "spec": [
+      "Props: value/defaultValue (number | null), onValueChange(number | null), min, max, cents (default true), symbol (default '€'), description, hideMessage, invalid",
+      "Separatore delle migliaia '.' e decimali ',' applicati mentre si scrive, cursore preservato contando cifre e virgola",
+      "Il tasto '.' (anche del tastierino numerico) inserisce la virgola decimale; massimo 2 decimali e 12 cifre intere",
+      "Incolla intelligente: accetta '1.234,56 €', '1234.56', '€ 1 234,56', '1,234.56'",
+      "Al blur completa i centesimi (1.234 → 1.234,00); con cents=false accetta solo euro interi",
+      "Errore immediato sopra il massimo, al blur sotto il minimo: 'L'importo minimo è 10,00 €'",
+      "Testo allineato a destra con cifre tabulari, simbolo € fisso a destra, icona di conferma/errore a sinistra",
+      "Esporta formatEuro e parseEuro"
+    ],
+    "en": {
+      "title": "Currency Input (€)",
+      "description": "Euro amounts formatted the Italian way (1.234,56 €) while typing, with a numeric output value and min/max limits.",
+      "spec": [
+        "Props: value/defaultValue (number | null), onValueChange(number | null), min, max, cents (default true), symbol (default '€'), description, hideMessage, invalid",
+        "Thousands separator '.' and decimal separator ',' applied while typing, caret preserved by counting digits and comma",
+        "The '.' key (including on the numeric keypad) inserts the decimal comma; maximum 2 decimals and 12 integer digits",
+        "Smart paste: accepts '1.234,56 €', '1234.56', '€ 1 234,56', '1,234.56'",
+        "On blur it completes the cents (1.234 → 1.234,00); with cents=false it accepts whole euros only",
+        "Immediate error above the maximum, on blur below the minimum: 'L'importo minimo è 10,00 €'",
+        "Right-aligned text with tabular digits, fixed € symbol on the right, confirmation/error icon on the left",
+        "Exports formatEuro and parseEuro"
+      ]
+    },
+    "new": true
+  }
 }

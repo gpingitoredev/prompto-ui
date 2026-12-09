@@ -23,5 +23,22 @@
       "type": "registry:lib",
       "content": "import { clsx, type ClassValue } from \"clsx\"\nimport { twMerge } from \"tailwind-merge\"\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs))\n}\n"
     }
-  ]
+  ],
+  "meta": {
+    "category": "Layout",
+    "spec": [
+      "Prop `orientation`: horizontal (h-px w-full) | vertical (w-px h-full)",
+      "role=\"separator\" con aria-orientation per i verticali; prop `decorative` per role=\"none\"",
+      "Colore bg-border, data-orientation per lo styling"
+    ],
+    "en": {
+      "description": "Horizontal or vertical dividing line between content.",
+      "spec": [
+        "Prop `orientation`: horizontal (h-px w-full) | vertical (w-px h-full)",
+        "role=\"separator\" with aria-orientation for vertical ones; `decorative` prop for role=\"none\"",
+        "bg-border color, data-orientation for styling"
+      ]
+    },
+    "new": true
+  }
 }

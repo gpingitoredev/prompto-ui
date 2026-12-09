@@ -24,5 +24,36 @@
       "type": "registry:lib",
       "content": "import { clsx, type ClassValue } from \"clsx\"\nimport { twMerge } from \"tailwind-merge\"\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs))\n}\n"
     }
-  ]
+  ],
+  "meta": {
+    "category": "Dati",
+    "spec": [
+      "Componente Kanban con props columns (controllato) o defaultColumns, onColumnsChange(columns), renderCard(card)?, allowAdd (default true), createCard(title, columnId)?",
+      "Tipi KanbanColumnData { id, title, cards, limit? } e KanbanCardData { id, title, description?, tags?, assignee?, priority? (alta | media | bassa), meta? }",
+      "Drag and drop nativo HTML5: la card trascinata resta in trasparenza, la colonna di destinazione si evidenzia (bordo brand/30) e una linea brand indica la posizione di inserimento calcolata sui punti medi delle card",
+      "Spostamento da tastiera: Tab sulla card, Spazio o Invio per prenderla (ring brand, leggera rotazione), frecce Su/Giù per cambiare posizione, Sinistra/Destra per cambiare colonna, Spazio per rilasciare, Esc per annullare e ripristinare",
+      "Annunci aria-live in italiano a ogni passaggio (es. 'posizione 2 di 4 nella colonna In corso'), istruzioni sr-only collegate con aria-describedby, aria-roledescription='card trascinabile'",
+      "Il focus segue la card dopo ogni spostamento (useLayoutEffect)",
+      "Intestazione di colonna con titolo e contatore a pillola; con limit mostra 'n/limite' e diventa warning se superato",
+      "Card predefinita: tag neutri, titolo text-sm font-medium, descrizione su 2 righe, priorità con pallino colorato, meta e avatar con iniziali",
+      "Aggiunta card inline con textarea: Invio conferma, Maiusc+Invio va a capo, Esc annulla",
+      "Colonne w-72 bg-muted/50 rounded-xl, bacheca con scorrimento orizzontale su schermi stretti"
+    ],
+    "en": {
+      "description": "Column board with cards draggable by mouse or keyboard, counters, WIP limits and quick card creation.",
+      "spec": [
+        "Kanban component with props columns (controlled) or defaultColumns, onColumnsChange(columns), renderCard(card)?, allowAdd (default true), createCard(title, columnId)?",
+        "Types KanbanColumnData { id, title, cards, limit? } and KanbanCardData { id, title, description?, tags?, assignee?, priority? (alta | media | bassa), meta? }",
+        "Native HTML5 drag and drop: the dragged card stays semi-transparent, the target column is highlighted (brand/30 border) and a brand line shows the insertion position computed from the cards' midpoints",
+        "Keyboard move: Tab to the card, Space or Enter to pick it up (brand ring, slight rotation), Up/Down arrows to change position, Left/Right to change column, Space to drop, Esc to cancel and restore",
+        "Italian aria-live announcements at every step (e.g. 'posizione 2 di 4 nella colonna In corso'), sr-only instructions linked with aria-describedby, aria-roledescription='card trascinabile'",
+        "Focus follows the card after every move (useLayoutEffect)",
+        "Column header with title and pill counter; with limit it shows 'n/limit' and turns warning when exceeded",
+        "Default card: neutral tags, text-sm font-medium title, 2-line description, priority with colored dot, meta and avatar with initials",
+        "Inline card creation with textarea: Enter confirms, Shift+Enter adds a new line, Esc cancels",
+        "w-72 bg-muted/50 rounded-xl columns, board with horizontal scrolling on narrow screens"
+      ]
+    },
+    "new": true
+  }
 }

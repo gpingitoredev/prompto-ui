@@ -23,5 +23,23 @@
       "type": "registry:lib",
       "content": "import { clsx, type ClassValue } from \"clsx\"\nimport { twMerge } from \"tailwind-merge\"\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs))\n}\n"
     }
-  ]
+  ],
+  "meta": {
+    "category": "Navigazione",
+    "spec": [
+      "Sottocomponenti: Accordion, AccordionItem (props: title, defaultOpen)",
+      "Bottone con aria-expanded e aria-controls, regione con hidden",
+      "Freccia (chevron) che ruota di 180° quando aperto",
+      "Separatori tra le voci"
+    ],
+    "en": {
+      "description": "Expandable sections, each of which can be opened independently.",
+      "spec": [
+        "Subcomponents: Accordion, AccordionItem (props: title, defaultOpen)",
+        "Button with aria-expanded and aria-controls, region with hidden",
+        "Chevron that rotates 180° when open",
+        "Separators between items"
+      ]
+    }
+  }
 }

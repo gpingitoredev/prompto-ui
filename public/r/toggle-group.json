@@ -25,5 +25,30 @@
       "type": "registry:lib",
       "content": "import { clsx, type ClassValue } from \"clsx\"\nimport { twMerge } from \"tailwind-merge\"\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs))\n}\n"
     }
-  ]
+  ],
+  "meta": {
+    "category": "Azioni",
+    "spec": [
+      "Sottocomponenti: ToggleGroup, ToggleGroupItem",
+      "ToggleGroup: type single | multiple; value/defaultValue (string per single, string[] per multiple), onValueChange",
+      "Props condivise con gli item: variant default | outline, size sm | default | lg; spacing in px (0 = elementi uniti con angoli arrotondati solo agli estremi e bordi collassati)",
+      "orientation horizontal | vertical; disabled",
+      "role=\"group\"; ogni item ha aria-pressed e data-state on | off",
+      "Roving tabindex: frecce spostano il focus, Home/End agli estremi; Spazio/Invio attivano",
+      "In modalità single un secondo click deseleziona (onValueChange riceve stringa vuota)"
+    ],
+    "en": {
+      "description": "Group of single- or multiple-choice toggles, joined in a single bar or separated.",
+      "spec": [
+        "Subcomponents: ToggleGroup, ToggleGroupItem",
+        "ToggleGroup: type single | multiple; value/defaultValue (string for single, string[] for multiple), onValueChange",
+        "Props shared with the items: variant default | outline, size sm | default | lg; spacing in px (0 = joined items with rounded corners only at the ends and collapsed borders)",
+        "orientation horizontal | vertical; disabled",
+        "role=\"group\"; each item has aria-pressed and data-state on | off",
+        "Roving tabindex: arrows move focus, Home/End to the extremes; Space/Enter activate",
+        "In single mode a second click deselects (onValueChange receives an empty string)"
+      ]
+    },
+    "new": true
+  }
 }

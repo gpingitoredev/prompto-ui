@@ -23,5 +23,23 @@
       "type": "registry:lib",
       "content": "import { clsx, type ClassValue } from \"clsx\"\nimport { twMerge } from \"tailwind-merge\"\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs))\n}\n"
     }
-  ]
+  ],
+  "meta": {
+    "category": "Form",
+    "spec": [
+      "<button role=\"switch\"> con aria-checked",
+      "Props: checked, defaultChecked, onCheckedChange(boolean), disabled",
+      "Traccia 36x20px; pallino 16px che scorre con transizione",
+      "Colore primario quando acceso, colore input quando spento"
+    ],
+    "en": {
+      "description": "Accessible on/off switch, controlled or uncontrolled.",
+      "spec": [
+        "<button role=\"switch\"> with aria-checked",
+        "Props: checked, defaultChecked, onCheckedChange(boolean), disabled",
+        "36x20px track; 16px thumb that slides with a transition",
+        "Primary color when on, input color when off"
+      ]
+    }
+  }
 }

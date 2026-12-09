@@ -24,5 +24,32 @@
       "type": "registry:lib",
       "content": "import { clsx, type ClassValue } from \"clsx\"\nimport { twMerge } from \"tailwind-merge\"\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs))\n}\n"
     }
-  ]
+  ],
+  "meta": {
+    "category": "Navigazione",
+    "spec": [
+      "Componente Stepper con props steps: { title, description?, status?, icon?, content? }[], current (indice 0-based), orientation (horizontal | vertical), size (sm | default), onStepClick?",
+      "Stato calcolato da current: indici precedenti 'complete', corrente 'active', successivi 'upcoming'; status per passo forza ad esempio 'error'",
+      "Indicatore circolare 32px (28px in sm): futuro con bordo neutro e numero, attivo con bordo brand e alone shadow brand/15, completato pieno bg-primary con icona Check, errore con bordo e testo destructive e icona X",
+      "Linee di collegamento di 2px tra i passi che si riempiono con transizione scale (500ms, origin-left o origin-top) quando il passo è completato",
+      "Orizzontale: passi a larghezza uguale con etichette centrate sotto l'indicatore; verticale: etichette a destra e content mostrato sotto il passo attivo",
+      "Elenco semantico <ol> con aria-current=\"step\" sul passo attivo e stato testuale per screen reader (completato, in corso, da completare, con errori)",
+      "Se onStepClick è presente i passi completati diventano pulsanti con focus ring per tornare indietro",
+      "Animazioni disattivate con prefers-reduced-motion"
+    ],
+    "en": {
+      "description": "Horizontal or vertical step procedure with completed, active, upcoming and error states and animated connector lines.",
+      "spec": [
+        "Stepper component with props steps: { title, description?, status?, icon?, content? }[], current (0-based index), orientation (horizontal | vertical), size (sm | default), onStepClick?",
+        "State computed from current: previous indices 'complete', current 'active', following 'upcoming'; per-step status forces e.g. 'error'",
+        "32px circular indicator (28px in sm): upcoming with neutral border and number, active with brand border and brand/15 shadow halo, completed filled bg-primary with Check icon, error with destructive border and text and X icon",
+        "2px connector lines between steps that fill with a scale transition (500ms, origin-left or origin-top) when the step is completed",
+        "Horizontal: equal-width steps with labels centered below the indicator; vertical: labels on the right and content shown below the active step",
+        "Semantic <ol> list with aria-current=\"step\" on the active step and a textual state for screen readers (completato, in corso, da completare, con errori)",
+        "If onStepClick is present, completed steps become buttons with a focus ring to go back",
+        "Animations disabled with prefers-reduced-motion"
+      ]
+    },
+    "new": true
+  }
 }

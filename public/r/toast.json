@@ -26,5 +26,34 @@
       "type": "registry:lib",
       "content": "import { clsx, type ClassValue } from \"clsx\"\nimport { twMerge } from \"tailwind-merge\"\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs))\n}\n"
     }
-  ]
+  ],
+  "meta": {
+    "category": "Feedback",
+    "spec": [
+      "API imperativa: toast(titolo, opzioni), toast.success, toast.error, toast.warning, toast.info, toast.loading, toast.promise(promise, { loading, success, error }), toast.dismiss(id?)",
+      "Opzioni: id (per aggiornare un toast esistente), description, action { label, onClick }, duration (ms, Infinity per restare), dismissible, onDismiss",
+      "<Toaster /> da montare una volta: visibleToasts (3), duration (4000ms), expand; store esterno letto con useSyncExternalStore, portale su body",
+      "Pila elegante in basso a destra: compatta con i toast precedenti scalati (−5% ciascuno) e sfalsati di 10px, si espande al passaggio del mouse o al focus mostrando tutte le notifiche con gap di 12px",
+      "Entrata dal basso e uscita in dissolvenza con transizioni 300ms cubic-bezier(0.32,0.72,0,1); altezze misurate con ResizeObserver",
+      "Auto-chiusura con timer che si mette in pausa su hover, focus e scheda nascosta, e riprende dal tempo rimanente",
+      "Icone per variante: success text-success, error text-destructive, warning text-warning, info text-brand, loading spinner",
+      "Stile: rounded-xl border bg-popover shadow-lg p-4, titolo text-sm font-medium, descrizione text-muted-foreground, bottone azione size sm, X visibile su hover/focus",
+      "Accessibilità: regione aria-label=\"Notifiche\" aria-live polite, role=\"status\" (role=\"alert\" per gli errori), bottone chiudi con aria-label"
+    ],
+    "en": {
+      "description": "Temporary notifications stacked at the bottom right, with variants, optional action and pause on mouse hover.",
+      "spec": [
+        "Imperative API: toast(title, options), toast.success, toast.error, toast.warning, toast.info, toast.loading, toast.promise(promise, { loading, success, error }), toast.dismiss(id?)",
+        "Options: id (to update an existing toast), description, action { label, onClick }, duration (ms, Infinity to stay), dismissible, onDismiss",
+        "<Toaster /> to mount once: visibleToasts (3), duration (4000ms), expand; external store read with useSyncExternalStore, portal on body",
+        "Elegant stack at the bottom right: compact with previous toasts scaled down (−5% each) and offset by 10px, expands on mouse hover or focus showing all notifications with a 12px gap",
+        "Enters from the bottom and exits with a fade using 300ms cubic-bezier(0.32,0.72,0,1) transitions; heights measured with ResizeObserver",
+        "Auto-dismiss with a timer that pauses on hover, focus and hidden tab, and resumes from the remaining time",
+        "Icons per variant: success text-success, error text-destructive, warning text-warning, info text-brand, loading spinner",
+        "Style: rounded-xl border bg-popover shadow-lg p-4, title text-sm font-medium, description text-muted-foreground, size sm action button, X visible on hover/focus",
+        "Accessibility: aria-label=\"Notifiche\" aria-live polite region, role=\"status\" (role=\"alert\" for errors), close button with aria-label"
+      ]
+    },
+    "new": true
+  }
 }

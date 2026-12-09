@@ -24,5 +24,33 @@
       "type": "registry:lib",
       "content": "import { clsx, type ClassValue } from \"clsx\"\nimport { twMerge } from \"tailwind-merge\"\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs))\n}\n"
     }
-  ]
+  ],
+  "meta": {
+    "category": "Italia",
+    "spec": [
+      "Props: value/defaultValue (E.164, es. '+393331234567'), defaultCountry (default 'IT'), onValueChange(e164, info), onCountryChange, hideMessage, invalid",
+      "Selettore del prefisso con bandiera emoji: Italia +39 predefinita, San Marino, Svizzera, Regno Unito e tutti i paesi UE",
+      "Popup con ricerca per nome o prefisso, navigazione con frecce/Home/End/Invio, Escape e click esterno chiudono, ruoli combobox/listbox",
+      "Formattazione italiana: cellulari '333 123 4567', fissi con prefisso '02 1234 5678' / '011 123 4567', numeri verdi '800 123 456'",
+      "Validazione italiana: cellulari 9-10 cifre che iniziano per 3, fissi 6-11 cifre che iniziano per 0, numeri 8xx; lunghezze per paese per gli altri",
+      "Digitando o incollando '+33…' o '0049…' il paese cambia in automatico",
+      "Messaggio 'Numero cellulare valido' / 'Numero fisso valido', icona di conferma ed errori chiari; cursore stabile durante la formattazione",
+      "Esporta PAESI, parseTelefono, formatTelefono"
+    ],
+    "en": {
+      "title": "Phone Input",
+      "description": "Phone number with an international dial-code selector and flags, Italian formatting, and E.164 output.",
+      "spec": [
+        "Props: value/defaultValue (E.164, e.g. '+393331234567'), defaultCountry (default 'IT'), onValueChange(e164, info), onCountryChange, hideMessage, invalid",
+        "Dial-code selector with emoji flag: Italy +39 as default, San Marino, Switzerland, United Kingdom, and all EU countries",
+        "Popup with search by name or dial code, navigation with arrows/Home/End/Enter, Escape and outside click close it, combobox/listbox roles",
+        "Italian formatting: mobile '333 123 4567', landlines with area code '02 1234 5678' / '011 123 4567', toll-free numbers '800 123 456'",
+        "Italian validation: mobiles 9-10 digits starting with 3, landlines 6-11 digits starting with 0, 8xx numbers; per-country lengths for the others",
+        "Typing or pasting '+33…' or '0049…' switches the country automatically",
+        "'Numero cellulare valido' / 'Numero fisso valido' message, confirmation icon and clear errors; stable caret while formatting",
+        "Exports PAESI, parseTelefono, formatTelefono"
+      ]
+    },
+    "new": true
+  }
 }

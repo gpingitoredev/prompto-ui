@@ -26,5 +26,26 @@
       "type": "registry:lib",
       "content": "import { clsx, type ClassValue } from \"clsx\"\nimport { twMerge } from \"tailwind-merge\"\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs))\n}\n"
     }
-  ]
+  ],
+  "meta": {
+    "category": "Navigazione",
+    "spec": [
+      "Sottocomponenti: Pagination, PaginationContent, PaginationItem, PaginationLink, PaginationPrevious, PaginationNext, PaginationEllipsis",
+      "PaginationLink renderizza <a> con href oppure <button>; isActive applica variante outline e aria-current=\"page\"",
+      "Prop disabled su link e frecce; etichette 'Precedente'/'Successiva' nascoste su mobile",
+      "Helper getPaginationRange(corrente, totale, siblings) che restituisce numeri ed 'ellipsis'",
+      "Usa buttonVariants di Button per dimensioni e stati coerenti"
+    ],
+    "en": {
+      "description": "Page navigation with Previous/Next, page numbers and ellipsis.",
+      "spec": [
+        "Subcomponents: Pagination, PaginationContent, PaginationItem, PaginationLink, PaginationPrevious, PaginationNext, PaginationEllipsis",
+        "PaginationLink renders an <a> with href or a <button>; isActive applies the outline variant and aria-current=\"page\"",
+        "disabled prop on links and arrows; 'Precedente'/'Successiva' labels hidden on mobile",
+        "getPaginationRange(current, total, siblings) helper that returns numbers and 'ellipsis'",
+        "Uses Button's buttonVariants for consistent sizes and states"
+      ]
+    },
+    "new": true
+  }
 }

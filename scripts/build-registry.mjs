@@ -35,6 +35,14 @@ for (const m of meta) {
     dependencies: [...new Set(["clsx", "tailwind-merge", ...(m.dependencies ?? [])])],
     registryDependencies: (m.registryDependencies ?? []).map((d) => `${REGISTRY_URL}/${d}.json`),
     files: [file, utils],
+    // Metadati extra (campo "meta" consentito dallo schema shadcn): servono a generare i prompt AI e al server MCP
+    meta: {
+      category: m.category,
+      ...(m.group ? { group: m.group } : {}),
+      spec: m.spec,
+      ...(m.en ? { en: m.en } : {}),
+      ...(m.new ? { new: true } : {}),
+    },
   }
   writeFileSync(join(out, `${m.name}.json`), JSON.stringify(item, null, 2))
 }

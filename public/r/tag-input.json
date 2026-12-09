@@ -24,5 +24,30 @@
       "type": "registry:lib",
       "content": "import { clsx, type ClassValue } from \"clsx\"\nimport { twMerge } from \"tailwind-merge\"\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs))\n}\n"
     }
-  ]
+  ],
+  "meta": {
+    "category": "Form",
+    "spec": [
+      "Props: value/defaultValue string[], onValueChange, suggestions, maxTags, maxLength (32), allowDuplicates (default false, confronto senza maiuscole/accenti), validate(tag) => string | boolean, transform, hint, showCount, name",
+      "Invio, virgola o Tab confermano il tag; incollare testo con virgole, punto e virgola o a capo crea più tag in una volta",
+      "Backspace a campo vuoto: il primo evidenzia l'ultimo tag (anello violet), il secondo lo rimuove; ogni tag ha un × per rimuoverlo",
+      "Suggerimenti filtrati mentre si digita (esclusi quelli già presenti), testo trovato evidenziato, navigazione ↑/↓ e Invio, role=combobox/listbox con aria-activedescendant",
+      "Contatore n/max in font mono che diventa violet al raggiungimento del limite; a limite raggiunto il campo diventa di sola lettura",
+      "Errori (duplicato, limite, validazione) mostrati sotto il campo con role=alert, bordo destructive e breve vibrazione (disattivata con prefers-reduced-motion)",
+      "Chip h-6 rounded-md bg-secondary con icona #; animate-in all'aggiunta"
+    ],
+    "en": {
+      "description": "Field for entering multiple tags with Enter or comma, suggestions, validation and a maximum limit.",
+      "spec": [
+        "Props: value/defaultValue string[], onValueChange, suggestions, maxTags, maxLength (32), allowDuplicates (default false, case- and accent-insensitive comparison), validate(tag) => string | boolean, transform, hint, showCount, name",
+        "Enter, comma or Tab confirm the tag; pasting text with commas, semicolons or newlines creates multiple tags at once",
+        "Backspace on an empty field: the first press highlights the last tag (violet ring), the second removes it; each tag has a × to remove it",
+        "Suggestions filtered as you type (excluding those already present), matched text highlighted, ↑/↓ navigation and Enter, role=combobox/listbox with aria-activedescendant",
+        "n/max counter in mono font that turns violet when the limit is reached; at the limit the field becomes read-only",
+        "Errors (duplicate, limit, validation) shown below the field with role=alert, destructive border and a brief shake (disabled with prefers-reduced-motion)",
+        "h-6 rounded-md bg-secondary chips with # icon; animate-in on add"
+      ]
+    },
+    "new": true
+  }
 }

@@ -23,5 +23,24 @@
       "type": "registry:lib",
       "content": "import { clsx, type ClassValue } from \"clsx\"\nimport { twMerge } from \"tailwind-merge\"\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs))\n}\n"
     }
-  ]
+  ],
+  "meta": {
+    "category": "Feedback",
+    "spec": [
+      "Sottocomponenti: Empty, EmptyHeader, EmptyMedia, EmptyTitle, EmptyDescription, EmptyContent",
+      "EmptyMedia con variant default | icon (riquadro size-10 rounded-lg con bordo)",
+      "Contenuto centrato, max-w-sm, text-balance, padding p-6 / md:p-12, bordo tratteggiato opzionale",
+      "EmptyTitle è un <h3>; link nella descrizione sottolineati"
+    ],
+    "en": {
+      "description": "Empty state with icon, title, description and actions.",
+      "spec": [
+        "Subcomponents: Empty, EmptyHeader, EmptyMedia, EmptyTitle, EmptyDescription, EmptyContent",
+        "EmptyMedia with variant default | icon (size-10 rounded-lg box with border)",
+        "Centered content, max-w-sm, text-balance, p-6 / md:p-12 padding, optional dashed border",
+        "EmptyTitle is an <h3>; links in the description are underlined"
+      ]
+    },
+    "new": true
+  }
 }

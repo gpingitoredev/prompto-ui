@@ -24,5 +24,33 @@
       "type": "registry:lib",
       "content": "import { clsx, type ClassValue } from \"clsx\"\nimport { twMerge } from \"tailwind-merge\"\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs))\n}\n"
     }
-  ]
+  ],
+  "meta": {
+    "category": "AI",
+    "group": "Output",
+    "spec": [
+      "Card con favicon (o segnaposto a gradiente con l'iniziale, colore stabile derivato dal dominio), sito, data, titolo ed estratto",
+      "Stato “Ricerca in corso…” con testo shimmer, lente che si muove, query mostrate come chip violet e skeleton delle card",
+      "A ricerca conclusa: “6 risultati da 3 ricerche”, card che entrano in sequenza e annuncio aria-live",
+      "layout=\"list\": elenco ordinato con “Mostra altri N risultati” oltre maxVisible",
+      "layout=\"carousel\": scorrimento orizzontale con snap, frecce che si disattivano ai bordi e sfumature laterali",
+      "Hover con bordo violet, leggero sollevamento e freccia ↗; focus visibile con alone",
+      "Link esterni con target _blank, rel noopener e testo accessibile “si apre in una nuova scheda”",
+      "Prop `labels` per tradurre testi e formato della data (default in italiano)"
+    ],
+    "en": {
+      "description": "The assistant's web search results as a list or carousel: favicon, title, domain, snippet and date, with a “Searching” state, queries as chips and skeletons.",
+      "spec": [
+        "Card with favicon (or a gradient placeholder with the initial, stable color derived from the domain), site, date, title and snippet",
+        "“Searching…” state with shimmer text, a moving magnifier, queries shown as violet chips and card skeletons",
+        "When the search ends: “6 results from 3 searches”, cards entering in sequence and an aria-live announcement",
+        "layout=\"list\": ordered list with “Show N more results” beyond maxVisible",
+        "layout=\"carousel\": horizontal scrolling with snap, arrows that disable at the edges and side fades",
+        "Hover with a violet border, slight lift and ↗ arrow; visible focus with a halo",
+        "External links with target _blank, rel noopener and accessible “opens in a new tab” text",
+        "`labels` prop to translate texts and the date format (default in Italian)"
+      ]
+    },
+    "new": true
+  }
 }

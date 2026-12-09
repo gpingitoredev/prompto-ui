@@ -32,5 +32,37 @@
       "type": "registry:lib",
       "content": "import { clsx, type ClassValue } from \"clsx\"\nimport { twMerge } from \"tailwind-merge\"\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs))\n}\n"
     }
-  ]
+  ],
+  "meta": {
+    "category": "Applicazione",
+    "spec": [
+      "Layout h-svh: header con titolo dell'attività, colonna conversazione (420–460 px) e pannello Computer; sotto 1024 px un selettore Chat / Computer con pallino di attività mantiene montate entrambe le viste",
+      "Simulazione guidata da una timeline: un orologio avanza solo in esecuzione (1× o 2×) e lancia eventi di browser, cursore, terminale, file, messaggi e strumenti; pausa e ripresa riprendono esattamente da dove erano",
+      "Piano costruito con markup locale: checklist di 7 passi con stati da fare, in corso (anello che gira), completato (spunta con pop), in pausa, attende approvazione (mano con alone), saltato e annullato; barra di avanzamento e durata di ogni passo",
+      "Istruzioni durante il lavoro: i messaggi dell'utente vengono confermati dall'agente e aggiunti come nota violet al passo successivo del piano",
+      "Richiesta di approvazione inline per un'azione esterna (3 email ai fornitori) con destinatari, anteprima del messaggio in details e Approva / Rifiuta; l'agente si ferma finché non decidi e, se rifiuti, salta il passo",
+      "Pannello Computer con tablist Browser / Terminale / File e “Segui l'agente” (aria-pressed): segue automaticamente lo strumento in uso finché l'utente non sceglie una scheda",
+      "Browser finto: barra con URL e lucchetto, barra di caricamento, pagine di ricerca, siti fornitori con listino e webmail; cursore dell'agente che si sposta con transizione e onde di clic; “Prendi il controllo” mette in pausa",
+      "Terminale scuro con comandi, output, righe di successo e cursore lampeggiante, role=log con scorrimento automatico; File con albero (role=tree), pallino dei nuovi file e anteprima di .py con numeri di riga, .csv come tabella e .md con Markdown",
+      "Barra di stato: stato con pallino pulsante in aria-live, tempo trascorso, passo x/y con barra, azioni e costo stimato, velocità, Pausa / Riprendi / Riavvia e Ferma con conferma in due tempi",
+      "ToolCall per il comando nel terminale, messaggi in streaming, card finale con i file da aprire; dark mode solo con token del tema e animazioni disattivate con prefers-reduced-motion"
+    ],
+    "en": {
+      "title": "Agent workspace",
+      "description": "Autonomous agent interface: conversation with a self-advancing plan and inline approvals, a Computer panel with browser, terminal and files, and a status bar with elapsed time, pause, resume and stop.",
+      "spec": [
+        "h-svh layout: header with the task title, conversation column (420–460 px) and Computer panel; below 1024 px a Chat / Computer switch with an activity dot keeps both views mounted",
+        "Timeline-driven simulation: a clock advances only while running (1× or 2×) and fires browser, cursor, terminal, file, message and tool events; pause and resume continue exactly where they left off",
+        "Plan built with local markup: 7-step checklist with to-do, running (spinning ring), done (check with pop), paused, awaiting approval (hand with halo), skipped and cancelled states; progress bar and duration of each step",
+        "Instructions while working: user messages are acknowledged by the agent and added as a violet note to the next step of the plan",
+        "Inline approval request for an external action (3 emails to suppliers) with recipients, message preview in details and Approve / Reject; the agent waits for your decision and skips the step if you reject",
+        "Computer panel with a Browser / Terminal / Files tablist and “Follow the agent” (aria-pressed): it follows the tool in use until the user picks a tab",
+        "Fake browser: bar with URL and lock, loading bar, search page, supplier sites with price list and webmail; agent cursor that moves with a transition and click ripples; “Take control” pauses the agent",
+        "Dark terminal with commands, output, success lines and blinking cursor, role=log with auto-scroll; Files with a tree (role=tree), new-file dot and previews of .py with line numbers, .csv as a table and .md with Markdown",
+        "Status bar: status with pulsing dot in aria-live, elapsed time, step x/y with bar, actions and estimated cost, speed, Pause / Resume / Restart and Stop with two-step confirmation",
+        "ToolCall for the terminal command, streaming messages, final card with files to open; dark mode using theme tokens only and animations disabled with prefers-reduced-motion"
+      ]
+    },
+    "new": true
+  }
 }

@@ -23,5 +23,21 @@
       "type": "registry:lib",
       "content": "import { clsx, type ClassValue } from \"clsx\"\nimport { twMerge } from \"tailwind-merge\"\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs))\n}\n"
     }
-  ]
+  ],
+  "meta": {
+    "category": "Form",
+    "spec": [
+      "Estende tutti gli attributi nativi di <input>",
+      "Altezza 36px, bordo, angoli rounded-md, testo sm",
+      "Placeholder attenuato, focus-visible con ring, supporto type=file"
+    ],
+    "en": {
+      "description": "Text field with consistent styling, focus ring and disabled state.",
+      "spec": [
+        "Extends all native <input> attributes",
+        "36px height, border, rounded-md corners, sm text",
+        "Muted placeholder, focus-visible with ring, type=file support"
+      ]
+    }
+  }
 }

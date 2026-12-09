@@ -24,5 +24,37 @@
       "type": "registry:lib",
       "content": "import { clsx, type ClassValue } from \"clsx\"\nimport { twMerge } from \"tailwind-merge\"\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs))\n}\n"
     }
-  ]
+  ],
+  "meta": {
+    "category": "Italia",
+    "spec": [
+      "Props: value/defaultValue (string), onValueChange(value, info), showDetails, showStructure (default true), hideMessage, invalid + attributi nativi di <input>",
+      "Pulizia in digitazione: maiuscolo, solo A-Z e 0-9, massimo 16 caratteri; il cursore resta nella posizione corretta (nessun salto)",
+      "Validazione posizionale immediata (lettere/cifre, lettera del mese ABCDEHLMPRST) con messaggio che indica il carattere errato",
+      "Carattere di controllo calcolato con le tabelle ufficiali dei caratteri dispari/pari (DM 23/12/1976), modulo 26",
+      "Omocodia: nelle posizioni numeriche accetta le lettere LMNPQRSTUV e le decodifica",
+      "Verifica che la data di nascita esista; giorno > 40 = donna; secolo dedotto dall'anno corrente",
+      "Barra a 7 segmenti (cognome, nome, anno, mese, giorno, comune, controllo) che si riempie; segmento attivo in violet",
+      "Stati: idle / valido (bordo e icona success) / errore (bordo e ring destructive, aria-invalid); messaggio aria-live collegato con aria-describedby",
+      "showDetails: chip con sesso, data di nascita ed età, comune (codice catastale, 'all'estero' se Z) e badge Omocodia",
+      "Esporta parseCodiceFiscale, isValidCodiceFiscale, controlCharCodiceFiscale, cleanCodiceFiscale"
+    ],
+    "en": {
+      "title": "Italian Tax Code Input",
+      "description": "Italian tax code (Codice Fiscale) field with automatic uppercasing, check character verification, omocodia handling, and extraction of sex and date of birth.",
+      "spec": [
+        "Props: value/defaultValue (string), onValueChange(value, info), showDetails, showStructure (default true), hideMessage, invalid + native <input> attributes",
+        "Cleanup while typing: uppercase, only A-Z and 0-9, maximum 16 characters; the caret stays in the correct position (no jumping)",
+        "Immediate positional validation (letters/digits, month letter ABCDEHLMPRST) with a message pointing to the wrong character",
+        "Check character computed with the official odd/even character tables (DM 23/12/1976), modulo 26",
+        "Omocodia: in numeric positions it accepts the letters LMNPQRSTUV and decodes them",
+        "Checks that the birth date exists; day > 40 = female; century inferred from the current year",
+        "7-segment bar (surname, first name, year, month, day, municipality, check) that fills up; active segment in violet",
+        "States: idle / valid (success border and icon) / error (destructive border and ring, aria-invalid); aria-live message linked via aria-describedby",
+        "showDetails: chips with sex, date of birth and age, municipality (cadastral code, 'abroad' if Z) and an Omocodia badge",
+        "Exports parseCodiceFiscale, isValidCodiceFiscale, controlCharCodiceFiscale, cleanCodiceFiscale"
+      ]
+    },
+    "new": true
+  }
 }

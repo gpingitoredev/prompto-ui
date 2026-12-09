@@ -23,5 +23,32 @@
       "type": "registry:lib",
       "content": "import { clsx, type ClassValue } from \"clsx\"\nimport { twMerge } from \"tailwind-merge\"\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs))\n}\n"
     }
-  ]
+  ],
+  "meta": {
+    "category": "Form",
+    "spec": [
+      "Sottocomponenti: RadioGroup, RadioGroupItem",
+      "RadioGroup: value, defaultValue, onValueChange(string), name (input nascosto), disabled, required, orientation vertical | horizontal",
+      "role=\"radiogroup\"; ogni RadioGroupItem è un <button role=\"radio\"> con aria-checked e data-state checked | unchecked",
+      "Roving tabindex: un solo elemento raggiungibile con Tab (quello selezionato o il primo abilitato)",
+      "Frecce su/giù/sinistra/destra spostano il focus e selezionano l'opzione (ciclico), Home/End vanno agli estremi",
+      "Cerchio 16px con border-input, shadow-xs, dark:bg-input/30; quando selezionato bordo primary e punto interno 8px bg-primary con animazione di scala",
+      "Focus ring 3px ring-ring/50, aria-invalid in destructive, disabled al 50%",
+      "Variante a scheda ottenuta componendo <label> con has-[[data-state=checked]]:border-primary"
+    ],
+    "en": {
+      "description": "Accessible single-choice option group, with keyboard navigation and card variants.",
+      "spec": [
+        "Subcomponents: RadioGroup, RadioGroupItem",
+        "RadioGroup: value, defaultValue, onValueChange(string), name (hidden input), disabled, required, orientation vertical | horizontal",
+        "role=\"radiogroup\"; each RadioGroupItem is a <button role=\"radio\"> with aria-checked and data-state checked | unchecked",
+        "Roving tabindex: only one element reachable with Tab (the selected one or the first enabled)",
+        "Up/down/left/right arrows move focus and select the option (cyclic), Home/End go to the extremes",
+        "16px circle with border-input, shadow-xs, dark:bg-input/30; when selected primary border and an 8px bg-primary inner dot with a scale animation",
+        "3px ring-ring/50 focus ring, aria-invalid in destructive, disabled at 50%",
+        "Card variant obtained by composing <label> with has-[[data-state=checked]]:border-primary"
+      ]
+    },
+    "new": true
+  }
 }

@@ -24,5 +24,38 @@
       "type": "registry:lib",
       "content": "import { clsx, type ClassValue } from \"clsx\"\nimport { twMerge } from \"tailwind-merge\"\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs))\n}\n"
     }
-  ]
+  ],
+  "meta": {
+    "category": "Overlay",
+    "spec": [
+      "API composita: Dialog, DialogTrigger, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter, DialogClose",
+      "Dialog: open, defaultOpen, onOpenChange (controllato o non controllato)",
+      "DialogTrigger e DialogClose accettano asChild per usare un <Button> come elemento; il trigger ha aria-haspopup=\"dialog\", aria-expanded, aria-controls",
+      "DialogContent renderizzato con createPortal su document.body: overlay fixed inset-0 bg-black/50 con leggero backdrop-blur e animate-fade; pannello centrato (top/left 50%, translate -50%) con animate-in, rounded-xl, border, bg-background, p-6, shadow-2xl, sm:max-w-lg, max-h 100dvh-2rem con scroll",
+      "Uscita animata: rimane montato 150ms con data-state=\"closed\" (opacity-0, scale-95)",
+      "role=\"dialog\", aria-modal=\"true\", aria-labelledby → DialogTitle, aria-describedby → DialogDescription (solo se presente)",
+      "Focus trap con Tab/Shift+Tab; focus iniziale su [data-autofocus] o sul primo elemento interattivo; alla chiusura il focus torna al trigger",
+      "Escape chiude (onEscapeKeyDown con preventDefault per impedirlo); click sull'overlay chiude (closeOnOutsideClick=false lo disattiva con un piccolo effetto 'pulse')",
+      "Blocco dello scroll del body con compensazione della scrollbar e contatore per overlay annidati",
+      "Bottone \"X\" in alto a destra (showCloseButton, default true) con etichetta sr-only \"Chiudi\"",
+      "DialogFooter: colonna invertita su mobile, riga allineata a destra da sm; motion-reduce disattiva le animazioni"
+    ],
+    "en": {
+      "description": "Accessible modal window with focus trap, closing via Escape or outside click, scroll lock and enter and exit animations.",
+      "spec": [
+        "Composite API: Dialog, DialogTrigger, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter, DialogClose",
+        "Dialog: open, defaultOpen, onOpenChange (controlled or uncontrolled)",
+        "DialogTrigger and DialogClose accept asChild to use a <Button> as the element; the trigger has aria-haspopup=\"dialog\", aria-expanded, aria-controls",
+        "DialogContent rendered with createPortal on document.body: fixed inset-0 bg-black/50 overlay with slight backdrop-blur and animate-fade; centered panel (top/left 50%, translate -50%) with animate-in, rounded-xl, border, bg-background, p-6, shadow-2xl, sm:max-w-lg, max-h 100dvh-2rem with scroll",
+        "Animated exit: stays mounted for 150ms with data-state=\"closed\" (opacity-0, scale-95)",
+        "role=\"dialog\", aria-modal=\"true\", aria-labelledby → DialogTitle, aria-describedby → DialogDescription (only if present)",
+        "Focus trap with Tab/Shift+Tab; initial focus on [data-autofocus] or the first interactive element; on close focus returns to the trigger",
+        "Escape closes (onEscapeKeyDown with preventDefault to prevent it); clicking the overlay closes (closeOnOutsideClick=false disables it with a small 'pulse' effect)",
+        "Body scroll lock with scrollbar compensation and a counter for nested overlays",
+        "\"X\" button at the top right (showCloseButton, default true) with an sr-only \"Chiudi\" label",
+        "DialogFooter: reversed column on mobile, right-aligned row from sm; motion-reduce disables animations"
+      ]
+    },
+    "new": true
+  }
 }

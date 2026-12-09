@@ -23,5 +23,31 @@
       "type": "registry:lib",
       "content": "import { clsx, type ClassValue } from \"clsx\"\nimport { twMerge } from \"tailwind-merge\"\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs))\n}\n"
     }
-  ]
+  ],
+  "meta": {
+    "category": "AI",
+    "group": "Ragionamento",
+    "spec": [
+      "Varianti: orb (sfera violet con blob luminosi che ruotano e alone che respira), shimmer (testo con riflesso), dots (tre puntini che rimbalzano), pulse-ring (anelli che si espandono)",
+      "Messaggi a rotazione con dissolvenza dal basso: default “Sto pensando…”, “Cerco sul web…”, “Scrivo…”; personalizzabili con messages e interval",
+      "showLabel aggiunge il messaggio accanto a orb, dots e pulse-ring",
+      "Taglie sm, md, lg",
+      "role=status con aria-live=polite; senza testo visibile usa un aria-label descrittivo",
+      "Keyframe in <style precedence> dentro il componente; con prefers-reduced-motion tutte le animazioni si fermano e la rotazione rallenta",
+      "Prop `labels` per tradurre tutti i testi (default in italiano)"
+    ],
+    "en": {
+      "description": "Assistant status indicators: a breathing violet orb, shimmering text that cycles messages, dots and pulsing rings.",
+      "spec": [
+        "Variants: orb (violet sphere with rotating glowing blobs and a breathing halo), shimmer (text with a moving highlight), dots (three bouncing dots), pulse-ring (expanding rings)",
+        "Rotating messages that fade up from below: defaults “Thinking…”, “Searching the web…”, “Writing…” (Italian strings by default); customizable via messages and interval",
+        "showLabel adds the message next to orb, dots and pulse-ring",
+        "Sizes sm, md, lg",
+        "role=status with aria-live=polite; without visible text it uses a descriptive aria-label",
+        "Keyframes in a <style precedence> inside the component; with prefers-reduced-motion every animation stops and rotation slows down",
+        "`labels` prop to translate every text (Italian by default)"
+      ]
+    },
+    "new": true
+  }
 }

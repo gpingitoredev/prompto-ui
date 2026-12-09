@@ -24,5 +24,29 @@
       "type": "registry:lib",
       "content": "import { clsx, type ClassValue } from \"clsx\"\nimport { twMerge } from \"tailwind-merge\"\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs))\n}\n"
     }
-  ]
+  ],
+  "meta": {
+    "category": "AI",
+    "group": "Output",
+    "spec": [
+      "Tipo Source: { title, url, description?, favicon? }; helper getDomain(url)",
+      "SourceCitation: chip [n] inline in monospace; anteprima in portale (fixed) al passaggio o al focus con favicon, dominio, titolo e estratto; posizionata sopra o sotto e vincolata al viewport; ritardi di apertura/chiusura per permettere di entrare nella card; Esc chiude",
+      "SourceFavicon: immagine o segnaposto con l'iniziale del dominio",
+      "Sources: intestazione “Fonti · N” con favicon sovrapposte, richiudibile (aria-expanded), griglia di card numerate a 2 colonne da sm con freccia al passaggio",
+      "Link con target=_blank e rel=noreferrer; aria-label descrittivi",
+      "Prop `labels` per tradurre tutti i testi (default in italiano)"
+    ],
+    "en": {
+      "description": "Sources and citations: inline numbered chips with hover preview and a source list at the end of the reply.",
+      "spec": [
+        "Source type: { title, url, description?, favicon? }; getDomain(url) helper",
+        "SourceCitation: inline [n] chip in monospace; preview in a (fixed) portal on hover or focus with favicon, domain, title and excerpt; positioned above or below and constrained to the viewport; open/close delays to allow moving into the card; Esc closes",
+        "SourceFavicon: image or placeholder with the domain's initial",
+        "Sources: “Fonti · N” header with overlapping favicons, collapsible (aria-expanded), grid of numbered cards in 2 columns from sm with an arrow on hover",
+        "Links with target=_blank and rel=noreferrer; descriptive aria-labels",
+        "`labels` prop to translate all texts (default in Italian)"
+      ]
+    },
+    "new": true
+  }
 }

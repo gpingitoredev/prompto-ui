@@ -23,5 +23,26 @@
       "type": "registry:lib",
       "content": "import { clsx, type ClassValue } from \"clsx\"\nimport { twMerge } from \"tailwind-merge\"\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs))\n}\n"
     }
-  ]
+  ],
+  "meta": {
+    "category": "Feedback",
+    "spec": [
+      "Props: value (number | null), max (default 100), indicatorClassName, getValueLabel",
+      "Se value è null/undefined la barra è indeterminata con animazione scorrevole (keyframes iniettati via <style> React 19)",
+      "role=progressbar con aria-valuemin, aria-valuemax, aria-valuenow e aria-valuetext in percentuale it-IT",
+      "Traccia h-2 rounded-full bg-primary/20, indicatore bg-primary con transizione transform 500ms",
+      "data-state: indeterminate | loading | complete; rispetta prefers-reduced-motion"
+    ],
+    "en": {
+      "description": "Determinate or animated indeterminate progress bar, accessible as a progressbar.",
+      "spec": [
+        "Props: value (number | null), max (default 100), indicatorClassName, getValueLabel",
+        "If value is null/undefined the bar is indeterminate with a sliding animation (keyframes injected via React 19 <style>)",
+        "role=progressbar with aria-valuemin, aria-valuemax, aria-valuenow and aria-valuetext as an it-IT percentage",
+        "h-2 rounded-full bg-primary/20 track, bg-primary indicator with a 500ms transform transition",
+        "data-state: indeterminate | loading | complete; respects prefers-reduced-motion"
+      ]
+    },
+    "new": true
+  }
 }

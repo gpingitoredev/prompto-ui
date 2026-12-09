@@ -24,5 +24,37 @@
       "type": "registry:lib",
       "content": "import { clsx, type ClassValue } from \"clsx\"\nimport { twMerge } from \"tailwind-merge\"\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs))\n}\n"
     }
-  ]
+  ],
+  "meta": {
+    "category": "AI",
+    "group": "Output",
+    "spec": [
+      "Barra superiore con icona per linguaggio, nome file in mono, pillola del linguaggio e conteggio righe",
+      "Evidenziazione sintattica scritta a mano, senza dipendenze: keyword, stringhe, commenti, numeri, funzioni, tipi, tag JSX per ts/tsx/js/jsx/json/bash/python/css",
+      "Numeri di riga fissi durante lo scroll orizzontale, esclusi dalla selezione e dagli screen reader; startLine configurabile",
+      "highlightLines come array o stringa \"2-4,9\": sfondo violet tenue con filo di luce a sinistra",
+      "Copia con icona che si trasforma in spunta e testo “Copiato” che si apre; annuncio aria-live",
+      "Interruttore “a capo automatico” con aria-pressed, controllato o non controllato",
+      "collapseAfter: oltre N righe il blocco si comprime con sfumatura e pulsante “Mostra tutto (N righe in più)”, apertura animata",
+      "streaming: cursore lampeggiante, indicatore “Scrittura in corso”, aria-busy e scroll che segue il fondo; stringhe e commenti non chiusi non rompono l'evidenziazione",
+      "Esporta tokenizeCode, CodeLine e codeTokenClass per riusare l'evidenziazione altrove",
+      "Prop `labels` per tradurre tutti i testi (default in italiano)"
+    ],
+    "en": {
+      "description": "Code block for AI responses: bar with file and language, line numbers, highlighted lines, lightweight syntax highlighting, copy, wrap, collapsing and streaming.",
+      "spec": [
+        "Top bar with a per-language icon, monospace filename, language pill and line count",
+        "Hand-written syntax highlighting with no dependencies: keywords, strings, comments, numbers, functions, types, JSX tags for ts/tsx/js/jsx/json/bash/python/css",
+        "Line numbers stay fixed during horizontal scrolling, excluded from selection and screen readers; configurable startLine",
+        "highlightLines as an array or a \"2-4,9\" string: soft violet background with a thin light edge on the left",
+        "Copy with an icon that morphs into a checkmark and a “Copied” label that slides open; aria-live announcement",
+        "“Wrap lines” toggle with aria-pressed, controlled or uncontrolled",
+        "collapseAfter: beyond N lines the block collapses with a fade and a “Show all (N more lines)” button, animated opening",
+        "streaming: blinking caret, “Writing” indicator, aria-busy and scrolling that follows the bottom; unclosed strings and comments don't break highlighting",
+        "Exports tokenizeCode, CodeLine and codeTokenClass to reuse the highlighting elsewhere",
+        "`labels` prop to translate all texts (default in Italian)"
+      ]
+    },
+    "new": true
+  }
 }

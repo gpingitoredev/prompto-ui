@@ -24,5 +24,33 @@
       "type": "registry:lib",
       "content": "import { clsx, type ClassValue } from \"clsx\"\nimport { twMerge } from \"tailwind-merge\"\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs))\n}\n"
     }
-  ]
+  ],
+  "meta": {
+    "category": "AI",
+    "group": "Input",
+    "spec": [
+      "SlashCommandMenu: commands, query, open, onSelect, onClose, anchor (elemento, DOMRect o punto del cursore), side top/bottom con ribaltamento automatico",
+      "Il focus resta nel campo: collega ref.handleKeyDown all'onKeyDown del campo (frecce, Home/End, Invio, Tab, Esc); restituisce true se il tasto è consumato",
+      "Filtro senza accenti su etichetta, descrizione e keywords: prima chi inizia con la query, poi chi la contiene",
+      "Gruppi con intestazione (role=group), icone in riquadro che si accende di violet sulla voce attiva, descrizione, scorciatoie Kbd, voci disabilitate",
+      "selectedId mostra la spunta (utile come selettore di modello); onActiveIdChange per aria-activedescendant sul campo",
+      "Utilità esportate: filterSlashCommands, detectTrigger (riconosce “/” o “@” prima del cursore) e getCaretCoordinates (posizione del cursore in una textarea)",
+      "Piè con suggerimenti ↑↓ ↵ Esc, stato vuoto, annuncio live del numero di risultati, click fuori chiude",
+      "Prop `labels` per tradurre tutti i testi (default in italiano)"
+    ],
+    "en": {
+      "description": "Reusable “/” menu: popover anchored to the caret or an element, filtering, groups, icons, descriptions and keyboard shortcuts.",
+      "spec": [
+        "SlashCommandMenu: commands, query, open, onSelect, onClose, anchor (element, DOMRect or caret point), side top/bottom with automatic flipping",
+        "Focus stays in the field: wire ref.handleKeyDown to the field's onKeyDown (arrows, Home/End, Enter, Tab, Esc); returns true when the key is consumed",
+        "Accent-insensitive filtering on label, description and keywords: prefix matches first, then substring matches",
+        "Groups with headings (role=group), icon tiles that light up violet on the active item, description, Kbd shortcuts, disabled items",
+        "selectedId shows a check (handy as a model picker); onActiveIdChange for aria-activedescendant on the field",
+        "Exported utilities: filterSlashCommands, detectTrigger (finds “/” or “@” before the caret) and getCaretCoordinates (caret position in a textarea)",
+        "Footer with ↑↓ ↵ Esc hints, empty state, live announcement of the result count, outside click closes",
+        "`labels` prop to translate every text (Italian by default)"
+      ]
+    },
+    "new": true
+  }
 }

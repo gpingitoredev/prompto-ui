@@ -23,5 +23,25 @@
       "type": "registry:lib",
       "content": "import { clsx, type ClassValue } from \"clsx\"\nimport { twMerge } from \"tailwind-merge\"\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs))\n}\n"
     }
-  ]
+  ],
+  "meta": {
+    "category": "Navigazione",
+    "spec": [
+      "Sottocomponenti: Tabs, TabsList, TabsTrigger, TabsContent",
+      "Tabs: defaultValue, value, onValueChange (controllato o no)",
+      "Ruoli ARIA tablist/tab/tabpanel con aria-selected e aria-controls",
+      "Frecce sinistra/destra spostano la scheda attiva",
+      "Scheda attiva con sfondo chiaro e ombra dentro una lista grigia"
+    ],
+    "en": {
+      "description": "Accessible tabs with keyboard navigation.",
+      "spec": [
+        "Subcomponents: Tabs, TabsList, TabsTrigger, TabsContent",
+        "Tabs: defaultValue, value, onValueChange (controlled or not)",
+        "ARIA roles tablist/tab/tabpanel with aria-selected and aria-controls",
+        "Left/right arrows move the active tab",
+        "Active tab with a light background and shadow inside a gray list"
+      ]
+    }
+  }
 }

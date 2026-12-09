@@ -27,5 +27,34 @@
       "type": "registry:lib",
       "content": "import { clsx, type ClassValue } from \"clsx\"\nimport { twMerge } from \"tailwind-merge\"\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs))\n}\n"
     }
-  ]
+  ],
+  "meta": {
+    "category": "Form",
+    "spec": [
+      "DatePicker: value, defaultValue, onValueChange(Date | undefined), minDate, maxDate, disabledDates, disabled, clearable, captionLayout, fromYear/toYear, name, aria-invalid",
+      "Formato italiano: a riposo mostra \"9 dic 2026\", al focus passa a \"09/12/2026\" per la modifica; accetta gg/mm/aaaa, gg-mm-aa, gg.mm.aaaa e ggmmaaaa con barre inserite automaticamente; data non valida o disabilitata → aria-invalid",
+      "Prop `editable` (default true); con editable=false il campo è un bottone che apre il calendario",
+      "Pulsante calendario a destra (violet quando aperto), pulsante × per svuotare visibile al passaggio/focus, Alt+↓ apre il popover",
+      "Popover implementato con createPortal: posizionato sotto il trigger, si ribalta sopra se manca spazio, resta dentro il viewport, segue scroll/resize; chiusura con Escape (focus restituito) e click esterno; animate-in",
+      "Footer del calendario con 'Cancella' e 'Oggi'",
+      "DateRangePicker: value/defaultValue/onValueChange(DateRange), preset a sinistra (Oggi, Ieri, Ultimi 7 giorni, Ultimi 30 giorni, Questo mese, Mese scorso, Quest'anno) con stato attivo violet; prop `presets` per personalizzarli o nasconderli",
+      "Due mesi affiancati su desktop e uno su mobile (matchMedia), preset in riga scorrevole su mobile; selezione in bozza con riepilogo \"1 – 9 dic 2026 · 9 giorni\" e pulsanti Azzera / Annulla / Applica",
+      "Esporta formatDate, formatNumeric, formatRange, parseDate e DEFAULT_RANGE_PRESETS"
+    ],
+    "en": {
+      "description": "Typeable date field with a calendar in a popover and a range picker with shortcuts (Oggi, Ultimi 7 giorni, Mese scorso…).",
+      "spec": [
+        "DatePicker: value, defaultValue, onValueChange(Date | undefined), minDate, maxDate, disabledDates, disabled, clearable, captionLayout, fromYear/toYear, name, aria-invalid",
+        "Italian format: at rest shows \"9 dic 2026\", on focus switches to \"09/12/2026\" for editing; accepts dd/mm/yyyy, dd-mm-yy, dd.mm.yyyy and ddmmyyyy with slashes inserted automatically; invalid or disabled date → aria-invalid",
+        "`editable` prop (default true); with editable=false the field is a button that opens the calendar",
+        "Calendar button on the right (violet when open), × button to clear shown on hover/focus, Alt+↓ opens the popover",
+        "Popover implemented with createPortal: positioned below the trigger, flips above if there is no room, stays inside the viewport, follows scroll/resize; closes with Escape (focus returned) and outside click; animate-in",
+        "Calendar footer with 'Cancella' and 'Oggi'",
+        "DateRangePicker: value/defaultValue/onValueChange(DateRange), presets on the left (Oggi, Ieri, Ultimi 7 giorni, Ultimi 30 giorni, Questo mese, Mese scorso, Quest'anno) with violet active state; `presets` prop to customize or hide them",
+        "Two months side by side on desktop and one on mobile (matchMedia), presets in a scrollable row on mobile; draft selection with summary \"1 – 9 dic 2026 · 9 giorni\" and Azzera / Annulla / Applica buttons",
+        "Exports formatDate, formatNumeric, formatRange, parseDate and DEFAULT_RANGE_PRESETS"
+      ]
+    },
+    "new": true
+  }
 }

@@ -23,5 +23,23 @@
       "type": "registry:lib",
       "content": "import { clsx, type ClassValue } from \"clsx\"\nimport { twMerge } from \"tailwind-merge\"\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs))\n}\n"
     }
-  ]
+  ],
+  "meta": {
+    "category": "Layout",
+    "spec": [
+      "Sottocomponenti: Card, CardHeader, CardTitle, CardDescription, CardAction, CardContent, CardFooter",
+      "CardAction si posiziona in alto a destra nell'header (grid)",
+      "Bordo sottile, rounded-xl, shadow-sm, spaziatura verticale gap-6",
+      "Attributi data-slot per lo styling dei figli"
+    ],
+    "en": {
+      "description": "Container with header, title, description, content and footer.",
+      "spec": [
+        "Subcomponents: Card, CardHeader, CardTitle, CardDescription, CardAction, CardContent, CardFooter",
+        "CardAction sits at the top right of the header (grid)",
+        "Thin border, rounded-xl, shadow-sm, vertical gap-6 spacing",
+        "data-slot attributes for styling children"
+      ]
+    }
+  }
 }

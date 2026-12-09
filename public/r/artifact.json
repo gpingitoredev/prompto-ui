@@ -26,5 +26,35 @@
       "type": "registry:lib",
       "content": "import { clsx, type ClassValue } from \"clsx\"\nimport { twMerge } from \"tailwind-merge\"\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs))\n}\n"
     }
-  ]
+  ],
+  "meta": {
+    "category": "AI",
+    "group": "Output",
+    "spec": [
+      "Artifact: card con icona del tipo, titolo, tipo e versione, descrizione e anteprima del sorgente; l'intera card apre il pannello",
+      "Versioni v1/v2/v3 navigabili con ‹ v2/3 ›, annunciate come “Versione 2 di 3”; card e pannello restano sincronizzati",
+      "Azioni copia (con spunta di conferma), scarica (file di testo con estensione corretta, o onDownload) e apri",
+      "ArtifactPanel: pannello laterale fisso a destra (overlay) oppure nel flusso (mode=\"inline\") per layout a due colonne",
+      "Ridimensionabile trascinando il bordo sinistro o da tastiera (frecce, Maiusc per passi ampi, Home/Fine, doppio clic per ripristinare); role=separator con aria-valuenow",
+      "Schede Anteprima / Codice con frecce da tastiera; il codice usa Code Block con numeri di riga e copia",
+      "Anteprima automatica: iframe in sandbox per le pagine web, testo per i documenti, codice evidenziato; renderPreview per grafici o contenuti personalizzati",
+      "Cambio di versione e di scheda con dissolvenza e leggera sfocatura; Escape chiude e il focus torna alla card",
+      "Prop `labels` per tradurre tutti i testi (default in italiano)"
+    ],
+    "en": {
+      "description": "Card for an AI-generated artifact (document, code, chart, web page) with navigable versions, actions and a resizable side panel with Preview and Code.",
+      "spec": [
+        "Artifact: card with type icon, title, type and version, description and source preview; the whole card opens the panel",
+        "Navigable v1/v2/v3 versions with ‹ v2/3 ›, announced as “Version 2 of 3”; card and panel stay in sync",
+        "Copy (with confirmation checkmark), download (text file with the right extension, or onDownload) and open actions",
+        "ArtifactPanel: side panel fixed to the right (overlay) or in the flow (mode=\"inline\") for two-column layouts",
+        "Resizable by dragging the left edge or via keyboard (arrows, Shift for larger steps, Home/End, double click to reset); role=separator with aria-valuenow",
+        "Preview / Code tabs with arrow-key navigation; code uses Code Block with line numbers and copy",
+        "Automatic preview: sandboxed iframe for web pages, text for documents, highlighted code; renderPreview for charts or custom content",
+        "Version and tab changes with a fade and a slight blur; Escape closes and focus returns to the card",
+        "`labels` prop to translate all texts (default in Italian)"
+      ]
+    },
+    "new": true
+  }
 }

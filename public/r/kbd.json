@@ -23,5 +23,22 @@
       "type": "registry:lib",
       "content": "import { clsx, type ClassValue } from \"clsx\"\nimport { twMerge } from \"tailwind-merge\"\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs))\n}\n"
     }
-  ]
+  ],
+  "meta": {
+    "category": "Visualizzazione",
+    "spec": [
+      "Sottocomponenti: Kbd (elemento <kbd>) e KbdGroup per combinazioni",
+      "h-5 min-w-5 rounded-sm bg-muted text-xs font-medium con leggera ombra inferiore",
+      "Supporta icone lucide (size-3) e testo; adattamento automatico dentro i tooltip"
+    ],
+    "en": {
+      "description": "Representation of keys and keyboard shortcuts.",
+      "spec": [
+        "Subcomponents: Kbd (<kbd> element) and KbdGroup for combinations",
+        "h-5 min-w-5 rounded-sm bg-muted text-xs font-medium with a slight bottom shadow",
+        "Supports lucide icons (size-3) and text; automatically adapts inside tooltips"
+      ]
+    },
+    "new": true
+  }
 }
