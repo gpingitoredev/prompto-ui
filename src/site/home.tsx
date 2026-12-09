@@ -90,13 +90,17 @@ function Hero() {
           ))}
         </p>
       </div>
-      <div style={enter(5)} className="mx-auto mt-12 flex max-w-6xl flex-col items-center gap-4 px-4">
-        <p className="text-[11px] font-medium tracking-[0.24em] text-muted-foreground uppercase">{t.worksWith}</p>
-        <ul className="flex flex-wrap items-center justify-center gap-2">
+      <div style={enter(5)} className="mx-auto mt-14 flex max-w-6xl flex-col items-center gap-6 px-4">
+        <p className="text-xs font-medium text-muted-foreground">{t.worksWith}</p>
+        <ul className="flex max-w-[720px] flex-wrap items-center justify-center gap-x-9 gap-y-4 sm:gap-x-10">
           {STACK_LOGOS.map((logo) => (
             <li key={logo.id}>
-              <span className="flex h-9 items-center gap-1.5 rounded-full bg-background/70 py-1 pr-3.5 pl-2 text-[13px] font-medium text-foreground/85 shadow-[0_0_0_1px_var(--border),0_1px_2px_rgb(0_0_0/0.04)] backdrop-blur transition-transform duration-200 hover:-translate-y-0.5 dark:bg-white/[0.05]">
-                <BrandIcon logo={logo} colored className="size-5" />
+              <span className="group/logo flex items-center gap-2 text-[15px] font-semibold tracking-[-0.01em] text-foreground/55 transition-colors duration-200 hover:text-foreground">
+                <BrandIcon
+                  logo={logo}
+                  colored
+                  className="size-[22px] opacity-80 grayscale-[35%] transition-[opacity,filter,transform] duration-200 group-hover/logo:opacity-100 group-hover/logo:grayscale-0 motion-safe:group-hover/logo:-translate-y-0.5"
+                />
                 {logo.name}
               </span>
             </li>
