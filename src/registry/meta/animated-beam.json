@@ -1,0 +1,31 @@
+{
+  "name": "animated-beam",
+  "title": "Animated Beam",
+  "type": "ui",
+  "category": "Effetti",
+  "description": "Linee curve SVG che collegano due elementi, con un bagliore a gradiente che scorre: ideale per diagrammi di integrazioni.",
+  "spec": [
+    "Componente <AnimatedBeam containerRef fromRef toRef> da inserire dentro un contenitore relative; rende un <svg> absolute top-0 left-0 delle dimensioni del contenitore, aria-hidden e pointer-events-none",
+    "Il percorso è una curva quadratica tra i centri dei due elementi (più `startXOffset`, `startYOffset`, `endXOffset`, `endYOffset`); `curvature` in px sposta il punto di controllo (positivo verso l'alto)",
+    "Geometria ricalcolata con ResizeObserver su contenitore ed elementi",
+    "Linea di base stroke-foreground con `pathOpacity` (default 0.15) e `pathWidth` (default 2); sopra, la stessa linea con un linearGradient userSpaceOnUse",
+    "Il gradiente (trasparente → `gradientStartColor` → `gradientStopColor` → trasparente, default violet chiaro → --brand) scorre lungo il percorso con requestAnimationFrame; `duration` (s, default 4), `delay` (s), `reverse`",
+    "L'animazione si sospende quando l'SVG è fuori vista (IntersectionObserver)",
+    "prefers-reduced-motion: gradiente statico su tutta la linea, nessuna animazione"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "new": true,
+  "en": {
+    "description": "Curved SVG lines connecting two elements, with a flowing gradient glow: ideal for integration diagrams.",
+    "spec": [
+      "<AnimatedBeam containerRef fromRef toRef> component to place inside a relative container; renders an absolute top-0 left-0 <svg> sized to the container, aria-hidden and pointer-events-none",
+      "The path is a quadratic curve between the centers of the two elements (plus `startXOffset`, `startYOffset`, `endXOffset`, `endYOffset`); `curvature` in px shifts the control point (positive goes up)",
+      "Geometry recomputed with a ResizeObserver on the container and elements",
+      "Base line stroke-foreground with `pathOpacity` (default 0.15) and `pathWidth` (default 2); on top, the same line with a userSpaceOnUse linearGradient",
+      "The gradient (transparent → `gradientStartColor` → `gradientStopColor` → transparent, default light violet → --brand) flows along the path with requestAnimationFrame; `duration` (s, default 4), `delay` (s), `reverse`",
+      "The animation pauses when the SVG is out of view (IntersectionObserver)",
+      "prefers-reduced-motion: static gradient over the whole line, no animation"
+    ]
+  }
+}

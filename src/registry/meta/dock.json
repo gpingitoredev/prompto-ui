@@ -1,0 +1,31 @@
+{
+  "name": "dock",
+  "title": "Dock",
+  "type": "ui",
+  "category": "Effetti",
+  "description": "Barra di icone in stile macOS con ingrandimento magnetico al passaggio del mouse e tooltip.",
+  "spec": [
+    "API: Dock (iconSize default 40, magnification default 64, distance default 140), DockItem (label, active, href opzionale → <a>, altrimenti <button>), DockSeparator",
+    "Ingrandimento: per ogni icona, fattore (1 + cos(π·d/distance)) / 2 in base alla distanza orizzontale d dal puntatore; dimensioni interpolate con una molla smorzata in requestAnimationFrame (stile scritto via ref, nessun re-render), loop fermo quando tutto è stabile",
+    "Solo con mouse (pointerType mouse); le icone crescono verso l'alto oltre il bordo della barra (items-end)",
+    "Barra con bg-background/60, backdrop-blur, bordo sottile, rounded-2xl e ombra morbida; icone rotonde bg-card con icona al 45% del lato",
+    "Tooltip sopra l'icona con fade + translate su hover e focus-visible; punto violet con glow sotto le app attive (aria-current=page)",
+    "Accessibilità: role=toolbar, aria-label dall'etichetta, frecce sinistra/destra, Home, End; con la tastiera l'icona a fuoco si ingrandisce",
+    "prefers-reduced-motion: nessun ingrandimento, solo tooltip senza transizione"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "new": true,
+  "en": {
+    "description": "macOS-style icon bar with magnetic magnification on mouse hover and tooltips.",
+    "spec": [
+      "API: Dock (iconSize default 40, magnification default 64, distance default 140), DockItem (label, active, optional href → <a>, otherwise <button>), DockSeparator",
+      "Magnification: for each icon, factor (1 + cos(π·d/distance)) / 2 based on the horizontal distance d from the pointer; sizes interpolated with a damped spring in requestAnimationFrame (style written via ref, no re-renders), loop stops when everything is settled",
+      "Mouse only (pointerType mouse); icons grow upward beyond the bar's edge (items-end)",
+      "Bar with bg-background/60, backdrop-blur, thin border, rounded-2xl and soft shadow; round bg-card icons with the icon at 45% of the side",
+      "Tooltip above the icon with fade + translate on hover and focus-visible; violet dot with glow under active apps (aria-current=page)",
+      "Accessibility: role=toolbar, aria-label from the label, left/right arrows, Home, End; with the keyboard the focused icon magnifies",
+      "prefers-reduced-motion: no magnification, tooltip only without transition"
+    ]
+  }
+}
