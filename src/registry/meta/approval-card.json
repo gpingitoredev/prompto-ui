@@ -1,0 +1,34 @@
+{
+  "name": "approval-card",
+  "title": "Approval Card",
+  "type": "ui",
+  "category": "AI",
+  "group": "Agenti",
+  "description": "Richiesta di permesso per un'azione dell'agente: livello di rischio colorato, dettagli espandibili, Consenti una volta / sempre / Nega con scorciatoie da tastiera.",
+  "spec": [
+    "ApprovalCard: title, description, risk low | medium | high, icon, tool, params [{ label, value, mono }], command",
+    "Rischio a colori: riquadro icona, badge e filo superiore verde / ambra / rosso; per il rischio alto “Consenti” diventa rosso e “Consenti sempre” è nascosto (allowAlways)",
+    "Dettagli espandibili con altezza animata: parametri in lista di definizioni e comando in un blocco terminale",
+    "Pulsanti Consenti una volta / Consenti sempre / Nega con suggerimento Kbd; scorciatoie Y / A / N quando la scheda ha il focus",
+    "Dopo la scelta i pulsanti lasciano il posto a uno stato (consentito una volta, sempre per lo strumento, negato) annunciato con aria-live",
+    "Stato controllato (status) o non controllato (defaultStatus) con onDecision; autoFocus per reagire subito alle scorciatoie",
+    "Prop `labels` per tradurre tutti i testi (default in italiano)"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "new": true,
+  "en": {
+    "description": "Permission request for an agent action: colored risk level, expandable details, Allow once / Always / Deny with keyboard shortcuts.",
+    "spec": [
+      "ApprovalCard: title, description, risk low | medium | high, icon, tool, params [{ label, value, mono }], command",
+      "Risk colors: icon tile, badge and top stripe in green / amber / red; for high risk “Allow” turns red and “Always allow” is hidden (allowAlways)",
+      "Expandable details with animated height: parameters as a description list and the command in a terminal block",
+      "Allow once / Always allow / Deny buttons with Kbd hints; Y / A / N shortcuts when the card has focus",
+      "After the choice the buttons give way to a status (allowed once, always for the tool, denied) announced with aria-live",
+      "Controlled (status) or uncontrolled (defaultStatus) state with onDecision; autoFocus to react to shortcuts right away",
+      "`labels` prop to translate every text (Italian by default)"
+    ]
+  }
+}

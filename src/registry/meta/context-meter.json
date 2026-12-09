@@ -1,0 +1,34 @@
+{
+  "name": "context-meter",
+  "title": "Context Meter",
+  "type": "ui",
+  "category": "AI",
+  "group": "Agenti",
+  "description": "Indicatore della finestra di contesto: anello o barra con percentuale e popover con ripartizione dei token e costo stimato in euro.",
+  "spec": [
+    "ContextMeter: max, breakdown { system, messages, files, tools } oppure segments personalizzati, variant ring | bar",
+    "Trigger compatto: anello SVG animato con percentuale oppure barra a segmenti con “45,2k / 200k”",
+    "Colore per soglia: violet, poi warning oltre warnAt (75%) e destructive oltre dangerAt (90%), con messaggio di avviso nel popover",
+    "Popover con percentuale grande, token esatti, barra a segmenti (role=meter) e legenda con token e percentuale per voce più spazio libero",
+    "Costo stimato in € da pricing { input, output, outputTokens } (€ per milione di token) o passato direttamente con cost",
+    "Formattazione italiana di numeri e valuta personalizzabile via labels; prop `labels` per tradurre tutti i testi"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "popover"
+  ],
+  "new": true,
+  "en": {
+    "description": "Context window indicator: ring or bar with percentage and a popover with token breakdown and estimated cost in euros.",
+    "spec": [
+      "ContextMeter: max, breakdown { system, messages, files, tools } or custom segments, variant ring | bar",
+      "Compact trigger: animated SVG ring with percentage or segmented bar with “45.2k / 200k”",
+      "Threshold colors: violet, then warning above warnAt (75%) and destructive above dangerAt (90%), with a warning message in the popover",
+      "Popover with large percentage, exact tokens, segmented bar (role=meter) and a legend with tokens and percentage per item plus free space",
+      "Estimated cost in € from pricing { input, output, outputTokens } (€ per million tokens) or passed directly via cost",
+      "Italian number and currency formatting customizable via labels; `labels` prop to translate every text"
+    ]
+  }
+}
