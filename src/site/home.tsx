@@ -8,6 +8,7 @@ import { SITE } from "./config"
 import { GithubIcon, Mark, useCopy } from "./shared"
 import { useT } from "./i18n"
 import { HeroStage } from "./hero-showcase"
+import { HeroFilm } from "./hero-film"
 
 const INSTALL = `npx shadcn@latest add ${SITE.registryUrl}/button.json`
 
@@ -16,6 +17,7 @@ export function Home() {
     <div className="flex flex-col">
       <Hero />
       <Stack />
+      <RealComponents />
       <ThreeWays />
       <Showcase />
       <PromptSection />
@@ -78,7 +80,9 @@ function Hero() {
           ))}
         </p>
       </div>
-      <HeroStage />
+      <div className="mt-14 pb-20 md:mt-16 md:pb-24">
+        <HeroFilm />
+      </div>
     </section>
   )
 }
@@ -99,6 +103,17 @@ function InstallPill({ label }: { label: string }) {
 }
 
 /* ─────────────── Funziona con ─────────────── */
+/* ─────────────── Componenti veri (vetrina interattiva) ─────────────── */
+function RealComponents() {
+  const t = useT().home
+  return (
+    <section className="relative overflow-hidden pt-24 md:pt-32">
+      <SectionTitle center eyebrow={t.realEyebrow} title={t.realTitle} desc={t.realDesc} />
+      <HeroStage />
+    </section>
+  )
+}
+
 function Stack() {
   const t = useT().home
   const items = ["React 19", "Tailwind CSS v4", "TypeScript", "Vite", "Next.js", "Claude", "Cursor", "v0", "Lovable"]

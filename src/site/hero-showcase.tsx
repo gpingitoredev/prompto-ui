@@ -22,6 +22,7 @@ import { cn } from "@/lib/utils"
 import { useI18n } from "./i18n"
 import { href } from "./router"
 import { Mark } from "./shared"
+import { componentLabels } from "./component-labels"
 
 /* ─────────────────────────────────────────────────────────────
    Vetrina della hero: TUTTO quello che si vede qui è fatto con i
@@ -105,6 +106,7 @@ function Side({ className, delay = 0, children }: { className?: string; delay?: 
 export function HeroStage() {
   const { lang } = useI18n()
   const x = TXT[lang]
+  const L = componentLabels(lang)
   const [model, setModel] = useState("pro")
   const [status, setStatus] = useState<PromptInputStatus>("idle")
   const [rating, setRating] = useState(5)
@@ -124,6 +126,7 @@ export function HeroStage() {
             value="12.480"
             delta={18.2}
             comparison={x.vs}
+            labels={L.statCard}
             data={[12, 18, 15, 22, 20, 27, 25, 31, 29, 36, 34, 42]}
             className="shadow-[0_30px_80px_-30px] shadow-brand/50"
           />
@@ -161,6 +164,7 @@ export function HeroStage() {
               icon={<FileSearch />}
               status="completed"
               duration={420}
+              labels={L.toolCall}
               input={{ query: "pricing", framework: "react" }}
               output={{ found: ["card", "badge", "toggle-group"] }}
             />
@@ -196,7 +200,7 @@ export function HeroStage() {
               </span>
               <div className="ml-auto">
                 <Tagged name="model-selector" label="ModelSelector" tagClassName="hidden group-hover/tag:block -top-7 left-auto right-0">
-                  <ModelSelector models={MODELS} value={model} onValueChange={setModel} variant="ghost" />
+                  <ModelSelector models={MODELS} value={model} onValueChange={setModel} variant="ghost" labels={L.modelSelector} />
                 </Tagged>
               </div>
             </div>
@@ -210,21 +214,21 @@ export function HeroStage() {
               </Tagged>
 
               <Tagged name="reasoning" label="Reasoning" tagClassName="hidden group-hover/tag:block left-auto right-2">
-                <Reasoning duration={3} defaultOpen={false}>
-                  <ReasoningTrigger><span className="font-medium">{x.thoughtFor}</span></ReasoningTrigger>
+                <Reasoning duration={3} defaultOpen={false} labels={L.reasoning}>
+                  <ReasoningTrigger />
                   <ReasoningContent>{x.thought}</ReasoningContent>
                 </Reasoning>
               </Tagged>
 
               <Tagged name="chat-message" label="ChatMessage" tagClassName="hidden group-hover/tag:block left-auto right-2">
                 <ChatMessage from="assistant" name="Prompto" avatar={<Sparkles />}>
-                  <ChatMessageContent markdown={x.answer} />
-                  <ChatMessageActions content={x.answer} onRegenerate={() => {}} />
+                  <ChatMessageContent markdown={x.answer} labels={L.chatMessage} />
+                  <ChatMessageActions content={x.answer} onRegenerate={() => {}} labels={L.chatMessage} />
                 </ChatMessage>
               </Tagged>
 
               <Tagged name="suggestions" label="Suggestions" tagClassName="hidden group-hover/tag:block left-auto right-2">
-                <Suggestions showArrows={false}>
+                <Suggestions showArrows={false} labels={L.suggestions}>
                   {x.sugg.map((s, i) => (
                     <Suggestion key={s} suggestion={s} icon={[<Code2 key="c" />, <LayoutTemplate key="l" />, <MousePointerClick key="m" />][i]} />
                   ))}
@@ -233,6 +237,7 @@ export function HeroStage() {
 
               <Tagged name="prompt-input" label="PromptInput" tagClassName="hidden group-hover/tag:block left-auto right-2">
                 <PromptInput
+                  labels={L.promptInput}
                   status={status}
                   onSubmit={() => {
                     setStatus("generating")
