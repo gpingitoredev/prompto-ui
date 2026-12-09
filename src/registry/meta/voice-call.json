@@ -1,0 +1,34 @@
+{
+  "name": "voice-call",
+  "title": "Voice Call",
+  "type": "ui",
+  "category": "AI",
+  "group": "Voce",
+  "description": "Card “Assistenza clienti — Tocca per avviare la chat vocale” con un grande orb liquido, pulsante di chiamata rotondo, timer, muto e trascrizione live parola per parola, con una simulazione completa a voce sintetica.",
+  "spec": [
+    "Stati idle → connecting → listening → speaking → ended, annunciati con aria-live; l'orb stesso avvia la chiamata al tocco",
+    "LiquidOrb grande che riceve lo stato (ascolto, pensiero in connessione, risposta, spento a fine chiamata) e l'ampiezza a ogni fotogramma",
+    "Voce sintetica con Web Audio: dente di sega con intonazione e vibrato, tre filtri passa-banda sulle formanti delle vocali di ogni sillaba e fruscio per le consonanti; squillo di linea a 425 Hz in connessione",
+    "AnalyserNode prima del volume: l'orb reagisce alla voce vera (RMS) anche con l'audio dell'agente disattivato",
+    "Sottotitoli sincronizzati con i tempi delle sillabe: le parole compaiono una alla volta con una sfocatura che si risolve, in un role=log che scorre da solo",
+    "Pulsante chiamata 64 px (violet per avviare, rosso per terminare) con anello pulsante in connessione, muto con aria-pressed (il turno dell'utente si ferma finché è attivo) e audio dell'agente on/off",
+    "Copione personalizzabile (script, rate), timer m:ss con aria-label, pulizia completa di timer, oscillatori e AudioContext allo smontaggio",
+    "Prop `labels` per tradurre tutti i testi (default in italiano, voiceCallLabelsIt); animazioni disattivate con prefers-reduced-motion"
+  ],
+  "dependencies": ["lucide-react"],
+  "registryDependencies": ["liquid-orb"],
+  "new": true,
+  "en": {
+    "description": "“Customer support — Tap to start voice chat” card with a large liquid orb, round call button, timer, mute and a word-by-word live transcript, with a complete simulation using a synthetic voice.",
+    "spec": [
+      "idle → connecting → listening → speaking → ended states, announced via aria-live; tapping the orb itself starts the call",
+      "Large LiquidOrb that receives the state (listening, thinking while connecting, speaking, off when the call ends) and the amplitude every frame",
+      "Synthetic voice with Web Audio: sawtooth with intonation and vibrato, three band-pass filters on the vowel formants of each syllable and hiss for consonants; 425 Hz line ring while connecting",
+      "AnalyserNode before the volume: the orb reacts to the real voice (RMS) even with the agent audio muted",
+      "Captions synced to syllable timing: words appear one at a time with a resolving blur, in an auto-scrolling role=log",
+      "64 px call button (violet to start, red to end) with a pulsing ring while connecting, mute with aria-pressed (the user's turn pauses while muted) and agent audio on/off",
+      "Customisable script (script, rate), m:ss timer with aria-label, full cleanup of timers, oscillators and AudioContext on unmount",
+      "`labels` prop to translate all texts (default in Italian, voiceCallLabelsIt); animations disabled with prefers-reduced-motion"
+    ]
+  }
+}

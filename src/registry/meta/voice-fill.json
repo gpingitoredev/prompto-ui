@@ -1,0 +1,34 @@
+{
+  "name": "voice-fill",
+  "title": "Voice Fill",
+  "type": "ui",
+  "category": "AI",
+  "group": "Voce",
+  "description": "Modulo compilato a voce: detti nome, cognome, email e telefono e le parole vengono assegnate ai campi giusti in tempo reale, con il campo che si sta riempiendo evidenziato e la possibilità di correggere a mano.",
+  "spec": [
+    "Pulsante “Compila a voce” che avvia una dettatura simulata parola per parola (script e wordInterval personalizzabili), sempre funzionante senza microfono",
+    "Microfono reale opzionale con Web Speech API (SpeechRecognition, lang it-IT, risultati intermedi) mostrato solo se il browser lo supporta; permesso negato → ripiego sulla simulazione con avviso",
+    "Parser esportato parseVoiceContact per l'italiano: riconosce “mi chiamo”, “nome”, “cognome”, “email”, “telefono”; converte “chiocciola”, “punto”, “trattino” e numeri detti a parole",
+    "Il campo che cambia viene evidenziato con alone violet, cursore lampeggiante ed etichetta “Sto compilando”; la trascrizione appare con parole che si mettono a fuoco",
+    "Correzione a mano: un campo modificato dall'utente non viene più sovrascritto dalla dettatura ed è indicato come “modificato a mano”",
+    "Campi con autocomplete, type e inputMode corretti; Interrompi, Svuota e Invia (onSubmit con i valori), onValuesChange a ogni modifica",
+    "Stato annunciato con aria-live; con prefers-reduced-motion la dettatura procede a blocchi e le animazioni sono disattivate",
+    "Prop `labels` per tradurre tutti i testi (default in italiano, voiceFillLabelsIt)"
+  ],
+  "dependencies": ["lucide-react"],
+  "registryDependencies": ["button", "input", "label"],
+  "new": true,
+  "en": {
+    "description": "Voice-filled form: dictate first name, last name, email and phone and the words are assigned to the right fields in real time, with the field being filled highlighted and manual correction possible.",
+    "spec": [
+      "“Fill by voice” button that starts a word-by-word simulated dictation (custom script and wordInterval), always working without a microphone",
+      "Optional real microphone via the Web Speech API (SpeechRecognition, lang it-IT, interim results) shown only when the browser supports it; denied permission → falls back to the simulation with a notice",
+      "Exported Italian parser parseVoiceContact: recognises “mi chiamo”, “nome”, “cognome”, “email”, “telefono”; converts “chiocciola”, “punto”, “trattino” and spoken digits",
+      "The field that changes is highlighted with a violet glow, a blinking caret and a “Filling” label; the transcript appears with words coming into focus",
+      "Manual correction: a field edited by the user is no longer overwritten by dictation and is marked as “edited by hand”",
+      "Fields with correct autocomplete, type and inputMode; Stop, Clear and Submit (onSubmit with the values), onValuesChange on every change",
+      "Status announced via aria-live; with prefers-reduced-motion dictation advances in chunks and animations are disabled",
+      "`labels` prop to translate all texts (default in Italian, voiceFillLabelsIt)"
+    ]
+  }
+}

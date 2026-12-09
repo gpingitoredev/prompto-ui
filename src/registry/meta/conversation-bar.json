@@ -1,0 +1,34 @@
+{
+  "name": "conversation-bar",
+  "title": "Conversation Bar",
+  "type": "ui",
+  "category": "AI",
+  "group": "Voce",
+  "description": "Barra compatta per una conversazione vocale con un agente: nome e stato, mini visualizzatore a barre, microfono, tastiera con campo di testo inline e pulsante chiama / termina.",
+  "spec": [
+    "Stati disconnected → connecting → connected, controllati (status/onStatusChange) o simulati con connectDelay; stato testuale annunciato con aria-live",
+    "Avatar dell'agente con sfumatura violet dal token --brand, desaturato quando non connesso e con anello pulsante in connessione",
+    "Mini visualizzatore a 5 barre aggiornato con requestAnimationFrame tramite ref (nessun re-render), alimentato da getLevel() o da un segnale simulato deterministico",
+    "Il ciclo di animazione si ferma fuori vista (IntersectionObserver) e con la scheda nascosta",
+    "Microfono con aria-pressed e tinta rossa quando disattivato; chiama in violet, termina in rosso",
+    "Tastiera (aria-expanded) che apre un campo inline: Invio invia con onSendMessage, Escape chiude e riporta il focus",
+    "Con prefers-reduced-motion le barre si aggiornano a bassa frequenza senza oscillazioni",
+    "Prop `labels` per tradurre tutti i testi (default in italiano, conversationBarLabelsIt)"
+  ],
+  "dependencies": ["lucide-react"],
+  "registryDependencies": [],
+  "new": true,
+  "en": {
+    "description": "Compact bar for a voice conversation with an agent: name and status, mini bar visualizer, microphone, keyboard with an inline text field and a call / end button.",
+    "spec": [
+      "disconnected → connecting → connected states, controlled (status/onStatusChange) or simulated with connectDelay; status text announced via aria-live",
+      "Agent avatar with a violet gradient from the --brand token, desaturated when disconnected and with a pulsing ring while connecting",
+      "Mini 5-bar visualizer updated with requestAnimationFrame through refs (no re-renders), fed by getLevel() or a deterministic simulated signal",
+      "The animation loop stops when off-screen (IntersectionObserver) and when the tab is hidden",
+      "Microphone with aria-pressed and a red tint when muted; call in violet, end in red",
+      "Keyboard (aria-expanded) opens an inline field: Enter sends via onSendMessage, Escape closes and restores focus",
+      "With prefers-reduced-motion the bars update at a low rate without wobbling",
+      "`labels` prop to translate all texts (default in Italian, conversationBarLabelsIt)"
+    ]
+  }
+}
