@@ -1,0 +1,33 @@
+{
+  "name": "reasoning",
+  "title": "Reasoning",
+  "type": "ui",
+  "category": "AI",
+  "description": "Pannello richiudibile del ragionamento del modello: “Sto pensando…” con shimmer, poi “Ha ragionato per N secondi” e i passi.",
+  "spec": [
+    "Reasoning: isThinking, duration (s, altrimenti misurata automaticamente), open/defaultOpen/onOpenChange, autoCollapse (apre durante il ragionamento e richiude 1 s dopo la fine)",
+    "ReasoningTrigger: icona cervello con alone violet durante l'elaborazione, testo con shimmer, chevron che ruota; aria-expanded/aria-controls e annuncio aria-live",
+    "ReasoningContent: apertura animata con grid-rows 0fr→1fr, inert quando chiuso, linea verticale a sinistra",
+    "ReasoningSteps/ReasoningStep: timeline con stato done (spunta), active (punto violet pulsante + titolo shimmer), pending (attenuato)",
+    "TextShimmer esportato: gradiente che scorre sul testo; motion-reduce mostra testo muted statico",
+    "Durate al plurale corretto: 1 secondo, 8 secondi, 1 min 20 s",
+    "Prop `labels` per tradurre tutti i testi (default in italiano)"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "new": true,
+  "en": {
+    "description": "Collapsible panel for the model's reasoning: “Sto pensando…” with shimmer, then “Ha ragionato per N secondi” and the steps.",
+    "spec": [
+      "Reasoning: isThinking, duration (s, otherwise measured automatically), open/defaultOpen/onOpenChange, autoCollapse (opens during reasoning and closes 1 s after it ends)",
+      "ReasoningTrigger: brain icon with a violet halo while processing, shimmer text, rotating chevron; aria-expanded/aria-controls and aria-live announcement",
+      "ReasoningContent: animated opening with grid-rows 0fr→1fr, inert when closed, vertical line on the left",
+      "ReasoningSteps/ReasoningStep: timeline with states done (checkmark), active (pulsing violet dot + shimmer title), pending (dimmed)",
+      "TextShimmer exported: gradient sweeping across the text; motion-reduce shows static muted text",
+      "Durations with correct pluralization: 1 secondo, 8 secondi, 1 min 20 s",
+      "`labels` prop to translate all texts (default in Italian)"
+    ]
+  }
+}

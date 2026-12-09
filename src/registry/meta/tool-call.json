@@ -1,0 +1,33 @@
+{
+  "name": "tool-call",
+  "title": "Tool Call",
+  "type": "ui",
+  "category": "AI",
+  "description": "Card di chiamata a uno strumento dell'agente con stato, durata, parametri e risultato JSON espandibili.",
+  "spec": [
+    "Props: name (monospace), title, icon, status: pending | running | completed | error, input, output, error, duration (ms), open/defaultOpen/onOpenChange",
+    "Badge di stato con icona: In attesa (cerchio tratteggiato), In esecuzione (spinner violet), Completato (verde), Errore (rosso)",
+    "Durante l'esecuzione bordo brand/30 e barra di scansione animata sotto l'intestazione",
+    "Corpo espandibile (grid-rows) con JsonView: JSON formattato e colorato (chiavi violet, stringhe success, numeri/booleani chart), pulsante copia",
+    "Messaggio d'errore role=alert; durata formattata in ms o secondi con virgola decimale",
+    "Intestazione è un button con aria-expanded/aria-controls; stato annunciato con aria-live",
+    "Prop `labels` per tradurre tutti i testi (default in italiano)"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "new": true,
+  "en": {
+    "description": "Agent tool-call card with status, duration, and expandable parameters and JSON result.",
+    "spec": [
+      "Props: name (monospace), title, icon, status: pending | running | completed | error, input, output, error, duration (ms), open/defaultOpen/onOpenChange",
+      "Status badge with icon: In attesa (dashed circle), In esecuzione (violet spinner), Completato (green), Errore (red)",
+      "While running: brand/30 border and an animated scan bar under the header",
+      "Expandable body (grid-rows) with JsonView: formatted, colored JSON (violet keys, success strings, chart numbers/booleans), copy button",
+      "Error message role=alert; duration formatted in ms or seconds with a decimal comma",
+      "The header is a button with aria-expanded/aria-controls; status announced with aria-live",
+      "`labels` prop to translate all texts (default in Italian)"
+    ]
+  }
+}
