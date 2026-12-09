@@ -1,0 +1,35 @@
+{
+  "name": "tree-view",
+  "title": "Tree View",
+  "type": "ui",
+  "category": "Navigazione",
+  "description": "Albero di cartelle e file espandibile con icone, selezione, linee guida e navigazione completa da tastiera.",
+  "spec": [
+    "Componente TreeView con props data: TreeNode[] ({ id, name, children?, icon?, meta?, disabled? }), expanded/defaultExpanded/onExpandedChange, selectedId/defaultSelectedId/onSelect, label, guides",
+    "Pattern ARIA tree: <ul role=\"tree\">, <li role=\"treeitem\"> con aria-level, aria-setsize, aria-posinset, aria-expanded, aria-selected e sottoalberi role=\"group\"",
+    "Roving tabindex: un solo elemento tabulabile; frecce Su/Giù tra gli elementi visibili, Destra espande o entra nel primo figlio, Sinistra chiude o risale al genitore, Home/End, Invio seleziona e apre, Spazio seleziona, * espande i fratelli, ricerca per lettere iniziali",
+    "Righe alte 32px rounded-md con indentazione di 16px per livello, chevron che ruota di 90° (200ms) e icone Folder/FolderOpen o per estensione (codice, JSON, testo, immagine)",
+    "Selezione con sfondo brand/10, barra verticale brand di 2px a sinistra e icona brand; hover bg-accent",
+    "Linee guida di indentazione da 1px sotto ogni cartella aperta, disattivabili con guides={false}",
+    "meta opzionale allineato a destra (badge, stato git, conteggi)",
+    "Focus visibile con ring di 3px sulla riga, non sull'intero sottoalbero"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "new": true,
+  "en": {
+    "description": "Expandable folder and file tree with icons, selection, guide lines and full keyboard navigation.",
+    "spec": [
+      "TreeView component with props data: TreeNode[] ({ id, name, children?, icon?, meta?, disabled? }), expanded/defaultExpanded/onExpandedChange, selectedId/defaultSelectedId/onSelect, label, guides",
+      "ARIA tree pattern: <ul role=\"tree\">, <li role=\"treeitem\"> with aria-level, aria-setsize, aria-posinset, aria-expanded, aria-selected and role=\"group\" subtrees",
+      "Roving tabindex: only one tabbable element; Up/Down arrows between visible items, Right expands or enters the first child, Left collapses or goes up to the parent, Home/End, Enter selects and opens, Space selects, * expands siblings, type-ahead by initial letters",
+      "32px tall rounded-md rows with 16px indentation per level, chevron that rotates 90° (200ms) and Folder/FolderOpen icons or by extension (code, JSON, text, image)",
+      "Selection with brand/10 background, 2px brand vertical bar on the left and brand icon; hover bg-accent",
+      "1px indentation guides under every open folder, can be turned off with guides={false}",
+      "Optional right-aligned meta (badge, git status, counts)",
+      "Visible 3px focus ring on the row, not on the whole subtree"
+    ]
+  }
+}
