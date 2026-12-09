@@ -1,0 +1,33 @@
+{
+  "name": "tooltip",
+  "title": "Tooltip",
+  "type": "ui",
+  "category": "Overlay",
+  "description": "Etichetta breve che appare su hover o focus da tastiera, con ritardo, freccia e posizionamento automatico.",
+  "spec": [
+    "API: Tooltip, TooltipTrigger, TooltipContent",
+    "Tooltip: delayDuration (default 500ms), open, defaultOpen, onOpenChange, disabled",
+    "Apertura su hover del puntatore (non touch) dopo il ritardo e subito sul focus da tastiera (:focus-visible); chiusura su uscita, blur, pointerdown ed Escape",
+    "Skip delay: se un altro tooltip si è chiuso da meno di 300ms il successivo appare subito",
+    "Hoverable: il puntatore può spostarsi sul tooltip senza chiuderlo (WCAG 1.4.13)",
+    "TooltipContent: side (default top), align, sideOffset (8), collisionPadding; ribaltamento e contenimento nel viewport; freccia (showArrow) quadrato ruotato 45° che segue il centro del trigger",
+    "Stile: bg-primary text-primary-foreground text-xs rounded-md px-3 py-1.5 max-w-xs; supporta <Kbd> all'interno",
+    "role=\"tooltip\" e aria-describedby sul trigger quando aperto; portale su body; animazione opacity/scale 150ms"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "new": true,
+  "en": {
+    "description": "Short label that appears on hover or keyboard focus, with delay, arrow and automatic positioning.",
+    "spec": [
+      "API: Tooltip, TooltipTrigger, TooltipContent",
+      "Tooltip: delayDuration (default 500ms), open, defaultOpen, onOpenChange, disabled",
+      "Opens on pointer hover (not touch) after the delay and immediately on keyboard focus (:focus-visible); closes on leave, blur, pointerdown and Escape",
+      "Skip delay: if another tooltip closed less than 300ms ago the next one appears immediately",
+      "Hoverable: the pointer can move onto the tooltip without closing it (WCAG 1.4.13)",
+      "TooltipContent: side (default top), align, sideOffset (8), collisionPadding; flipping and viewport containment; arrow (showArrow) a square rotated 45° that follows the trigger's center",
+      "Style: bg-primary text-primary-foreground text-xs rounded-md px-3 py-1.5 max-w-xs; supports <Kbd> inside",
+      "role=\"tooltip\" and aria-describedby on the trigger when open; portal on body; 150ms opacity/scale animation"
+    ]
+  }
+}

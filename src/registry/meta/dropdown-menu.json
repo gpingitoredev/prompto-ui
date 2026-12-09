@@ -1,0 +1,35 @@
+{
+  "name": "dropdown-menu",
+  "title": "Dropdown Menu",
+  "type": "ui",
+  "category": "Navigazione",
+  "description": "Menu di azioni con icone, scorciatoie, voci a scelta multipla o singola, navigazione da tastiera e ricerca digitando.",
+  "spec": [
+    "API: DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem, DropdownMenuCheckboxItem, DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuLabel, DropdownMenuGroup, DropdownMenuSeparator, DropdownMenuShortcut",
+    "DropdownMenuContent: side (default bottom), align (default start), sideOffset (4); ribaltamento, contenimento nel viewport, max-h pari allo spazio disponibile con scroll, larghezza minima pari al trigger",
+    "DropdownMenuItem: onSelect(event) (preventDefault mantiene aperto), disabled, inset, textValue, variant=\"destructive\" (testo e icone text-destructive, hover bg-destructive/10)",
+    "DropdownMenuCheckboxItem: checked, onCheckedChange, check text-brand a sinistra; RadioItem con pallino bg-brand; non chiudono il menu (closeOnSelect)",
+    "DropdownMenuShortcut: <kbd> allineato a destra, text-xs tracking-widest text-muted-foreground",
+    "Tastiera: Invio/Spazio/Freccia giù aprono sul primo elemento, Freccia su sull'ultimo; frecce cicliche, Home/End, Invio/Spazio selezionano, Escape e Tab chiudono riportando il focus al trigger; typeahead digitando le iniziali",
+    "ARIA: role=\"menu\" con aria-labelledby, menuitem / menuitemcheckbox / menuitemradio con aria-checked, aria-disabled; trigger aria-haspopup=\"menu\"",
+    "Evidenziazione al passaggio del mouse tramite focus (bg-accent), rounded-sm, icone size-4 text-muted-foreground; chiusura con click esterno; animazione opacity/scale 150ms"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "new": true,
+  "en": {
+    "description": "Action menu with icons, shortcuts, multiple- or single-choice items, keyboard navigation and type-to-search.",
+    "spec": [
+      "API: DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem, DropdownMenuCheckboxItem, DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuLabel, DropdownMenuGroup, DropdownMenuSeparator, DropdownMenuShortcut",
+      "DropdownMenuContent: side (default bottom), align (default start), sideOffset (4); flipping, viewport containment, max-h equal to available space with scroll, min width equal to the trigger",
+      "DropdownMenuItem: onSelect(event) (preventDefault keeps it open), disabled, inset, textValue, variant=\"destructive\" (text and icons text-destructive, hover bg-destructive/10)",
+      "DropdownMenuCheckboxItem: checked, onCheckedChange, text-brand check on the left; RadioItem with bg-brand dot; they don't close the menu (closeOnSelect)",
+      "DropdownMenuShortcut: right-aligned <kbd>, text-xs tracking-widest text-muted-foreground",
+      "Keyboard: Enter/Space/Down arrow open on the first item, Up arrow on the last; cyclic arrows, Home/End, Enter/Space select, Escape and Tab close returning focus to the trigger; typeahead by typing initials",
+      "ARIA: role=\"menu\" with aria-labelledby, menuitem / menuitemcheckbox / menuitemradio with aria-checked, aria-disabled; trigger aria-haspopup=\"menu\"",
+      "Mouse hover highlighting via focus (bg-accent), rounded-sm, size-4 text-muted-foreground icons; closes on outside click; 150ms opacity/scale animation"
+    ]
+  }
+}

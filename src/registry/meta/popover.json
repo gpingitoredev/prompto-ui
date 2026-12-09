@@ -1,0 +1,31 @@
+{
+  "name": "popover",
+  "title": "Popover",
+  "type": "ui",
+  "category": "Overlay",
+  "description": "Contenuto flottante ancorato al trigger, con posizionamento intelligente che evita i bordi dello schermo.",
+  "spec": [
+    "API: Popover, PopoverTrigger, PopoverContent, PopoverHeader, PopoverTitle, PopoverDescription, PopoverClose",
+    "PopoverContent: side (top|right|bottom|left, default bottom), align (start|center|end, default center), sideOffset (6), alignOffset (0), collisionPadding (8)",
+    "Posizionamento position:fixed calcolato dal getBoundingClientRect del trigger; si ribalta sul lato opposto se manca spazio e resta dentro il viewport; si aggiorna su scroll (anche dei contenitori), resize e ResizeObserver",
+    "transform-origin rivolto verso il trigger; entrata/uscita con opacity, scale-95 e leggero spostamento dal lato del trigger (150ms)",
+    "Stile: w-72, rounded-lg, border, bg-popover, p-4, shadow-lg morbida",
+    "role=\"dialog\"; trigger con aria-haspopup, aria-expanded, aria-controls; focus sul primo elemento interattivo all'apertura",
+    "Chiusura con Escape (focus torna al trigger), click esterno, focus che esce dal popover; open controllato o non controllato; asChild"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "new": true,
+  "en": {
+    "description": "Floating content anchored to the trigger, with smart positioning that avoids screen edges.",
+    "spec": [
+      "API: Popover, PopoverTrigger, PopoverContent, PopoverHeader, PopoverTitle, PopoverDescription, PopoverClose",
+      "PopoverContent: side (top|right|bottom|left, default bottom), align (start|center|end, default center), sideOffset (6), alignOffset (0), collisionPadding (8)",
+      "position:fixed positioning computed from the trigger's getBoundingClientRect; flips to the opposite side if there is no room and stays inside the viewport; updates on scroll (including containers), resize and ResizeObserver",
+      "transform-origin facing the trigger; enter/exit with opacity, scale-95 and a slight shift from the trigger's side (150ms)",
+      "Style: w-72, rounded-lg, border, bg-popover, p-4, soft shadow-lg",
+      "role=\"dialog\"; trigger with aria-haspopup, aria-expanded, aria-controls; focus on the first interactive element on open",
+      "Closes with Escape (focus returns to the trigger), outside click, focus leaving the popover; controlled or uncontrolled open; asChild"
+    ]
+  }
+}
