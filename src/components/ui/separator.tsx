@@ -15,7 +15,7 @@ export function Separator({ className, orientation = "horizontal", decorative = 
       role={decorative ? "none" : "separator"}
       aria-orientation={decorative || orientation === "horizontal" ? undefined : orientation}
       className={cn(
-        "shrink-0 bg-border",
+        "shrink-0 bg-border/80",
         orientation === "horizontal" ? "h-px w-full" : "h-full min-h-4 w-px self-stretch",
         className
       )}

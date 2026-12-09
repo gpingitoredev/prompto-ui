@@ -35,7 +35,7 @@ export function Progress({
       aria-valuemax={safeMax}
       aria-valuenow={indeterminate ? undefined : current}
       aria-valuetext={indeterminate ? "Caricamento in corso" : getValueLabel(current, safeMax)}
-      className={cn("relative h-2 w-full overflow-hidden rounded-full bg-primary/20", className)}
+      className={cn("relative h-2 w-full overflow-hidden rounded-full bg-muted shadow-[inset_0_0_0_1px_var(--border),inset_0_1px_2px_rgb(0_0_0/0.06)] dark:bg-input/40", className)}
       {...props}
     >
       {indeterminate && (
@@ -46,10 +46,10 @@ export function Progress({
       <div
         data-slot="progress-indicator"
         className={cn(
-          "h-full rounded-full bg-primary",
+          "h-full rounded-full bg-brand bg-[linear-gradient(to_bottom,rgb(255_255_255/0.22),transparent)] shadow-[0_0_8px_-1px_var(--brand)]",
           indeterminate
             ? "w-full origin-left animate-[kopia-progress-indeterminate_1.6s_cubic-bezier(0.65,0,0.35,1)_infinite] motion-reduce:animate-pulse"
-            : "w-full transition-transform duration-500 ease-out",
+            : "w-full transition-transform duration-500 ease-out motion-reduce:transition-none",
           indicatorClassName
         )}
         style={indeterminate ? undefined : { transform: `translateX(-${100 - pct}%)` }}

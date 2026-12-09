@@ -6,7 +6,7 @@ export function Empty({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="empty"
       className={cn(
-        "flex min-w-0 flex-1 flex-col items-center justify-center gap-6 rounded-xl border-dashed p-6 text-center text-balance md:p-12",
+        "flex min-w-0 flex-1 flex-col items-center justify-center gap-6 rounded-2xl border-dashed border-border p-6 text-center text-balance md:p-12",
         className
       )}
       {...props}
@@ -20,7 +20,7 @@ export function EmptyHeader({ className, ...props }: React.ComponentProps<"div">
 
 const mediaVariants = {
   default: "bg-transparent",
-  icon: "size-10 rounded-lg border bg-card text-foreground shadow-xs dark:bg-input/30 [&_svg:not([class*='size-'])]:size-5",
+  icon: "size-11 rounded-xl bg-brand/10 text-brand ring-1 ring-brand/20 ring-inset shadow-[inset_0_1px_0_rgb(255_255_255/0.5)] dark:bg-brand/15 dark:shadow-[inset_0_1px_0_rgb(255_255_255/0.06)] [&_svg:not([class*='size-'])]:size-5",
 } as const
 
 export interface EmptyMediaProps extends React.ComponentProps<"div"> {
@@ -44,7 +44,7 @@ export function EmptyMedia({ className, variant = "default", ...props }: EmptyMe
 }
 
 export function EmptyTitle({ className, ...props }: React.ComponentProps<"h3">) {
-  return <h3 data-slot="empty-title" className={cn("text-lg font-medium tracking-tight", className)} {...props} />
+  return <h3 data-slot="empty-title" className={cn("font-display text-lg font-semibold tracking-[-0.02em]", className)} {...props} />
 }
 
 export function EmptyDescription({ className, ...props }: React.ComponentProps<"p">) {
@@ -52,7 +52,7 @@ export function EmptyDescription({ className, ...props }: React.ComponentProps<"
     <p
       data-slot="empty-description"
       className={cn(
-        "text-sm/relaxed text-muted-foreground [&>a]:underline [&>a]:underline-offset-4 [&>a:hover]:text-primary",
+        "text-sm/relaxed text-muted-foreground [&>a]:font-medium [&>a]:text-brand [&>a]:underline [&>a]:decoration-brand/40 [&>a]:underline-offset-4 [&>a:hover]:decoration-brand",
         className
       )}
       {...props}

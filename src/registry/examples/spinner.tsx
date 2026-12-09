@@ -27,7 +27,7 @@ export default function SpinnerDemo() {
         </Badge>
       </div>
 
-      <div className="flex w-full items-center gap-3 rounded-lg border bg-card p-4 text-sm shadow-xs">
+      <div className="flex w-full items-center gap-3 rounded-xl bg-card p-4 text-sm shadow-[0_0_0_1px_var(--border),0_1px_2px_rgb(0_0_0/0.04)] dark:shadow-[0_0_0_1px_var(--border),inset_0_1px_0_rgb(255_255_255/0.05)]">
         <Spinner className="text-muted-foreground" label="Elaborazione del pagamento" />
         <div className="flex flex-1 flex-col">
           <span className="font-medium">Elaborazione del pagamento</span>

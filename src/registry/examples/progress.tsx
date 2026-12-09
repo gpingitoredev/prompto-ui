@@ -15,9 +15,9 @@ export default function ProgressDemo() {
 
   return (
     <div className="flex w-full max-w-md flex-col gap-8">
-      <div className="flex items-start gap-3 rounded-lg border bg-card p-4 shadow-xs">
-        <div className="flex size-9 shrink-0 items-center justify-center rounded-md bg-muted">
-          <FileText className="size-4 text-muted-foreground" />
+      <div className="flex items-start gap-3 rounded-xl bg-card p-4 shadow-[0_0_0_1px_var(--border),0_1px_2px_rgb(0_0_0/0.04)] dark:shadow-[0_0_0_1px_var(--border),inset_0_1px_0_rgb(255_255_255/0.05)]">
+        <div className="flex size-9 shrink-0 items-center justify-center rounded-[10px] bg-brand/10 text-brand ring-1 ring-brand/20 ring-inset">
+          <FileText className="size-4" />
         </div>
         <div className="flex min-w-0 flex-1 flex-col gap-2">
           <div className="flex items-baseline justify-between gap-2 text-sm">

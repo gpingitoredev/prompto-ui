@@ -95,13 +95,14 @@ export function CopyButton({
       <span className="relative inline-flex size-4 shrink-0 items-center justify-center" aria-hidden>
         <Copy
           className={cn(
-            "absolute size-4 transition-all duration-200 ease-out",
+            "absolute size-4 transition-[transform,opacity,filter] duration-200 ease-out motion-reduce:transition-none",
             copied ? "scale-50 rotate-[-30deg] opacity-0 blur-[2px]" : "scale-100 rotate-0 opacity-100 blur-0"
           )}
         />
         <Check
           className={cn(
-            "absolute size-4 text-success transition-all duration-200 ease-out",
+            "absolute size-4 transition-[transform,opacity,filter] duration-200 ease-out motion-reduce:transition-none",
+            variant === "default" || variant === "brand" || variant === "destructive" ? "text-current" : "text-brand",
             copied ? "scale-100 opacity-100 blur-0" : "scale-50 opacity-0 blur-[2px]"
           )}
           strokeWidth={2.5}
@@ -113,7 +114,7 @@ export function CopyButton({
         <span
           aria-hidden
           className={cn(
-            "pointer-events-none absolute bottom-full left-1/2 z-20 mb-2 -translate-x-1/2 rounded-md bg-primary px-2 py-1 text-xs font-medium whitespace-nowrap text-primary-foreground shadow-md transition-all duration-150 ease-out",
+            "pointer-events-none absolute bottom-full left-1/2 z-20 mb-2 -translate-x-1/2 rounded-lg bg-primary px-2.5 py-1 text-xs font-semibold whitespace-nowrap text-primary-foreground shadow-[inset_0_1px_0_rgb(255_255_255/0.12),0_1px_2px_rgb(0_0_0/0.18),0_6px_16px_-6px_rgb(0_0_0/0.3)] transition-[opacity,translate] duration-150 ease-out motion-reduce:transition-none dark:shadow-[inset_0_1px_0_rgb(255_255_255/0.5),0_6px_16px_-6px_rgb(0_0_0/0.5)]",
             showBubble ? "translate-y-0 opacity-100" : "translate-y-1 opacity-0",
             "after:absolute after:top-full after:left-1/2 after:-translate-x-1/2 after:border-4 after:border-transparent after:border-t-primary"
           )}
