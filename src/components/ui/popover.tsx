@@ -306,7 +306,8 @@ export function PopoverContent({
         setOpen(false)
       }}
       className={cn(
-        "z-50 w-72 max-w-[calc(100vw-1rem)] rounded-lg border bg-popover p-4 text-sm text-popover-foreground shadow-lg shadow-black/[0.06] outline-none dark:shadow-black/40",
+        "z-50 w-72 max-w-[calc(100vw-1rem)] rounded-xl bg-popover p-4 text-sm text-popover-foreground outline-none",
+        "shadow-[0_0_0_1px_var(--border),0_2px_4px_rgb(0_0_0/0.04),0_12px_32px_-12px_rgb(0_0_0/0.18)] dark:shadow-[0_0_0_1px_var(--border),inset_0_1px_0_rgb(255_255_255/0.05),0_12px_32px_-12px_rgb(0_0_0/0.5)]",
         "transition-[opacity,scale,translate] duration-150 ease-out motion-reduce:transition-none",
         "data-[state=closed]:pointer-events-none data-[state=closed]:scale-95 data-[state=closed]:opacity-0",
         "data-[state=closed]:data-[side=bottom]:-translate-y-1 data-[state=closed]:data-[side=top]:translate-y-1",
@@ -324,11 +325,11 @@ export function PopoverHeader({ className, ...props }: React.ComponentProps<"div
 }
 
 export function PopoverTitle({ className, ...props }: React.ComponentProps<"h3">) {
-  return <h3 data-slot="popover-title" className={cn("leading-none font-medium", className)} {...props} />
+  return <h3 data-slot="popover-title" className={cn("font-display leading-tight font-semibold tracking-[-0.02em]", className)} {...props} />
 }
 
 export function PopoverDescription({ className, ...props }: React.ComponentProps<"p">) {
-  return <p data-slot="popover-description" className={cn("text-sm text-muted-foreground", className)} {...props} />
+  return <p data-slot="popover-description" className={cn("text-sm leading-relaxed text-muted-foreground", className)} {...props} />
 }
 
 export interface PopoverCloseProps extends React.ComponentProps<"button"> {

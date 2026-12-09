@@ -14,7 +14,7 @@ const strumenti = [
 export default function TooltipDemo() {
   return (
     <div className="flex flex-col items-center gap-8">
-      <div role="toolbar" aria-label="Formattazione" className="flex items-center gap-0.5 rounded-lg border bg-background p-1 shadow-xs">
+      <div role="toolbar" aria-label="Formattazione" className="flex items-center gap-0.5 rounded-xl bg-card p-1 shadow-[0_0_0_1px_var(--border),0_1px_2px_rgb(0_0_0/0.04)] dark:shadow-[0_0_0_1px_var(--border),inset_0_1px_0_rgb(255_255_255/0.05)]">
         {strumenti.map((s) => (
           <Tooltip key={s.label}>
             <TooltipTrigger asChild>

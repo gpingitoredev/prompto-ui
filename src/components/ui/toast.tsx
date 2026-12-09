@@ -305,27 +305,36 @@ function ToastItem({ toast: t, index, expanded, offset, frontHeight, visibleToas
       data-dismissed={t.dismissed ? "" : undefined}
       style={{ ...style, zIndex: 100 - Math.max(index, 0) }}
       className={cn(
-        "group/toast absolute right-0 bottom-0 w-full origin-bottom overflow-hidden rounded-xl border bg-popover text-popover-foreground shadow-lg",
+        "group/toast absolute right-0 bottom-0 w-full origin-bottom overflow-hidden rounded-2xl bg-popover text-popover-foreground",
+        "shadow-[0_0_0_1px_var(--border),0_2px_4px_rgb(0_0_0/0.04),0_12px_32px_-12px_rgb(0_0_0/0.2)] dark:shadow-[0_0_0_1px_var(--border),inset_0_1px_0_rgb(255_255_255/0.05),0_12px_32px_-12px_rgb(0_0_0/0.5)]",
         "transition-[translate,scale,opacity,height] duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:transition-none",
-        "dark:shadow-black/40",
         (hiddenInStack || t.dismissed) && "pointer-events-none"
       )}
     >
       <div
         ref={innerRef}
         className={cn(
-          "flex items-start gap-3 p-4 pr-10 transition-opacity duration-200",
+          "flex items-start gap-3 p-3.5 pr-10 transition-opacity duration-200",
           !t.dismissible && t.dismissible !== undefined && "pr-4",
           contentVisible ? "opacity-100" : "opacity-0"
         )}
       >
         {t.variant !== "default" && (
-          <span className="mt-px flex shrink-0 [&_svg]:size-[1.125rem]" aria-hidden="true">
+          <span
+            className={cn(
+              "flex size-7 shrink-0 items-center justify-center rounded-lg [&_svg]:size-4",
+              t.variant === "success" && "bg-success/10",
+              t.variant === "error" && "bg-destructive/10",
+              t.variant === "warning" && "bg-warning/15",
+              (t.variant === "info" || t.variant === "loading") && "bg-brand/10"
+            )}
+            aria-hidden="true"
+          >
             {icons[t.variant]}
           </span>
         )}
-        <div className="flex min-w-0 flex-1 flex-col gap-0.5">
-          <div className="text-sm leading-5 font-medium">{t.title}</div>
+        <div className="flex min-w-0 flex-1 flex-col gap-0.5 py-px">
+          <div className="text-sm leading-5 font-semibold tracking-[-0.01em]">{t.title}</div>
           {t.description && <div className="text-sm leading-5 text-muted-foreground">{t.description}</div>}
         </div>
         {t.action && (
@@ -347,9 +356,9 @@ function ToastItem({ toast: t, index, expanded, offset, frontHeight, visibleToas
           aria-label="Chiudi notifica"
           onClick={() => dismiss(t.id)}
           className={cn(
-            "absolute top-3 right-3 inline-flex size-6 cursor-pointer items-center justify-center rounded-md text-muted-foreground outline-none",
-            "opacity-0 transition-[opacity,background-color,color] group-hover/toast:opacity-100 hover:bg-accent hover:text-accent-foreground",
-            "focus-visible:opacity-100 focus-visible:ring-[3px] focus-visible:ring-ring/50 [@media(hover:none)]:opacity-100 dark:hover:bg-accent/50",
+            "absolute top-3 right-3 inline-flex size-6 cursor-pointer items-center justify-center rounded-[7px] text-muted-foreground outline-none motion-safe:active:scale-[0.97]",
+            "opacity-0 transition-[opacity,background-color,color,transform] duration-150 group-hover/toast:opacity-100 hover:bg-accent hover:text-foreground",
+            "focus-visible:opacity-100 focus-visible:ring-4 focus-visible:ring-brand/25 [@media(hover:none)]:opacity-100",
             !contentVisible && "invisible"
           )}
         >

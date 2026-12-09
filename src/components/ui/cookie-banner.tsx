@@ -188,7 +188,8 @@ export function CookieBanner({
         contained ? "absolute" : "fixed",
         "z-50",
         placement,
-        "rounded-xl border bg-popover text-popover-foreground shadow-[0_1px_2px_rgb(0_0_0/0.04),0_12px_32px_-8px_rgb(0_0_0/0.18)] dark:shadow-[0_12px_40px_-8px_rgb(0_0_0/0.6)]",
+        "rounded-2xl bg-popover text-popover-foreground",
+        "shadow-[0_0_0_1px_var(--border),0_2px_4px_rgb(0_0_0/0.04),0_16px_40px_-12px_rgb(0_0_0/0.2)] dark:shadow-[0_0_0_1px_var(--border),inset_0_1px_0_rgb(255_255_255/0.05),0_16px_40px_-12px_rgb(0_0_0/0.6)]",
         "transition-[opacity,transform] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
         "data-[state=closed]:translate-y-4 data-[state=closed]:opacity-0 motion-reduce:data-[state=closed]:translate-y-0",
         className
@@ -200,7 +201,7 @@ export function CookieBanner({
         onClick={() => decide("chiuso", { statistiche: false, marketing: false })}
         aria-label="Chiudi: continua senza accettare"
         title="Chiudi: continua senza accettare"
-        className="absolute top-3 right-3 inline-flex size-8 cursor-pointer items-center justify-center rounded-md text-muted-foreground transition-colors outline-none hover:bg-accent hover:text-accent-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50"
+        className="absolute top-3 right-3 inline-flex size-8 cursor-pointer items-center justify-center rounded-[9px] text-muted-foreground outline-none transition-[background-color,color,transform] duration-150 ease-out hover:bg-accent hover:text-foreground motion-safe:active:scale-[0.97] focus-visible:ring-4 focus-visible:ring-brand/25"
       >
         <X className="size-4" aria-hidden="true" />
       </button>
@@ -208,11 +209,11 @@ export function CookieBanner({
       {view === "main" ? (
         <div className={cn("flex gap-4 p-5", compact ? "flex-col" : "flex-col md:flex-row md:items-end md:gap-6")}>
           <div className="flex flex-1 gap-3.5 pr-8">
-            <span aria-hidden="true" className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-brand/10 text-brand ring-1 ring-brand/20 ring-inset">
+            <span aria-hidden="true" className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-brand/10 text-brand ring-1 ring-brand/20 ring-inset dark:bg-brand/15">
               <Cookie className="size-[18px]" />
             </span>
             <div className="grid gap-1.5">
-              <h2 id={titleId} className="text-sm font-semibold tracking-tight">{title}</h2>
+              <h2 id={titleId} className="font-display text-[15px] font-semibold tracking-[-0.02em]">{title}</h2>
               <p id={descId} className="text-sm leading-relaxed text-muted-foreground">
                 {description ?? (
                   <>
@@ -220,7 +221,7 @@ export function CookieBanner({
                     Puoi cambiare idea in qualsiasi momento.
                   </>
                 )}{" "}
-                <a href={privacyHref} className="font-medium text-foreground underline decoration-foreground/30 underline-offset-4 transition-colors hover:decoration-foreground">
+                <a href={privacyHref} className="font-medium text-foreground underline decoration-brand/40 underline-offset-4 transition-colors duration-150 hover:text-brand hover:decoration-brand rounded-sm outline-none focus-visible:ring-4 focus-visible:ring-brand/25">
                   Informativa sui cookie
                 </a>
               </p>
@@ -241,32 +242,32 @@ export function CookieBanner({
               type="button"
               onClick={() => setView("main")}
               aria-label="Torna indietro"
-              className="-ml-1.5 inline-flex size-8 cursor-pointer items-center justify-center rounded-md text-muted-foreground transition-colors outline-none hover:bg-accent hover:text-accent-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50"
+              className="-ml-1.5 inline-flex size-8 cursor-pointer items-center justify-center rounded-[9px] text-muted-foreground outline-none transition-[background-color,color,transform] duration-150 ease-out hover:bg-accent hover:text-foreground motion-safe:active:scale-[0.97] focus-visible:ring-4 focus-visible:ring-brand/25"
             >
               <ArrowLeft className="size-4" aria-hidden="true" />
             </button>
-            <h2 id={titleId} ref={prefsTitleRef} tabIndex={-1} className="text-sm font-semibold tracking-tight outline-none">
+            <h2 id={titleId} ref={prefsTitleRef} tabIndex={-1} className="font-display text-[15px] font-semibold tracking-[-0.02em] outline-none">
               Preferenze cookie
             </h2>
           </div>
           <p id={descId} className="-mt-2 text-sm text-muted-foreground">
             Scegli quali categorie attivare. I cookie necessari non possono essere disattivati.
           </p>
-          <ul className="grid divide-y overflow-hidden rounded-lg border">
+          <ul className="grid divide-y divide-border/70 overflow-hidden rounded-xl bg-muted/30 shadow-[inset_0_0_0_1px_var(--border)] dark:bg-input/15">
             {CATEGORIE.map((c) => {
               const always = c.id === "necessari"
               const checked = always ? true : prefs[c.id as "statistiche" | "marketing"]
               const sid = `${titleId}-${c.id}`
               return (
-                <li key={c.id} className="flex items-start gap-3 bg-card/40 p-3.5">
-                  <span aria-hidden="true" className="mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-md bg-muted text-muted-foreground">
+                <li key={c.id} className="flex items-start gap-3 p-3.5">
+                  <span aria-hidden="true" className="mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-lg bg-background text-muted-foreground shadow-[inset_0_0_0_1px_var(--border),0_1px_2px_rgb(0_0_0/0.04)] dark:bg-input/30">
                     <c.icon className="size-3.5" />
                   </span>
                   <div className="grid flex-1 gap-1">
-                    <label htmlFor={sid} className="flex items-center gap-2 text-sm font-medium">
+                    <label htmlFor={sid} className="flex items-center gap-2 text-sm font-semibold">
                       {c.title}
                       {always && (
-                        <span className="rounded-full bg-success/12 px-2 py-0.5 text-[11px] font-medium text-success">Sempre attivi</span>
+                        <span className="rounded-full bg-success/10 px-2 py-0.5 text-[11px] font-semibold text-success ring-1 ring-success/20 ring-inset">Sempre attivi</span>
                       )}
                     </label>
                     <p id={`${sid}-desc`} className="text-xs leading-relaxed text-muted-foreground">{c.description}</p>

@@ -10,20 +10,20 @@ export default function CookieBannerDemo() {
 
   return (
     <div className="grid w-full max-w-3xl gap-3">
-      <div className="relative h-[26rem] overflow-hidden rounded-xl border bg-muted/30">
+      <div className="relative h-[26rem] overflow-hidden rounded-2xl bg-muted/30 shadow-[inset_0_0_0_1px_var(--border)]">
         {/* Finta pagina */}
-        <div className="flex items-center gap-1.5 border-b bg-background/60 px-4 py-2.5">
+        <div className="flex items-center gap-1.5 border-b border-border/70 bg-background/60 px-4 py-2.5">
           <span className="size-2.5 rounded-full bg-foreground/15" />
           <span className="size-2.5 rounded-full bg-foreground/15" />
           <span className="size-2.5 rounded-full bg-foreground/15" />
-          <span className="ml-3 h-5 flex-1 rounded-md bg-muted" />
+          <span className="ml-3 h-5 flex-1 rounded-full bg-muted" />
         </div>
         <div className="grid gap-3 p-6">
           <div className="h-6 w-1/2 rounded-md bg-foreground/10" />
           <div className="h-3 w-3/4 rounded bg-foreground/5" />
           <div className="h-3 w-2/3 rounded bg-foreground/5" />
           {consent && !open && (
-            <div className="mt-4 grid w-fit gap-1 rounded-lg border bg-background p-3 text-xs motion-safe:animate-in">
+            <div className="mt-4 grid w-fit gap-1 rounded-xl bg-background p-3 text-xs shadow-[0_0_0_1px_var(--border),0_1px_2px_rgb(0_0_0/0.04)] dark:shadow-[0_0_0_1px_var(--border),inset_0_1px_0_rgb(255_255_255/0.05)] motion-safe:animate-in">
               <p className="font-medium">Scelta salvata · {consent.azione.replace("-", " ")}</p>
               <p className="text-muted-foreground">
                 Statistiche: {consent.statistiche ? "sì" : "no"} · Marketing: {consent.marketing ? "sì" : "no"}

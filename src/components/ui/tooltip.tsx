@@ -337,7 +337,8 @@ export function TooltipContent({
       onPointerEnter={ctx.cancel}
       onPointerLeave={() => ctx.scheduleClose()}
       className={cn(
-        "z-50 flex w-fit max-w-xs items-center gap-2 rounded-md bg-primary px-3 py-1.5 text-xs leading-snug text-balance text-primary-foreground shadow-sm",
+        "z-50 flex w-fit max-w-xs items-center gap-2 rounded-lg bg-primary px-2.5 py-1.5 text-xs leading-snug font-medium text-balance text-primary-foreground",
+        "shadow-[inset_0_1px_0_rgb(255_255_255/0.12),0_1px_2px_rgb(0_0_0/0.18),0_6px_16px_-6px_rgb(0_0_0/0.3)] dark:shadow-[inset_0_1px_0_rgb(255_255_255/0.5),0_6px_16px_-6px_rgb(0_0_0/0.5)]",
         "transition-[opacity,scale,translate] duration-150 ease-out motion-reduce:transition-none",
         "data-[state=closed]:scale-95 data-[state=closed]:opacity-0",
         "data-[state=closed]:data-[side=bottom]:-translate-y-0.5 data-[state=closed]:data-[side=top]:translate-y-0.5",

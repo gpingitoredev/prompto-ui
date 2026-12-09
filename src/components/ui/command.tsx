@@ -263,7 +263,8 @@ export function Command({
         data-slot="command"
         onKeyDown={handleKeyDown}
         className={cn(
-          "flex h-full w-full flex-col overflow-hidden rounded-xl border bg-popover text-popover-foreground shadow-xs",
+          "flex h-full w-full flex-col overflow-hidden rounded-2xl bg-popover text-popover-foreground",
+          "shadow-[0_0_0_1px_var(--border),0_1px_2px_rgb(0_0_0/0.04),0_12px_32px_-16px_rgb(0_0_0/0.12)] dark:shadow-[0_0_0_1px_var(--border),inset_0_1px_0_rgb(255_255_255/0.05)]",
           className
         )}
         {...props}
@@ -289,7 +290,7 @@ export function CommandInput({ className, placeholder = "Cerca un comando…", t
   const query = useStore(store, (s) => s.getQuery())
   const active = useStore(store, (s) => s.getActive())
   return (
-    <div data-slot="command-input-wrapper" className="flex h-12 items-center gap-2.5 border-b px-3.5">
+    <div data-slot="command-input-wrapper" className="flex h-12 items-center gap-2.5 border-b border-border/70 px-3.5">
       <SearchIcon aria-hidden className="size-4 shrink-0 text-muted-foreground" />
       <input
         id={inputId}
@@ -397,7 +398,7 @@ export function CommandSeparator({ className, alwaysRender = false, ...props }: 
   const { store } = useCommand()
   const query = useStore(store, (s) => s.getQuery())
   if (query.trim() && !alwaysRender) return null
-  return <div role="separator" data-slot="command-separator" className={cn("-mx-1.5 my-1 h-px shrink-0 bg-border", className)} {...props} />
+  return <div role="separator" data-slot="command-separator" className={cn("-mx-1.5 my-1.5 h-px shrink-0 bg-border/70", className)} {...props} />
 }
 
 /* ───────────────────────── CommandItem ───────────────────────── */
@@ -487,7 +488,7 @@ export function CommandItem({
       {icon && (
         <span
           aria-hidden
-          className="flex size-6 shrink-0 items-center justify-center rounded-md border bg-background text-muted-foreground shadow-xs transition-colors group-data-[active]/item:border-brand/30 group-data-[active]/item:text-brand dark:bg-input/30 [&_svg:not([class*='size-'])]:size-3.5"
+          className="flex size-6 shrink-0 items-center justify-center rounded-[7px] bg-background text-muted-foreground shadow-[inset_0_0_0_1px_var(--border),0_1px_2px_rgb(0_0_0/0.05)] transition-[color,background-color,box-shadow] duration-150 group-data-[active]/item:bg-brand/10 group-data-[active]/item:text-brand group-data-[active]/item:shadow-[inset_0_0_0_1px_color-mix(in_oklch,var(--brand)_25%,transparent)] dark:bg-input/30 [&_svg:not([class*='size-'])]:size-3.5"
         >
           {icon}
         </span>
@@ -569,7 +570,7 @@ export function CommandDialog({ open, onOpenChange, title = "Palette comandi", c
       <div
         aria-hidden
         onClick={() => onOpenChange(false)}
-        className="absolute inset-0 bg-black/30 backdrop-blur-[2px] motion-safe:animate-fade dark:bg-black/60"
+        className="absolute inset-0 bg-[oklch(0.2_0.02_285/0.4)] backdrop-blur-[3px] motion-safe:animate-fade dark:bg-black/60"
       />
       <div
         ref={contentRef}
@@ -584,7 +585,7 @@ export function CommandDialog({ open, onOpenChange, title = "Palette comandi", c
       >
         <Command
           label={title}
-          className="rounded-2xl border shadow-[0_24px_80px_-20px_rgb(0_0_0/0.35),0_0_0_1px_rgb(0_0_0/0.02)] ring-1 ring-brand/10 dark:shadow-[0_24px_80px_-12px_rgb(0_0_0/0.8)]"
+          className="shadow-[0_0_0_1px_var(--border),0_2px_4px_rgb(0_0_0/0.04),0_24px_80px_-20px_rgb(0_0_0/0.35)] dark:shadow-[0_0_0_1px_var(--border),inset_0_1px_0_rgb(255_255_255/0.06),0_24px_80px_-12px_rgb(0_0_0/0.8)]"
           {...props}
         >
           {children}

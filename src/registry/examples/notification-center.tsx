@@ -70,9 +70,9 @@ export default function NotificationCenterDemo() {
     ])
 
   return (
-    <div className="flex w-full max-w-lg items-center justify-between rounded-xl border bg-card px-4 py-3 shadow-sm">
+    <div className="flex w-full max-w-lg items-center justify-between rounded-2xl bg-card px-4 py-3 shadow-[0_0_0_1px_var(--border),0_1px_2px_rgb(0_0_0/0.04),0_12px_32px_-16px_rgb(0_0_0/0.12)] dark:shadow-[0_0_0_1px_var(--border),inset_0_1px_0_rgb(255_255_255/0.05)]">
       <div className="flex items-center gap-2.5">
-        <div className="flex size-8 items-center justify-center rounded-lg bg-primary text-sm font-semibold text-primary-foreground">P</div>
+        <div className="flex size-8 items-center justify-center rounded-[10px] bg-brand font-display text-sm font-bold text-brand-foreground shadow-[inset_0_1px_0_rgb(255_255_255/0.22),0_4px_12px_-4px_var(--brand)]">P</div>
         <span className="text-sm font-medium">Prompto</span>
       </div>
       <div className="flex items-center gap-2">

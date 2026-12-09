@@ -70,7 +70,7 @@ export default function CommandDemo() {
             <CommandItem icon={<LogOut />} onSelect={esegui}>Esci</CommandItem>
           </CommandGroup>
         </CommandList>
-        <div className="flex items-center justify-between border-t px-3.5 py-2 text-[11px] text-muted-foreground">
+        <div className="flex items-center justify-between border-t border-border/70 px-3.5 py-2 text-[11px] text-muted-foreground">
           <span className="flex items-center gap-1.5"><Kbd>↑</Kbd><Kbd>↓</Kbd> per navigare</span>
           <span className="flex items-center gap-1.5"><Kbd>↵</Kbd> per eseguire</span>
         </div>

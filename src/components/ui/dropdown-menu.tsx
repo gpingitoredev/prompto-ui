@@ -385,7 +385,8 @@ export function DropdownMenuContent({
         if (e.currentTarget.contains(document.activeElement)) e.currentTarget.focus({ preventScroll: true })
       }}
       className={cn(
-        "z-50 max-h-(--available-height) min-w-[max(8rem,var(--anchor-width))] overflow-x-hidden overflow-y-auto rounded-lg border bg-popover p-1 text-popover-foreground shadow-lg shadow-black/[0.06] outline-none dark:shadow-black/40",
+        "z-50 max-h-(--available-height) min-w-[max(8rem,var(--anchor-width))] overflow-x-hidden overflow-y-auto rounded-xl bg-popover p-1.5 text-popover-foreground outline-none",
+        "shadow-[0_0_0_1px_var(--border),0_2px_4px_rgb(0_0_0/0.04),0_12px_32px_-12px_rgb(0_0_0/0.18)] dark:shadow-[0_0_0_1px_var(--border),inset_0_1px_0_rgb(255_255_255/0.05),0_12px_32px_-12px_rgb(0_0_0/0.5)]",
         "transition-[opacity,scale,translate] duration-150 ease-out motion-reduce:transition-none",
         "data-[state=closed]:pointer-events-none data-[state=closed]:scale-95 data-[state=closed]:opacity-0",
         "data-[state=closed]:data-[side=bottom]:-translate-y-1 data-[state=closed]:data-[side=top]:translate-y-1",
@@ -399,7 +400,7 @@ export function DropdownMenuContent({
 }
 
 const itemClass = cn(
-  "relative flex cursor-default items-center gap-2 rounded-sm px-2 py-1.5 text-sm outline-none select-none",
+  "relative flex cursor-default items-center gap-2 rounded-lg px-2 py-1.5 text-sm outline-none select-none transition-colors duration-150",
   "focus:bg-accent focus:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50 data-[inset]:pl-8",
   "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 [&_svg:not([class*='text-'])]:text-muted-foreground"
 )
@@ -592,7 +593,7 @@ export function DropdownMenuLabel({ className, inset, ...props }: React.Componen
     <div
       data-slot="dropdown-menu-label"
       data-inset={inset ? "" : undefined}
-      className={cn("px-2 py-1.5 text-xs font-medium text-muted-foreground data-[inset]:pl-8", className)}
+      className={cn("px-2 pt-2 pb-1 text-xs font-semibold text-muted-foreground data-[inset]:pl-8", className)}
       {...props}
     />
   )
@@ -603,7 +604,7 @@ export function DropdownMenuGroup(props: React.ComponentProps<"div">) {
 }
 
 export function DropdownMenuSeparator({ className, ...props }: React.ComponentProps<"div">) {
-  return <div role="separator" data-slot="dropdown-menu-separator" className={cn("-mx-1 my-1 h-px bg-border", className)} {...props} />
+  return <div role="separator" data-slot="dropdown-menu-separator" className={cn("-mx-1.5 my-1.5 h-px bg-border/70", className)} {...props} />
 }
 
 /** Scorciatoia da tastiera mostrata a destra della voce, es. <DropdownMenuShortcut>⌘K</DropdownMenuShortcut>. */
@@ -611,7 +612,7 @@ export function DropdownMenuShortcut({ className, ...props }: React.ComponentPro
   return (
     <kbd
       data-slot="dropdown-menu-shortcut"
-      className={cn("ml-auto pl-4 font-sans text-xs tracking-widest text-muted-foreground", className)}
+      className={cn("ml-auto pl-4 font-sans text-xs font-medium tracking-widest text-muted-foreground/80", className)}
       {...props}
     />
   )

@@ -197,10 +197,11 @@ export function NotificationCenter({
         aria-controls={open ? `${id}-panel` : undefined}
         onClick={() => setOpen(!open)}
         className={cn(
-          "relative inline-flex size-9 shrink-0 items-center justify-center rounded-md border bg-background text-foreground shadow-xs outline-none transition-all",
-          "hover:bg-accent dark:border-input dark:bg-input/30 dark:hover:bg-input/50",
-          "focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50",
-          open && "bg-accent dark:bg-input/50",
+          "relative inline-flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-[10px] bg-card text-foreground outline-none",
+          "shadow-[inset_0_0_0_1px_var(--border),inset_0_-1px_0_rgb(0_0_0/0.04),0_1px_2px_rgb(0_0_0/0.05)] dark:bg-input/20 dark:shadow-[inset_0_0_0_1px_var(--input),inset_0_1px_0_rgb(255_255_255/0.04)]",
+          "transition-[background-color,box-shadow,transform] duration-150 ease-out hover:bg-accent motion-safe:active:scale-[0.97] dark:hover:bg-input/40",
+          "focus-visible:ring-4 focus-visible:ring-brand/25",
+          open && "bg-accent dark:bg-input/40",
           className
         )}
       >
@@ -211,7 +212,7 @@ export function NotificationCenter({
         {unread > 0 && (
           <span
             aria-hidden
-            className="absolute -top-1.5 -right-1.5 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-brand px-1 text-[10px] font-semibold text-brand-foreground tabular-nums ring-2 ring-background motion-safe:animate-in"
+            className="absolute -top-1.5 -right-1.5 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-brand px-1 text-[10px] font-bold text-brand-foreground tabular-nums ring-2 ring-background shadow-[0_2px_6px_-1px_var(--brand)] motion-safe:animate-in"
           >
             {unread > 99 ? "99+" : unread}
           </span>
@@ -228,26 +229,27 @@ export function NotificationCenter({
             data-slot="notification-panel"
             style={{ top: pos?.top ?? -9999, left: pos?.left ?? -9999 }}
             className={cn(
-              "fixed z-50 flex max-h-[min(560px,calc(100vh-32px))] w-[380px] max-w-[calc(100vw-16px)] flex-col overflow-hidden rounded-xl border bg-popover text-popover-foreground shadow-[0_16px_48px_-12px_rgb(0_0_0/0.18),0_4px_12px_-4px_rgb(0_0_0/0.08)] dark:shadow-[0_16px_48px_-12px_rgb(0_0_0/0.6)]",
+              "fixed z-50 flex max-h-[min(560px,calc(100vh-32px))] w-[380px] max-w-[calc(100vw-16px)] flex-col overflow-hidden rounded-2xl bg-popover text-popover-foreground",
+              "shadow-[0_0_0_1px_var(--border),0_2px_4px_rgb(0_0_0/0.04),0_16px_48px_-12px_rgb(0_0_0/0.2)] dark:shadow-[0_0_0_1px_var(--border),inset_0_1px_0_rgb(255_255_255/0.05),0_16px_48px_-12px_rgb(0_0_0/0.6)]",
               pos ? "motion-safe:animate-in" : "invisible",
               align === "end" ? "origin-top-right" : "origin-top-left"
             )}
           >
             <div className="flex items-center justify-between gap-3 px-4 pt-4 pb-3">
-              <h2 className="font-semibold">{title}</h2>
+              <h2 className="font-display font-semibold tracking-[-0.02em]">{title}</h2>
               {onMarkAllRead && (
                 <button
                   type="button"
                   disabled={unread === 0}
                   onClick={onMarkAllRead}
-                  className="inline-flex h-7 items-center gap-1.5 rounded-md px-2 text-xs font-medium text-muted-foreground outline-none transition-colors hover:bg-accent hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50"
+                  className="inline-flex h-7 items-center gap-1.5 rounded-lg px-2 text-xs font-semibold text-muted-foreground outline-none transition-[background-color,color,transform] duration-150 hover:bg-accent hover:text-foreground motion-safe:active:scale-[0.97] focus-visible:ring-4 focus-visible:ring-brand/25 disabled:pointer-events-none disabled:opacity-50"
                 >
                   <CheckCheck className="size-3.5" /> Segna tutte come lette
                 </button>
               )}
             </div>
 
-            <div role="tablist" aria-label="Filtra notifiche" className="flex gap-4 border-b px-4">
+            <div role="tablist" aria-label="Filtra notifiche" className="flex gap-4 border-b border-border/70 px-4">
               {tabs.map((t) => (
                 <button
                   key={t.value}
@@ -267,16 +269,16 @@ export function NotificationCenter({
                     }
                   }}
                   className={cn(
-                    "relative -mb-px flex items-center gap-1.5 rounded-t-sm pb-2.5 text-sm font-medium text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50",
-                    "after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:rounded-full after:bg-foreground after:opacity-0 after:transition-opacity",
+                    "relative -mb-px flex items-center gap-1.5 rounded-t-md pb-2.5 text-sm font-semibold text-muted-foreground outline-none transition-colors duration-150 hover:text-foreground focus-visible:ring-4 focus-visible:ring-brand/25",
+                    "after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:rounded-full after:bg-brand after:opacity-0 after:transition-opacity after:duration-150",
                     "aria-selected:text-foreground aria-selected:after:opacity-100"
                   )}
                 >
                   {t.label}
                   <span
                     className={cn(
-                      "rounded-full bg-muted px-1.5 text-[11px] leading-[18px] tabular-nums text-muted-foreground",
-                      t.value === "unread" && t.count > 0 && "bg-brand/12 text-brand dark:bg-brand/20"
+                      "rounded-full bg-muted px-1.5 text-[11px] leading-[18px] font-semibold tabular-nums text-muted-foreground ring-1 ring-border ring-inset",
+                      t.value === "unread" && t.count > 0 && "bg-brand/10 text-brand ring-brand/20 dark:bg-brand/15"
                     )}
                   >
                     {t.count}
@@ -293,11 +295,11 @@ export function NotificationCenter({
             >
               {list.length === 0 ? (
                 <div className="flex flex-col items-center gap-3 px-6 py-12 text-center motion-safe:animate-fade">
-                  <div className="flex size-11 items-center justify-center rounded-full bg-muted text-muted-foreground">
+                  <div className="flex size-11 items-center justify-center rounded-xl bg-brand/10 text-brand ring-1 ring-brand/20 ring-inset dark:bg-brand/15">
                     <BellOff className="size-5" />
                   </div>
                   <div className="grid gap-1">
-                    <p className="text-sm font-medium">Sei in pari!</p>
+                    <p className="font-display text-sm font-semibold tracking-[-0.02em]">Sei in pari!</p>
                     <p className="text-xs text-muted-foreground">
                       {tab === "unread" ? "Non hai notifiche da leggere." : "Non ci sono ancora notifiche."}
                     </p>
@@ -328,7 +330,7 @@ export function NotificationCenter({
                         )}
                       >
                         <span className="relative shrink-0" aria-hidden>
-                          <span className="flex size-9 items-center justify-center overflow-hidden rounded-full border bg-muted text-xs font-semibold text-muted-foreground [&_svg]:size-4">
+                          <span className="flex size-9 items-center justify-center overflow-hidden rounded-full bg-muted text-xs font-semibold text-muted-foreground ring-1 ring-border ring-inset [&_svg]:size-4">
                             {n.avatar ? (
                               <img src={n.avatar} alt="" className="size-full object-cover" />
                             ) : n.icon ? (
@@ -369,7 +371,7 @@ export function NotificationCenter({
                           aria-label="Segna come letta"
                           title="Segna come letta"
                           onClick={() => onMarkRead(n.id)}
-                          className="absolute top-3 right-3 flex size-7 items-center justify-center rounded-md text-muted-foreground opacity-0 outline-none transition-[opacity,background-color,color] group-focus-within/item:opacity-100 group-hover/item:opacity-100 hover:bg-background hover:text-foreground focus-visible:opacity-100 focus-visible:ring-[3px] focus-visible:ring-ring/50 dark:hover:bg-input/50"
+                          className="absolute top-3 right-3 flex size-7 items-center justify-center rounded-lg text-muted-foreground opacity-0 outline-none transition-[opacity,background-color,color,transform] duration-150 group-focus-within/item:opacity-100 group-hover/item:opacity-100 hover:bg-background hover:text-foreground hover:shadow-[0_0_0_1px_var(--border)] motion-safe:active:scale-[0.97] focus-visible:opacity-100 focus-visible:ring-4 focus-visible:ring-brand/25 dark:hover:bg-input/50"
                         >
                           <Check className="size-4" />
                         </button>
@@ -380,7 +382,7 @@ export function NotificationCenter({
               )}
             </div>
 
-            {footer && <div className="border-t p-2">{footer}</div>}
+            {footer && <div className="border-t border-border/70 p-2">{footer}</div>}
           </div>,
           document.body
         )}
