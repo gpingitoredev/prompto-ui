@@ -34,7 +34,7 @@
       "Touch: pressione prolungata (480 ms, con tolleranza di movimento e vibrazione leggera) apre il menu nel punto toccato; niente callout di sistema su iOS",
       "Sotto-menu in portale posizionati a lato della voce con ribaltamento; apertura al passaggio con ritardo breve e tempo di grazia per raggiungerli in diagonale; chevron che diventa text-brand da aperto",
       "Voci rounded-lg con evidenziazione bg-accent che segue il mouse; spunte e pallini radio violet animati in scala; variante destructive con tinta destructive/10; scorciatoie in kbd allineate a destra",
-      "ARIA: role menu/menuitem/menuitemcheckbox/menuitemradio con aria-checked, aria-haspopup e aria-expanded sui sotto-menu, istruzioni collegate all'area con aria-describedby (labels.hint, default italiano)"
+      "ARIA: role menu / menuitem / menuitemcheckbox / menuitemradio con aria-checked, aria-haspopup e aria-expanded sui sotto-menu, istruzioni collegate all'area con aria-describedby (labels.hint, default italiano)"
     ],
     "en": {
       "description": "Context menu that opens on right click exactly under the cursor, with sub-menus, shortcuts, choice items and destructive actions; also works with the keyboard and on touch.",

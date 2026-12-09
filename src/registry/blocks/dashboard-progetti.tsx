@@ -55,8 +55,8 @@ const ME: PersonId = "sara"
 
 const LABELS = {
   Design: "bg-chart-1/12 text-chart-1 dark:bg-chart-1/20",
-  Sviluppo: "bg-chart-2/12 text-chart-2 dark:bg-chart-2/20",
-  Marketing: "bg-chart-4/15 text-chart-4 dark:bg-chart-4/20",
+  Sviluppo: "bg-chart-2/12 text-[color-mix(in_oklch,var(--chart-2)_55%,var(--foreground))] dark:bg-chart-2/20 dark:text-chart-2",
+  Marketing: "bg-chart-4/15 text-[color-mix(in_oklch,var(--chart-4)_45%,var(--foreground))] dark:bg-chart-4/20 dark:text-chart-4",
   Contenuti: "bg-chart-3/12 text-chart-3 dark:bg-chart-3/20",
   Bug: "bg-destructive/10 text-destructive dark:bg-destructive/20",
 } as const
@@ -725,7 +725,7 @@ export default function DashboardProgetti() {
             <p className="hidden text-xs text-muted-foreground md:block">Trascina le schede tra le colonne o usa il menu «Sposta in…»</p>
           </div>
 
-          <div className="flex snap-x snap-mandatory scroll-px-4 gap-3 overflow-x-auto px-4 pb-2 md:scroll-px-6 md:px-6 lg:scroll-px-8 lg:px-8 xl:grid xl:snap-none xl:grid-cols-4 xl:overflow-visible">
+          <div className="relative flex snap-x snap-mandatory scroll-px-4 gap-3 overflow-x-auto px-4 pb-2 md:scroll-px-6 md:px-6 lg:scroll-px-8 lg:px-8 xl:grid xl:snap-none xl:grid-cols-4 xl:overflow-visible">
             {COLUMNS.map((c) => (
               <Column
                 key={c.id}

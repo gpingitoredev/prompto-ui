@@ -369,7 +369,7 @@ function ChartTooltip({ active, payload, label }: { active?: boolean; payload?: 
 function Sparkline({ data, positive, id }: { data: number[]; positive: boolean; id: string }) {
   const color = positive ? "var(--success)" : "var(--destructive)"
   return (
-    <div className="h-10 w-24" aria-hidden="true">
+    <div className="h-10 w-24 shrink-0" aria-hidden="true">
       <ResponsiveContainer width="100%" height="100%">
         <AreaChart data={data.map((v, i) => ({ i, v }))} margin={{ top: 2, right: 0, bottom: 2, left: 0 }}>
           <defs>
@@ -392,8 +392,8 @@ function KpiCard({ k, i }: { k: (typeof KPIS)[number]; i: number }) {
     <Card className="gap-4 bg-gradient-to-t from-muted/40 to-card py-5 dark:from-muted/20">
       <CardHeader className="px-5">
         <CardDescription>{k.label}</CardDescription>
-        <CardTitle className="text-2xl font-semibold tracking-tight tabular-nums lg:text-[1.75rem]">{k.value}</CardTitle>
-        <CardAction>
+        <CardTitle className="col-span-2 text-2xl font-semibold tracking-tight tabular-nums lg:text-[1.75rem]">{k.value}</CardTitle>
+        <CardAction className="row-span-1">
           <Badge variant="outline" className={cn("tabular-nums", up ? "text-success" : "text-destructive")}>
             <Trend />
             {up ? "+" : "−"}
@@ -403,8 +403,8 @@ function KpiCard({ k, i }: { k: (typeof KPIS)[number]; i: number }) {
       </CardHeader>
       <CardFooter className="items-end justify-between gap-3 px-5">
         <div className="grid min-w-0 gap-0.5 text-sm">
-          <p className="flex items-center gap-1.5 truncate font-medium">
-            {k.note} <Trend className="size-3.5 shrink-0" />
+          <p className="flex min-w-0 items-center gap-1.5 font-medium">
+            <span className="truncate">{k.note}</span> <Trend className="size-3.5 shrink-0" />
           </p>
           <p className="truncate text-xs text-muted-foreground">{k.sub}</p>
         </div>

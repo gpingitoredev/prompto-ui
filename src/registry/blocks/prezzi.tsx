@@ -163,10 +163,12 @@ export default function Prezzi() {
                 )}
               >
                 {plan.highlighted && (
-                  <Badge className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full px-3 py-1 shadow-sm">
-                    <Sparkles />
-                    Il più scelto
-                  </Badge>
+                  <span className="absolute -top-3 left-1/2 flex -translate-x-1/2 rounded-full bg-card">
+                    <Badge className="rounded-full px-3 py-1 shadow-sm">
+                      <Sparkles />
+                      Il più scelto
+                    </Badge>
+                  </span>
                 )}
                 <h2 id={`plan-${plan.id}`} className="text-lg font-semibold">
                   {plan.name}

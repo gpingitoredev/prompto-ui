@@ -736,8 +736,8 @@ export default function AppChatAi() {
         aria-hidden
         onClick={() => setMobileOpen(false)}
         className={cn(
-          "fixed inset-0 z-40 bg-black/40 backdrop-blur-[2px] transition-opacity duration-300 md:hidden",
-          mobileOpen ? "opacity-100" : "pointer-events-none opacity-0"
+          "fixed inset-0 z-40 bg-black/40 backdrop-blur-[2px] transition-[opacity,visibility] duration-300 md:hidden",
+          mobileOpen ? "opacity-100" : "pointer-events-none invisible opacity-0"
         )}
       />
 
@@ -746,9 +746,9 @@ export default function AppChatAi() {
         aria-label="Barra laterale"
         inert={sidebarHidden}
         className={cn(
-          "fixed inset-y-0 left-0 z-50 overflow-hidden border-r border-sidebar-border bg-sidebar shadow-2xl transition-[transform,width] duration-300 ease-out motion-reduce:transition-none",
+          "fixed inset-y-0 left-0 z-50 overflow-hidden border-r border-sidebar-border bg-sidebar transition-[transform,width,box-shadow] duration-300 ease-out motion-reduce:transition-none",
           "md:relative md:z-auto md:shadow-none",
-          mobileOpen ? "translate-x-0" : "-translate-x-full md:translate-x-0",
+          mobileOpen ? "translate-x-0 shadow-2xl" : "-translate-x-full shadow-none md:translate-x-0",
           collapsed ? "md:w-0 md:border-r-0" : "md:w-72"
         )}
       >

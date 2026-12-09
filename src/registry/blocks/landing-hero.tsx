@@ -184,8 +184,8 @@ function ProductMockup() {
                   </span>
                 </div>
               </div>
-              <div className="grid min-h-0 flex-1 gap-4 lg:grid-cols-[1.4fr_1fr]">
-                <div className="flex min-h-0 flex-col rounded-lg border">
+              <div className="grid min-h-0 flex-1 grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
+                <div className="flex min-h-0 min-w-0 flex-col rounded-lg border">
                   <div className="flex items-center justify-between border-b px-3 py-2 text-[11px] text-muted-foreground">
                     <span>Attività · 4</span>
                     <span>Scadenza</span>
@@ -196,7 +196,7 @@ function ProductMockup() {
                         {t.done ? <CheckCircle2 className="size-4 shrink-0 text-success" /> : <Circle className="size-4 shrink-0 text-muted-foreground/60" />}
                         <span className={cn("min-w-0 flex-1 truncate", t.done && "text-muted-foreground line-through")}>{t.title}</span>
                         <span className="hidden rounded border px-1.5 py-0.5 text-[10px] text-muted-foreground sm:inline">{t.tag}</span>
-                        <span className="w-10 text-right text-[10px] text-muted-foreground tabular-nums">{12 + i * 3} nov</span>
+                        <span className="w-10 shrink-0 text-right text-[10px] text-muted-foreground tabular-nums">{12 + i * 3} nov</span>
                       </li>
                     ))}
                   </ul>

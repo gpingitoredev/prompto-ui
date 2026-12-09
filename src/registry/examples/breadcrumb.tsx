@@ -12,7 +12,7 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigge
 
 export default function BreadcrumbDemo() {
   return (
-    <div className="flex flex-col items-center gap-8">
+    <div className="flex w-full flex-col items-center gap-8">
       <Breadcrumb>
         <BreadcrumbList>
           <BreadcrumbItem>
@@ -45,7 +45,7 @@ export default function BreadcrumbDemo() {
         </BreadcrumbList>
       </Breadcrumb>
 
-      <Breadcrumb aria-label="Percorso del file">
+      <Breadcrumb aria-label="Percorso del file" className="max-w-full">
         <BreadcrumbList variant="pill">
           <BreadcrumbItem>
             <BreadcrumbLink href="#" aria-label="Area di lavoro"><House /></BreadcrumbLink>

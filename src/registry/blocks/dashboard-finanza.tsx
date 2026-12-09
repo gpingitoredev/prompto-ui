@@ -311,7 +311,8 @@ function BalanceCard({ account }: { account: Account }) {
           <span className="inline-flex items-center gap-1 rounded-full bg-success/10 px-1.5 py-0.5 font-medium text-success">
             <TrendingUp className="size-3" />+{String(a.delta).replace(".", ",")}%
           </span>
-          rispetto a novembre · <span className="font-mono">{a.iban}</span>
+          <span>rispetto a novembre</span>
+          <span className="basis-full font-mono">{a.iban}</span>
         </div>
       </CardHeader>
       <CardContent className="grid gap-5">

@@ -128,9 +128,9 @@ function ProfileSection() {
           </div>
           <div className="grid gap-2">
             <Label htmlFor="set-username">Nome utente</Label>
-            <div className="flex rounded-md shadow-xs">
-              <span className="inline-flex items-center rounded-l-md border border-r-0 border-input bg-muted px-3 text-sm text-muted-foreground">orbita.it/</span>
-              <Input id="set-username" defaultValue="elena.marchetti" className="rounded-l-none shadow-none" />
+            <div className="flex">
+              <span className="inline-flex shrink-0 items-center rounded-l-[10px] bg-muted px-3 text-sm text-muted-foreground shadow-[inset_0_0_0_1px_var(--border)] dark:bg-input/40 dark:shadow-[inset_0_0_0_1px_var(--input)]">orbita.it/</span>
+              <Input id="set-username" defaultValue="elena.marchetti" className="-ml-px rounded-l-none" />
             </div>
           </div>
           <div className="grid gap-5 sm:grid-cols-2">
@@ -143,7 +143,7 @@ function ProfileSection() {
               <select
                 id="set-fuso"
                 defaultValue="rome"
-                className="h-9 w-full cursor-pointer rounded-md border border-input bg-transparent px-3 text-base shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 md:text-sm dark:bg-input/30 [&>option]:bg-popover [&>option]:text-popover-foreground"
+                className="h-10 w-full cursor-pointer rounded-[10px] border-0 bg-muted/55 px-3 text-base shadow-[inset_0_0_0_1px_var(--border)] outline-none transition-[background-color,box-shadow] duration-150 hover:bg-muted/80 focus-visible:bg-background focus-visible:shadow-[inset_0_0_0_1px_var(--brand),0_0_0_4px_color-mix(in_oklch,var(--brand)_18%,transparent)] md:text-sm dark:bg-input/25 dark:shadow-[inset_0_0_0_1px_var(--input)] dark:hover:bg-input/35 dark:focus-visible:bg-input/15 [&>option]:bg-popover [&>option]:text-popover-foreground"
               >
                 <option value="london">(GMT+0) Londra</option>
                 <option value="rome">(GMT+1) Roma, Milano</option>

@@ -654,18 +654,18 @@ export default function CopilotSidebar() {
 
             <div className="mt-3 overflow-hidden rounded-2xl bg-card shadow-[0_0_0_1px_var(--border),0_1px_2px_rgb(0_0_0/0.04),0_12px_32px_-16px_rgb(0_0_0/0.12)] dark:shadow-[0_0_0_1px_var(--border),inset_0_1px_0_rgb(255_255_255/0.04)]">
               <div className="overflow-x-auto">
-                <table className="w-full min-w-[560px] text-sm">
+                <table className="w-full text-sm sm:min-w-[560px]">
                   <caption className="sr-only">Elenco ordini. Seleziona una riga per darla come contesto al Copilota.</caption>
                   <thead>
                     <tr className="border-b text-left text-xs text-muted-foreground">
-                      <th className="py-2.5 pr-2 pl-4 font-medium">Ordine</th>
-                      <th className="px-2 py-2.5 font-medium">Cliente</th>
+                      <th className="hidden py-2.5 pr-2 pl-4 font-medium sm:table-cell">Ordine</th>
+                      <th className="py-2.5 pr-2 pl-3 font-medium sm:pl-2">Cliente</th>
                       <th className="hidden px-2 py-2.5 font-medium sm:table-cell">Città</th>
                       <th className="hidden px-2 py-2.5 font-medium md:table-cell">Data</th>
                       <th className="px-2 py-2.5 text-right font-medium" aria-sort={page.sort ? "descending" : "none"}>
                         Totale
                       </th>
-                      <th className="py-2.5 pr-4 pl-2 font-medium">Stato</th>
+                      <th className="py-2.5 pr-3 pl-2 font-medium sm:pr-4">Stato</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -691,18 +691,21 @@ export default function CopilotSidebar() {
                             hl && "bg-brand/[0.07] hover:bg-brand/10 motion-safe:animate-[prompto-cp-flash_1.4s_ease-out] dark:bg-brand/[0.12]"
                           )}
                         >
-                          <td className="relative py-3 pr-2 pl-4 font-mono text-[13px] font-medium">
+                          <td className="relative hidden py-3 pr-2 pl-4 font-mono sm:table-cell text-[13px] font-medium">
                             {(hl || sel) && <span aria-hidden className={cn("absolute top-2 bottom-2 left-0 w-[3px] rounded-r-full", hl ? "bg-brand" : "bg-foreground/30")} />}
                             #{o.id}
                           </td>
-                          <td className="px-2 py-3">
+                          <td className="relative py-3 pr-2 pl-3 sm:px-2">
+                            {(hl || sel) && <span aria-hidden className={cn("absolute top-2 bottom-2 left-0 w-[3px] rounded-r-full sm:hidden", hl ? "bg-brand" : "bg-foreground/30")} />}
                             <span className="font-medium">{o.client}</span>
-                            <span className="block text-xs text-muted-foreground sm:hidden">{o.city}</span>
+                            <span className="block text-xs text-muted-foreground sm:hidden">
+                              <span className="font-mono">#{o.id}</span> · {o.city}
+                            </span>
                           </td>
                           <td className="hidden px-2 py-3 text-muted-foreground sm:table-cell">{o.city}</td>
                           <td className="hidden px-2 py-3 text-muted-foreground md:table-cell">{o.date}</td>
-                          <td className="px-2 py-3 text-right font-medium tabular-nums">{eur.format(o.total)}</td>
-                          <td className="py-3 pr-4 pl-2">
+                          <td className="px-2 py-3 text-right font-medium whitespace-nowrap tabular-nums">{eur.format(o.total)}</td>
+                          <td className="py-3 pr-3 pl-2 sm:pr-4">
                             <Badge variant={statusBadge[o.status]} dot>
                               {o.status}
                             </Badge>
@@ -744,8 +747,8 @@ export default function CopilotSidebar() {
           desktop
             ? cn("relative h-full border-l", !dragging && "transition-[width] duration-200 ease-out motion-reduce:transition-none", !open && "border-l-0")
             : cn(
-                "fixed inset-y-0 right-0 w-full shadow-[0_0_0_1px_var(--border),0_24px_64px_-12px_rgb(0_0_0/0.35)] transition-transform duration-250 ease-[cubic-bezier(0.2,0.8,0.2,1)] sm:w-[420px] motion-reduce:transition-none",
-                open ? "translate-x-0" : "translate-x-full"
+                "fixed inset-y-0 right-0 w-full transition-[transform,visibility] duration-250 ease-[cubic-bezier(0.2,0.8,0.2,1)] sm:w-[420px] motion-reduce:transition-none",
+                open ? "visible translate-x-0 shadow-[0_0_0_1px_var(--border),0_24px_64px_-12px_rgb(0_0_0/0.35)]" : "invisible translate-x-full"
               )
         )}
       >

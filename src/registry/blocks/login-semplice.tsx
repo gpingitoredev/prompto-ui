@@ -51,14 +51,14 @@ export default function LoginSemplice() {
   }
 
   return (
-    <div className="relative flex min-h-svh flex-col items-center justify-center gap-6 overflow-hidden bg-muted/40 p-4 sm:p-6 md:p-10">
+    <div className="relative flex min-h-svh flex-col items-center justify-center gap-6 overflow-hidden bg-muted/40 p-4 dark:bg-background sm:p-6 md:p-10">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 [background-image:radial-gradient(var(--border)_1px,transparent_1px)] [background-size:20px_20px] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_45%,black,transparent)]"
       />
       <div className="relative flex w-full max-w-sm flex-col gap-6">
         <Logo />
-        <Card className="gap-6 shadow-lg shadow-black/[0.03]">
+        <Card className="gap-6">
           <CardHeader className="text-center">
             <CardTitle className="text-xl">Bentornato</CardTitle>
             <CardDescription>Accedi con il tuo account Google o Apple</CardDescription>

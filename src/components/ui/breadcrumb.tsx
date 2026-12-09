@@ -23,9 +23,7 @@ export function BreadcrumbList({ className, variant = "default", ...props }: Bre
         className={cn(
           "flex flex-wrap items-center gap-1 text-sm break-words text-muted-foreground sm:gap-1.5",
           variant === "pill" &&
-            "w-fit max-w-full rounded-full bg-muted/50 p-1 shadow-[inset_0_0_0_1px_var(--border),inset_0_1px_2px_rgb(0_0_0/0.04)] dark:bg-input/25 sm:gap-1",
-          // Su schermi stretti la capsula non va a capo: scorre in orizzontale restando una pillola.
-          variant === "pill" && "max-sm:flex-nowrap max-sm:overflow-x-auto max-sm:whitespace-nowrap max-sm:[scrollbar-width:none] max-sm:[&::-webkit-scrollbar]:hidden max-sm:[&>li]:shrink-0",
+            "w-fit max-w-full rounded-[18px] bg-muted/50 p-1 shadow-[inset_0_0_0_1px_var(--border),inset_0_1px_2px_rgb(0_0_0/0.04)] dark:bg-input/25 sm:gap-1",
           className
         )}
         {...props}

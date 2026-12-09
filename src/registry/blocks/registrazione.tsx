@@ -39,7 +39,7 @@ export default function Registrazione() {
   }
 
   return (
-    <div className="flex min-h-svh items-center justify-center bg-muted/40 p-4 sm:p-6 md:p-10">
+    <div className="flex min-h-svh items-center justify-center bg-muted/40 p-4 sm:p-6 md:p-10 dark:bg-background">
       <div className="grid w-full max-w-5xl items-center gap-10 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
         {/* Colonna informativa */}
         <div className="order-2 flex flex-col gap-8 lg:order-1">
@@ -79,7 +79,7 @@ export default function Registrazione() {
         </div>
 
         {/* Form */}
-        <Card className="order-1 gap-0 py-0 shadow-lg shadow-black/[0.03] lg:order-2">
+        <Card className="order-1 gap-0 py-0 lg:order-2">
           <CardContent className="p-6 sm:p-8">
             <div className="mb-6 flex flex-col gap-1.5">
               <h1 className="text-xl font-semibold tracking-tight">Crea il tuo account</h1>
@@ -115,7 +115,7 @@ export default function Registrazione() {
                   <select
                     id="reg-team"
                     defaultValue="2-10"
-                    className="h-9 w-full cursor-pointer rounded-md border border-input bg-transparent px-3 text-base shadow-xs outline-none transition-[color,box-shadow] focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 md:text-sm dark:bg-input/30 [&>option]:bg-popover [&>option]:text-popover-foreground"
+                    className="h-10 w-full cursor-pointer rounded-[10px] border-0 bg-muted/55 px-3 text-base shadow-[inset_0_0_0_1px_var(--border)] outline-none transition-[background-color,box-shadow] duration-150 hover:bg-muted/80 focus-visible:bg-background focus-visible:shadow-[inset_0_0_0_1px_var(--brand),0_0_0_4px_color-mix(in_oklch,var(--brand)_18%,transparent)] md:text-sm dark:bg-input/25 dark:shadow-[inset_0_0_0_1px_var(--input)] dark:hover:bg-input/35 dark:focus-visible:bg-input/15 [&>option]:bg-popover [&>option]:text-popover-foreground"
                   >
                     <option value="1">Solo io</option>
                     <option value="2-10">2–10 persone</option>

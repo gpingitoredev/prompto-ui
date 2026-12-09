@@ -273,7 +273,7 @@ function ChannelChart() {
           <p className="text-lg font-semibold tabular-nums">{eurCompact.format(yearTotal)}</p>
         </CardAction>
       </CardHeader>
-      <CardContent className="grid gap-4 px-2 sm:px-6">
+      <CardContent className="grid flex-1 grid-rows-[auto_1fr] gap-4 px-2 sm:px-6">
         <div className="flex flex-wrap gap-1.5 px-4 sm:px-0" role="group" aria-label="Canali visibili">
           {(Object.keys(CHANNELS) as Channel[]).map((c) => {
             const on = !hidden.includes(c)
@@ -293,7 +293,7 @@ function ChannelChart() {
             )
           })}
         </div>
-        <div className="h-72 w-full">
+        <div className="h-72 w-full xl:h-auto xl:min-h-72">
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={MONTHLY} margin={{ top: 8, right: 4, left: 0, bottom: 0 }} barCategoryGap="22%">
               <CartesianGrid vertical={false} stroke="var(--border)" strokeDasharray="3 3" />
