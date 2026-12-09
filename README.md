@@ -25,19 +25,19 @@
   <a href="https://gpingitoredev.github.io/prompto-ui/"><b>Website</b></a> ·
   <a href="https://gpingitoredev.github.io/prompto-ui/#/docs/esplora"><b>Explore</b></a> ·
   <a href="https://gpingitoredev.github.io/prompto-ui/#/ai"><b>AI Kit</b></a> ·
-  <a href="https://gpingitoredev.github.io/prompto-ui/#/docs"><b>Docs</b></a> ·
-  <a href="#-connect-your-ai-agent-mcp"><b>MCP</b></a> ·
+  <a href="#-get-started-in-4-ways"><b>Get started</b></a> ·
+  <a href="#3--connect-your-ai-agent-mcp"><b>MCP</b></a> ·
   <a href="#-in-italiano"><b>Italiano</b></a>
 </p>
 
 <br />
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/readme/home-dark.png" />
-  <img alt="Prompto UI home page" src="assets/readme/home-light.png" width="100%" />
-</picture>
-
-<br /><br />
+<a href="https://gpingitoredev.github.io/prompto-ui/">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/readme/banners/home-dark.png" />
+    <img alt="Prompto UI website" src="assets/readme/banners/home-light.png" width="100%" />
+  </picture>
+</a>
 
 <sub>WORKS WITH YOUR STACK AND YOUR AI AGENTS</sub>
 <br /><br />
@@ -54,28 +54,36 @@ Most component libraries hand you a black box. Prompto UI hands you the **source
 
 |  |  |
 |---|---|
-| **The code is yours** | No package to install, no lock-in. Each component is a readable `.tsx` file you paste into your project and own forever. |
-| **A prompt for every component** | One click copies a precise prompt — structure, variants, states, accessibility, theme tokens and reference code. Paste it into Claude, ChatGPT, Cursor, v0 or Lovable and get the same component in **Vue, Svelte, Flutter** or anything else. |
-| **Your agent can install it** | The registry is shadcn-compatible and ships with an **MCP server**: Claude Code, Codex and Cursor can search, read and add components straight from the chat. |
-| **An AI Kit that's production-grade** | 28 components for AI products: prompt inputs, streaming answers, reasoning, tool calls, sources, voice, agent plans, approvals, artifacts and diffs. |
-| **Crafted, not generated** | Soft fields, raised buttons, one violet accent, light and dark themes, keyboard navigation and WAI-ARIA roles everywhere. |
-| **Bilingual** | The site speaks English and Italian, picked from the browser language. Italian-specific inputs included (codice fiscale, partita IVA, IBAN, phone). |
-| **Free forever** | MIT license. Personal and commercial use, no sign-up, no paywall. |
+| 🧩 **The code is yours** | No package to install, no lock-in. Each component is a readable `.tsx` file you paste into your project and own forever. |
+| ✨ **A prompt for every component** | One click copies a precise prompt — structure, variants, states, accessibility, theme tokens and reference code. Paste it into Claude, ChatGPT, Cursor, v0 or Lovable and get the same component in **Vue, Svelte, Flutter** or anything else. |
+| 🤖 **Your agent can install it** | The registry is shadcn-compatible and ships with an **MCP server**: Claude Code, Codex and Cursor search, read and add components straight from the chat. |
+| 💬 **A production-grade AI Kit** | 28 components for AI products: prompt inputs, streaming answers, reasoning, tool calls, sources, voice, agent plans, approvals, artifacts and diffs. |
+| 🎨 **Crafted, not generated** | Soft fields, raised buttons, one violet accent, light and dark themes, keyboard navigation and WAI-ARIA roles everywhere. |
+| 🌍 **Bilingual** | The site speaks English and Italian. Italian-specific inputs included: codice fiscale, partita IVA, IBAN, phone, address. |
+| 💜 **Free forever** | MIT license. Personal and commercial use, no sign-up, no paywall. |
 
 <br />
 
-## ⚡ Quick start
+## 🚀 Get started in 4 ways
 
-Prompto UI works in any **React + Tailwind CSS v4** project (Vite, Next.js, Remix, Astro…).
+Prompto UI works in any **React + Tailwind CSS v4** project — Vite, Next.js, Remix, Astro. Pick the way you like.
 
-**1 · Add a component with the shadcn CLI**
+### 1 · Install with one command
+
+<img alt="Install a component with the shadcn CLI" src="assets/readme/banners/quick-start.png" width="100%" />
 
 ```bash
-npx shadcn@latest init        # first time only
+npx shadcn@latest init        # first time only: sets up Tailwind, aliases and cn()
 npx shadcn@latest add https://gpingitoredev.github.io/prompto-ui/r/button.json
 ```
 
-**2 · Or register the `@prompto` namespace once** — add it to your `components.json`:
+The file lands in `components/ui/button.tsx` with its dependencies installed. It's yours: edit it freely.
+
+### 2 · Use short names with the `@prompto` namespace
+
+<img alt="Register the @prompto namespace" src="assets/readme/banners/namespace.png" width="100%" />
+
+Add the registry to your **`components.json`** once:
 
 ```json
 {
@@ -85,38 +93,17 @@ npx shadcn@latest add https://gpingitoredev.github.io/prompto-ui/r/button.json
 }
 ```
 
-…and then use short names:
+Then install anything by name — components and full screens alike:
 
 ```bash
-npx shadcn@latest add @prompto/button @prompto/prompt-input @prompto/dashboard-analytics
+npx shadcn@latest add @prompto/prompt-input @prompto/chat-message @prompto/dashboard-analytics
 ```
 
-**3 · Or copy it by hand** — open any component on the [website](https://gpingitoredev.github.io/prompto-ui/#/docs/esplora), press **Copy code**, paste it into `components/ui/`. You only need the `cn()` helper:
+### 3 · Connect your AI agent (MCP)
 
-```bash
-npm install clsx tailwind-merge lucide-react
-```
+<img alt="Prompto UI MCP server" src="assets/readme/banners/mcp.png" width="100%" />
 
-```ts
-// lib/utils.ts
-import { clsx, type ClassValue } from "clsx"
-import { twMerge } from "tailwind-merge"
-export function cn(...inputs: ClassValue[]) {
-  return twMerge(clsx(inputs))
-}
-```
-
-**4 · Or copy the AI prompt** — press **Copy AI prompt**, paste it into your assistant and add your context: *"I use Vue 3 + UnoCSS"*, *"match my green theme"*, *"add a small variant"*.
-
-<br />
-
-## 🤖 Connect your AI agent (MCP)
-
-Give Claude Code, Codex, Cursor, VS Code or Claude Desktop the whole library. Two ways — pick one.
-
-### A · Prompto MCP server (recommended)
-
-A dedicated server in [`mcp/`](mcp) with five tools:
+The **Prompto MCP server** (in [`mcp/`](mcp)) gives Claude Code, Codex, Cursor, VS Code and Claude Desktop five tools:
 
 | Tool | What your agent can do |
 |---|---|
@@ -126,42 +113,45 @@ A dedicated server in [`mcp/`](mcp) with five tools:
 | `get_ai_prompt` | Get the ready-made prompt to rebuild a component in another framework (English or Italian) |
 | `get_install_command` | Get the exact `npx shadcn add …` command for one or more components |
 
-**Install once:**
+**① Install the server once**
 
 ```bash
 git clone https://github.com/gpingitoredev/prompto-ui.git
 cd prompto-ui/mcp && npm install
+pwd   # copy this path: you'll need it below
 ```
 
-**Then connect your client** (replace the path with yours):
+**② Connect your client** — replace `/path/to/prompto-ui` with the path you just copied:
 
 <details open>
 <summary><b>Claude Code</b></summary>
 
 ```bash
-claude mcp add prompto-ui -- node /absolute/path/to/prompto-ui/mcp/server.mjs
+claude mcp add prompto-ui -- node /path/to/prompto-ui/mcp/server.mjs
 ```
+
+Check it with `claude mcp list` — you should see `prompto-ui` connected.
 </details>
 
 <details>
-<summary><b>Codex CLI</b> — <code>~/.codex/config.toml</code></summary>
+<summary><b>Codex CLI</b> · <code>~/.codex/config.toml</code></summary>
 
 ```toml
 [mcp_servers.prompto-ui]
 command = "node"
-args = ["/absolute/path/to/prompto-ui/mcp/server.mjs"]
+args = ["/path/to/prompto-ui/mcp/server.mjs"]
 ```
 </details>
 
 <details>
-<summary><b>Cursor · Claude Desktop · Windsurf</b> — <code>.cursor/mcp.json</code>, <code>claude_desktop_config.json</code>…</summary>
+<summary><b>Cursor</b> · <code>.cursor/mcp.json</code> &nbsp;·&nbsp; <b>Claude Desktop</b> · <code>claude_desktop_config.json</code> &nbsp;·&nbsp; <b>Windsurf</b></summary>
 
 ```json
 {
   "mcpServers": {
     "prompto-ui": {
       "command": "node",
-      "args": ["/absolute/path/to/prompto-ui/mcp/server.mjs"]
+      "args": ["/path/to/prompto-ui/mcp/server.mjs"]
     }
   }
 }
@@ -169,51 +159,73 @@ args = ["/absolute/path/to/prompto-ui/mcp/server.mjs"]
 </details>
 
 <details>
-<summary><b>VS Code</b> — <code>.vscode/mcp.json</code></summary>
+<summary><b>VS Code</b> · <code>.vscode/mcp.json</code></summary>
 
 ```json
 {
   "servers": {
     "prompto-ui": {
       "command": "node",
-      "args": ["/absolute/path/to/prompto-ui/mcp/server.mjs"]
+      "args": ["/path/to/prompto-ui/mcp/server.mjs"]
     }
   }
 }
 ```
 </details>
 
-**Then just ask:**
+**③ Just ask your agent**
 
-> *"Add a Prompto chat UI with a prompt input, reasoning and sources to this page."*
-> *"Which Prompto components fit a settings screen? Install them."*
-> *"Give me the Prompto prompt for the date picker, I want it in SvelteKit."*
+> 💬 *"Add a Prompto chat UI with a prompt input, reasoning and sources to this page."*
+>
+> 💬 *"Which Prompto components fit a settings screen? Install them."*
+>
+> 💬 *"Give me the Prompto prompt for the date picker — I want it in SvelteKit."*
 
-### B · shadcn MCP server
+<details>
+<summary><b>Already using the official shadcn MCP?</b> It works with Prompto too.</summary>
 
-Already using the official shadcn MCP? Add the `@prompto` namespace to `components.json` (see [Quick start](#-quick-start)) and run:
+Add the `@prompto` namespace to `components.json` (see step 2), then:
 
 ```bash
 npx shadcn@latest mcp init --client claude   # or cursor, vscode, codex
 ```
 
 Your agent can now browse and install `@prompto/*` alongside any other registry.
+</details>
 
-> Prefer plain text? [`llms.txt`](https://gpingitoredev.github.io/prompto-ui/llms.txt) indexes every component for any LLM.
+> 📄 Prefer plain text? [`llms.txt`](https://gpingitoredev.github.io/prompto-ui/llms.txt) indexes every component for any LLM.
+
+### 4 · Copy the AI prompt
+
+<img alt="Copy the AI prompt" src="assets/readme/banners/ai-prompt.png" width="100%" />
+
+Open any component on the [website](https://gpingitoredev.github.io/prompto-ui/#/docs/esplora) and press **Copy AI prompt**. Paste it into Claude, ChatGPT, Cursor, v0 or Lovable and add your context — *"I use Vue 3 + UnoCSS"*, *"match my green theme"*, *"add a small variant"*. You get the same component, in your stack.
+
+<details>
+<summary><b>Rather copy the code by hand?</b></summary>
+
+Press **Copy code**, paste it into `components/ui/`, and add the `cn()` helper once:
+
+```bash
+npm install clsx tailwind-merge lucide-react
+```
+
+```ts
+// lib/utils.ts
+import { clsx, type ClassValue } from "clsx"
+import { twMerge } from "tailwind-merge"
+
+export function cn(...inputs: ClassValue[]) {
+  return twMerge(clsx(inputs))
+}
+```
+</details>
 
 <br />
 
-## ✦ The AI Kit
+## 🔎 Explore every component, live
 
-<img alt="Prompto AI Kit" src="assets/readme/ai-dark.png" width="100%" />
-
-Everything you need to build an AI assistant, grouped by the moment of the conversation:
-**Input** (Prompt Input, AI Composer, Model Selector) · **Conversation** (Chat Message, Streaming Text, Follow-ups, Message Feedback) · **Reasoning** (Reasoning, Agent Plan) · **Agents** (Tool Call, Approval Card, Terminal) · **Voice** (Voice Input, Voice Orb) · **Output** (Sources, Artifact, Code Block, Diff Viewer, Image Generation).
-Plus ready-made screens: **chat app**, **chat widget**, **copilot sidebar** and **agent workspace**.
-
-<br />
-
-## ✦ What's inside
+<a href="https://gpingitoredev.github.io/prompto-ui/#/docs/esplora"><img alt="Explore: every component, live" src="assets/readme/banners/explore.png" width="100%" /></a>
 
 | | |
 |---|---|
@@ -221,11 +233,26 @@ Plus ready-made screens: **chat app**, **chat widget**, **copilot sidebar** and 
 | **16 blocks** | Dashboards (analytics, finance, projects, sales) · Auth (login, split login, sign-up) · Marketing (landing hero, features, pricing) · Settings · AI apps |
 | **Every page** | Live preview · example code · copy code · copy AI prompt · CLI command · requirements |
 
-<img alt="Explore: every component, live" src="assets/readme/explore-light.png" width="100%" />
+<a href="https://gpingitoredev.github.io/prompto-ui/#/componenti/prompt-input"><img alt="Component page" src="assets/readme/banners/component.png" width="100%" /></a>
 
-<br /><br />
+<br />
 
-<img alt="Component page" src="assets/readme/component-light.png" width="100%" />
+## 💬 The AI Kit
+
+<a href="https://gpingitoredev.github.io/prompto-ui/#/ai"><img alt="Prompto AI Kit" src="assets/readme/banners/ai-kit.png" width="100%" /></a>
+
+Everything you need to build an AI assistant, grouped by the moment of the conversation:
+
+| Group | Components |
+|---|---|
+| **Input** | Prompt Input · AI Composer · Model Selector · Prompt Library |
+| **Conversation** | Chat Message · Streaming Text · Follow-ups · Message Feedback · Message Branch |
+| **Reasoning** | Reasoning · Agent Plan · Context Meter |
+| **Agents** | Tool Call · Approval Card · Terminal |
+| **Voice** | Voice Input · Voice Orb |
+| **Output** | Sources · Artifact · Code Block · Diff Viewer · Image Generation |
+
+Plus ready-made screens: **chat app**, **chat widget**, **copilot sidebar** and **agent workspace**.
 
 <br />
 
@@ -263,6 +290,9 @@ npm run build      # production build in dist/
 npm run registry   # regenerates public/r/*.json, public/registry.json and public/llms.txt
 ```
 
+<details>
+<summary><b>Project structure</b></summary>
+
 ```
 src/components/ui/<name>.tsx      the component — the file people copy
 src/registry/examples/<name>.tsx  the live demo shown in the docs
@@ -272,19 +302,21 @@ src/site/                         the documentation website
 scripts/build-registry.mjs        builds the shadcn registry and llms.txt
 mcp/                              the MCP server (own package.json)
 brand/                            logo, icon, palette and Illustrator source
+assets/readme/                    README images (node assets/readme/build.mjs)
 ```
+</details>
 
-**Add a component:** create `src/components/ui/<name>.tsx`, its meta in `src/registry/meta/<name>.json` (`"type": "ui"`) and a demo in `src/registry/examples/<name>.tsx`. It appears on the site, in the registry, in `llms.txt` and in the MCP server automatically.
+**Add a component** — create `src/components/ui/<name>.tsx`, its meta in `src/registry/meta/<name>.json` (`"type": "ui"`) and a demo in `src/registry/examples/<name>.tsx`. It shows up on the site, in the registry, in `llms.txt` and in the MCP server automatically.
 
-**Work on the MCP server** against your local registry:
+**Work on the MCP server** against your local, unpublished components:
 
 ```bash
 cd mcp
-npm test                                     # full smoke test with a real MCP client
-PROMPTO_REGISTRY=../public/r node server.mjs # serve your local, unpublished components
+npm test                                     # end-to-end test with a real MCP client
+PROMPTO_REGISTRY=../public/r node server.mjs # serve your local registry
 ```
 
-**Deploy:** every push to `main` builds and publishes the site to GitHub Pages ([`.github/workflows/pages.yml`](.github/workflows/pages.yml)).
+**Deploy** — every push to `main` builds and publishes the site to GitHub Pages ([`pages.yml`](.github/workflows/pages.yml)).
 
 <br />
 
@@ -303,10 +335,13 @@ Prompto UI is free and will stay free. If it saves you time:
 **Prompto UI** è una libreria di oltre 100 componenti **React + Tailwind CSS v4 gratuiti e open source** (licenza MIT).
 Puoi **copiare il codice** nel progetto, **copiare il prompt AI** per farlo ricreare a Claude, Cursor o v0 nel tuo stack, oppure lasciare che il tuo **agente AI li installi via MCP**.
 
-- **Installa un componente:** `npx shadcn@latest add https://gpingitoredev.github.io/prompto-ui/r/button.json`
-- **Collega il tuo agente:** segui la sezione [Connect your AI agent (MCP)](#-connect-your-ai-agent-mcp): funziona con Claude Code, Codex, Cursor, VS Code e Claude Desktop.
-- **Sviluppo:** `npm install` e `npm run dev`, poi apri http://localhost:5173.
-- Il sito è in **italiano e inglese** e include campi pensati per l'Italia: codice fiscale, partita IVA, IBAN, telefono, indirizzo.
+1. **Installa un componente** — `npx shadcn@latest add https://gpingitoredev.github.io/prompto-ui/r/button.json`
+2. **Nomi brevi** — aggiungi `"@prompto"` in `components.json` (vedi [passo 2](#2--use-short-names-with-the-prompto-namespace)) e usa `npx shadcn add @prompto/button`
+3. **Collega il tuo agente** — segui il [passo 3](#3--connect-your-ai-agent-mcp): funziona con Claude Code, Codex, Cursor, VS Code e Claude Desktop
+4. **Copia il prompt AI** — dal sito, per ricreare il componente in Vue, Svelte, Flutter…
+
+Il sito è in **italiano e inglese** e include campi pensati per l'Italia: codice fiscale, partita IVA, IBAN, telefono, indirizzo.
+Per lo sviluppo: `npm install` e `npm run dev`, poi apri http://localhost:5173.
 
 <br />
 
