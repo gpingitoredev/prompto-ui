@@ -1,0 +1,38 @@
+{
+  "name": "chat-widget",
+  "title": "Widget chat assistenza",
+  "type": "block",
+  "category": "Applicazione",
+  "description": "Sito di una torrefazione italiana con il widget di assistenza clienti in basso a destra: bolla con non letti, pannello chat animato con assistente AI, risposte rapide, passaggio a operatore umano e valutazione finale.",
+  "spec": [
+    "Pagina di sfondo min-h-svh (header con carrello, hero, griglia di miscele, footer) responsive 390/768/1440; il widget è fixed e vive sopra la pagina",
+    "Bolla rotonda bottom-right con filo di luce e alone violet: icona che ruota tra chat e freccia, badge dei non letti con animazione pop e anello pulsante; aria-expanded, aria-controls ed etichetta con il numero di non letti",
+    "Dopo qualche secondo compare un'anteprima proattiva accanto alla bolla (chiudibile) e il contatore non letti sale a 1; i messaggi che arrivano a pannello ridotto incrementano il contatore",
+    "Pannello role=dialog che si apre con scala + opacità da origin-bottom-right (200 ms, disattivata con prefers-reduced-motion); su mobile occupa tutto lo schermo, da sm è una card 392 px con ombre stratificate; quando è chiuso è inert",
+    "Header: avatar dell'assistente con pallino di stato, nome con badge AI e stato in aria-live (Online · In coda · persona reale); pulsanti Riduci a icona (Esc) e Termina conversazione",
+    "Thread role=log: messaggio di benvenuto, bolle utente scure e bolle assistente tenui con Markdown in streaming (useStreamingText), ChatTypingIndicator, ora e mittente sotto ogni messaggio; scorrimento che segue i nuovi contenuti",
+    "Risposte rapide a chip (Suggestions) contestuali all'ultima risposta; risposte simulate per parole chiave con card ricche: stato ordine con avanzamento, prodotto con Aggiungi che aggiorna il carrello della pagina, orari del negozio con il giorno corrente evidenziato",
+    "Passaggio a operatore: messaggio di sistema, coda con posizione e barra di avanzamento, ingresso di Martina con divisore, header che passa all'operatrice e risposte umane simulate",
+    "Termina chat chiede conferma con un alertdialog interno; poi valutazione con Rating a 5 stelle, chip di motivazione che cambiano in base al voto (aria-pressed), commento facoltativo, Salta",
+    "Schermata finale di ringraziamento con invio della trascrizione e Nuova conversazione; PromptInput compatto con allegati; dark mode solo con token del tema"
+  ],
+  "dependencies": ["lucide-react"],
+  "registryDependencies": ["badge", "button", "chat-message", "prompt-input", "rating", "streaming-text", "suggestions"],
+  "new": true,
+  "en": {
+    "title": "Support chat widget",
+    "description": "An Italian coffee roaster's website with a customer support widget in the bottom-right corner: bubble with unread count, animated chat panel with an AI assistant, quick replies, handoff to a human agent and a final rating.",
+    "spec": [
+      "min-h-svh background page (header with cart, hero, blend grid, footer) responsive at 390/768/1440; the widget is fixed and floats above the page",
+      "Round bottom-right bubble with a top light edge and violet halo: icon that rotates between chat and arrow, unread badge with pop animation and pulsing ring; aria-expanded, aria-controls and a label with the unread count",
+      "After a few seconds a proactive preview appears next to the bubble (dismissible) and the unread counter goes to 1; messages arriving while the panel is minimized increase the counter",
+      "role=dialog panel that opens with scale + opacity from origin-bottom-right (200 ms, disabled with prefers-reduced-motion); full screen on mobile, a 392 px card with layered shadows from sm; inert when closed",
+      "Header: assistant avatar with status dot, name with AI badge and status in aria-live (Online · Queued · real person); Minimize (Esc) and End conversation buttons",
+      "role=log thread: welcome message, dark user bubbles and soft assistant bubbles with streaming Markdown (useStreamingText), ChatTypingIndicator, time and sender under each message; scroll follows new content",
+      "Contextual quick-reply chips (Suggestions) for the latest answer; keyword-based simulated replies with rich cards: order status with progress, product with Add that updates the page cart, shop hours with today highlighted",
+      "Human handoff: system message, queue with position and progress bar, Martina joining with a divider, header switching to the agent and simulated human replies",
+      "End chat asks for confirmation with an inner alertdialog; then a 5-star Rating, reason chips that change with the score (aria-pressed), optional comment, Skip",
+      "Final thank-you screen with send transcript and New conversation; compact PromptInput with attachments; dark mode using theme tokens only"
+    ]
+  }
+}
