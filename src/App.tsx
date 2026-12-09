@@ -3,10 +3,10 @@ import { Home } from "@/site/home"
 import { DocsLayout } from "@/site/docs"
 import { BlockFullView, BlocksPage } from "@/site/blocks"
 import { useRoute } from "@/site/router"
-import { Logo, useTheme } from "@/site/shared"
+import { GithubIcon, Logo, useTheme } from "@/site/shared"
 import { href } from "@/site/router"
 import { SITE } from "@/site/config"
-import { I18nProvider, useT } from "@/site/i18n"
+import { I18nProvider, useI18n, useT } from "@/site/i18n"
 
 export default function App() {
   return (
@@ -60,10 +60,42 @@ function Site() {
         <div className="border-t">
           <div className="mx-auto flex max-w-[1400px] flex-col items-center justify-between gap-2 px-4 py-5 text-xs text-muted-foreground md:flex-row md:px-6">
             <p>© {new Date().getFullYear()} {SITE.name} · {t.footer.license}</p>
+            <MadeBy />
             <p>{t.footer.inspired}</p>
           </div>
         </div>
       </footer>
     </div>
+  )
+}
+
+const AUTHOR = "gpingitoredev"
+
+/** Firma dell'autore: "Made with ♥ by" + avatar GitHub + icona GitHub */
+function MadeBy() {
+  const { lang } = useI18n()
+  return (
+    <a
+      href={`https://github.com/${AUTHOR}`}
+      target="_blank"
+      rel="noreferrer"
+      className="group inline-flex items-center gap-2 rounded-full bg-card py-1 pr-3 pl-1 text-[13px] text-foreground shadow-[0_0_0_1px_var(--border),0_1px_2px_rgb(0_0_0/0.05)] transition-[box-shadow,transform] duration-200 hover:shadow-[0_0_0_1px_color-mix(in_oklch,var(--brand)_45%,transparent),0_6px_20px_-8px_var(--brand)] motion-safe:hover:-translate-y-px"
+    >
+      <img
+        src={`https://github.com/${AUTHOR}.png?size=64`}
+        alt=""
+        width={24}
+        height={24}
+        loading="lazy"
+        className="size-6 rounded-full shadow-[0_0_0_1px_rgb(0_0_0/0.08)]"
+      />
+      <span className="text-muted-foreground">
+        {lang === "it" ? "Fatto con" : "Made with"}{" "}
+        <span aria-label={lang === "it" ? "amore" : "love"} className="inline-block text-brand motion-safe:group-hover:animate-pulse">♥</span>{" "}
+        {lang === "it" ? "da" : "by"}
+      </span>
+      <span className="font-semibold">@{AUTHOR}</span>
+      <GithubIcon className="size-4 opacity-70 transition-opacity group-hover:opacity-100" />
+    </a>
   )
 }
