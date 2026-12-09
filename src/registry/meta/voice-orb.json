@@ -1,0 +1,34 @@
+{
+  "name": "voice-orb",
+  "title": "Voice Orb",
+  "type": "ui",
+  "category": "AI",
+  "group": "Voce",
+  "description": "Modalità vocale a pannello o a tutto schermo: grande sfera animata su Canvas che reagisce ad ascolto, pensiero e risposta, sottotitoli live e pulsanti muto, termina e tastiera.",
+  "spec": [
+    "VoiceOrb: sfera disegnata su Canvas con requestAnimationFrame, bordo che ondeggia con l'ampiezza, luce speculare e alone violet letto dal token --brand (segue il tema)",
+    "Quattro stati: pronto (respiro lento), in ascolto (anelli che si espandono), pensiero (riflesso che ruota più veloce), risposta (pulsazione sillabica)",
+    "Ampiezza 0–1 passata via prop, letta per fotogramma con getAmplitude (senza re-render) o simulata automaticamente",
+    "Muto: la sfera si spegne in grigio; risoluzione HiDPI e ridimensionamento con ResizeObserver",
+    "VoiceMode: intestazione con il marchio Prompto, stato testuale (“Sto pensando…” con shimmer) e sottotitoli live con sfocatura che si risolve",
+    "Pulsanti rotondi: muto con aria-pressed, termina rosso in evidenza, tastiera; variant \"panel\" o \"fullscreen\" (portal, Escape termina, focus gestito)",
+    "Con prefers-reduced-motion la sfera resta quasi ferma e reagisce solo con piccole variazioni di scala",
+    "Stato e sottotitoli annunciati con aria-live; prop `labels` per tradurre tutti i testi (default in italiano)"
+  ],
+  "dependencies": ["lucide-react"],
+  "registryDependencies": [],
+  "new": true,
+  "en": {
+    "description": "Voice mode as a panel or fullscreen: a large animated Canvas orb that reacts to listening, thinking and speaking, live captions and mute, end and keyboard buttons.",
+    "spec": [
+      "VoiceOrb: orb drawn on Canvas with requestAnimationFrame, an edge that wobbles with amplitude, specular light and a violet halo read from the --brand token (follows the theme)",
+      "Four states: idle (slow breathing), listening (expanding rings), thinking (faster rotating highlight), speaking (syllabic pulsing)",
+      "Amplitude 0–1 passed as a prop, read per frame via getAmplitude (no re-renders) or simulated automatically",
+      "Muted: the orb fades to grey; HiDPI resolution and resizing via ResizeObserver",
+      "VoiceMode: header with the Prompto mark, state text (“Thinking…” with shimmer) and live captions with a blur that resolves",
+      "Round buttons: mute with aria-pressed, prominent red end, keyboard; variant \"panel\" or \"fullscreen\" (portal, Escape ends, managed focus)",
+      "With prefers-reduced-motion the orb stays almost still and reacts only with small scale changes",
+      "State and captions announced via aria-live; `labels` prop to translate all texts (default in Italian)"
+    ]
+  }
+}
