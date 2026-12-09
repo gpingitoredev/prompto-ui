@@ -26,9 +26,9 @@ export default function StepperDemo() {
 
   return (
     <div className="flex w-full max-w-2xl flex-col gap-10">
-      <div className="rounded-xl border bg-card p-6 shadow-sm sm:p-8">
+      <div className="rounded-2xl bg-card p-6 shadow-[0_0_0_1px_var(--border),0_1px_2px_rgb(0_0_0/0.04),0_12px_32px_-16px_rgb(0_0_0/0.12)] dark:shadow-[0_0_0_1px_var(--border),inset_0_1px_0_rgb(255_255_255/0.05)] sm:p-8">
         <div className="mb-8">
-          <h3 className="font-display text-xl font-medium tracking-[-0.03em]">Configura il tuo spazio</h3>
+          <h3 className="font-display text-xl font-semibold tracking-[-0.02em]">Configura il tuo spazio</h3>
           <p className="mt-1 text-sm text-muted-foreground">Bastano tre passaggi per iniziare a collaborare.</p>
         </div>
 
@@ -43,8 +43,8 @@ export default function StepperDemo() {
               </div>
               <div className="grid gap-2">
                 <Label htmlFor="stp-url">Indirizzo</Label>
-                <div className="flex h-9 items-center rounded-md border border-input text-sm shadow-xs dark:bg-input/30">
-                  <span className="border-r px-3 text-muted-foreground">prompto.app/</span>
+                <div className="flex h-10 items-center rounded-[10px] text-sm bg-muted/55 shadow-[inset_0_0_0_1px_var(--border)] dark:bg-input/25 dark:shadow-[inset_0_0_0_1px_var(--input)]">
+                  <span className="border-r border-border px-3 text-muted-foreground">prompto.app/</span>
                   <input id="stp-url" readOnly value={slug} className="h-full min-w-0 flex-1 bg-transparent px-3 font-mono text-[13px] outline-none" />
                 </div>
               </div>
@@ -67,11 +67,13 @@ export default function StepperDemo() {
                   aria-checked={plan === p.id}
                   onClick={() => setPlan(p.id)}
                   className={cn(
-                    "flex items-center justify-between rounded-lg border px-4 py-3 text-left outline-none transition-all focus-visible:ring-[3px] focus-visible:ring-ring/50",
-                    plan === p.id ? "border-brand bg-brand/5 ring-1 ring-brand dark:bg-brand/10" : "hover:bg-accent/60"
+                    "flex cursor-pointer items-center justify-between rounded-xl px-4 py-3 text-left outline-none transition-[background-color,box-shadow,transform] duration-150 motion-safe:active:scale-[0.98] focus-visible:ring-4 focus-visible:ring-brand/25",
+                    plan === p.id
+                      ? "bg-brand/[0.06] shadow-[inset_0_0_0_1.5px_var(--brand),0_4px_14px_-6px_var(--brand)] dark:bg-brand/10"
+                      : "shadow-[inset_0_0_0_1px_var(--border)] hover:bg-accent/60"
                   )}
                 >
-                  <span className="text-sm font-medium">{p.name}</span>
+                  <span className="text-sm font-semibold">{p.name}</span>
                   <span className="text-sm text-muted-foreground">{p.note}</span>
                 </button>
               ))}
@@ -122,7 +124,7 @@ export default function StepperDemo() {
             {
               title: "Collega il dominio",
               description: "Aggiungi un record CNAME",
-              content: <code className="rounded-md border bg-muted/60 px-2 py-1 font-mono text-xs">cname.prompto.app</code>,
+              content: <code className="rounded-md bg-muted/60 px-2 py-1 font-mono text-xs ring-1 ring-border ring-inset">cname.prompto.app</code>,
             },
             { title: "Pubblica", description: "Online in pochi secondi" },
           ]}

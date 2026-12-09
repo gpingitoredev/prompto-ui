@@ -15,9 +15,9 @@ const opere = [
 export default function ScrollAreaDemo() {
   return (
     <div className="flex w-full flex-col items-center gap-8">
-      <ScrollArea className="h-72 w-48 rounded-md border bg-card" aria-label="Versioni">
+      <ScrollArea className="h-72 w-48 rounded-xl bg-card shadow-[0_0_0_1px_var(--border),0_1px_2px_rgb(0_0_0/0.04)] dark:shadow-[0_0_0_1px_var(--border),inset_0_1px_0_rgb(255_255_255/0.05)]" aria-label="Versioni">
         <div className="p-4">
-          <h4 className="mb-4 text-sm leading-none font-medium">Versioni</h4>
+          <h4 className="mb-4 font-display text-sm leading-none font-semibold tracking-[-0.02em]">Versioni</h4>
           {versioni.map((v, i) => (
             <div key={v}>
               <div className="text-sm">{v}</div>
@@ -27,11 +27,11 @@ export default function ScrollAreaDemo() {
         </div>
       </ScrollArea>
 
-      <ScrollArea orientation="horizontal" className="w-full max-w-md rounded-md border bg-card" aria-label="Opere in evidenza">
+      <ScrollArea orientation="horizontal" className="w-full max-w-md rounded-xl bg-card shadow-[0_0_0_1px_var(--border),0_1px_2px_rgb(0_0_0/0.04)] dark:shadow-[0_0_0_1px_var(--border),inset_0_1px_0_rgb(255_255_255/0.05)]" aria-label="Opere in evidenza">
         <div className="flex gap-4 p-4">
           {opere.map((o) => (
             <figure key={o.titolo} className="shrink-0">
-              <div className={`aspect-[3/4] w-36 rounded-md border bg-gradient-to-br ${o.tono}`} />
+              <div className={`aspect-[3/4] w-36 rounded-lg ring-1 ring-border ring-inset bg-gradient-to-br ${o.tono}`} />
               <figcaption className="pt-2 text-xs text-muted-foreground">
                 {o.titolo} di <span className="font-semibold text-foreground">{o.autore}</span>
               </figcaption>

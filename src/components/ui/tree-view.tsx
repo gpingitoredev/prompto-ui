@@ -181,7 +181,7 @@ export function TreeView({
           onFocus={(e) => {
             if (e.target === e.currentTarget) setFocusedId(node.id)
           }}
-          className="outline-none [&:focus-visible>div]:ring-[3px] [&:focus-visible>div]:ring-ring/50"
+          className="outline-none [&:focus-visible>div]:ring-4 [&:focus-visible>div]:ring-brand/25"
         >
           <div
             data-selected={isSelected || undefined}
@@ -193,9 +193,9 @@ export function TreeView({
             }}
             style={{ paddingLeft: (level - 1) * INDENT + 6 }}
             className={cn(
-              "relative flex h-8 cursor-pointer items-center gap-1.5 rounded-md pr-2 text-sm transition-colors select-none",
-              "hover:bg-accent/70 dark:hover:bg-accent/50",
-              "data-selected:bg-brand/10 data-selected:text-foreground data-selected:hover:bg-brand/15 dark:data-selected:bg-brand/15",
+              "relative flex h-8 cursor-pointer items-center gap-1.5 rounded-lg pr-2 text-sm transition-colors duration-150 select-none",
+              "hover:bg-accent dark:hover:bg-accent/60",
+              "data-selected:bg-brand/10 data-selected:font-medium data-selected:text-foreground data-selected:hover:bg-brand/15 dark:data-selected:bg-brand/15",
               node.disabled && "pointer-events-none opacity-50"
             )}
           >
@@ -215,7 +215,7 @@ export function TreeView({
               {node.icon ?? <Icon />}
             </span>
             <span className={cn("truncate", isSelected && "font-medium")}>{node.name}</span>
-            {node.meta && <span className="ml-auto shrink-0 pl-2 text-xs text-muted-foreground">{node.meta}</span>}
+            {node.meta && <span className="ml-auto shrink-0 pl-2 text-xs text-muted-foreground tabular-nums">{node.meta}</span>}
           </div>
           {isOpen && (
             <ul
@@ -223,7 +223,7 @@ export function TreeView({
               style={{ "--guide": `${(level - 1) * INDENT + 13}px` } as React.CSSProperties}
               className={cn(
                 "relative motion-safe:animate-fade",
-                guides && "before:absolute before:inset-y-0.5 before:left-(--guide) before:w-px before:bg-border"
+                guides && "before:absolute before:inset-y-0.5 before:left-(--guide) before:w-px before:bg-border/70"
               )}
             >
               {renderNodes(node.children!, level + 1)}

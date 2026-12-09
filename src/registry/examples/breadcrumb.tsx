@@ -22,7 +22,7 @@ export default function BreadcrumbDemo() {
             <button
               type="button"
               aria-label="Mostra percorso completo"
-              className="cursor-pointer rounded-md outline-none hover:bg-accent focus-visible:ring-[3px] focus-visible:ring-ring/50"
+              className="cursor-pointer rounded-lg outline-none transition-colors duration-150 hover:bg-accent focus-visible:ring-4 focus-visible:ring-brand/25"
             >
               <BreadcrumbEllipsis className="size-6" />
             </button>

@@ -35,8 +35,10 @@ export type PaginationLinkProps = LinkOrButton & {
 /** Renderizza un <a> se riceve `href`, altrimenti un <button>. */
 export function PaginationLink({ className, isActive, size = "icon", disabled, ...props }: PaginationLinkProps) {
   const classes = cn(
-    buttonVariants({ variant: isActive ? "outline" : "ghost", size }),
-    "tabular-nums",
+    buttonVariants({ variant: "ghost", size }),
+    "tabular-nums text-muted-foreground hover:text-foreground",
+    isActive &&
+      "bg-brand/10 font-bold text-brand shadow-[inset_0_0_0_1px_color-mix(in_oklch,var(--brand)_25%,transparent)] hover:bg-brand/15 hover:text-brand dark:bg-brand/15",
     disabled && "pointer-events-none opacity-50",
     className
   )
@@ -71,7 +73,7 @@ export function PaginationPrevious({ className, children = "Precedente", ...prop
     <PaginationLink
       aria-label="Vai alla pagina precedente"
       size="default"
-      className={cn("gap-1 px-2.5 sm:pl-2.5", className)}
+      className={cn("gap-1 px-2.5 text-foreground/80 sm:pl-2.5", className)}
       {...props}
     >
       <ChevronLeft />
@@ -85,7 +87,7 @@ export function PaginationNext({ className, children = "Successiva", ...props }:
     <PaginationLink
       aria-label="Vai alla pagina successiva"
       size="default"
-      className={cn("gap-1 px-2.5 sm:pr-2.5", className)}
+      className={cn("gap-1 px-2.5 text-foreground/80 sm:pr-2.5", className)}
       {...props}
     >
       <span className="hidden sm:block">{children}</span>
@@ -99,7 +101,7 @@ export function PaginationEllipsis({ className, ...props }: React.ComponentProps
     <span
       data-slot="pagination-ellipsis"
       aria-hidden="true"
-      className={cn("flex size-9 items-center justify-center text-muted-foreground", className)}
+      className={cn("flex size-9 items-center justify-center text-muted-foreground/60", className)}
       {...props}
     >
       <MoreHorizontal className="size-4" />

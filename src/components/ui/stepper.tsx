@@ -62,12 +62,12 @@ export function Stepper({ steps, current, orientation = "horizontal", onStepClic
             aria-hidden
             data-status={status}
             className={cn(
-              "relative z-10 flex shrink-0 items-center justify-center rounded-full border font-medium tabular-nums transition-all duration-300 ease-out",
+              "relative z-10 flex shrink-0 items-center justify-center rounded-full border font-semibold tabular-nums transition-[background-color,border-color,color,box-shadow] duration-200 ease-out motion-reduce:transition-none",
               indicatorSize,
-              status === "upcoming" && "border-border bg-background text-muted-foreground dark:bg-input/30",
-              status === "active" && "border-brand bg-background text-brand shadow-[0_0_0_4px] shadow-brand/15 dark:bg-brand/10",
-              status === "complete" && "border-primary bg-primary text-primary-foreground",
-              status === "error" && "border-destructive bg-destructive/10 text-destructive shadow-[0_0_0_4px] shadow-destructive/10"
+              status === "upcoming" && "border-transparent bg-muted/55 text-muted-foreground shadow-[inset_0_0_0_1px_var(--border)] dark:bg-input/25 dark:shadow-[inset_0_0_0_1px_var(--input)]",
+              status === "active" && "border-brand bg-background text-brand shadow-[0_0_0_4px_color-mix(in_oklch,var(--brand)_18%,transparent)] dark:bg-brand/10",
+              status === "complete" && "border-brand bg-brand text-brand-foreground shadow-[inset_0_1px_0_rgb(255_255_255/0.2),0_2px_8px_-2px_var(--brand)]",
+              status === "error" && "border-destructive bg-destructive/10 text-destructive shadow-[0_0_0_4px_color-mix(in_oklch,var(--destructive)_12%,transparent)]"
             )}
           >
             {status === "complete" ? (
@@ -84,7 +84,7 @@ export function Stepper({ steps, current, orientation = "horizontal", onStepClic
           <span className={cn("grid gap-0.5", vertical ? "pt-1" : "mt-3 px-2 text-center")}>
             <span
               className={cn(
-                "text-sm font-medium leading-tight transition-colors",
+                "text-sm font-semibold leading-tight tracking-[-0.01em] transition-colors duration-150",
                 status === "upcoming" && "text-muted-foreground",
                 status === "error" && "text-destructive"
               )}
@@ -101,7 +101,7 @@ export function Stepper({ steps, current, orientation = "horizontal", onStepClic
             type="button"
             onClick={() => onStepClick?.(i)}
             className={cn(
-              "group/step flex cursor-pointer rounded-lg outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50",
+              "group/step flex cursor-pointer rounded-xl outline-none transition-transform duration-150 motion-safe:active:scale-[0.97] focus-visible:ring-4 focus-visible:ring-brand/25",
               vertical ? "items-start gap-3 text-left" : "flex-col items-center"
             )}
           >
@@ -134,7 +134,7 @@ export function Stepper({ steps, current, orientation = "horizontal", onStepClic
               >
                 <span
                   className={cn(
-                    "absolute inset-0 rounded-full bg-primary transition-transform duration-500 ease-out motion-reduce:transition-none",
+                    "absolute inset-0 rounded-full bg-brand transition-transform duration-500 ease-out motion-reduce:transition-none",
                     vertical ? "origin-top" : "origin-left",
                     lineFilled ? "scale-100" : vertical ? "scale-y-0" : "scale-x-0"
                   )}

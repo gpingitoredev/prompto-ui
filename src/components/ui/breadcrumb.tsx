@@ -25,7 +25,7 @@ export function BreadcrumbLink({ className, ...props }: React.ComponentProps<"a"
     <a
       data-slot="breadcrumb-link"
       className={cn(
-        "rounded-sm transition-colors outline-none hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50",
+        "rounded-md font-medium transition-colors duration-150 outline-none hover:text-foreground focus-visible:ring-4 focus-visible:ring-brand/25",
         className
       )}
       {...props}
@@ -40,7 +40,7 @@ export function BreadcrumbPage({ className, ...props }: React.ComponentProps<"sp
       role="link"
       aria-disabled="true"
       aria-current="page"
-      className={cn("font-normal text-foreground", className)}
+      className={cn("font-semibold text-foreground", className)}
       {...props}
     />
   )
@@ -52,7 +52,7 @@ export function BreadcrumbSeparator({ children, className, ...props }: React.Com
       data-slot="breadcrumb-separator"
       role="presentation"
       aria-hidden="true"
-      className={cn("[&>svg]:size-3.5", className)}
+      className={cn("text-muted-foreground/50 [&>svg]:size-3.5", className)}
       {...props}
     >
       {children ?? <ChevronRight />}
@@ -66,7 +66,7 @@ export function BreadcrumbEllipsis({ className, ...props }: React.ComponentProps
       data-slot="breadcrumb-ellipsis"
       role="presentation"
       aria-hidden="true"
-      className={cn("flex size-9 items-center justify-center", className)}
+      className={cn("flex size-7 items-center justify-center rounded-lg", className)}
       {...props}
     >
       <MoreHorizontal className="size-4" />

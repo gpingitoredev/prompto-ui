@@ -128,9 +128,9 @@ export function ScrollArea({
   }
 
   const barBase =
-    "absolute z-10 flex touch-none p-px opacity-0 transition-opacity duration-200 select-none group-hover/scroll-area:opacity-100 group-focus-within/scroll-area:opacity-100 data-[scrolling]:opacity-100"
+    "absolute z-10 flex touch-none p-[2px] opacity-0 transition-opacity duration-200 motion-reduce:transition-none select-none group-hover/scroll-area:opacity-100 group-focus-within/scroll-area:opacity-100 data-[scrolling]:opacity-100"
   const thumbBase =
-    "relative rounded-full bg-border transition-colors hover:bg-muted-foreground/40 data-[dragging]:bg-muted-foreground/50 dark:bg-input dark:hover:bg-muted-foreground/40 before:absolute before:top-1/2 before:left-1/2 before:size-full before:min-h-6 before:min-w-6 before:-translate-1/2"
+    "relative rounded-full bg-muted-foreground/25 transition-colors duration-150 hover:bg-muted-foreground/45 data-[dragging]:bg-brand/70 dark:bg-muted-foreground/30 dark:hover:bg-muted-foreground/50 before:absolute before:top-1/2 before:left-1/2 before:size-full before:min-h-6 before:min-w-6 before:-translate-1/2"
 
   return (
     <div data-slot="scroll-area" className={cn("group/scroll-area relative overflow-hidden", className)} {...props}>
@@ -141,7 +141,7 @@ export function ScrollArea({
         onScroll={onScroll}
         className={cn(
           "size-full rounded-[inherit] outline-none transition-[color,box-shadow] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
-          "focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-1",
+          "focus-visible:ring-4 focus-visible:ring-brand/25",
           showV ? "overflow-y-auto" : "overflow-y-hidden",
           showH ? "overflow-x-auto" : "overflow-x-hidden",
           viewportClassName
