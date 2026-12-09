@@ -1,0 +1,24 @@
+{
+  "name": "input-codice-fiscale",
+  "title": "Input Codice Fiscale",
+  "type": "ui",
+  "category": "Italia",
+  "description": "Campo per il codice fiscale con maiuscolo automatico, verifica del carattere di controllo, omocodia ed estrazione di sesso e data di nascita.",
+  "spec": [
+    "Props: value/defaultValue (string), onValueChange(value, info), showDetails, showStructure (default true), hideMessage, invalid + attributi nativi di <input>",
+    "Pulizia in digitazione: maiuscolo, solo A-Z e 0-9, massimo 16 caratteri; il cursore resta nella posizione corretta (nessun salto)",
+    "Validazione posizionale immediata (lettere/cifre, lettera del mese ABCDEHLMPRST) con messaggio che indica il carattere errato",
+    "Carattere di controllo calcolato con le tabelle ufficiali dei caratteri dispari/pari (DM 23/12/1976), modulo 26",
+    "Omocodia: nelle posizioni numeriche accetta le lettere LMNPQRSTUV e le decodifica",
+    "Verifica che la data di nascita esista; giorno > 40 = donna; secolo dedotto dall'anno corrente",
+    "Barra a 7 segmenti (cognome, nome, anno, mese, giorno, comune, controllo) che si riempie; segmento attivo in violet",
+    "Stati: idle / valido (bordo e icona success) / errore (bordo e ring destructive, aria-invalid); messaggio aria-live collegato con aria-describedby",
+    "showDetails: chip con sesso, data di nascita ed età, comune (codice catastale, 'all'estero' se Z) e badge Omocodia",
+    "Esporta parseCodiceFiscale, isValidCodiceFiscale, controlCharCodiceFiscale, cleanCodiceFiscale"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "new": true
+}

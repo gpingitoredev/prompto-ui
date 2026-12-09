@@ -1,0 +1,23 @@
+{
+  "name": "input-partita-iva",
+  "title": "Input Partita IVA",
+  "type": "ui",
+  "category": "Italia",
+  "description": "Campo per la partita IVA italiana a 11 cifre con algoritmo di controllo ufficiale e prefisso IT opzionale.",
+  "spec": [
+    "Props: value/defaultValue (solo le 11 cifre), onValueChange(value, info), showPrefix (default true), hideMessage, invalid",
+    "Accetta e rimuove automaticamente il prefisso 'IT' incollato o digitato; solo cifre, massimo 11, cursore stabile",
+    "Prefisso 'IT' mostrato come etichetta fissa a sinistra del campo",
+    "Cifra di controllo con la formula di Luhn (cifre in posizione pari raddoppiate, -9 se > 9)",
+    "Rifiuta matricole composte da soli zeri",
+    "info.vat restituisce il numero completo 'IT01234567897' per VIES e fatture",
+    "Contatore '8/11 cifre' durante la digitazione; errore mostrato al blur o a campo completo",
+    "Icona di conferma/errore animata, aria-invalid e messaggio aria-live",
+    "Esporta parsePartitaIva, isValidPartitaIva, checkDigitPartitaIva, cleanPartitaIva"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "new": true
+}
