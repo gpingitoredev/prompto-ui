@@ -1,5 +1,6 @@
 import { useState } from "react"
-import { Code2, Eye, Maximize2, Monitor, Smartphone, Sparkles, Tablet, Terminal } from "lucide-react"
+import { Check, Code2, Eye, Maximize2, Monitor, Smartphone, Tablet, Terminal } from "lucide-react"
+import { AiToolIcon } from "./ai-tool-icon"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
@@ -47,7 +48,7 @@ function BlockViewer({ m }: { m: Meta }) {
           </div>
           <a href={href("blocchi", "vista", m.name)} target="_blank" rel="noreferrer"><Button size="icon-sm" variant="outline" aria-label={x.full}><Maximize2 /></Button></a>
           <Button size="sm" variant="outline" onClick={() => cl.copy(cli)}><Terminal /> {cl.copied ? x.copied : "CLI"}</Button>
-          <Button size="sm" variant="outline" onClick={() => pr.copy(buildPrompt(m, code, lang))}><Sparkles /> {pr.copied ? x.copied : "Prompt"}</Button>
+          <Button size="sm" variant="outline" onClick={() => pr.copy(buildPrompt(m, code, lang))}>{pr.copied ? <Check /> : <AiToolIcon />} {pr.copied ? x.copied : "Prompt"}</Button>
           <Button size="sm" onClick={() => cp.copy(code)}>{cp.copied ? x.copiedBang : x.copyCode}</Button>
         </div>
       </div>
