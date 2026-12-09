@@ -1,0 +1,34 @@
+{
+  "name": "conversation-list",
+  "title": "Conversation List",
+  "type": "ui",
+  "category": "AI",
+  "group": "Conversazione",
+  "description": "Elenco delle conversazioni per la sidebar: gruppi per data, ricerca, fissate in alto, menu per voce con Rinomina inline, Fissa, Condividi ed Elimina con conferma.",
+  "spec": [
+    "Gruppi automatici: Fissate, Oggi, Ieri, Ultimi 7 giorni, Ultimi 30 giorni, Meno recenti (calcolati a mezzanotte locale, `now` configurabile)",
+    "Ricerca senza distinzione di maiuscole e accenti, testo trovato evidenziato in violet, Esc per svuotare, freccia giù per entrare nell'elenco; conteggio annunciato",
+    "Voce attiva in stile Prompto: tinta violet tenue, filo di luce interno, barretta violet a sinistra e aria-current=\"page\"",
+    "Menu per voce (DropdownMenu) visibile al passaggio del mouse, sulla voce attiva e sempre su touch: Rinomina, Fissa/Rimuovi dalle fissate, Condividi, Elimina",
+    "Rinomina inline: il titolo diventa un campo con alone violet e testo selezionato; Invio o perdita del focus salvano, Esc annulla; anche con doppio clic",
+    "Elimina con conferma in AlertDialog distruttivo che riporta il titolo della conversazione",
+    "Frecce su/giù, Home e Fine per muoversi fra le voci; pulsante “Nuova conversazione” opzionale",
+    "Le azioni non fornite (onShare, onDelete…) spariscono dal menu; prop `labels` per tradurre tutti i testi (default in italiano)"
+  ],
+  "dependencies": ["lucide-react"],
+  "registryDependencies": ["dropdown-menu", "alert-dialog"],
+  "new": true,
+  "en": {
+    "description": "Conversation list for the sidebar: date groups, search, pinned on top, per-item menu with inline Rename, Pin, Share and Delete with confirmation.",
+    "spec": [
+      "Automatic groups: Pinned, Today, Yesterday, Last 7 days, Last 30 days, Older (computed at local midnight, configurable `now`)",
+      "Case- and accent-insensitive search, matches highlighted in violet, Esc to clear, down arrow to enter the list; count announced",
+      "Prompto-style active item: soft violet tint, thin inner light, violet bar on the left and aria-current=\"page\"",
+      "Per-item menu (DropdownMenu) shown on hover, on the active item and always on touch: Rename, Pin/Unpin, Share, Delete",
+      "Inline rename: the title becomes a field with a violet halo and selected text; Enter or blur saves, Esc cancels; double click works too",
+      "Delete with confirmation in a destructive AlertDialog that shows the conversation title",
+      "Up/down arrows, Home and End to move between items; optional “New conversation” button",
+      "Actions not provided (onShare, onDelete…) disappear from the menu; `labels` prop to translate all texts (default in Italian)"
+    ]
+  }
+}

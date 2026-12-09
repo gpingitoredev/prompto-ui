@@ -1,0 +1,36 @@
+{
+  "name": "message-branch",
+  "title": "Message Branch",
+  "type": "ui",
+  "category": "AI",
+  "group": "Conversazione",
+  "description": "Navigatore fra versioni alternative di una risposta “‹ 2/3 ›” con transizione, e modifica inline del messaggio utente (Annulla / Invia) che crea un nuovo ramo.",
+  "spec": [
+    "BranchNavigator: ‹ 2/3 › con frecce disattivate ai limiti, numero che scorre al cambio, frecce sinistra/destra da tastiera e annuncio aria-live “Versione 2 di 3”",
+    "MessageBranch: mostra il ramo corrente con ingresso direzionale (da destra avanti, da sinistra indietro) e sfocatura che si risolve",
+    "Altezza del contenitore animata fra risposte di lunghezza diversa, senza salti di layout",
+    "Nuovo ramo aggiunto: passa automaticamente all'ultimo; controllato (index) o non controllato",
+    "Slot footer accanto al navigatore per azioni come copia o rigenera; navigatore sopra o sotto",
+    "EditableMessage: bolla utente con matita al passaggio del mouse; in modifica diventa un campo con alone violet, altezza automatica e cursore in fondo",
+    "Invio invia, Maiusc+Invio va a capo, Esc annulla e riporta il focus alla matita; Invia è disattivato se il testo non cambia",
+    "Navigatore dei rami anche sotto il messaggio utente, come nei migliori assistenti",
+    "Animazioni disattivate con prefers-reduced-motion; prop `labels` per tradurre tutti i testi (default in italiano)"
+  ],
+  "dependencies": ["lucide-react"],
+  "registryDependencies": [],
+  "new": true,
+  "en": {
+    "description": "Navigator between alternative versions of a response “‹ 2/3 ›” with a transition, plus inline editing of the user message (Cancel / Send) that creates a new branch.",
+    "spec": [
+      "BranchNavigator: ‹ 2/3 › with arrows disabled at the ends, a number that slides on change, left/right arrow keys and an aria-live “Version 2 of 3” announcement",
+      "MessageBranch: shows the current branch with a directional entrance (from the right going forward, from the left going back) and a blur that resolves",
+      "Container height animates between responses of different lengths, with no layout jumps",
+      "New branch added: automatically switches to the latest; controlled (index) or uncontrolled",
+      "Footer slot next to the navigator for actions such as copy or regenerate; navigator above or below",
+      "EditableMessage: user bubble with a pencil on hover; when editing it becomes a field with a violet halo, auto height and caret at the end",
+      "Enter sends, Shift+Enter adds a new line, Esc cancels and returns focus to the pencil; Send is disabled if the text is unchanged",
+      "Branch navigator under the user message too, like the best assistants",
+      "Animations disabled with prefers-reduced-motion; `labels` prop to translate all texts (default in Italian)"
+    ]
+  }
+}
