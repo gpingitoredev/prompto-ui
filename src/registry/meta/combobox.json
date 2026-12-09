@@ -1,0 +1,37 @@
+{
+  "name": "combobox",
+  "title": "Combobox",
+  "type": "ui",
+  "category": "Form",
+  "description": "Campo con ricerca a selezione singola o multipla, gruppi, creazione di nuove voci e caricamento asincrono.",
+  "spec": [
+    "Opzioni { value, label, description?, icon?, group?, disabled?, keywords? }; prop `options` (filtro locale) oppure `loadOptions(query) => Promise` con debounce (default 250ms) e scarto delle risposte superate",
+    "Singola: value/defaultValue/onValueChange(string | null, option); il campo mostra l'etichetta scelta e diventa ricerca alla digitazione; Escape a lista chiusa svuota",
+    "Multipla (`multiple`): chip violet rimovibili dentro il campo, Backspace a campo vuoto rimuove l'ultima, checkbox nelle opzioni, `maxChips` per riassumere con \"+N\"",
+    "Ricerca senza accenti/maiuscole su etichetta, descrizione e keywords; la parte trovata è evidenziata con <mark> bg-brand/15",
+    "Gruppi con intestazione maiuscoletta e separatore; voce \"Crea “…”\" con icona + quando `creatable` e nessuna corrispondenza esatta (`onCreate` può restituire l'opzione)",
+    "Stati: spinner violet al posto della freccia durante il caricamento, riga 'Caricamento in corso…', stato vuoto con icona e `emptyMessage`",
+    "ARIA: input role=combobox con aria-expanded, aria-controls, aria-autocomplete=list, aria-activedescendant, aria-busy; lista role=listbox (aria-multiselectable), opzioni role=option con aria-selected/aria-disabled, gruppi role=group etichettati",
+    "Tastiera: ↑/↓ apre e naviga, PageUp/PageDown di 5, Home/End (a campo vuoto), Invio seleziona/crea, Escape chiude, Tab chiude",
+    "Lista in portale (createPortal) larga quanto il campo, max 320px, si ribalta sopra, chiusura con click esterno; `name` genera input nascosti per i form"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "new": true,
+  "en": {
+    "description": "Searchable field with single or multiple selection, groups, creation of new items and async loading.",
+    "spec": [
+      "Options { value, label, description?, icon?, group?, disabled?, keywords? }; `options` prop (local filter) or `loadOptions(query) => Promise` with debounce (default 250ms) and discarding of stale responses",
+      "Single: value/defaultValue/onValueChange(string | null, option); the field shows the chosen label and becomes a search on typing; Escape with the list closed clears it",
+      "Multiple (`multiple`): removable violet chips inside the field, Backspace on an empty field removes the last one, checkboxes in options, `maxChips` to summarize with \"+N\"",
+      "Accent- and case-insensitive search on label, description and keywords; the matched part is highlighted with <mark> bg-brand/15",
+      "Groups with small-caps heading and separator; \"Crea “…”\" item with + icon when `creatable` and there is no exact match (`onCreate` can return the option)",
+      "States: violet spinner in place of the arrow while loading, 'Caricamento in corso…' row, empty state with icon and `emptyMessage`",
+      "ARIA: input role=combobox with aria-expanded, aria-controls, aria-autocomplete=list, aria-activedescendant, aria-busy; list role=listbox (aria-multiselectable), options role=option with aria-selected/aria-disabled, labelled role=group groups",
+      "Keyboard: ↑/↓ opens and navigates, PageUp/PageDown by 5, Home/End (on empty field), Enter selects/creates, Escape closes, Tab closes",
+      "List in a portal (createPortal) as wide as the field, max 320px, flips above, closes on outside click; `name` generates hidden inputs for forms"
+    ]
+  }
+}

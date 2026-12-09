@@ -1,0 +1,35 @@
+{
+  "name": "time-picker",
+  "title": "Time Picker",
+  "type": "ui",
+  "category": "Form",
+  "description": "Selezione dell'ora in formato 24h con colonne scorrevoli o digitazione libera.",
+  "spec": [
+    "TimePicker: value/defaultValue \"HH:mm\", onValueChange(string | undefined), minuteStep (default 5), variant: popover | input, placeholder, disabled, name, aria-invalid",
+    "Campo digitabile in font mono: accetta 9, 930, 0930, 9:30, 9.30, 14 30; i due punti si inseriscono da soli; valore non valido → aria-invalid e bordo destructive",
+    "Variante popover: pulsante orologio (violet quando aperto), popover in portale con ora grande, colonne Ore/Minuti, pulsanti 'Adesso' (arrotonda allo step) e 'Fatto'; Escape e click esterno chiudono",
+    "TimeSelector esportato per l'uso in linea: colonne scorrevoli con scroll-snap, sfumatura in alto/basso (mask-image), voce scelta centrata con scorrimento morbido e bg-brand",
+    "Le colonne sono listbox focalizzabili con aria-activedescendant: ↑/↓ cambia valore, PageUp/PageDown di 4, Home/End, ←/→ passa da ore a minuti, Invio conferma",
+    "Se il valore digitato non è multiplo dello step, il minuto viene comunque mostrato nella colonna",
+    "Esporta parseTime e formatTime"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "button"
+  ],
+  "new": true,
+  "en": {
+    "description": "24h time selection with scrollable columns or free typing.",
+    "spec": [
+      "TimePicker: value/defaultValue \"HH:mm\", onValueChange(string | undefined), minuteStep (default 5), variant: popover | input, placeholder, disabled, name, aria-invalid",
+      "Typeable field in mono font: accepts 9, 930, 0930, 9:30, 9.30, 14 30; the colon is inserted automatically; invalid value → aria-invalid and destructive border",
+      "Popover variant: clock button (violet when open), portal popover with large time, Hours/Minutes columns, 'Adesso' (rounds to the step) and 'Fatto' buttons; Escape and outside click close",
+      "TimeSelector exported for inline use: scrollable columns with scroll-snap, top/bottom fade (mask-image), selected item centered with smooth scrolling and bg-brand",
+      "The columns are focusable listboxes with aria-activedescendant: ↑/↓ change value, PageUp/PageDown by 4, Home/End, ←/→ switch between hours and minutes, Enter confirms",
+      "If the typed value is not a multiple of the step, the minute is still shown in the column",
+      "Exports parseTime and formatTime"
+    ]
+  }
+}
