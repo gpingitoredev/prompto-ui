@@ -32,7 +32,7 @@ export function useCopy() {
   }
 }
 
-export function CopyIconButton({ text, className, label = "Copia" }: { text: string; className?: string; label?: string }) {
+export function CopyIconButton({ text, className, label = "Copy" }: { text: string; className?: string; label?: string }) {
   const { copied, copy } = useCopy()
   return (
     <Button size="icon-sm" variant="ghost" aria-label={label} className={cn("size-7", className)} onClick={() => copy(text)}>
@@ -56,13 +56,28 @@ export function CodeBlock({ code, lang = "tsx", className, title }: { code: stri
   )
 }
 
-export function Logo({ className }: { className?: string }) {
+/** Simbolo Prompto: "›_" costruito come nastro piegato + cursore viola. Eredita il colore dal testo. */
+export function Mark({ className }: { className?: string }) {
   return (
-    <svg viewBox="0 0 32 32" className={cn("size-6", className)} aria-hidden="true">
-      <rect width="32" height="32" rx="8" className="fill-foreground" />
-      <rect x="8" y="8" width="10" height="10" rx="2.5" className="fill-background" />
-      <rect x="14" y="14" width="10" height="10" rx="2.5" className="fill-background opacity-55" />
+    <svg viewBox="12 12 80 76" className={cn("size-6", className)} aria-hidden="true">
+      <path d="M14 14H34L64 50H44Z" fill="currentColor" />
+      <path d="M44 50H64L34 86H14Z" fill="currentColor" fillOpacity="0.45" />
+      <rect x="68" y="70.6" width="22" height="15.4" rx="2.5" className="fill-brand" />
     </svg>
+  )
+}
+
+/** Logo orizzontale: simbolo + "Prompto UI" in Montserrat. */
+export function Logo({ className, showText = false }: { className?: string; showText?: boolean }) {
+  return (
+    <span className={cn("inline-flex items-center gap-2", className)}>
+      <Mark className="h-5 w-[21px]" />
+      {showText && (
+        <span className="font-display text-[17px] font-medium tracking-[-0.01em]">
+          Prompto <span className="text-brand">UI</span>
+        </span>
+      )}
+    </span>
   )
 }
 

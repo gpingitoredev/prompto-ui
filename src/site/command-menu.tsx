@@ -3,30 +3,34 @@ import { Box, FileText, LayoutDashboard, Search } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { all } from "./registry"
 import { href } from "./router"
+import { useI18n } from "./i18n"
 
-const PAGES = [
-  { title: "Introduzione", to: href("docs"), group: "Documentazione" },
-  { title: "Installazione", to: href("docs", "installazione"), group: "Documentazione" },
-  { title: "Tema e colori", to: href("docs", "tema"), group: "Documentazione" },
-]
 
 export function CommandMenu({ open, onOpenChange }: { open: boolean; onOpenChange: (o: boolean) => void }) {
   const [q, setQ] = useState("")
   const [i, setI] = useState(0)
   const input = useRef<HTMLInputElement>(null)
+  const { t: dict, meta } = useI18n()
+  const t = dict.search
+  const g = dict.docs.guides
 
   const items = useMemo(() => {
     const list = [
-      ...PAGES,
+      { title: g.intro, to: href("docs"), group: t.groupDocs, kind: "doc" },
+      { title: g.explore, to: href("docs", "esplora"), group: t.groupDocs, kind: "doc" },
+      { title: g.install, to: href("docs", "installazione"), group: t.groupDocs, kind: "doc" },
+      { title: g.theme, to: href("docs", "tema"), group: t.groupDocs, kind: "doc" },
+      { title: g.prompts, to: href("docs", "prompt-ai"), group: t.groupDocs, kind: "doc" },
       ...all.map((m) => ({
-        title: m.title,
+        title: meta(m).title,
         to: m.type === "ui" ? href("componenti", m.name) : href("blocchi", "vista", m.name),
-        group: m.type === "ui" ? "Componenti" : "Blocchi",
+        group: m.type === "ui" ? t.groupComponents : t.groupBlocks,
+        kind: m.type,
       })),
     ]
     const s = q.trim().toLowerCase()
     return s ? list.filter((x) => x.title.toLowerCase().includes(s) || x.group.toLowerCase().includes(s)) : list
-  }, [q])
+  }, [q, t, g, meta])
 
   useEffect(() => {
     if (open) {
@@ -49,7 +53,7 @@ export function CommandMenu({ open, onOpenChange }: { open: boolean; onOpenChang
       <div
         role="dialog"
         aria-modal="true"
-        aria-label="Cerca"
+        aria-label={t.label}
         className="w-full max-w-lg overflow-hidden rounded-xl border bg-popover text-popover-foreground shadow-2xl animate-in"
         onMouseDown={(e) => e.stopPropagation()}
         onKeyDown={(e) => {
@@ -65,15 +69,15 @@ export function CommandMenu({ open, onOpenChange }: { open: boolean; onOpenChang
             ref={input}
             value={q}
             onChange={(e) => setQ(e.target.value)}
-            placeholder="Cerca componenti, blocchi, pagine…"
+            placeholder={t.placeholder}
             className="h-full w-full bg-transparent text-sm outline-none placeholder:text-muted-foreground"
           />
         </div>
         <div className="max-h-80 overflow-y-auto p-1">
-          {items.length === 0 && <p className="py-6 text-center text-sm text-muted-foreground">Nessun risultato.</p>}
+          {items.length === 0 && <p className="py-6 text-center text-sm text-muted-foreground">{t.empty}</p>}
           {items.map((it, idx) => {
             const head = it.group !== last ? (last = it.group) : null
-            const Icon = it.group === "Componenti" ? Box : it.group === "Blocchi" ? LayoutDashboard : FileText
+            const Icon = it.kind === "ui" ? Box : it.kind === "block" ? LayoutDashboard : FileText
             return (
               <div key={it.to}>
                 {head && <p className="px-2 pt-2 pb-1 text-xs font-medium text-muted-foreground">{head}</p>}
