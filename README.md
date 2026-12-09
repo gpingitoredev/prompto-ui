@@ -221,6 +221,10 @@ Plus ready-made screens: **chat app**, **chat widget**, **copilot sidebar** and 
 | **16 blocks** | Dashboards (analytics, finance, projects, sales) · Auth (login, split login, sign-up) · Marketing (landing hero, features, pricing) · Settings · AI apps |
 | **Every page** | Live preview · example code · copy code · copy AI prompt · CLI command · requirements |
 
+<img alt="Explore: every component, live" src="assets/readme/explore-light.png" width="100%" />
+
+<br /><br />
+
 <img alt="Component page" src="assets/readme/component-light.png" width="100%" />
 
 <br />
