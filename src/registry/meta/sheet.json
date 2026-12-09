@@ -1,0 +1,33 @@
+{
+  "name": "sheet",
+  "title": "Sheet",
+  "type": "ui",
+  "category": "Overlay",
+  "description": "Pannello che scorre da un lato dello schermo (sopra, destra, sotto, sinistra) per form, filtri e navigazione.",
+  "spec": [
+    "API: Sheet, SheetTrigger, SheetContent, SheetHeader, SheetTitle, SheetDescription, SheetBody, SheetFooter, SheetClose",
+    "SheetContent prop side: \"top\" | \"right\" | \"bottom\" | \"left\" (default \"right\"); laterali w-3/4 sm:max-w-sm a tutta altezza, top/bottom a tutta larghezza con max-h 85dvh",
+    "Animazione di scorrimento con transizione su translate (300ms, easing cubic-bezier(0.32,0.72,0,1)) sia in entrata sia in uscita; overlay bg-black/50 in dissolvenza",
+    "Lato bottom: angoli superiori arrotondati e maniglia decorativa",
+    "Portale su document.body, role=\"dialog\", aria-modal, aria-labelledby/aria-describedby, focus trap, Escape, click sull'overlay (closeOnOutsideClick), blocco scroll, ritorno del focus al trigger",
+    "Open controllato o non controllato; asChild su SheetTrigger e SheetClose; showCloseButton per la \"X\"",
+    "Rispetta prefers-reduced-motion"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "new": true,
+  "en": {
+    "description": "Panel that slides in from a side of the screen (top, right, bottom, left) for forms, filters and navigation.",
+    "spec": [
+      "API: Sheet, SheetTrigger, SheetContent, SheetHeader, SheetTitle, SheetDescription, SheetBody, SheetFooter, SheetClose",
+      "SheetContent prop side: \"top\" | \"right\" | \"bottom\" | \"left\" (default \"right\"); side panels w-3/4 sm:max-w-sm full height, top/bottom full width with max-h 85dvh",
+      "Slide animation with a translate transition (300ms, easing cubic-bezier(0.32,0.72,0,1)) both on enter and exit; bg-black/50 overlay fading in",
+      "Bottom side: rounded top corners and a decorative handle",
+      "Portal on document.body, role=\"dialog\", aria-modal, aria-labelledby/aria-describedby, focus trap, Escape, overlay click (closeOnOutsideClick), scroll lock, focus returned to the trigger",
+      "Controlled or uncontrolled open; asChild on SheetTrigger and SheetClose; showCloseButton for the \"X\"",
+      "Respects prefers-reduced-motion"
+    ]
+  }
+}
