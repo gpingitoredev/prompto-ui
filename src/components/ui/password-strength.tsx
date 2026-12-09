@@ -84,10 +84,12 @@ export function PasswordStrength({
             onChange?.(e)
           }}
           className={cn(
-            "flex h-9 w-full min-w-0 rounded-md border border-input bg-transparent py-1 pr-10 pl-3 text-base shadow-xs transition-[color,box-shadow] outline-none md:text-sm dark:bg-input/30",
+            "flex h-10 w-full min-w-0 rounded-[10px] border-0 bg-muted/55 py-1 pr-11 pl-3.5 text-base outline-none md:text-sm",
+            "shadow-[inset_0_0_0_1px_var(--border)] transition-[background-color,box-shadow] duration-150 hover:bg-muted/80",
+            "dark:bg-input/25 dark:shadow-[inset_0_0_0_1px_var(--input)] dark:hover:bg-input/35",
             "placeholder:text-muted-foreground selection:bg-primary selection:text-primary-foreground",
-            "focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50",
-            "aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40",
+            "focus-visible:bg-background focus-visible:shadow-[inset_0_0_0_1px_var(--brand),0_0_0_4px_color-mix(in_oklch,var(--brand)_18%,transparent)] dark:focus-visible:bg-input/15 dark:focus-visible:shadow-[inset_0_0_0_1px_var(--brand),0_0_0_4px_color-mix(in_oklch,var(--brand)_18%,transparent)]",
+            "aria-invalid:shadow-[inset_0_0_0_1px_var(--destructive),0_0_0_4px_color-mix(in_oklch,var(--destructive)_15%,transparent)] dark:aria-invalid:shadow-[inset_0_0_0_1px_var(--destructive),0_0_0_4px_color-mix(in_oklch,var(--destructive)_15%,transparent)]",
             "disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50",
             !visible && value && "tracking-[0.12em]",
             className
@@ -101,7 +103,7 @@ export function PasswordStrength({
           aria-label={visible ? "Nascondi password" : "Mostra password"}
           aria-pressed={visible}
           aria-controls={id}
-          className="absolute inset-y-0 right-0 flex w-9 items-center justify-center rounded-r-md text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:opacity-50"
+          className="absolute top-1/2 right-1.5 flex size-7 -translate-y-1/2 cursor-pointer items-center justify-center rounded-lg text-muted-foreground outline-none transition-[color,background-color,box-shadow] duration-150 hover:bg-foreground/5 hover:text-foreground focus-visible:ring-4 focus-visible:ring-brand/25 disabled:opacity-50"
         >
           <span className="relative size-4">
             <Eye className={cn("absolute inset-0 size-4 transition-all duration-200", visible ? "scale-50 opacity-0" : "scale-100 opacity-100")} />
@@ -113,7 +115,7 @@ export function PasswordStrength({
       <div className="grid gap-2">
         <div className="grid grid-cols-4 gap-1.5" aria-hidden>
           {[1, 2, 3, 4].map((i) => (
-            <span key={i} className="h-1 overflow-hidden rounded-full bg-muted dark:bg-input/50">
+            <span key={i} className="h-1.5 overflow-hidden rounded-full bg-muted shadow-[inset_0_0_0_1px_var(--border)] dark:bg-input/50">
               <span
                 className={cn(
                   "block h-full origin-left rounded-full transition-transform duration-300 ease-out motion-reduce:transition-none",
@@ -126,7 +128,7 @@ export function PasswordStrength({
         </div>
         <p id={`${id}-strength`} className="flex items-center justify-between text-xs" aria-live="polite">
           <span className="text-muted-foreground">Sicurezza della password</span>
-          <span className={cn("font-medium transition-colors", score === 0 ? "text-muted-foreground" : "text-foreground")}>
+          <span className={cn("font-semibold transition-colors", score === 0 ? "text-muted-foreground" : "text-foreground")}>
             {level.label}
           </span>
         </p>
@@ -141,8 +143,8 @@ export function PasswordStrength({
                 <span
                   aria-hidden
                   className={cn(
-                    "flex size-4 shrink-0 items-center justify-center rounded-full border transition-all duration-200",
-                    ok ? "border-success bg-success text-white dark:text-background" : "border-border bg-background dark:bg-input/30"
+                    "flex size-4 shrink-0 items-center justify-center rounded-full transition-all duration-200 motion-reduce:transition-none",
+                    ok ? "bg-success text-white shadow-[0_2px_6px_-2px_var(--success)] dark:text-background" : "bg-background shadow-[inset_0_0_0_1.5px_var(--input)] dark:bg-input/30"
                   )}
                 >
                   <Check className={cn("size-2.5 transition-all duration-200", ok ? "scale-100 opacity-100" : "scale-0 opacity-0")} strokeWidth={3.5} />

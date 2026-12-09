@@ -139,7 +139,7 @@ export function InputOTP({
 }
 
 export function InputOTPGroup({ className, ...props }: React.ComponentProps<"div">) {
-  return <div data-slot="input-otp-group" className={cn("flex items-center", className)} {...props} />
+  return <div data-slot="input-otp-group" className={cn("flex items-center gap-1.5", className)} {...props} />
 }
 
 export interface InputOTPSlotProps extends Omit<React.ComponentProps<"div">, "children"> {
@@ -158,9 +158,10 @@ export function InputOTPSlot({ index, className, ...props }: InputOTPSlotProps) 
       data-filled={char ? "" : undefined}
       aria-invalid={o.invalid || undefined}
       className={cn(
-        "relative flex size-9 items-center justify-center border-y border-r border-input text-sm shadow-xs transition-[color,box-shadow,border-color] first:rounded-l-md first:border-l last:rounded-r-md dark:bg-input/30",
-        "data-[active=true]:z-10 data-[active=true]:border-ring data-[active=true]:ring-[3px] data-[active=true]:ring-ring/50",
-        "aria-invalid:border-destructive data-[active=true]:aria-invalid:border-destructive data-[active=true]:aria-invalid:ring-destructive/20 dark:data-[active=true]:aria-invalid:ring-destructive/40",
+        "relative flex h-11 w-10 items-center justify-center font-display text-base font-semibold tabular-nums rounded-[10px] bg-muted/55 shadow-[inset_0_0_0_1px_var(--border)] transition-[background-color,box-shadow] duration-150 hover:bg-muted/80 dark:bg-input/25 dark:shadow-[inset_0_0_0_1px_var(--input)] dark:hover:bg-input/35",
+        "data-[filled]:bg-background dark:data-[filled]:bg-input/15",
+        "data-[active=true]:z-10 data-[active=true]:bg-background data-[active=true]:shadow-[inset_0_0_0_1px_var(--brand),0_0_0_4px_color-mix(in_oklch,var(--brand)_18%,transparent)] dark:data-[active=true]:bg-input/15 dark:data-[active=true]:shadow-[inset_0_0_0_1px_var(--brand),0_0_0_4px_color-mix(in_oklch,var(--brand)_18%,transparent)]",
+        "aria-invalid:shadow-[inset_0_0_0_1px_var(--destructive),0_0_0_4px_color-mix(in_oklch,var(--destructive)_15%,transparent)] dark:aria-invalid:shadow-[inset_0_0_0_1px_var(--destructive),0_0_0_4px_color-mix(in_oklch,var(--destructive)_15%,transparent)]",
         className
       )}
       {...props}
@@ -174,7 +175,7 @@ export function InputOTPSlot({ index, className, ...props }: InputOTPSlotProps) 
         inputMode={o.numeric ? "numeric" : "text"}
         aria-label={`${o.label}, carattere ${index + 1} di ${o.maxLength}`}
         aria-invalid={o.invalid || undefined}
-        className="absolute inset-0 size-full cursor-text [text-transform:inherit] bg-transparent text-center text-sm font-medium caret-transparent outline-none selection:bg-transparent disabled:cursor-not-allowed md:text-sm"
+        className="absolute inset-0 size-full cursor-text rounded-[10px] [text-transform:inherit] bg-transparent text-center font-display text-base font-semibold caret-transparent outline-none selection:bg-transparent disabled:cursor-not-allowed"
         onFocus={(e) => {
           // Porta sempre alla prima casella vuota per evitare buchi nel codice
           if (index > o.value.length) {
@@ -227,7 +228,7 @@ export function InputOTPSlot({ index, className, ...props }: InputOTPSlotProps) 
       />
       {focused && !char && (
         <div className="pointer-events-none absolute inset-0 flex items-center justify-center" aria-hidden="true">
-          <div className="h-4 w-px animate-pulse bg-foreground duration-1000" />
+          <div className="h-5 w-0.5 rounded-full bg-brand motion-safe:animate-pulse motion-safe:duration-1000" />
         </div>
       )}
     </div>
@@ -236,7 +237,7 @@ export function InputOTPSlot({ index, className, ...props }: InputOTPSlotProps) 
 
 export function InputOTPSeparator({ className, ...props }: React.ComponentProps<"div">) {
   return (
-    <div role="separator" data-slot="input-otp-separator" className={cn("text-muted-foreground", className)} {...props}>
+    <div role="separator" data-slot="input-otp-separator" className={cn("text-muted-foreground/60", className)} {...props}>
       <MinusIcon className="size-4" aria-hidden="true" />
     </div>
   )

@@ -193,29 +193,29 @@ export function FileDropzone({
           handleFiles(e.dataTransfer.files)
         }}
         className={cn(
-          "group relative flex cursor-pointer flex-col items-center justify-center gap-3 overflow-hidden rounded-xl border border-dashed border-input bg-muted/30 px-6 py-10 text-center outline-none transition-[border-color,background-color,box-shadow] duration-200",
-          "hover:border-foreground/25 hover:bg-muted/50 dark:bg-input/10 dark:hover:bg-input/20",
-          "focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50",
-          "data-dragging:border-brand data-dragging:bg-brand/5 data-dragging:ring-4 data-dragging:ring-brand/10 dark:data-dragging:bg-brand/10",
+          "group relative flex cursor-pointer flex-col items-center justify-center gap-3 overflow-hidden rounded-2xl border-[1.5px] border-dashed border-foreground/15 bg-muted/45 px-6 py-10 text-center outline-none transition-[border-color,background-color,box-shadow] duration-200",
+          "hover:border-brand/40 hover:bg-muted/70 dark:border-foreground/20 dark:bg-input/15 dark:hover:bg-input/25",
+          "focus-visible:border-brand focus-visible:bg-background focus-visible:ring-4 focus-visible:ring-brand/20",
+          "data-dragging:border-brand data-dragging:bg-brand/[0.06] data-dragging:ring-4 data-dragging:ring-brand/15 dark:data-dragging:bg-brand/10",
           disabled && "pointer-events-none cursor-not-allowed opacity-50"
         )}
       >
         <div
           aria-hidden
           className={cn(
-            "relative flex size-12 items-center justify-center rounded-xl border bg-background shadow-xs transition-transform duration-300 ease-out dark:bg-input/30",
+            "relative flex size-12 items-center justify-center rounded-xl bg-card text-brand shadow-[0_0_0_1px_var(--border),0_1px_2px_rgb(0_0_0/0.05),0_6px_16px_-8px_rgb(0_0_0/0.15)] transition-[transform,box-shadow] duration-300 ease-out motion-reduce:transition-none dark:bg-input/30 dark:shadow-[0_0_0_1px_var(--border),inset_0_1px_0_rgb(255_255_255/0.06)]",
             "motion-safe:group-hover:-translate-y-0.5 motion-safe:group-data-dragging:-translate-y-1 motion-safe:group-data-dragging:scale-105",
-            "group-data-dragging:border-brand/40 group-data-dragging:text-brand group-data-dragging:shadow-[0_8px_24px_-8px] group-data-dragging:shadow-brand/40"
+            "group-data-dragging:shadow-[0_0_0_1px_color-mix(in_oklch,var(--brand)_40%,transparent),0_8px_24px_-8px_var(--brand)]"
           )}
         >
           <CloudUpload className="size-5" />
         </div>
         <div className="grid gap-1">
-          <p className="text-sm font-medium">
+          <p className="text-sm font-semibold">
             {title ?? (
               <>
                 <span className="group-data-dragging:hidden">
-                  Trascina qui i file o <span className="text-brand underline-offset-4 group-hover:underline">sfoglia</span>
+                  Trascina qui i file o <span className="font-semibold text-brand underline-offset-4 group-hover:underline">sfoglia</span>
                 </span>
                 <span className="hidden text-brand group-data-dragging:inline">Rilascia per caricare</span>
               </>
@@ -243,7 +243,7 @@ export function FileDropzone({
 
       <div id={errId} aria-live="polite">
         {rejections.length > 0 && (
-          <div className="flex items-start gap-2.5 rounded-lg border border-destructive/25 bg-destructive/5 px-3 py-2.5 text-sm motion-safe:animate-in dark:bg-destructive/10">
+          <div className="flex items-start gap-2.5 rounded-xl bg-destructive/[0.06] px-3.5 py-2.5 text-sm ring-1 ring-inset ring-destructive/20 motion-safe:animate-in dark:bg-destructive/10">
             <CircleAlert className="mt-0.5 size-4 shrink-0 text-destructive" />
             <ul className="grid flex-1 gap-1">
               {rejections.map((r, i) => (
@@ -257,7 +257,7 @@ export function FileDropzone({
               type="button"
               aria-label="Chiudi avviso"
               onClick={() => setRejections([])}
-              className="-m-1 rounded-md p-1 text-muted-foreground outline-none transition-colors hover:bg-destructive/10 hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50"
+              className="-m-1 cursor-pointer rounded-lg p-1 text-muted-foreground outline-none transition-colors duration-150 hover:bg-destructive/10 hover:text-foreground focus-visible:ring-4 focus-visible:ring-brand/25"
             >
               <X className="size-3.5" />
             </button>
@@ -307,16 +307,16 @@ export function FileItem({ file, progress = 0, status = "idle", error, preview =
       data-slot="file-item"
       data-status={status}
       className={cn(
-        "group/file relative flex items-center gap-3 overflow-hidden rounded-lg border bg-card p-2.5 pr-3 shadow-xs motion-safe:animate-in",
-        "data-[status=error]:border-destructive/30",
+        "group/file relative flex items-center gap-3 overflow-hidden rounded-xl p-2.5 pr-3 motion-safe:animate-in bg-card shadow-[0_0_0_1px_var(--border),0_1px_2px_rgb(0_0_0/0.04),0_8px_24px_-16px_rgb(0_0_0/0.12)] dark:shadow-[0_0_0_1px_var(--border),inset_0_1px_0_rgb(255_255_255/0.04)]",
+        "data-[status=error]:shadow-[0_0_0_1px_color-mix(in_oklch,var(--destructive)_35%,transparent)] dark:data-[status=error]:shadow-[0_0_0_1px_color-mix(in_oklch,var(--destructive)_35%,transparent)]",
         className
       )}
       {...props}
     >
       <div
         className={cn(
-          "relative flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-md border bg-muted/60 text-muted-foreground",
-          status === "error" && "border-destructive/20 bg-destructive/10 text-destructive"
+          "relative flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-[10px] bg-brand/10 text-brand ring-1 ring-inset ring-brand/15 dark:bg-brand/15",
+          status === "error" && "bg-destructive/10 text-destructive ring-destructive/20"
         )}
       >
         {url ? <img src={url} alt="" className="size-full object-cover" /> : <Icon className="size-[18px]" />}
@@ -324,7 +324,7 @@ export function FileItem({ file, progress = 0, status = "idle", error, preview =
 
       <div className="grid min-w-0 flex-1 gap-1">
         <div className="flex items-baseline justify-between gap-3">
-          <p className="truncate text-sm font-medium" title={file.name}>
+          <p className="truncate text-sm font-semibold" title={file.name}>
             {file.name}
           </p>
           {status === "uploading" && <span className="shrink-0 font-mono text-xs text-muted-foreground tabular-nums">{pct}%</span>}
@@ -336,14 +336,14 @@ export function FileItem({ file, progress = 0, status = "idle", error, preview =
             aria-valuemin={0}
             aria-valuemax={100}
             aria-valuenow={pct}
-            className="h-1.5 overflow-hidden rounded-full bg-muted"
+            className="h-1.5 overflow-hidden rounded-full bg-muted shadow-[inset_0_0_0_1px_var(--border)] dark:bg-input/50"
           >
-            <div className="h-full rounded-full bg-brand transition-[width] duration-300 ease-out" style={{ width: `${pct}%` }} />
+            <div className="h-full rounded-full bg-brand bg-[linear-gradient(to_bottom,rgb(255_255_255/0.2),transparent)] transition-[width] duration-300 ease-out motion-reduce:transition-none" style={{ width: `${pct}%` }} />
           </div>
         ) : (
           <p className={cn("truncate text-xs text-muted-foreground", status === "error" && "text-destructive")}>
             {status === "error" ? (error ?? "Caricamento non riuscito") : formatBytes(file.size)}
-            {status === "done" && <span className="text-success"> · Caricato</span>}
+            {status === "done" && <span className="font-medium text-success"> · Caricato</span>}
           </p>
         )}
       </div>
@@ -354,7 +354,7 @@ export function FileItem({ file, progress = 0, status = "idle", error, preview =
             type="button"
             onClick={onRetry}
             aria-label={`Riprova il caricamento di ${file.name}`}
-            className="flex size-7 items-center justify-center rounded-md text-muted-foreground outline-none transition-colors hover:bg-accent hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50"
+            className="flex size-7 cursor-pointer items-center justify-center rounded-lg text-muted-foreground outline-none transition-[color,background-color,transform] duration-150 hover:bg-accent hover:text-foreground focus-visible:ring-4 focus-visible:ring-brand/25 motion-safe:active:scale-[0.97]"
           >
             <RotateCw className="size-3.5" />
           </button>
@@ -364,7 +364,7 @@ export function FileItem({ file, progress = 0, status = "idle", error, preview =
             type="button"
             onClick={onRemove}
             aria-label={status === "uploading" ? `Annulla il caricamento di ${file.name}` : `Rimuovi ${file.name}`}
-            className="flex size-7 items-center justify-center rounded-md text-muted-foreground outline-none transition-colors hover:bg-accent hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50"
+            className="flex size-7 cursor-pointer items-center justify-center rounded-lg text-muted-foreground outline-none transition-[color,background-color,transform] duration-150 hover:bg-accent hover:text-foreground focus-visible:ring-4 focus-visible:ring-brand/25 motion-safe:active:scale-[0.97]"
           >
             <X className="size-3.5" />
           </button>

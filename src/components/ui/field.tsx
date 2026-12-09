@@ -22,7 +22,7 @@ export function FieldLegend({ className, variant = "legend", ...props }: React.C
     <legend
       data-slot="field-legend"
       data-variant={variant}
-      className={cn("mb-3 font-medium data-[variant=legend]:text-base data-[variant=label]:text-sm", className)}
+      className={cn("mb-3 font-semibold data-[variant=legend]:font-display data-[variant=legend]:text-base data-[variant=legend]:tracking-[-0.02em] data-[variant=label]:text-sm", className)}
       {...props}
     />
   )
@@ -91,9 +91,10 @@ export function FieldLabel({ className, ...props }: React.ComponentProps<typeof 
       className={cn(
         "group/field-label peer/field-label flex w-fit gap-2 leading-snug group-data-[disabled=true]/field:opacity-50",
         // Variante "card": un FieldLabel che contiene un Field diventa una scheda selezionabile
-        "has-[>[data-slot=field]]:w-full has-[>[data-slot=field]]:flex-col has-[>[data-slot=field]]:rounded-md has-[>[data-slot=field]]:border [&>*]:data-[slot=field]:p-4",
-        "has-data-[state=checked]:border-primary has-data-[state=checked]:bg-primary/5 dark:has-data-[state=checked]:bg-primary/10",
-        "has-checked:border-primary has-checked:bg-primary/5 dark:has-checked:bg-primary/10",
+        "has-[>[data-slot=field]]:w-full has-[>[data-slot=field]]:flex-col has-[>[data-slot=field]]:rounded-xl has-[>[data-slot=field]]:bg-card [&>*]:data-[slot=field]:p-4",
+        "has-[>[data-slot=field]]:shadow-[0_0_0_1px_var(--border),0_1px_2px_rgb(0_0_0/0.04)] has-[>[data-slot=field]]:transition-[background-color,box-shadow] has-[>[data-slot=field]]:duration-150 has-[>[data-slot=field]]:hover:bg-muted/40",
+        "has-data-[state=checked]:bg-brand/5 has-data-[state=checked]:shadow-[0_0_0_1.5px_var(--brand),0_4px_14px_-6px_var(--brand)] dark:has-data-[state=checked]:bg-brand/10",
+        "has-checked:bg-brand/5 has-checked:shadow-[0_0_0_1.5px_var(--brand),0_4px_14px_-6px_var(--brand)] dark:has-checked:bg-brand/10",
         className
       )}
       {...props}
@@ -106,7 +107,7 @@ export function FieldTitle({ className, ...props }: React.ComponentProps<"div">)
   return (
     <div
       data-slot="field-title"
-      className={cn("flex w-fit items-center gap-2 text-sm font-medium leading-snug group-data-[disabled=true]/field:opacity-50", className)}
+      className={cn("flex w-fit items-center gap-2 text-sm font-semibold leading-snug tracking-[-0.005em] group-data-[disabled=true]/field:opacity-50", className)}
       {...props}
     />
   )
@@ -119,7 +120,7 @@ export function FieldDescription({ className, ...props }: React.ComponentProps<"
       className={cn(
         "text-sm font-normal leading-normal text-muted-foreground group-has-[[data-orientation=horizontal]]/field:text-balance",
         "nth-last-2:-mt-1 last:mt-0 [[data-variant=legend]+&]:-mt-1.5",
-        "[&>a]:underline [&>a]:underline-offset-4 [&>a:hover]:text-primary",
+        "[&>a]:underline [&>a]:underline-offset-4 [&>a:hover]:text-brand",
         className
       )}
       {...props}
@@ -169,7 +170,7 @@ export function FieldError({ className, children, errors, ...props }: FieldError
   if (!content) return null
 
   return (
-    <div role="alert" data-slot="field-error" className={cn("text-sm font-normal text-destructive", className)} {...props}>
+    <div role="alert" data-slot="field-error" className={cn("text-[13px] font-medium text-destructive", className)} {...props}>
       {content}
     </div>
   )

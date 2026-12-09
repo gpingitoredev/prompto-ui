@@ -51,7 +51,7 @@ export default function FieldDemo() {
       <Card className="w-full max-w-md">
         <CardContent className="flex flex-col items-center gap-3 py-6 text-center">
           <CircleCheck className="size-10 text-success" aria-hidden="true" />
-          <p className="text-lg font-semibold">Account creato</p>
+          <p className="font-display text-lg font-semibold tracking-[-0.02em]">Account creato</p>
           <p className="text-sm text-muted-foreground">
             Abbiamo inviato un link di conferma a <span className="font-medium text-foreground">{dati.email}</span>.
           </p>
