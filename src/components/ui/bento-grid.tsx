@@ -42,9 +42,10 @@ export function BentoCard({
     <div
       data-slot="bento-card"
       className={cn(
-        "group/bento relative isolate flex flex-col justify-end overflow-hidden rounded-xl border bg-card text-card-foreground shadow-sm",
-        "transition-[box-shadow,border-color] duration-300 hover:border-foreground/15 hover:shadow-md",
-        "has-[a:focus-visible]:ring-[3px] has-[a:focus-visible]:ring-ring/50",
+        "group/bento relative isolate flex flex-col justify-end overflow-hidden rounded-2xl bg-card text-card-foreground",
+        "shadow-[0_0_0_1px_var(--border),0_1px_2px_rgb(0_0_0/0.04),0_12px_32px_-16px_rgb(0_0_0/0.12)] dark:shadow-[0_0_0_1px_var(--border),inset_0_1px_0_rgb(255_255_255/0.05)]",
+        "transition-shadow duration-300 hover:shadow-[0_0_0_1px_color-mix(in_oklch,var(--brand)_25%,var(--border)),0_2px_4px_rgb(0_0_0/0.04),0_20px_44px_-18px_rgb(0_0_0/0.2)] dark:hover:shadow-[0_0_0_1px_color-mix(in_oklch,var(--brand)_35%,var(--border)),inset_0_1px_0_rgb(255_255_255/0.07)]",
+        "has-[a:focus-visible]:ring-4 has-[a:focus-visible]:ring-brand/25",
         className
       )}
       {...props}
@@ -66,10 +67,10 @@ export function BentoCard({
         )}
       >
         {Icon && (
-          <Icon className="mb-3 size-10 origin-left rounded-lg border bg-background p-2 text-foreground shadow-xs transition-[transform,color] duration-300 group-hover/bento:text-brand motion-safe:group-hover/bento:scale-90" />
+          <Icon className="mb-3 size-10 origin-left rounded-xl bg-card p-2.5 text-foreground shadow-[inset_0_0_0_1px_var(--border),inset_0_-1px_0_rgb(0_0_0/0.04),0_1px_2px_rgb(0_0_0/0.06)] transition-[transform,color,background-color] duration-300 group-hover/bento:bg-brand/10 group-hover/bento:text-brand motion-safe:group-hover/bento:scale-90 dark:bg-input/30 dark:shadow-[inset_0_0_0_1px_var(--input),inset_0_1px_0_rgb(255_255_255/0.05)]" />
         )}
-        <h3 id={`${id}-title`} className="text-lg font-semibold tracking-tight">{name}</h3>
-        <p id={`${id}-desc`} className="max-w-sm text-sm text-muted-foreground">{description}</p>
+        <h3 id={`${id}-title`} className="font-display text-lg font-semibold tracking-[-0.02em]">{name}</h3>
+        <p id={`${id}-desc`} className="max-w-sm text-sm leading-relaxed text-muted-foreground">{description}</p>
       </div>
 
       {href && (
@@ -80,7 +81,7 @@ export function BentoCard({
             "[@media(hover:none)]:translate-y-0 [@media(hover:none)]:opacity-100 motion-reduce:transition-none"
           )}
         >
-          <span aria-hidden="true" className="inline-flex items-center gap-1.5 text-sm font-medium group-hover/bento:text-brand">
+          <span aria-hidden="true" className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand">
             {cta}
             <ArrowRight className="size-4 transition-transform motion-safe:group-hover/bento:translate-x-0.5" />
           </span>
@@ -89,7 +90,7 @@ export function BentoCard({
 
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 transition-colors duration-300 group-hover/bento:bg-foreground/[0.015]"
+        className="pointer-events-none absolute inset-0 transition-colors duration-300 group-hover/bento:bg-brand/[0.02]"
       />
       {href && (
         <a

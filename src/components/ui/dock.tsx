@@ -130,7 +130,7 @@ export function Dock({
           next?.focus()
         }}
         className={cn(
-          "mx-auto flex w-max items-end gap-2 rounded-2xl border bg-background/70 p-2 shadow-[0_1px_2px_rgb(0_0_0/0.04),0_12px_40px_-12px_rgb(0_0_0/0.25)] backdrop-blur-xl supports-backdrop-filter:bg-background/60",
+          "mx-auto flex w-max items-end gap-2 rounded-[22px] bg-card/75 p-2 backdrop-blur-xl supports-backdrop-filter:bg-card/60 shadow-[0_0_0_1px_var(--border),inset_0_1px_0_rgb(255_255_255/0.5),0_1px_2px_rgb(0_0_0/0.04),0_16px_44px_-14px_rgb(0_0_0/0.28)] dark:shadow-[0_0_0_1px_var(--border),inset_0_1px_0_rgb(255_255_255/0.06)]",
           className
         )}
         style={{ height: iconSize + 16 }}
@@ -165,8 +165,11 @@ export function DockItem({ label, active, href, className, children, onClick, ..
         type={href ? undefined : "button"}
         onClick={onClick as React.MouseEventHandler<never>}
         className={cn(
-          "grid aspect-square cursor-pointer place-items-center rounded-full border bg-card text-foreground shadow-xs outline-none",
-          "transition-colors hover:bg-accent focus-visible:ring-[3px] focus-visible:ring-ring/50",
+          "grid aspect-square cursor-pointer place-items-center rounded-full bg-card text-foreground outline-none",
+          "bg-[linear-gradient(to_bottom,rgb(255_255_255/0.6),transparent_60%)] shadow-[inset_0_0_0_1px_var(--border),inset_0_1px_0_rgb(255_255_255/0.8),0_1px_2px_rgb(0_0_0/0.06),0_4px_10px_-4px_rgb(0_0_0/0.12)]",
+          "dark:bg-input/40 dark:bg-[linear-gradient(to_bottom,rgb(255_255_255/0.06),transparent_60%)] dark:shadow-[inset_0_0_0_1px_var(--input),inset_0_1px_0_rgb(255_255_255/0.08)]",
+          "transition-[background-color,color,transform] duration-150 hover:bg-accent hover:text-brand focus-visible:ring-4 focus-visible:ring-brand/25 motion-safe:active:scale-[0.94]",
+          "aria-[current=page]:text-brand",
           "[&_svg]:pointer-events-none [&_svg]:size-[45%] [&_svg]:shrink-0",
           className
         )}
@@ -177,7 +180,7 @@ export function DockItem({ label, active, href, className, children, onClick, ..
       </Comp>
       <span
         className={cn(
-          "pointer-events-none absolute bottom-full mb-2 rounded-md border bg-popover px-2 py-1 text-xs font-medium whitespace-nowrap text-popover-foreground shadow-md",
+          "pointer-events-none absolute bottom-full mb-2.5 rounded-lg bg-popover px-2.5 py-1 text-xs font-semibold whitespace-nowrap text-popover-foreground shadow-[0_0_0_1px_var(--border),0_4px_8px_-2px_rgb(0_0_0/0.08),0_12px_28px_-10px_rgb(0_0_0/0.2)] dark:shadow-[0_0_0_1px_var(--border),inset_0_1px_0_rgb(255_255_255/0.05)]",
           "translate-y-1 opacity-0 transition-[opacity,transform] duration-150 ease-out motion-reduce:transition-none",
           "group-hover/dock:translate-y-0 group-hover/dock:opacity-100 group-has-[:focus-visible]/dock:translate-y-0 group-has-[:focus-visible]/dock:opacity-100"
         )}
@@ -192,5 +195,5 @@ export function DockItem({ label, active, href, className, children, onClick, ..
 
 /** Separatore verticale tra gruppi di icone. */
 export function DockSeparator({ className, ...props }: React.ComponentProps<"div">) {
-  return <div role="separator" aria-orientation="vertical" data-slot="dock-separator" className={cn("mx-1 h-[70%] w-px self-center bg-border", className)} {...props} />
+  return <div role="separator" aria-orientation="vertical" data-slot="dock-separator" className={cn("mx-1 h-[60%] w-px self-center rounded-full bg-border", className)} {...props} />
 }

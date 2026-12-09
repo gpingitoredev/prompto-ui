@@ -13,11 +13,11 @@ export default function SpotlightCardDemo() {
     <div className="grid w-full max-w-3xl gap-4 sm:grid-cols-2">
       {features.map(({ icon: Icon, title, text }) => (
         <SpotlightCard key={title} className="gap-4 px-6">
-          <span className="grid size-10 place-items-center rounded-lg border bg-background shadow-xs">
+          <span className="grid size-10 place-items-center rounded-lg bg-card shadow-[inset_0_0_0_1px_var(--border),0_1px_2px_rgb(0_0_0/0.05)] dark:shadow-[inset_0_0_0_1px_var(--input),inset_0_1px_0_rgb(255_255_255/0.04)] dark:bg-input/30">
             <Icon className="size-5 text-brand" />
           </span>
           <div className="flex flex-col gap-1.5">
-            <h3 className="font-semibold tracking-tight">{title}</h3>
+            <h3 className="font-display font-semibold tracking-[-0.02em]">{title}</h3>
             <p className="text-sm text-muted-foreground">{text}</p>
           </div>
         </SpotlightCard>
@@ -25,7 +25,7 @@ export default function SpotlightCardDemo() {
 
       <SpotlightCard size={420} intensity={18} className="gap-5 px-6">
         <div className="flex items-baseline justify-between">
-          <h3 className="font-semibold tracking-tight">Pro</h3>
+          <h3 className="font-display font-semibold tracking-[-0.02em]">Pro</h3>
           <span className="rounded-full bg-brand/12 px-2 py-0.5 text-xs font-medium text-brand">Più scelto</span>
         </div>
         <p className="font-display text-4xl font-medium tracking-[-0.04em]">

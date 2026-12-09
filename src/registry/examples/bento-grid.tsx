@@ -32,7 +32,7 @@ export default function BentoGridDemo() {
         background={
           <Marquee duration={40} gap="1rem" fade className="absolute top-8 w-full">
             {files.map((f) => (
-              <figure key={f.name} className="w-48 rounded-lg border bg-background p-3 shadow-xs">
+              <figure key={f.name} className="w-48 rounded-lg bg-card p-3 shadow-[inset_0_0_0_1px_var(--border),0_1px_2px_rgb(0_0_0/0.05)] dark:shadow-[inset_0_0_0_1px_var(--input),inset_0_1px_0_rgb(255_255_255/0.04)] dark:bg-input/30">
                 <figcaption className="truncate text-xs font-medium">{f.name}</figcaption>
                 <p className="mt-1 line-clamp-2 text-[11px] text-muted-foreground">{f.body}</p>
               </figure>
@@ -51,7 +51,7 @@ export default function BentoGridDemo() {
             {notifications.map((n, i) => (
               <div
                 key={n.title}
-                className="flex items-center gap-3 rounded-lg border bg-background px-3 py-2 shadow-xs"
+                className="flex items-center gap-3 rounded-lg bg-card px-3 py-2 shadow-[inset_0_0_0_1px_var(--border),0_1px_2px_rgb(0_0_0/0.05)] dark:shadow-[inset_0_0_0_1px_var(--input),inset_0_1px_0_rgb(255_255_255/0.04)] dark:bg-input/30"
                 style={{ opacity: 1 - i * 0.22, transform: `scale(${1 - i * 0.03})` }}
               >
                 <span className="size-2 shrink-0 rounded-full bg-brand" />

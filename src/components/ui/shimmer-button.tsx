@@ -11,9 +11,9 @@ const variants = {
 } as const
 
 const sizes = {
-  sm: "h-8 gap-1.5 px-3.5 text-sm",
-  default: "h-10 gap-2 px-5 text-sm",
-  lg: "h-12 gap-2 px-7 text-base",
+  sm: "h-8 gap-1.5 px-3.5 text-[13px] [--sr:9px]",
+  default: "h-10 gap-2 px-5 text-sm [--sr:10px]",
+  lg: "h-12 gap-2 px-7 text-[15px] [--sr:12px]",
 } as const
 
 export interface ShimmerButtonProps extends React.ComponentProps<"button"> {
@@ -43,10 +43,10 @@ export function ShimmerButton({
       type={type}
       style={{ "--shimmer-duration": `${shimmerDuration}s`, "--border-duration": `${borderDuration}s`, ...style } as React.CSSProperties}
       className={cn(
-        "group/shimmer relative isolate inline-flex shrink-0 cursor-pointer items-center justify-center overflow-hidden rounded-lg font-medium whitespace-nowrap outline-none",
-        "shadow-[0_1px_2px_rgb(0_0_0/0.12),0_8px_24px_-10px_color-mix(in_oklch,var(--brand)_70%,transparent)] transition-[box-shadow,transform] duration-200",
-        "hover:shadow-[0_1px_2px_rgb(0_0_0/0.12),0_12px_32px_-10px_color-mix(in_oklch,var(--brand)_90%,transparent)] motion-safe:active:scale-[0.98]",
-        "focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50",
+        "group/shimmer relative isolate inline-flex shrink-0 cursor-pointer items-center justify-center overflow-hidden rounded-[var(--sr)] font-semibold tracking-[-0.005em] whitespace-nowrap outline-none",
+        "shadow-[inset_0_1px_0_rgb(255_255_255/0.18),0_1px_2px_rgb(0_0_0/0.15),0_8px_24px_-8px_color-mix(in_oklch,var(--brand)_75%,transparent)] transition-[box-shadow,transform] duration-200 ease-out",
+        "hover:shadow-[inset_0_1px_0_rgb(255_255_255/0.18),0_1px_2px_rgb(0_0_0/0.15),0_12px_32px_-8px_color-mix(in_oklch,var(--brand)_90%,transparent)] motion-safe:active:scale-[0.97]",
+        "focus-visible:ring-4 focus-visible:ring-brand/25 disabled:pointer-events-none disabled:opacity-50",
         "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
         variants[variant],
         sizes[size],
@@ -67,7 +67,7 @@ export function ShimmerButton({
       {/* Riempimento interno, 1px dentro il bordo, con una luce dall'alto */}
       <span
         aria-hidden="true"
-        className="absolute inset-px -z-10 rounded-[calc(var(--radius)-1px)] bg-(--shimmer-fill)"
+        className="absolute inset-px -z-10 rounded-[calc(var(--sr)-1px)] bg-(--shimmer-fill)"
         style={{ backgroundImage: "linear-gradient(to bottom, rgb(255 255 255 / 0.14), transparent 55%)" }}
       />
       {/* Riflesso che attraversa il pulsante */}

@@ -23,7 +23,7 @@ const reviews = [
 
 function Review({ name, role, text }: (typeof reviews)[number]) {
   return (
-    <figure className="w-72 rounded-xl border bg-card p-4 shadow-xs">
+    <figure className="w-72 rounded-2xl bg-card p-4 shadow-[0_0_0_1px_var(--border),0_1px_2px_rgb(0_0_0/0.04),0_12px_32px_-16px_rgb(0_0_0/0.12)] dark:shadow-[0_0_0_1px_var(--border),inset_0_1px_0_rgb(255_255_255/0.05)]">
       <div className="flex gap-0.5 text-brand" aria-label="5 stelle su 5">
         {Array.from({ length: 5 }, (_, i) => <Star key={i} className="size-3.5 fill-current" aria-hidden="true" />)}
       </div>
@@ -52,7 +52,7 @@ export default function MarqueeDemo() {
           {logos.map(({ icon: Icon, name }) => (
             <span key={name} className="flex items-center gap-2 text-muted-foreground transition-colors hover:text-foreground">
               <Icon className="size-5" strokeWidth={2.25} />
-              <span className="text-lg font-semibold tracking-tight">{name}</span>
+              <span className="font-display text-lg font-semibold tracking-[-0.02em]">{name}</span>
             </span>
           ))}
         </Marquee>

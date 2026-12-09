@@ -53,7 +53,8 @@ export function SpotlightCard({
         } as React.CSSProperties
       }
       className={cn(
-        "group/spotlight relative isolate flex flex-col gap-6 rounded-xl border bg-card py-6 text-card-foreground shadow-sm",
+        "group/spotlight relative isolate flex flex-col gap-6 rounded-2xl bg-card py-6 text-card-foreground",
+        "shadow-[0_0_0_1px_var(--border),0_1px_2px_rgb(0_0_0/0.04),0_12px_32px_-16px_rgb(0_0_0/0.12)] dark:shadow-[0_0_0_1px_var(--border),inset_0_1px_0_rgb(255_255_255/0.05)]",
         className
       )}
       {...props}

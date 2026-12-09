@@ -9,7 +9,7 @@ function Node({ className, label, children, ref }: React.ComponentProps<"div"> &
       <div
         ref={ref}
         className={cn(
-          "relative z-10 grid size-12 place-items-center rounded-full border bg-background text-foreground shadow-[0_1px_2px_rgb(0_0_0/0.06),0_8px_20px_-12px_rgb(0_0_0/0.25)]",
+          "relative z-10 grid size-12 place-items-center rounded-full bg-card text-foreground bg-[linear-gradient(to_bottom,rgb(255_255_255/0.6),transparent_60%)] shadow-[inset_0_0_0_1px_var(--border),inset_0_1px_0_rgb(255_255_255/0.8),0_1px_2px_rgb(0_0_0/0.06),0_8px_20px_-12px_rgb(0_0_0/0.25)] dark:bg-input/40 dark:bg-none dark:shadow-[inset_0_0_0_1px_var(--input),inset_0_1px_0_rgb(255_255_255/0.08)]",
           className
         )}
       >
@@ -37,12 +37,12 @@ export default function AnimatedBeamDemo() {
   return (
     <div className="flex w-full max-w-2xl flex-col gap-6">
       <div className="text-center">
-        <h3 className="font-semibold tracking-tight">Tutti i tuoi strumenti, collegati</h3>
+        <h3 className="font-display font-semibold tracking-[-0.02em]">Tutti i tuoi strumenti, collegati</h3>
         <p className="text-sm text-muted-foreground">I dati passano da Prompto e arrivano dove servono, in tempo reale.</p>
       </div>
       <div
         ref={container}
-        className="relative flex items-center justify-between gap-6 overflow-hidden rounded-xl border bg-card px-6 py-8 shadow-sm sm:px-12"
+        className="relative flex items-center justify-between gap-6 overflow-hidden rounded-2xl bg-card px-6 py-8 shadow-[0_0_0_1px_var(--border),0_1px_2px_rgb(0_0_0/0.04),0_12px_32px_-16px_rgb(0_0_0/0.12)] dark:shadow-[0_0_0_1px_var(--border),inset_0_1px_0_rgb(255_255_255/0.05)] sm:px-12"
       >
         <div className="flex flex-col gap-6">
           {sources.map(({ ref, icon: Icon, label }) => (

@@ -36,15 +36,15 @@ export default function AnimatedTabsDemo() {
           <AnimatedTabsTrigger value="fatturazione"><CreditCard />Fatturazione</AnimatedTabsTrigger>
           <AnimatedTabsTrigger value="notifiche" disabled><Bell />Notifiche</AnimatedTabsTrigger>
         </AnimatedTabsList>
-        <AnimatedTabsContent value="panoramica" className="rounded-xl border bg-card p-5 text-sm shadow-xs">
+        <AnimatedTabsContent value="panoramica" className="rounded-2xl bg-card p-5 text-sm shadow-[0_0_0_1px_var(--border),0_1px_2px_rgb(0_0_0/0.04),0_12px_32px_-16px_rgb(0_0_0/0.12)] dark:shadow-[0_0_0_1px_var(--border),inset_0_1px_0_rgb(255_255_255/0.05)]">
           <p className="font-medium">Sito vetrina — Caffè Aurora</p>
           <p className="mt-1 text-muted-foreground">12 componenti in uso, ultimo rilascio 3 giorni fa.</p>
         </AnimatedTabsContent>
-        <AnimatedTabsContent value="membri" className="rounded-xl border bg-card p-5 text-sm shadow-xs">
+        <AnimatedTabsContent value="membri" className="rounded-2xl bg-card p-5 text-sm shadow-[0_0_0_1px_var(--border),0_1px_2px_rgb(0_0_0/0.04),0_12px_32px_-16px_rgb(0_0_0/0.12)] dark:shadow-[0_0_0_1px_var(--border),inset_0_1px_0_rgb(255_255_255/0.05)]">
           <p className="font-medium">4 membri</p>
           <p className="mt-1 text-muted-foreground">Giulia Bianchi, Marco Rossi, Sara Conti e Luca Ferri.</p>
         </AnimatedTabsContent>
-        <AnimatedTabsContent value="fatturazione" className="rounded-xl border bg-card p-5 text-sm shadow-xs">
+        <AnimatedTabsContent value="fatturazione" className="rounded-2xl bg-card p-5 text-sm shadow-[0_0_0_1px_var(--border),0_1px_2px_rgb(0_0_0/0.04),0_12px_32px_-16px_rgb(0_0_0/0.12)] dark:shadow-[0_0_0_1px_var(--border),inset_0_1px_0_rgb(255_255_255/0.05)]">
           <p className="font-medium">Piano Team</p>
           <p className="mt-1 text-muted-foreground">Prossimo rinnovo il 12 gennaio 2027 · Visa che termina con 4242.</p>
         </AnimatedTabsContent>

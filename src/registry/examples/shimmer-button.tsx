@@ -5,8 +5,8 @@ import { ShimmerButton } from "@/components/ui/shimmer-button"
 export default function ShimmerButtonDemo() {
   return (
     <div className="flex w-full max-w-xl flex-col items-center gap-10">
-      <div className="flex w-full flex-col items-center gap-5 rounded-2xl border bg-card px-6 py-10 text-center shadow-sm">
-        <span className="inline-flex items-center gap-1.5 rounded-full border bg-background px-2.5 py-1 text-xs text-muted-foreground shadow-xs">
+      <div className="flex w-full flex-col items-center gap-5 rounded-2xl bg-card px-6 py-10 text-center shadow-[0_0_0_1px_var(--border),0_1px_2px_rgb(0_0_0/0.04),0_12px_32px_-16px_rgb(0_0_0/0.12)] dark:shadow-[0_0_0_1px_var(--border),inset_0_1px_0_rgb(255_255_255/0.05)]">
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-card px-2.5 py-1 text-xs text-muted-foreground shadow-[inset_0_0_0_1px_var(--border),0_1px_2px_rgb(0_0_0/0.05)] dark:shadow-[inset_0_0_0_1px_var(--input),inset_0_1px_0_rgb(255_255_255/0.04)] dark:bg-input/30">
           <span className="size-1.5 rounded-full bg-brand" /> Novità: 11 effetti animati
         </span>
         <h3 className="font-display text-3xl font-medium tracking-[-0.03em] text-balance">

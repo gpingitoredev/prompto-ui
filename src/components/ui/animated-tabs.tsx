@@ -98,7 +98,7 @@ export function AnimatedTabsList({ className, children, onKeyDown, ...props }: R
       }}
       className={cn(
         "relative isolate inline-flex w-fit items-center text-muted-foreground",
-        underline ? "h-10 gap-1 border-b" : "h-10 rounded-xl bg-muted p-1",
+        underline ? "h-10 gap-1 border-b" : "h-10 rounded-xl bg-muted/80 p-1 shadow-[inset_0_0_0_1px_var(--border)] dark:bg-input/25",
         className
       )}
       {...props}
@@ -112,7 +112,7 @@ export function AnimatedTabsList({ className, children, onKeyDown, ...props }: R
           "data-ready:transition-[transform,width,height,opacity] data-ready:duration-300 data-ready:ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:transition-none!",
           underline
             ? "bottom-[-1px] h-0.5 rounded-full bg-brand shadow-[0_0_12px_0] shadow-brand/60"
-            : "top-0 rounded-lg bg-background shadow-sm ring-1 ring-black/5 dark:bg-input/40 dark:ring-white/10"
+            : "top-0 rounded-[9px] bg-card shadow-[0_0_0_1px_var(--border),0_1px_3px_rgb(0_0_0/0.08)] dark:bg-input/50 dark:shadow-[inset_0_1px_0_rgb(255_255_255/0.06)]"
         )}
       />
       {children}
@@ -135,9 +135,9 @@ export function AnimatedTabsTrigger({ value, className, ...props }: React.Compon
       tabIndex={active ? 0 : -1}
       onClick={() => t.setValue(value)}
       className={cn(
-        "relative inline-flex h-full cursor-pointer items-center justify-center gap-1.5 rounded-lg px-3 text-sm font-medium whitespace-nowrap outline-none",
-        "transition-colors duration-200 hover:text-foreground data-[state=active]:text-foreground",
-        "focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50",
+        "relative inline-flex h-full cursor-pointer items-center justify-center gap-1.5 rounded-[9px] px-3 text-sm font-semibold whitespace-nowrap outline-none",
+        "transition-[color,transform] duration-200 hover:text-foreground data-[state=active]:text-foreground motion-safe:active:scale-[0.97]",
+        "focus-visible:ring-4 focus-visible:ring-brand/25 disabled:pointer-events-none disabled:opacity-50",
         "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
         t.variant === "underline" && "rounded-md",
         className
@@ -158,7 +158,7 @@ export function AnimatedTabsContent({ value, className, ...props }: React.Compon
       aria-labelledby={`${t.id}-tab-${value}`}
       tabIndex={0}
       className={cn(
-        "flex-1 rounded-lg outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50",
+        "flex-1 rounded-xl outline-none focus-visible:ring-4 focus-visible:ring-brand/25",
         "motion-safe:animate-[prompto-tab-panel_260ms_cubic-bezier(0.32,0.72,0,1)]",
         className
       )}

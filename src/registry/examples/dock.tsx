@@ -12,7 +12,7 @@ const apps = [
 
 export default function DockDemo() {
   return (
-    <div className="relative flex h-64 w-full max-w-2xl items-end justify-center overflow-hidden rounded-xl border bg-muted/40 pb-6">
+    <div className="relative flex h-64 w-full max-w-2xl items-end justify-center overflow-hidden rounded-2xl bg-muted/40 pb-6 shadow-[inset_0_0_0_1px_var(--border)]">
       <div
         aria-hidden="true"
         className="absolute inset-0"

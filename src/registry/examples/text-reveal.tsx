@@ -19,12 +19,12 @@ export default function TextRevealDemo() {
         />
       </div>
 
-      <figure className="rounded-xl border bg-card p-6 shadow-sm">
+      <figure className="rounded-2xl bg-card p-6 shadow-[0_0_0_1px_var(--border),0_1px_2px_rgb(0_0_0/0.04),0_12px_32px_-16px_rgb(0_0_0/0.12)] dark:shadow-[0_0_0_1px_var(--border),inset_0_1px_0_rgb(255_255_255/0.05)]">
         <TextReveal
           as="blockquote"
           stagger={35}
           text="“Abbiamo tolto tre librerie dal bundle e l'interfaccia è diventata più fluida. I clienti se ne sono accorti subito.”"
-          className="text-lg leading-relaxed font-medium tracking-tight"
+          className="font-display text-lg leading-relaxed font-medium tracking-[-0.015em]"
         />
         <figcaption className="mt-4 text-sm text-muted-foreground">Sara Conti — Fondatrice di Aurora Studio</figcaption>
       </figure>

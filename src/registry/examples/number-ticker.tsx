@@ -19,16 +19,16 @@ export default function NumberTickerDemo() {
         <p className="text-sm text-muted-foreground">team che costruiscono interfacce con Prompto UI</p>
       </div>
 
-      <div className="grid overflow-hidden rounded-xl border bg-card shadow-sm sm:grid-cols-3">
+      <div className="grid overflow-hidden rounded-2xl bg-card shadow-[0_0_0_1px_var(--border),0_1px_2px_rgb(0_0_0/0.04),0_12px_32px_-16px_rgb(0_0_0/0.12)] dark:shadow-[0_0_0_1px_var(--border),inset_0_1px_0_rgb(255_255_255/0.05)] sm:grid-cols-3">
         {stats.map((s, i) => (
           <div key={s.label} className="flex flex-col gap-3 border-b p-6 last:border-b-0 sm:border-r sm:border-b-0 sm:last:border-r-0">
-            <p className="text-xs font-medium tracking-wider text-muted-foreground uppercase">{s.label}</p>
+            <p className="text-[11px] font-semibold tracking-[0.08em] text-muted-foreground uppercase">{s.label}</p>
             <NumberTicker
               value={s.value}
               format={s.format}
               decimals={s.decimals}
               delay={i * 120}
-              className="text-3xl font-semibold"
+              className="font-display text-3xl font-semibold tracking-[-0.03em]"
             />
             <p className="inline-flex items-center gap-1 text-xs font-medium text-success">
               <TrendingUp className="size-3.5" />
